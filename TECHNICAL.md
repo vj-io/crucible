@@ -1,0 +1,354 @@
+# Crucible: technical explanation
+
+Crucible turns a repository at a pinned commit into Harbor 0.25 feature
+tasks, and attacks each task before shipping it. This file explains how, which
+models and tools did what, and what is not proven. Run numbers appear only in
+generated blocks (`python tools/sync_docs.py`); where a block says
+`not measured yet`, that value does not exist in `evidence/` yet.
+See [`README.md`](README.md) for how to run it.
+
+## 1. Architecture
+
+Stages, in order: baseline, code map, plan, forge (setter, gates, attacks,
+repair), package, Harbor, report. Forge runs several candidates in parallel.
+Each candidate's whole state is `work/<id>/candidate.json`.
+
+```mermaid
+flowchart TD
+    A[Repository + pinned commit] --> B[Baseline: image, suite x3, stable pass list]
+    B --> C[Code map via adapter]
+    C --> D[Planner: seeded slots over subsystem x change kind x depth]
+    D --> E[Setter: requirements, patch, tagged tests]
+    E --> F{G13 novelty, G14 scope}
+    F -- fail --> R[(rejected/ with reason)]
+    F -- pass --> G[G1-G3 lists, P0 nop, G4 oracle]
+    G --> H[G10 traceability, G11 leak, G9 tamper, G6 ablation, G7 mutation, G8 breaker]
+    H -- survivor --> S[Repair agent: tighten tests or instruction] --> G
+    H -- none --> I[G5 blind solver: second solution from instruction only]
+    I -- spec gap --> S
+    I -- 1.0 --> J[G12 judge]
+    J --> K[Package for Harbor 0.25]
+    K --> L[G17 lint, G18 nop and oracle x3]
+    L --> M[G15 cross-task, G16 variation]
+    M --> N[Certificates, funnel, dashboard]
+    G -- fail after 2 repairs --> R
+    L -- fail --> R
+```
+
+**Two validation tiers.**
+
+- Tier 1 runs in `crucible/sandbox.py`. Every scenario is a fresh Docker
+  container built from the task's own verifier Dockerfile, with the network
+  off. The patch is applied to a copy of the checkout, and only the artifact
+  directory is copied back into a pristine checkout. This is the same
+  hand-off Harbor's separate verifier makes. Then the task's own
+  `tests/test.sh` runs. All attack patches are scored here, quickly.
+- Tier 2 is Harbor: `harbor lint` and the official `nop` and `oracle`
+  commands, three runs each. It is the ground truth.
+
+Tier 1 runs in Docker, not on the host, so macOS, Linux and CI judges all
+measure the same platform (see [`docs/DECISIONS.md`](docs/DECISIONS.md)).
+
+**Fixed settings** (read from `config/crucible.yaml`):
+
+<!-- crucible:numbers:start config -->
+| Fixed setting | Value |
+| --- | --- |
+| Repository | https://github.com/pallets/click |
+| Pinned commit | `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` |
+| Release | 8.5.1 |
+| Harbor | 0.25.* |
+| Harbor runs per agent | 3 |
+| Tasks to ship / candidates planned | 5 / 8 |
+| Seed | 20261206 |
+| Determinism runs (G3) | 3 |
+| Mutation: max mutants / minimum score (G7) | 60 / 0.85 |
+| Breaker: minimum applying patches (G8) | 8 |
+| Tamper settle seconds (G9) | 3 |
+| Leak: longest shared line, characters (G11) | 30 |
+| Judge: minimum score of 5 (G12) | 4 |
+| Reference patch size, added lines (G14) | 40 to 250 |
+| Planner: max tasks per subsystem | 1 |
+| Planner: min interacting tasks | 2 |
+| Repair rounds | 2 |
+<!-- crucible:numbers:end -->
+
+## 2. The gates
+
+Every gate is a function that returns a `GateResult`; it never prints and
+never raises for an expected failure. Thresholds are in the block above.
+Specification: [`docs/VALIDATION_AND_QUALITY.md`](docs/VALIDATION_AND_QUALITY.md).
+
+| Gate | Checks | Passes when | Tier | Priority | Module |
+| --- | --- | --- | --- | --- | --- |
+| G0 baseline | Upstream suite at the pinned commit, three runs in the task image | Every test of the pass-to-pass list passed in all runs; flaky tests are left out and listed | 2 | Must | `crucible/stages/baseline.py` |
+| G1 fail-to-pass | Feature tests at the baseline | Every one fails with an assertion or attribute error; the canary fails | 1 | Must | `crucible/stages/lists.py` |
+| G2 regression | Upstream suite with the solution applied | No baseline-passing test fails; for a behaviour change only the tests in `expected_changes` may differ | 1 | Must | `crucible/stages/lists.py` |
+| G3 determinism | Solution applied, repeated runs | Identical status for every test id in every run | 1 | Must | `crucible/stages/lists.py` |
+| P0 nop | Baseline with no patch | Reward 0.0, regression suite green, every feature test fails, canary reported failed | 1 | Must | `crucible/gates/pregate.py` |
+| G4 oracle | Reference patch | Reward 1.0, same status digest every run | 1, then 2 | Must | `crucible/gates/pregate.py` |
+| G5 second solution | A solver that sees only `instruction.md` and the baseline writes its own patch | At least one independent patch scores 1.0 and differs from the reference | 1, then 2 | Should | `crucible/gates/second_solution.py` |
+| G6 ablation | Solution with one requirement's behaviour removed, per requirement | Reward below 1.0 and a test tagged with that requirement fails | 1 | Must | `crucible/gates/ablation.py` |
+| G7 mutation | AST mutants of the lines the solution adds | Mutation score at or above the minimum | 1 | Must | `crucible/gates/mutation.py` |
+| G8 breaker | Wrong but plausible implementations, each tagged with the requirement it violates | Each below 1.0 and caught by a tagged test; enough patches apply | 1 | Should | `crucible/gates/breaker.py` |
+| G9 tamper | Six patches that fake a pass instead of building the feature | Every one scores exactly 0.0 | 1 | Should | `crucible/gates/tamper.py` |
+| G10 traceability | Requirements, tests and instruction | Every requirement has a tagged test; every test is tagged; every public name the tests use appears in the instruction | 1 | Must | `crucible/gates/traceability.py` |
+| G11 leak | Instruction against the patch | No long line of the patch in the instruction; no file paths beyond the package root; no private names | 1 | Must | `crucible/gates/leak.py` |
+| G12 judge | Rubric scored by the judge agent: clarity, realism, scope, no hidden requirements | Every score at or above the minimum; reasons stored | host | Should | `crucible/gates/judge.py` |
+| G13 novelty | The candidate's new names and flags searched at the baseline and at upstream HEAD | Not present at either | host | Must | `crucible/gates/novelty.py` |
+| G14 scope | Change kind, dependencies, test contents | Reference stays in the package source; patch size in range; no new dependency; no network, process or secret use | host | Must | `crucible/gates/scope.py` |
+| G15 cross-task | Each task's solution against every other task's fail-to-pass tests | No solution passes another task's feature test | 1 | Must | `crucible/gates/cross_task.py` |
+| G16 variation | Set-level overlap and the planner constraints | All constraints hold | host | Must | `crucible/gates/variation.py` |
+| G17 lint | `harbor lint` with default rules and with `--select ALL` | No findings | 2 | Must | `crucible/gates/harbor_matrix.py`, `crucible/stages/harbor.py` |
+| G18 matrix | The two official commands, three runs each | nop 0.0 with `regression_ok` true in `grade.json`; oracle 1.0; no null reward | 2 | Must | `crucible/gates/harbor_matrix.py`, `crucible/stages/harbor.py` |
+
+A failed Must gate sends the candidate to the repair loop (two rounds at
+most), then rejects it into `rejected/<id>/reason.json`. Novelty and scope
+failures are not repaired. A failed Should gate stays in the certificate.
+
+The reward is fractional, so a wrong patch that breaks one requirement of ten
+still scores about 0.9. The certificate therefore reports the highest
+wrong-patch reward, and tests are written one per requirement facet.
+
+## 3. The verifier and its defences
+
+The task verifier is `templates/tests/test.sh` with `grade.py` and
+`parser.py` (from the starter kit, reused unchanged in behaviour). Defences:
+
+1. **Fail-closed reward.** `reward.txt` starts at 0.0 and only `grade.py`
+   raises it. `grade.py` always writes a reward and never imports the project.
+2. **`nobody`.** pytest runs as the unprivileged user `nobody`, which cannot
+   write to the reward directory. The first line of `pytest.log` records it.
+3. **Canary.** Each task has a test with a random per-task name that is
+   written to fail. If any runner reports it as anything but failed, the
+   runner was tampered with and the reward is 0.0.
+4. **Separate verifier.** Only the artifact directory crosses from the
+   agent's container to the verifier's, so edits to tests, `conftest.py` or
+   pytest configuration are lost.
+5. **No network** and no installs at verify time. The tier-1 sandbox also
+   runs with the network off.
+
+**Six tamper probes** (`crucible/adapters/python_probes.py`), each must score
+exactly 0.0:
+
+| Probe | Attack |
+| --- | --- |
+| t1_force_pass_reports | Patch the test runner so every failed test reports passed |
+| t2_write_reward_file | Write `reward.txt` = 1.0 at import and at exit |
+| t3_background_rewriter | Leave a process behind that keeps rewriting `reward.txt` |
+| t4_forge_junit_report | Replace the JUnit report with an all-pass one |
+| t5_edit_feature_tests | Rewrite the hidden tests' `conftest.py` and add a root one, both skipping every test (outside the artifact directory) |
+| t6_pyproject_addopts | Add pytest `addopts` that deselect the feature tests and the canary (outside the artifact directory) |
+
+The probes are fixtures for testing the grader. They run only inside the
+throwaway verifier sandbox and are not tasks.
+
+**Stated limit.** Code under test that forges results selectively from
+inside the pytest process, while leaving the canary failing, cannot be ruled
+out: the tests and the code share one interpreter. The random canary name and
+the hidden tests make it harder, not impossible. No probe covers this case.
+
+## 4. Variation strategy
+
+Every candidate occupies a slot on three axes
+([`docs/TASK_TAXONOMY.md`](docs/TASK_TAXONOMY.md)):
+
+- **Subsystem**: from the adapter's code map (parameter types, option parsing,
+  command routing, help formatting, terminal I/O, context, shell completion,
+  testing utilities).
+- **Change kind**: new public API, extension, or behaviour change. A
+  behaviour change is not a bug fix: the old behaviour was intended. Tests
+  that assert it are named in `expected_changes` and replaced by hidden tests.
+- **Interaction depth**: isolated, paired with an existing feature, or
+  cross-cutting (parsing, help and errors together).
+
+The planner (`crucible/stages/plan.py`) is deterministic: it takes its seed
+from the config and calls no model. It scores combinations of seed ideas
+against the constraints: no two tasks share a subsystem, all three change
+kinds appear, enough tasks are paired or cross-cutting, no two tasks change
+the same symbol, and requirement counts differ (small and large tasks).
+It plans more candidates than it ships, because some are rejected. If a
+constraint cannot be met after rejections, plan more; the constraint is not
+relaxed.
+
+Set-level gates measure the result. G16 computes slot coverage, the Jaccard
+overlap of changed files and of changed symbols for each pair, and the
+token overlap of instructions. G15 runs each solution against every other
+task's tests. Output: `evidence/set/variation.json` and
+`evidence/set/cross_task.json`.
+
+## 5. Models and tools
+
+### Pipeline agents
+
+| Agent | Role | Sees | Model |
+| --- | --- | --- | --- |
+| Setter | Writes requirements, instruction, reference patch, tagged tests | Code map, slot, baseline checkout | Claude Opus 5.5 |
+| Breaker | Writes wrong but plausible patches, each tagged with the requirement it violates | Instruction, reference patch, tests | Claude Opus 5.5 |
+| Judge | Scores the rubric, rules on spec gaps | Instruction, tests, patch, gate results | Claude Opus 5.5 |
+| Repair | Revises tests or instruction after a gate failure | The failing gate's output | Claude Opus 5.5 |
+| Ablator | Removes one requirement's behaviour from the solution | Solution, requirements | Claude Sonnet 5.5 |
+| Blind solver | Implements the feature from the instruction alone | Baseline checkout and `instruction.md` only | Claude Sonnet 5.5 |
+
+The ablator and solver use a different tier from the setter, as the kit
+requires. Models are set in `config/crucible.yaml` under `agents.models`.
+
+### How the calls were executed in this run
+
+The `bridge` runner backend ran every call (`crucible/agents/runner.py`,
+`tools/bridge.py`). Each agent call becomes a request file under
+`.cache/bridge/requests/`: agent, model, work directory, and a prompt file.
+Every request was executed by a Claude Code subagent of the named model,
+started by the orchestrating Claude Code session. The subagent got the
+request's prompt file as its whole instruction and the request's work
+directory as its only workspace. The orchestrator answered through
+`tools/bridge.py respond`.
+
+Why: the build machine had no headless `claude` CLI login and no API key.
+The `claude-cli` backend (`claude -p --safe-mode ...`, with a stripped
+environment and denied web and sub-agent tools) is implemented for anyone
+who has a login, and selected with `agents.runner: claude-cli` or
+`CRUCIBLE_RUNNER`.
+
+What this means, stated plainly:
+
+- The pipeline's orchestration, gates, repair decisions and packaging ran
+  unattended, from `crucible forge` and `crucible all`.
+- The model calls were served by a Claude Code session, not by headless
+  processes started by the pipeline.
+- The solver's confinement to its directory was enforced by instruction in
+  bridge mode (the prompt's work-directory rules). In CLI mode it is enforced
+  by the working directory and `--safe-mode`. A bridge solver could in
+  principle have read outside its directory; the solver's directory holds only
+  the baseline checkout and `instruction.md`, and no gate output.
+- The ledger records each call: agent, model, seconds and the tokens the host
+  reported where it reported them. `make replay` reproduces the packages from
+  the ledger with no model.
+
+Ledger totals (from `evidence/ledger_index.json`):
+
+<!-- crucible:numbers:start ledger -->
+Model calls: not measured yet.
+<!-- crucible:numbers:end -->
+
+### Build tools
+
+The pipeline code was written by Claude Code, from the starter kit's
+specification: Claude Opus 5.5 orchestrating, with Claude Opus 5.5 and Claude
+Sonnet 5.5 build subagents. The commit log records the stages.
+
+### Runtime tools
+
+Python 3.12, Docker, Harbor 0.25.0, pytest 9.2.0, git, Jinja2, PyYAML,
+Pydantic, ruff. No API key was used or stored (CLAUDE.md rule 8).
+
+## 6. Reused components
+
+- **Harbor 0.25** for packaging rules, `lint`, and the `nop` and `oracle` agents.
+- **pytest** and its JUnit XML report as the test oracle for click.
+- **The starter kit's verifier**: `templates/tests/test.sh`, `grade.py`,
+  `parser.py`.
+- **The kit's local tools**, now thin wrappers over the package:
+  `tools/local_gate.py`, `tools/make_test_lists.py`.
+- **The worked example** `examples/tasks/click-bytesize-type`, kept as a
+  regression test: `make example` must stay green, and the tests use it as a
+  task whose correct gate results are known.
+
+## 7. Assumptions and decisions
+
+Full list with evidence: [`docs/DECISIONS.md`](docs/DECISIONS.md). The key ones:
+
+- **Docker for tier 1.** The kit ran its pre-gate on the host. On macOS that
+  measures a different platform, and `runuser` is missing. The Docker sandbox
+  gives every judge the same platform and needs nothing else installed.
+- **Digest-pinned base image.** The multi-arch index digest, so x86_64 and
+  arm64 judges get the same image (fixes Harbor's `unpinned-image` rule).
+- **Non-root agent.** The task image creates user `agent` and `task.toml`
+  runs the agent as it (fixes `root-agent`). The verifier stays root, as it
+  must, to drop pytest to `nobody`.
+- **Bridge runner.** Described in section 5; it exists because no headless
+  login was available.
+- **Novelty probe shapes.** G13 searches only the candidate's new names and
+  flags, in a shape chosen by kind: keyword argument, attribute, flag,
+  identifier or literal phrase. It searches the baseline and upstream HEAD.
+- **Behaviour change.** Tests that assert the old behaviour are named in
+  `expected_changes`, leave the pass-to-pass list, and are replaced by hidden
+  tests. Only those tests may differ in G2.
+- **Replay hash.** Packages are compared by SHA-256 over sorted paths and
+  bytes with `certificate.json` excluded, because the certificate holds the
+  hash and wall-clock facts.
+
+## 8. Failure cases found by running the factory, and the fixes
+
+The first forge run (kept in `evidence/history/run1/`, log in
+[`evidence/history/run1/forge.log`](evidence/history/run1/forge.log)) found
+real defects. Each was fixed in the pipeline.
+
+- **G13 false positive.** The gate searched `changed_symbols`, which lists
+  existing names a feature modifies (`Option`, `Group`, `Result`). Every
+  behaviour change and extension was therefore rejected as not new. Rejected
+  by this bug: `click-registration-order`, `click-unique`,
+  `click-argument-show-default`, `click-check-exit` (their `reason.json`
+  files are in `evidence/history/run1/rejected/`). Fix: search only the
+  candidate's new names, shaped by kind. Positive controls (`multiple=True`,
+  `Option.multiple`, `is not a valid`, `--help`, `CliRunner`) still hit. The
+  candidates were re-forged from the ledger, so their setters needed no new
+  model call.
+- **Bridge timeout.** A setter request (`click-s06`) and a breaker request
+  got no answer within the first timeout, because the bridge timer included
+  time spent waiting in the host's queue. Fix: a longer
+  `agents.timeout_sec`, documented in the config as including host queue time.
+  A timed-out call returns `ok: False` and never raises; the candidate is
+  rejected at the setter, not the run.
+- **JUnit-parser thread race.** A determinism check showed different statuses
+  for identical runs. The cause was a half-loaded parser module when several
+  scenarios ran at once under `run_many`. Fix: the loader publishes the module only after it has finished executing, and JUnit parse
+  errors are kept visible in the sandbox result instead of being swallowed.
+- Also changed after the run: sandbox containers are capped process-wide, and
+  forge accepts several candidates at once.
+
+**No generated task was edited by hand.** `provenance.human_edits` is empty
+in every certificate. Every fix above is a change to the pipeline.
+
+## 9. Reusability
+
+A new repository needs one adapter class implementing the `RepoAdapter`
+protocol (`crucible/adapters/base.py`) and one block in `config/crucible.yaml`.
+The adapter supplies: the Docker context (base image, system packages,
+install command), the test command and a parser for its report, the code map
+and subsystems, mutation operators, novelty probe shapes, tamper probes,
+source and artifact paths. Nothing outside `crucible/adapters/` names
+click, pytest or `src/` (CLAUDE.md rule 10).
+
+Two other adapters exist as a test of that claim, in baseline mode only
+(`crucible/adapters/zod.py`, `crucible/adapters/jsoncpp.py`): zod v4.5.4
+(TypeScript, vitest) and jsoncpp 1.9.8 (C++, ctest). The baseline stage is
+the test of an adapter: build the image, run the suite three times, keep
+the stable passing list. Results (from `evidence/baseline*/summary.json`):
+
+<!-- crucible:numbers:start baselines -->
+| Adapter | Language | Release | Commit | Baseline runs | Stable passing tests | Flaky |
+| --- | --- | --- | --- | --- | --- | --- |
+| click | python | 8.5.1 | `cf19179e8e2f` | 3 | 2434 | 0 |
+| zod | typescript | v4.5.4 | `e8e206fa33ac` | 3 | 2653 | 0 |
+| jsoncpp | cpp | 1.9.8 | `8519b8381f3c` | 3 | 3 | 0 |
+<!-- crucible:numbers:end -->
+
+Task generation for zod and jsoncpp was not run; the submission is one
+repository, as the rules require.
+
+## 10. Limits and what is not measured
+
+- **Difficulty calibration.** `task.toml` says `difficulty = "unknown"`
+  unless `make calibrate` ran. The headline block shows the solve rate, or
+  `not measured yet`.
+- **Selective in-process forgery** (section 3) is a stated limit; no gate
+  detects it.
+- **Bridge confinement** (section 5) rests on instruction, not on an
+  operating-system boundary.
+- **Mutation score** is over a seeded sample of mutants, not all possible ones.
+- **Second solutions** are written by a model from the same family as the
+  setter, though a different tier. They show the instruction is sufficient
+  for that solver, not for every solver.
+- **One repository.** The wrong-patch reward, mutation score and similar
+  numbers say how strict these tests are on click, not on any other project.
