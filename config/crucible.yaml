@@ -52,7 +52,7 @@ budgets:
   repair_rounds: 2
   model_calls_per_candidate: 40
   docker_builds_in_parallel: 2
-  candidates_in_parallel: 3
+  candidates_in_parallel: 4
 
 gates:
   determinism_runs: 3
