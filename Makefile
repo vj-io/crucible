@@ -1,0 +1,62 @@
+# Crucible. `make help` lists the targets.
+
+PY      ?= .venv/bin/python
+CRUCIBLE = $(PY) -m crucible
+REPO    ?= click
+EXAMPLE  = examples/tasks/click-bytesize-type
+EVIDENCE = examples/evidence/click-bytesize-type
+
+.PHONY: help setup example baseline plan forge package harbor calibrate \
+        report all verify replay lint clean
+
+help:
+	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/'
+
+setup: ## venv, pinned tools, and a clone of the repository
+	python3 -m venv .venv
+	.venv/bin/pip install -q "harbor==0.25.*" "pytest==9.2.0" jinja2 pyyaml pydantic ruff
+	test -d repos/click || git clone https://github.com/pallets/click.git repos/click
+	git -C repos/click cat-file -e cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+	@command -v less > /dev/null || echo "WARNING: install 'less' (24 upstream tests need it)"
+
+example: ## pre-gate on the worked example; must stay green
+	$(PY) tools/local_gate.py --task $(EXAMPLE) --repo repos/click \
+	  --python "$(abspath $(PY))" \
+	  --patches $(EVIDENCE)/wrong_patches --tamper $(EVIDENCE)/tamper_probes
+
+baseline: ## build the image, run the suite 3 times, save the stable pass list
+	$(CRUCIBLE) baseline --repo $(REPO)
+
+plan: ## choose candidate slots that differ on purpose
+	$(CRUCIBLE) plan --repo $(REPO)
+
+forge: ## write candidates and run them through the gates and repair loop
+	$(CRUCIBLE) forge --repo $(REPO)
+
+package: ## render Harbor task packages into tasks/
+	$(CRUCIBLE) package
+
+harbor: ## harbor lint, then the official nop and oracle commands, 3 runs each
+	$(CRUCIBLE) harbor --runs 3
+
+calibrate: ## agent solve rates per task and model (optional)
+	$(CRUCIBLE) calibrate
+
+report: ## certificates, funnel, variation matrix, dashboard
+	$(CRUCIBLE) report
+
+all: baseline plan forge package harbor report ## the whole pipeline
+
+verify: ## re-run every gate on tasks/ with Docker only; no model calls
+	CRUCIBLE_MODE=replay $(CRUCIBLE) verify
+
+replay: ## rebuild tasks/ from the ledger into dist/replay and compare hashes
+	CRUCIBLE_MODE=replay $(CRUCIBLE) all --repo $(REPO) --out dist/replay
+	$(CRUCIBLE) report --compare tasks dist/replay
+
+lint: ## ruff, and harbor lint on every task
+	.venv/bin/ruff check crucible tools
+	for t in tasks/* $(EXAMPLE); do .venv/bin/harbor lint $$t || exit 1; done
+
+clean:
+	rm -rf work dist jobs

@@ -1,0 +1,54 @@
+schema_version = "1.4"
+
+# Carried from the agent container into the separate verifier container.
+# Only the library source crosses over: the tests, conftest.py and
+# pyproject.toml used for grading are the verifier image's pristine copies.
+artifacts = ["/app/src"]
+
+[task]
+name = "crucible/click-bytesize-type"
+version = "1.0.0"
+description = "Add a click.ByteSize parameter type that parses human-readable sizes into exact integer byte counts."
+authors = [{ name = "Crucible task factory" }]
+keywords = ["click", "python", "feature", "param-types"]
+
+[metadata]
+author_name = "Crucible task factory"
+author_email = "unknown"
+difficulty = "unknown"
+category = "param-types"
+tags = ["click", "python", "feature-development", "parsing", "validation"]
+task_type = "feature"
+change_kind = "new-public-api"
+repository = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_version = "8.5.1"
+license = "BSD-3-Clause"
+language = "python"
+generator = "crucible starter kit (hand-built worked example)"
+difficulty_source = "not calibrated yet: set by measured agent solve rates"
+expert_time_estimate_min = 30.0
+junior_time_estimate_min = 90.0
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+network_mode = "no-network"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 2
+memory_mb = 4096
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

@@ -1,0 +1,26 @@
+# Agent environment: {{ repo_name }} at the pinned baseline commit.
+# Nothing from tests/ or solution/ may be copied into this image
+# (harbor lint rule: agent-image-test-leak).
+#
+# TODO(day 1): replace the tag with a digest pin, e.g.
+#   docker buildx imagetools inspect {{ base_image }}
+#   FROM {{ base_image }}@sha256:<digest>
+FROM {{ base_image }}
+
+# git: used by the agent and by solution/solve.sh (git apply).
+# less: 24 upstream pager tests fail without it.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends git less \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Fetch exactly one commit: reproducible, small, and no later upstream
+# history for an agent to read.
+RUN git init -q . \
+ && git remote add origin {{ repo_url }} \
+ && git fetch -q --depth 1 origin {{ base_commit }} \
+ && git checkout -q FETCH_HEAD \
+ && test "$(git rev-parse HEAD)" = "{{ base_commit }}"
+
+RUN pip install --no-cache-dir -e . "pytest=={{ pytest_version }}"

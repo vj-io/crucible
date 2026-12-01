@@ -1,0 +1,85 @@
+# Crucible configuration. Values marked FIXED come from the official rules
+# or from the verified baseline. Do not change them.
+
+repo: click                     # which adapter to use
+count: 5                        # tasks to ship
+plan_count: 8                   # candidates to plan; expect rejections
+seed: 20261206                  # mutant sampling, canary nonces
+
+harbor:
+  version: "0.25.*"             # FIXED
+  runs: 3                       # nop and oracle repetitions per task
+  jobs_dir: jobs
+  verifier_mode: separate       # "shared" only via the documented fallback
+
+repos:
+  click:
+    url: https://github.com/pallets/click
+    base_commit: cf19179e8e2fd54c601378cec9e0d21bb12b6fb1   # FIXED (tag 8.5.1)
+    base_version: "8.5.1"
+    license: BSD-3-Clause
+    language: python
+    base_image: python:3.12-slim-bookworm   # pin by digest on day 1
+    system_packages: [git, less]            # less: 24 pager tests need it
+    install: 'pip install --no-cache-dir -e . "pytest==9.2.0"'
+    pytest_version: "9.2.0"
+    source_dirs: [src/click]
+    artifact_path: /app/src
+    test_dir: tests
+    expected_baseline_passed: 2434          # measured on the host; confirm in the image
+  zod:                          # baseline stage only unless time allows
+    url: https://github.com/colinhacks/zod
+    base_commit: null           # choose a release tag; record the 40-char SHA
+    language: typescript
+  jsoncpp:
+    url: https://github.com/open-source-parsers/jsoncpp
+    base_commit: null
+    language: cpp
+
+agents:
+  runner: claude-cli            # agents/runner.py wraps the `claude` CLI
+  models:                       # fill in with the model names you use
+    setter: null
+    breaker: null
+    judge: null
+    repair: null
+    solver: null                # use a different tier from the setter
+  solver_attempts: 2
+  timeout_sec: 1800
+
+budgets:
+  repair_rounds: 2
+  model_calls_per_candidate: 40
+  docker_builds_in_parallel: 2
+  candidates_in_parallel: 3
+
+gates:
+  determinism_runs: 3
+  mutation:
+    max_mutants: 60
+    min_score: 0.85
+  breaker:
+    min_patches: 8              # that apply and import
+  tamper:
+    settle_seconds: 3
+  leak:
+    max_shared_line_chars: 30
+  judge:
+    min_score: 4                # of 5, on every rubric line
+  patch_size:
+    min_added_lines: 40
+    max_added_lines: 250
+
+planner:
+  max_tasks_per_subsystem: 1
+  require_all_change_kinds: true
+  min_interacting_tasks: 2      # paired or cross-cutting
+
+calibration:
+  enabled: false
+  models: []
+  attempts: 3
+
+ledger:
+  dir: ledger
+  mode: record                  # or set CRUCIBLE_MODE=replay

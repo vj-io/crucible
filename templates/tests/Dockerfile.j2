@@ -1,0 +1,24 @@
+# Separate verifier image: a pristine copy of the baseline plus the hidden
+# tests. Harbor re-materialises the artifacts declared in task.toml
+# (/app/src) from the agent container on top of this image before test.sh
+# runs. Everything needed to grade is baked in; test.sh needs no network.
+#
+# Keep the base image, commit and pytest pin identical to
+# environment/Dockerfile.
+FROM {{ base_image }}
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends git less \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+RUN git init -q . \
+ && git remote add origin {{ repo_url }} \
+ && git fetch -q --depth 1 origin {{ base_commit }} \
+ && git checkout -q FETCH_HEAD \
+ && test "$(git rev-parse HEAD)" = "{{ base_commit }}"
+
+RUN pip install --no-cache-dir -e . "pytest=={{ pytest_version }}"
+
+COPY . /tests/

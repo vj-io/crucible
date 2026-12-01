@@ -1,0 +1,6 @@
+# Shell scripts and Dockerfiles must keep LF endings: CRLF breaks them inside
+# Linux containers (Harbor then reports a missing reward file).
+* text=auto eol=lf
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.patch text eol=lf -whitespace

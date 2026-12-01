@@ -1,0 +1,168 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..2399bb3 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -54,6 +54,7 @@ from .termui import secho as secho
+ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
++from .types import ByteSize as ByteSize
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+ from .types import File as File
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..3e4d1b8 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,6 +4,7 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+@@ -907,6 +908,143 @@ class UUIDParameterType(ParamType[uuid.UUID]):
+         return "UUID"
+ 
+ 
++class ByteSizeInfoDict(ParamTypeInfoDict):
++    min: int | None
++    max: int | None
++
++
++class ByteSize(ParamType[int]):
++    """Converts a human readable size such as ``10KB`` or ``1.5 GiB`` into
++    an integer number of bytes.
++
++    Decimal units (``KB``, ``MB``, ``GB``, ``TB`` and the short forms
++    ``K``, ``M``, ``G``, ``T``) are powers of 1000. Binary units (``KiB``,
++    ``MiB``, ``GiB``, ``TiB``) are powers of 1024. A bare number, or a number
++    followed by ``B``, is a number of bytes. Units are matched without
++    regard to case, and whitespace is allowed around the value and between
++    the number and the unit.
++
++    :param min: The smallest accepted size, inclusive. An ``int`` number
++        of bytes or a string in the same syntax.
++    :param max: The largest accepted size, inclusive. An ``int`` number
++        of bytes or a string in the same syntax.
++    """
++
++    name = "bytesize"
++
++    _units: t.ClassVar[dict[str, int]] = {
++        "": 1,
++        "b": 1,
++        "k": 1000,
++        "kb": 1000,
++        "m": 1000**2,
++        "mb": 1000**2,
++        "g": 1000**3,
++        "gb": 1000**3,
++        "t": 1000**4,
++        "tb": 1000**4,
++        "kib": 1024,
++        "mib": 1024**2,
++        "gib": 1024**3,
++        "tib": 1024**4,
++    }
++    _pattern: t.ClassVar[re.Pattern[str]] = re.compile(
++        r"(?P<number>[0-9]+(?:\.[0-9]+)?)\s*(?P<unit>[a-zA-Z]*)"
++    )
++
++    def __init__(
++        self, min: int | str | None = None, max: int | str | None = None
++    ) -> None:
++        self.min = self._parse_bound("min", min)
++        self.max = self._parse_bound("max", max)
++
++        if self.min is not None and self.max is not None and self.min > self.max:
++            raise ValueError("'min' must not be greater than 'max'.")
++
++    @classmethod
++    def _parse(cls, value: t.Any) -> int | None:
++        """Return the number of bytes, or ``None`` if the value is invalid."""
++        if isinstance(value, bool):
++            return None
++
++        if isinstance(value, int):
++            return value if value >= 0 else None
++
++        if not isinstance(value, str):
++            return None
++
++        match = cls._pattern.fullmatch(value.strip())
++
++        if match is None:
++            return None
++
++        factor = cls._units.get(match.group("unit").lower())
++
++        if factor is None:
++            return None
++
++        # Exact integer arithmetic: floats would round sizes such as
++        # ``4.35MB``, and a fraction of a byte must be rejected, not rounded.
++        whole, _sep, fraction = match.group("number").partition(".")
++        scale: int = 10 ** len(fraction)
++        size, remainder = divmod(int(whole + fraction) * factor, scale)
++
++        if remainder:
++            return None
++
++        return size
++
++    @classmethod
++    def _parse_bound(cls, name: str, value: int | str | None) -> int | None:
++        if value is None:
++            return None
++
++        size = cls._parse(value)
++
++        if size is None:
++            raise ValueError(f"{name!r} is not a valid byte size: {value!r}")
++
++        return size
++
++    def to_info_dict(self) -> ByteSizeInfoDict:
++        return {"min": self.min, "max": self.max, **super().to_info_dict()}
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> int:
++        size = self._parse(value)
++
++        if size is None:
++            self.fail(
++                _("{value!r} is not a valid byte size.").format(value=value),
++                param,
++                ctx,
++            )
++
++        if self.min is not None and size < self.min:
++            self.fail(
++                _("{value!r} is smaller than the minimum of {min} bytes.").format(
++                    value=value, min=self.min
++                ),
++                param,
++                ctx,
++            )
++
++        if self.max is not None and size > self.max:
++            self.fail(
++                _("{value!r} is larger than the maximum of {max} bytes.").format(
++                    value=value, max=self.max
++                ),
++                param,
++                ctx,
++            )
++
++        return size
++
++    def __repr__(self) -> str:
++        return "ByteSize"
++
++
+ class FileInfoDict(ParamTypeInfoDict):
+     mode: str
+     encoding: str | None

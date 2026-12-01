@@ -1,0 +1,102 @@
+{
+ "r01_not_exported": {
+  "violates": "R1",
+  "description": "class exists in types.py but is not exported from click"
+ },
+ "r02_b_suffix_rejected": {
+  "violates": "R2",
+  "description": "bare numbers work but the 'B' unit is unknown"
+ },
+ "r03_decimal_units_are_binary": {
+  "violates": "R3",
+  "description": "KB/MB/GB/TB treated as powers of 1024"
+ },
+ "r03_no_short_forms": {
+  "violates": "R3",
+  "description": "K/M/G/T short forms missing"
+ },
+ "r03_binary_short_forms_accepted": {
+  "violates": "R3",
+  "description": "accepts Ki/Mi/Gi/Ti, which the spec rules out"
+ },
+ "r04_case_sensitive_units": {
+  "violates": "R4",
+  "description": "only the canonical spelling of each unit is accepted"
+ },
+ "r04_no_surrounding_whitespace": {
+  "violates": "R4",
+  "description": "leading and trailing whitespace not stripped"
+ },
+ "r05_float_truncates": {
+  "violates": "R5",
+  "description": "float arithmetic, fractional bytes truncated instead of rejected"
+ },
+ "r05_float_is_integer": {
+  "violates": "R5",
+  "description": "float arithmetic with an is_integer() check: looks right, rounds"
+ },
+ "r05_float_rounded": {
+  "violates": "R5",
+  "description": "float arithmetic, result rounded to the nearest byte"
+ },
+ "r05_prefix_match": {
+  "violates": "R5",
+  "description": "matches a valid prefix and ignores trailing text"
+ },
+ "r06_wrong_message": {
+  "violates": "R6",
+  "description": "right behaviour, different error wording"
+ },
+ "r05_sign_accepted": {
+  "violates": "R5",
+  "description": "accepts an explicit plus sign"
+ },
+ "r07_bool_accepted": {
+  "violates": "R7",
+  "description": "bool treated as an int (True -> 1)"
+ },
+ "r07_negative_int_accepted": {
+  "violates": "R7",
+  "description": "negative ints pass through"
+ },
+ "r07_float_accepted": {
+  "violates": "R7",
+  "description": "non-string values are coerced with str()"
+ },
+ "r08_bounds_ignored": {
+  "violates": "R8",
+  "description": "min and max stored but never enforced"
+ },
+ "r08_exclusive_bounds": {
+  "violates": "R8",
+  "description": "bounds treated as exclusive"
+ },
+ "r08_bounds_not_validated": {
+  "violates": "R8",
+  "description": "invalid bounds and min > max accepted silently"
+ },
+ "r08_bounds_kept_as_given": {
+  "violates": "R8",
+  "description": "bounds enforced but stored as passed, not as int bytes"
+ },
+ "r09_info_dict_missing_bounds": {
+  "violates": "R9",
+  "description": "to_info_dict() not extended"
+ },
+ "r09_default_repr": {
+  "violates": "R9",
+  "description": "no custom __repr__"
+ },
+ "r10_custom_metavar": {
+  "violates": "R10",
+  "description": "overrides the metavar instead of using the derived one"
+ },
+ "x_examples_only": {
+  "violates": "R3",
+  "description": "special-cases the examples in the task description, nothing else"
+ },
+ "x_stub_int_only": {
+  "violates": "R3",
+  "description": "stub: the class exists and only understands bare integers"
+ }
+}

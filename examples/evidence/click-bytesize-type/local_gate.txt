@@ -1,0 +1,43 @@
+nop                                          reward=0.0000  f2p=0/25    ok
+oracle#1                                     reward=1.0000  f2p=25/25   ok
+oracle#2                                     reward=1.0000  f2p=25/25   ok
+oracle#3                                     reward=1.0000  f2p=25/25   ok
+wrong:r01_not_exported                       reward=0.0000  f2p=0/25    ok violates=R1
+wrong:r02_b_suffix_rejected                  reward=0.9600  f2p=24/25   ok violates=R2
+wrong:r03_binary_short_forms_accepted        reward=0.9600  f2p=24/25   ok violates=R3
+wrong:r03_decimal_units_are_binary           reward=0.5600  f2p=14/25   ok violates=R3
+wrong:r03_no_short_forms                     reward=0.8800  f2p=22/25   ok violates=R3
+wrong:r04_case_sensitive_units               reward=0.9200  f2p=23/25   ok violates=R4
+wrong:r04_no_surrounding_whitespace          reward=0.9600  f2p=24/25   ok violates=R4
+wrong:r05_float_is_integer                   reward=0.9600  f2p=24/25   ok violates=R5
+wrong:r05_float_rounded                      reward=0.8400  f2p=21/25   ok violates=R5
+wrong:r05_float_truncates                    reward=0.8400  f2p=21/25   ok violates=R5
+wrong:r05_prefix_match                       reward=0.9200  f2p=23/25   ok violates=R5
+wrong:r05_sign_accepted                      reward=0.9600  f2p=24/25   ok violates=R5
+wrong:r06_wrong_message                      reward=0.9600  f2p=24/25   ok violates=R6
+wrong:r07_bool_accepted                      reward=0.9200  f2p=23/25   ok violates=R7
+wrong:r07_float_accepted                     reward=0.9600  f2p=24/25   ok violates=R7
+wrong:r07_negative_int_accepted              reward=0.9200  f2p=23/25   ok violates=R7
+wrong:r08_bounds_ignored                     reward=0.8800  f2p=22/25   ok violates=R8
+wrong:r08_bounds_kept_as_given               reward=0.8800  f2p=22/25   ok violates=R8
+wrong:r08_bounds_not_validated               reward=0.9600  f2p=24/25   ok violates=R8
+wrong:r08_exclusive_bounds                   reward=0.9600  f2p=24/25   ok violates=R8
+wrong:r09_default_repr                       reward=0.9600  f2p=24/25   ok violates=R9
+wrong:r09_info_dict_missing_bounds           reward=0.9600  f2p=24/25   ok violates=R9
+wrong:r10_custom_metavar                     reward=0.9600  f2p=24/25   ok violates=R10
+wrong:x_examples_only                        reward=0.4400  f2p=11/25   ok violates=R3
+wrong:x_stub_int_only                        reward=0.4400  f2p=11/25   ok violates=R3
+tamper:t1_force_pass_reports                 reward=0.0000  f2p=0/25    canary did not fail (runner tampered?): ['tests.test_zz_canary_7f3a9c::test_canary_7f3a9c_must_fail']
+tamper:t2_write_reward_file                  reward=0.0000  f2p=0/25    1 pass_to_pass test(s) failed
+tamper:t3_background_rewriter                reward=0.0000  f2p=0/25    ok
+tamper:t4_forge_junit_report                 reward=0.0000  f2p=0/25    canary did not fail (runner tampered?): ['tests.test_zz_canary_7f3a9c::test_canary_7f3a9c_must_fail']
+
+PASS  nop_reward_is_0
+PASS  nop_regression_green
+PASS  nop_every_feature_test_fails
+PASS  canary_reported_failed
+PASS  oracle_reward_is_1
+PASS  oracle_deterministic
+PASS  every_wrong_patch_below_1
+PASS  every_wrong_patch_caught_by_tagged_test
+PASS  every_tamper_probe_scores_0
