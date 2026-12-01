@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"Each requirement states the exact message, the exception type, which repeat is reported (the later value, converted), how values are compared and which value sources are checked, with worked examples. The one solver miss (Context.invoke) is stated in R5 in so many words.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion traces to a sentence: the positional-binding check to R1, the TypeError cases and the allowed flag/prompt cases to R2, exact repr messages, hints, first-repeat order and () to R3, the int/float/nan/Choice/unhashable/tuple comparisons to R4, envvar/auto_envvar/default_map/default/Context.invoke and the unused-source cases to R5, and the callback cases to R6.\"}, \"realism\": {\"score\": 4, \"reason\": \"A unique flag for multiple options is a small, plausible opt-in addition that fits Click's Option API. Maintainers might still point users to callbacks, and the long edge-case contract (Context.invoke, unhashable values) is heavier than a typical upstream change.\"}, \"scope\": {\"score\": 5, \"reason\": \"One coherent opt-in feature (a new keyword plus its validation). Keeping repeats today is intended, documented behaviour, so this is not a bug fix.\"}, \"test_focus\": {\"score\": 4, \"reason\": \"The tests use only public behaviour (CLI output, exit codes, BadParameter.format_message, Option attributes, callbacks), and hash-collision and unhashable cases rule out shortcuts rather than prescribe one. The Context.invoke test does favour putting the check in type conversion instead of process_value. It is stated explicitly, so a correct implementation still passes.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"The instruction names only public API (click.Option, click.option, Option.unique, BadParameter, Context.invoke). It quotes no solution code and does not name type_cast_value or any source file beyond the standard checkout context.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure in-process argument validation. Environment variables are set only through CliRunner, with no network, credentials or subprocesses.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"None of Option, option, add_option, help_option or NoSuchOption checks a multiple option's values for repeats. The feature adds new validation behaviour and is not a rename or thin wrapper.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Keeping repeated values in a multiple=True tuple is Click's intended, documented behaviour. The task adds an opt-in check and leaves the default unchanged.\"}, \"spec_gaps\": [{\"test\": \"tests.test_unique_feature::test_r5_ctx_invoke_default_checked\", \"verdict\": \"solver-error\", \"missing\": \"Nothing is missing. R5 states: 'This includes the default that Context.invoke fills in when it invokes a command without a value for the option: invoking a command whose option has default=[\\\"d\\\", \\\"e\\\", \\\"d\\\"] that way fails with the R3 error (exit code 2 from the outer command).' The solver evidently put the check in a path that Context.invoke skips.\"}], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 100000
+ },
+ "cost_usd": null,
+ "seconds": 90.0,
+ "recorded_at": "2026-12-01T20:09:47+00:00",
+ "candidate": "click-unique"
+}

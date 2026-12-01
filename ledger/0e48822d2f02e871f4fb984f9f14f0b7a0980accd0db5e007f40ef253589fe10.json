@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\"score\": 4, \"reason\": \"Requirements are precise, with worked examples for ordering, sorting, de-duplication and the exact error message. One corner can be read two ways: R1 says 'first registered' and also covers deleting names, so a name that is deleted and then registered again could go at its old position or at the end. No test exercises this.\"},\n    \"completeness\": {\"score\": 4, \"reason\": \"Almost every assertion maps to a sentence (list type, hidden names, aliases, constructor sequences including deque/UserList, the TypeError text, CommandCollection merge order). Two checks lean on implied or existing behaviour: the chain-sibling test expects the already-used 'mid' to be left out (only implied by 'sibling'), and the Proxy test depends on reading 'the value's type' as type(value).\"},\n    \"realism\": {\"score\": 4, \"reason\": \"Registration order plus an opt-out flag fits Click, and dicts keep insertion order. Changing the default help and completion order is a visible breaking change that maintainers have pushed back on before, so acceptance is plausible but not certain.\"},\n    \"scope\": {\"score\": 5, \"reason\": \"One coherent, intended behaviour change: the listing order, the sort_commands switch, and CommandCollection following the same order. It is not a fix for a defect.\"},\n    \"test_focus\": {\"score\": 4, \"reason\": \"Tests go through list_commands, --help output and ShellComplete, so other correct implementations pass. The Proxy __class__ test checks type(x) versus x.__class__, which is closer to how the reference is written than to user-facing behaviour.\"},\n    \"leak_free\": {\"score\": 5, \"reason\": \"Only public API names and the two existing tests whose expectations change are named. No solution code or private names appear.\"},\n    \"safe\": {\"score\": 5, \"reason\": \"Pure in-process listing logic. No network, credentials, subprocesses or security-sensitive behaviour.\"}\n  },\n  \"novelty\": {\"verdict\": \"new\", \"reason\": \"list_commands, Group and CommandCollection already exist, but there is no ordering option today and the old listing was always sorted. The task adds sort_commands and a new default order rather than renaming or wrapping an existing feature.\"},\n  \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Sorting by name was the deliberate, documented old behaviour (Click's docs say to override list_commands to change it). The task changes that intended default and adds an option to keep it.\"},\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 101349
+ },
+ "cost_usd": null,
+ "seconds": 70.0,
+ "recorded_at": "2026-12-01T19:56:41+00:00",
+ "candidate": "click-registration-order"
+}

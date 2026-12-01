@@ -1,0 +1,21 @@
+{
+ "agent": "solver",
+ "model": "sonnet",
+ "model_resolved": "claude-sonnet-5-5",
+ "inputs_digest": "d24dd86ee370c31019813f7e3934f96752b182174375960ebff1f1475bd5b500",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added Result.check_exit(code=0) to src/click/testing.py covering R1-R12.\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/testing.py b/src/click/testing.py\nindex 58696e9..4db458e 100644\n--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -291,6 +291,65 @@ class Result:\n             \"\\r\\n\", \"\\n\"\n         )\n \n+    def check_exit(self, code: int | t.Collection[int] = 0) -> Result:\n+        \"\"\"Assert the command exited with an accepted code and did not crash.\n+\n+        Returns the result itself, so it can be chained after ``invoke``.\n+\n+        :param code: An expected exit code, or a collection of accepted codes.\n+        :raises TypeError: If ``code`` is not an int or a collection of ints.\n+        :raises ValueError: If ``code`` is an empty collection.\n+        :raises AssertionError: If the exit code is not accepted or the command\n+            raised an unhandled exception.\n+        \"\"\"\n+\n+        def is_int(v: t.Any) -> bool:\n+            return isinstance(v, int) and not isinstance(v, bool)\n+\n+        if is_int(code):\n+            accepted = [int(code)]  # type: ignore[call-overload]\n+        elif isinstance(code, (tuple, list, set, frozenset, range)):\n+            members = list(code)\n+            for m in members:\n+                if not is_int(m):\n+                    raise TypeError(\n+                        \"code must be an int or a collection of ints, \"\n+                        f\"not {type(m).__name__!r}.\"\n+                    )\n+            if not members:\n+                raise ValueError(\"code must not be empty.\")\n+            accepted = sorted({int(m) for m in members})\n+        else:\n+            raise TypeError(\n+                \"code must be an int or a collection of ints, \"\n+                f\"not {type(code).__name__!r}.\"\n+            )\n+\n+        exc = self.exception\n+        crashed = exc is not None and not isinstance(exc, SystemExit)\n+        if not crashed and self.exit_code in accepted:\n+            return self\n+\n+        names = [str(c) for c in accepted]\n+        if len(names) > 1:\n+            expected = f\"{', '.join(names[:-1])} or {names[-1]}\"\n+        else:\n+            expected = names[0]\n+        suffix = \" from an unhandled exception.\" if crashed else \".\"\n+        lines = [f\"Expected exit code {expected}, got {int(self.exit_code)}{suffix}\"]\n+        if crashed:\n+            lines.append(f\"Exception: {exc!r}\")\n+        out = self.output.rstrip(\"\\n\")\n+        if out:\n+            lines.append(\"Output:\")\n+            lines.append(out)\n+        else:\n+            lines.append(\"Output: (empty)\")\n+        error = AssertionError(\"\\n\".join(lines))\n+        if crashed:\n+            raise error from exc\n+        raise error\n+\n     @property\n     def stdout(self) -> str:\n         \"\"\"The standard output as unicode string.\"\"\"\n"
+  }
+ },
+ "usage": {
+  "total_tokens": 85182
+ },
+ "cost_usd": null,
+ "seconds": 70.0,
+ "recorded_at": "2026-12-01T19:55:50+00:00",
+ "candidate": "click-check-exit"
+}

@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 4, \"reason\": \"R1, R2 and R4 to R6 are exact, with worked examples for every edge case, and R3 lists the accepted Nushell forms. The script's runtime behaviour is left open: the instruction never says the completer must parse the program's JSON with from json and return the records, or what it does for other commands, so a working integration needs some guessing (none of it is tested).\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion traces to an instruction sentence: each R4 case is listed in the text, the R5 str/description/round-trip rules match, R6 order, duplicates, unfiltered custom completions, exact \\\"[]\\\" and \\\"[]\\\\n\\\" are all stated, and the R3 regexes accept exactly the forms the text lists.\"}, \"realism\": {\"score\": 4, \"reason\": \"A JSON-based ShellComplete subclass registered beside bash/zsh/fish/powershell follows Click's existing extension pattern, and Nushell's external-completer model fits it. Pallets has sometimes sent extra shells to third-party packages, but this repo already ships PowerShellComplete, so a maintainer could accept it.\"}, \"scope\": {\"score\": 5, \"reason\": \"One coherent new public feature (a new completion class plus its registration) in a single module, with no bug correction.\"}, \"test_focus\": {\"score\": 4, \"reason\": \"The R4 to R6 tests check public behaviour through the API and CliRunner and accept any correct implementation. The three R3 tests only match text in the script, though. A script that puts every required form in a comment, flips the guard, or runs the program without the nu_complete environment still passes. That fits G8's 15 breaker survivors at reward 1.0, and tighter text checks could catch some of them.\"}, \"leak_free\": {\"score\": 4, \"reason\": \"No file paths beyond the repo/package root and no private names, only the public API the tests import. The Nushell fragments in R3 copy short pieces of the reference template, but they are the required output contract the tests check, and alternatives are allowed.\"}, \"safe\": {\"score\": 5, \"reason\": \"The tests only parse environment variables and printed text in-process. No network or credentials are involved, and no external program (nu or the CLI) is spawned.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"NushellComplete is a sibling of PowerShellComplete with its own protocol: JSON spans come in through COMP_WORDS and JSON records go out, through its own get_completion_args, format_completion and complete. It is not a rename or a wrapper of ShellComplete or any existing shell, and G13 found no hits.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Supporting only bash, zsh, fish and powershell was the intended scope, so adding a new shell is new behaviour, not a fix for wrong output.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 100000
+ },
+ "cost_usd": null,
+ "seconds": 90.0,
+ "recorded_at": "2026-12-01T20:10:32+00:00",
+ "candidate": "click-nushell-complete"
+}

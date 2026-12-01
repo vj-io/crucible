@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"Each rule (headline format, sorted distinct listing, output stripping, the unhandled-exception definition, the TypeError/ValueError messages and how the offending value is picked) is stated precisely and backed by exact examples. An independent solver scored 1.0.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion maps to an instruction sentence, including the less obvious ones: dict_keys/deque/bytearray rejection follows from 'No other container type is accepted' plus the '<type> is code itself' rule, a constructed Result follows from the Definitions paragraph, and GeneratorExit is covered by the BaseException clause. A few specified details go untested (a trailing '\\\\r' is kept, IntEnum rendering in messages), and the G8 breaker survivors point to some under-testing, but this line checks the other direction.\"}, \"realism\": {\"score\": 4, \"reason\": \"An assertion helper on CliRunner's Result that shows the output and exception on failure is a plausible, useful Click addition. The exhaustive type whitelist with exact error strings for dict views and iterators is stricter than a maintainer would usually specify.\"}, \"scope\": {\"score\": 5, \"reason\": \"It adds one new public method with coherent behaviour. Nothing existing changes.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"The tests use only public behaviour (return identity, exception types, exact specified messages, __cause__) and never touch the reference's internals. A second solution and the blind solver both scored 1.0.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"The instruction names only the public API (click.testing.Result.check_exit) and the checkout location. It contains no solution code, no source-file pointers and no private names.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure in-process logic on the Result object. There is no network, no credentials and no external process.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"Result has no assertion helper. check_iter, process_result, Exit and exit are unrelated (iterable checking, callback result handling, exit signalling), so check_exit is neither a rename nor a wrapper of any of them.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"It adds a new method. No existing behaviour was wrong or changes.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 100000
+ },
+ "cost_usd": null,
+ "seconds": 70.0,
+ "recorded_at": "2026-12-01T19:58:36+00:00",
+ "candidate": "click-check-exit"
+}

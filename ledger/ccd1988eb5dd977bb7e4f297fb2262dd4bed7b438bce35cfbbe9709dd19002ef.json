@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"Every rule is stated exactly: visible width is defined as a character count after removing ANSI codes, the narrowing order (widest first, rightmost on a tie, stopping at 3) comes with worked widths, and the error text, the rule line, trailing-space stripping and output routing are all spelled out. The 'what the user sees' wording in the Why section could suggest display width for wide characters, but the formal definition settles it as a character count.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Each assertion traces to a sentence. Examples: str() over format() and on str subclasses, None to empty for header cells too, only spaces stripped so a tab is kept, headers=() giving two empty lines, gaps around an empty column counting toward width, max_width 0 or below still narrowing to 3, COLUMNS ignored when max_width is None, and the colour decision based on the destination stream rather than stdin.\"}, \"realism\": {\"score\": 4, \"reason\": \"It fits termui next to echo, secho and echo_via_pager, and it reuses the library's existing term_len and strip_ansi. Table output is somewhat outside Click's traditionally minimal scope, and counting characters rather than display cells for wide characters would likely be debated in review.\"}, \"scope\": {\"score\": 5, \"reason\": \"One new public function with one coherent behaviour (aligned table output with optional fitting). The old behaviour was not wrong; this adds an API.\"}, \"test_focus\": {\"score\": 4, \"reason\": \"All tests check output written to a file or the captured streams, plus the return value and the exception messages, so any correct implementation passes, and an independent solver scored 1.0. However, the breaker gate failed (15 of 52 wrong patches survived with reward up to 1.0), so some stated behaviour is not pinned. Two examples: the colour decision when err=True and stderr is a terminal, and headers=() with non-empty rows.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"The instruction gives only the public signature, sample output and the error message. It names no source files, private helpers (term_len, strip_ansi) or code from the patch, and G11 found nothing.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure formatting to in-memory or standard streams. No network, credentials, subprocesses or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"The nearest name, measure_table, is an internal help-formatting helper that only computes column widths. It has no public echo, header rule, ANSI-aware padding, max-width narrowing or truncation. echo and echo_via_pager do no table layout.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Click has no public table output today. This adds new API rather than correcting wrong behaviour.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 100000
+ },
+ "cost_usd": null,
+ "seconds": 90.0,
+ "recorded_at": "2026-12-01T20:13:40+00:00",
+ "candidate": "click-table"
+}

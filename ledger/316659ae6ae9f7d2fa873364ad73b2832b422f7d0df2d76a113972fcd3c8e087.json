@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"Every case the tests touch is pinned down: the two-space separator, the no-help and deprecated forms, when the section appears, None/False versus True, default_map precedence and naming, which values render as empty, and the exact rendering order (list/tuple, enum, function, other callable, empty string, str). The independent solver scored 1.0 with no ambiguity notes.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Each of the 48 tests traces to an explicit sentence, often to a worked example in R1-R5: nested and parent default_map, None entry, falsy entries, empty-rendering values, bound methods, partial, os.getcwd, namedtuple, PurePosixPath, deque/bytearray/array, empty str-enum and the ('', '') case.\"}, \"realism\": {\"score\": 5, \"reason\": \"Once arguments have help rows, showing their default under the same show_default switch and with the same rendering as options is a natural, small extension a maintainer would accept. It reuses the existing get_default and default_map semantics.\"}, \"scope\": {\"score\": 5, \"reason\": \"An intended behaviour change: the old docstring deliberately documented an empty description for undocumented arguments. It is one coherent feature, and the Option refactor in the reference only shares the renderer without changing behaviour.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"Tests use only public API (Argument.get_help_record, Command.get_help, CliRunner --help output). An independent solution scored 1.0 and all 46 breaker patches were caught.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"Only public names (Context.show_default, Argument.get_help_record) and the package root appear. There is no code from the patch, no private helper name and no file path to edit.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure help-text formatting. No network, no subprocesses, no credentials. os.getcwd is used only as a value and is never called.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"Option already shows defaults, but Argument.get_help_record never did. This adds new argument-side behaviour; it is not a rename or a thin wrapper of Argument, Option or Context.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"The baseline deliberately gave argument rows only their help text, and its docstring says an undocumented argument gets an empty description. Showing defaults extends what show_default covers rather than correcting a plain error.\"}, \"spec_gaps\": [], \"mutants\": [{\"id\": \"m016\", \"verdict\": \"gap\", \"test_needed\": \"An option help regression test (the Constraints say option help rows do not change): @click.option('--flag/--no-flag', default=<a def or lambda function>, show_default=True) should show '[default: (dynamic)]'. With the shared branch disabled, the function default reaches the bool-flag-with-secondary-opts branch and shows '[default: flag]' because a function is truthy. A bool flag with a list/tuple/enum default diverges the same way.\"}, {\"id\": \"m018\", \"verdict\": \"gap\", \"test_needed\": \"Same test as m016: 'isfunction(x) and isinstance(x, (list, tuple, Enum))' is never true, so this mutant behaves exactly like m016. A --flag/--no-flag option with a function default and show_default=True must show '[default: (dynamic)]', not '[default: flag]'.\"}], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 109793
+ },
+ "cost_usd": null,
+ "seconds": 123.0,
+ "recorded_at": "2026-12-01T20:15:32+00:00",
+ "candidate": "click-argument-show-default"
+}
