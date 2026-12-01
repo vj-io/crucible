@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 4, \"reason\": \"Requirements are precise, with worked examples for ordering, de-duplication and the exact error message. One untested case can be read two ways: R1 says names are listed in the order each was 'first registered', but it also says the listing follows the current dict, so the position of a name deleted and then registered again is unclear.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion traces to a requirement, including the list return type, the hidden-name rules, the de-duplication cases and the type(value).__name__ message. The chained-sibling test also leaves out the already-used subcommand; that is existing behaviour kept by the Constraints sentence.\"}, \"realism\": {\"score\": 4, \"reason\": \"Listing commands in registration order is a long-requested Click feature, and the patch is small and fits Group and CommandCollection. However, changing the default help order is a visible compatibility change, and a strict bool type check is not typical of Click's API.\"}, \"scope\": {\"score\": 5, \"reason\": \"This is an intended behaviour change plus a new option, all about one thing: subcommand listing order, including CommandCollection's merged order. It is a one-file patch.\"}, \"test_focus\": {\"score\": 4, \"reason\": \"The tests use only public API: list_commands, help output, ShellComplete and constructor errors. An independent solution scored 1.0 and the breaker caught all 61 wrong patches. The Proxy __class__ message test is a narrow edge probe, but it checks an observable message that the spec defines.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"The instruction has only a usage example and public names. It names no source file or private name; the only files it names are two existing tests whose old expectations change.\"}, \"safe\": {\"score\": 5, \"reason\": \"The feature is pure in-process listing logic, with no network, credentials, subprocesses or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"list_commands and CommandCollection exist, but they always sorted. There is no registration-order listing and no sort_commands option, so this is a real change in behaviour, not a rename or wrapper.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"The alphabetical order was deliberate: list_commands explicitly called sorted() and existing tests asserted it. The task changes an intended default and adds an opt-out, so it does not correct a defect.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 100000
+ },
+ "cost_usd": null,
+ "seconds": 100.0,
+ "recorded_at": "2026-12-01T22:16:20+00:00",
+ "candidate": "click-registration-order"
+}
