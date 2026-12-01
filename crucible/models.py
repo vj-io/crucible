@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_serializer
 
 ChangeKind = Literal["new-public-api", "extension", "behaviour-change"]
 Depth = Literal["isolated", "paired", "cross-cutting"]
@@ -49,6 +49,12 @@ class GateResult(BaseModel):
     details_path: str | None = None  # file under the candidate or evidence dir
     seconds: float = 0.0
     skipped: str | None = None  # set when the gate did not run, with the reason
+
+    @field_serializer("details_path")
+    def _portable(self, path: str | None) -> str | None:
+        from crucible.config import rel_to_root
+
+        return rel_to_root(path)
 
 
 class ScenarioResult(BaseModel):

@@ -228,7 +228,19 @@ What this means, stated plainly:
 Ledger totals (from `evidence/ledger_index.json`):
 
 <!-- crucible:numbers:start ledger -->
-Model calls: not measured yet.
+| Agent | Calls | Input tokens | Output tokens | Seconds |
+| --- | --- | --- | --- | --- |
+| ablator | 29 | not measured yet | not measured yet | 6226 |
+| breaker | 24 | not measured yet | not measured yet | 16396 |
+| judge | 33 | not measured yet | not measured yet | 4033 |
+| repair | 28 | not measured yet | not measured yet | 8802 |
+| setter | 8 | not measured yet | not measured yet | 2917 |
+| solver | 22 | not measured yet | not measured yet | 2334 |
+
+| Model | Calls | Input tokens | Output tokens | Seconds |
+| --- | --- | --- | --- | --- |
+| claude-opus-5-5 | 93 | not measured yet | not measured yet | 32147 |
+| claude-sonnet-5-5 | 51 | not measured yet | not measured yet | 8560 |
 <!-- crucible:numbers:end -->
 
 ### Build tools
@@ -306,6 +318,34 @@ real defects. Each was fixed in the pipeline.
   errors are kept visible in the sandbox result instead of being swallowed.
 - Also changed after the run: sandbox containers are capped process-wide, and
   forge accepts several candidates at once.
+
+Later runs found four more, also fixed in the pipeline:
+
+- **Test ids in two formats.** `click-registration-order` changes the order
+  two existing tests assert. The setter named them as pytest node ids
+  (`tests/test_commands.py::test_auto_shorthelp`) while the lists use JUnit
+  ids (`tests.test_commands::test_auto_shorthelp`), so G2 reported the
+  intended change as a regression. Fix: the adapter maps node ids to report
+  ids (`normalize_test_id`) before the lists are built.
+- **Breaker survivors from the last round shipped.** The breaker's last
+  round found wrong patches scoring 1.0 that no repair round had seen, and
+  the Should-gate rule shipped the four tasks anyway. Fix: a closing round
+  (docs/DECISIONS.md): one more repair on the open failures, then every gate
+  re-scored on the existing attack patches with no new breaker call. After
+  it, every shipped task catches every breaker patch (see the table above).
+- **Set gates never ran.** Nothing in the pipeline wrote `evidence/set/`, so
+  G15 and G16 were missing from the certificates. Fix: `package` now runs a
+  set step. Its first run failed G16: `click-argument-show-default` and
+  `click-unique` both change class `Option`, which docs/TASK_TAXONOMY.md
+  rule 4 forbids. The set step now rejects the later-planned task of such a
+  pair (`rejected/click-argument-show-default/reason.json`).
+- **A resumed run that replay could not follow.** A usage limit stopped a
+  closing round after its repair answers were applied but before the gates
+  re-scored them. On resume the stale gate results triggered a second
+  repair with different inputs, so the shipped tests were not what a replay
+  from the ledger would build. Fix: the interrupted candidates were
+  re-forged from the start in record mode. Every earlier call was a ledger
+  hit; one judge call was new.
 
 **No generated task was edited by hand.** `provenance.human_edits` is empty
 in every certificate. Every fix above is a change to the pipeline.

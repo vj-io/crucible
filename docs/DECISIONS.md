@@ -47,10 +47,38 @@ rewards as the kit's Linux host run (scratch run, 125 s at 6 containers).
 Consequence: a judge needs Docker and nothing else to re-run every gate,
 on any OS.
 
-## Model access goes through the Claude Code CLI on a subscription login
+## Model access goes through a file-queue bridge served by Claude Code subagents
 
-Agents call `claude -p` in `--safe-mode` (no user CLAUDE.md, hooks, plugins
-or MCP servers leak into the agents' context). Authentication is the CLI's
-own login (`claude auth login`, a Claude subscription), not an API key: no
-key ever exists for this project, so none can leak. The ledger makes every
-later step (verify, replay) independent of any login.
+The plan was `claude -p --safe-mode` on a subscription login (that backend is
+still in `crucible/agents/runner.py`). The login was not available for this
+run and no API key exists for the project, so every call went through the
+`bridge` backend: the pipeline writes a request file, a Claude Code subagent
+of the named model (Opus 5.5 for setter, breaker, judge and repair; Sonnet
+5.5 for ablator and solver) executes it, and `tools/bridge.py respond`
+records the answer in the ledger. TECHNICAL.md section 5 has the details and
+the limits (confinement rests on instructions, not on a sandbox). The ledger
+makes every later step (verify, replay) independent of any model access.
+
+## A closing round after the last repair
+
+The guide allows two repair rounds. In run 3 the breaker's last round left
+survivors at reward 1.0 that no repair had seen, and the Should-gate rule
+shipped the tasks anyway. The stricter reading: a task should not ship with
+a known wrong patch that scores 1.0 if one more repair can close it. So
+after the last round the pipeline runs one closing repair on the open
+failures, then re-scores every gate on the existing attack patches. It makes
+no new breaker or solver call, so the attack set is not moved to suit the
+repair. `budgets.closing_round` switches it off.
+
+## Two tasks may not change the same top-level symbol
+
+docs/TASK_TAXONOMY.md rule 4 says no two shipped tasks change the same
+top-level symbol, and the gates (not a person) decide which tasks ship.
+After packaging, the set step walks the packaged tasks in planner slot
+order and keeps a task only if it shares no top-level symbol with a task
+already kept. A task that collides is rejected at G16 with the symbol and
+the earlier task named in `rejected/<id>/reason.json`, and its package is
+removed. In this run `click-argument-show-default` (slot s04) changed class
+`Option`, as did `click-unique` (slot s02), so s04 was rejected. Slot order
+is the planner's own priority order, which makes the choice deterministic
+and replayable.

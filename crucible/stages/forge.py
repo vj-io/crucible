@@ -29,7 +29,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from crucible.agents import runner
-from crucible.config import Config, Dirs
+from crucible.config import ROOT, Config, Dirs
 from crucible.ledger import LedgerMiss
 from crucible.models import Candidate, GateResult, Slot
 from crucible.stages import codemap
@@ -92,7 +92,7 @@ def _reason(g: GateResult) -> str:
 
 
 def _details(g: GateResult, ws: Workspace, key: str | None = None) -> object:
-    path = Path(g.details_path) if g.details_path else None
+    path = ROOT / g.details_path if g.details_path else None  # stored relative
     if (path is None or not path.exists()) and key:
         path = ws.gate_file(key)
     if path is None or not path.exists():
@@ -128,7 +128,7 @@ def gate_lines(gates: list[GateResult]) -> str:
 
 
 def reject(
-    dirs: Dirs, ws: Workspace, cand: Candidate, gate: str, reason: str, rnd: int
+    dirs: Dirs, ws: Workspace, cand: Candidate, gate: str, reason: str, rnd: int | str
 ):
     """Mark `cand` rejected and keep the evidence in rejected/<id>/."""
     cand.status, cand.reject_gate, cand.reject_reason = "rejected", gate, reason

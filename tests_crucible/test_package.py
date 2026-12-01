@@ -109,3 +109,54 @@ def test_harbor_lint_clean_on_package_and_not_on_kit_example(packaged):
     # images and no agent user, which --select ALL reports.
     g = lint_gate(harbor.lint(EXAMPLE))
     assert g.passed is False and g.metrics["findings_all"] == 3
+
+
+def test_pick_distinct_rejects_the_later_task_on_a_shared_symbol():
+    from crucible.stages.package import pick_distinct
+
+    keep, dropped = pick_distinct(
+        [
+            ("a", {"core.py::Option", "core.py::Group"}),
+            ("b", {"types.py::KeyValue"}),
+            ("c", {"core.py::Option"}),
+            ("d", {"core.py::Argument"}),
+        ]
+    )
+    assert keep == ["a", "b", "d"]
+    assert dropped == {"c": ("a", ["core.py::Option"])}
+
+
+def test_gate_details_path_is_written_repository_relative():
+    from crucible.config import ROOT
+
+    inside = GateResult(
+        gate="G1 x",
+        group="sound",
+        priority="must",
+        passed=True,
+        details_path=str(ROOT / "work" / "a" / "gates" / "x.json"),
+    )
+    outside = inside.model_copy(update={"details_path": "/tmp/x.json"})
+    assert inside.model_dump()["details_path"] == "work/a/gates/x.json"
+    assert outside.model_dump()["details_path"] == "/tmp/x.json"
+
+
+def test_verify_accepts_only_declared_should_failures(tmp_path):
+    import json
+
+    from crucible.stages.verify import _should_check
+
+    (tmp_path / "certificate.json").write_text(
+        json.dumps(
+            {
+                "gates": [
+                    {"gate": "G5 second solution", "passed": False},
+                    {"gate": "G9 tamper", "passed": True},
+                ]
+            }
+        )
+    )
+    assert _should_check(tmp_path, "G5", False, "0/1")["passed"]
+    assert _should_check(tmp_path, "G5", False, "0/1")["cell"] == "0/1 (declared)"
+    assert not _should_check(tmp_path, "G9", False, "5/6")["passed"]
+    assert _should_check(tmp_path, "G9", True, "6/6")["passed"]

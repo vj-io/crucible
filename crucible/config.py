@@ -15,6 +15,18 @@ TEMPLATES = ROOT / "templates"
 PROMPTS = ROOT / "prompts"
 
 
+def rel_to_root(path: str | Path | None) -> str | None:
+    """A path under the repository as a repository-relative string, so files
+    written to work/, tasks/ and evidence/ carry no host paths. Paths
+    elsewhere (temp dirs) are returned unchanged."""
+    if path is None:
+        return None
+    try:
+        return str(Path(path).relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
 class Dirs(BaseModel):
     """Output directories. `out` lets `make replay` write a second copy of
     everything under dist/replay without touching the shipped tree."""

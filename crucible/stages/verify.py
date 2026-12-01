@@ -152,6 +152,20 @@ def _check(passed: bool, cell: str, **metrics) -> dict:
     return {"passed": bool(passed), "cell": cell if passed else cell + "!", **metrics}
 
 
+def _should_check(task: Path, code: str, passed: bool, cell: str, **metrics) -> dict:
+    """A Should gate may fail on a shipped task, but only openly: the check
+    passes when the re-run passes, or when it fails and the certificate
+    already declares that failure. An undeclared failure fails it."""
+    cert = json.loads((task / "certificate.json").read_text())
+    certified = next(
+        (g["passed"] for g in cert.get("gates", []) if g["gate"].split()[0] == code),
+        None,
+    )
+    if passed or certified is not False:
+        return _check(passed, cell, **metrics)
+    return {"passed": True, "cell": cell + " (declared)", **metrics}
+
+
 def verify_task(
     dirs: Dirs, tid: str, view_root: Path, cfg, adapter, harbor: bool
 ) -> dict:
@@ -224,7 +238,9 @@ def verify_task(
         cand,
         cfg.gates.tamper.get("settle_seconds", 3),
     )[0]
-    checks["tamper"] = _check(
+    checks["tamper"] = _should_check(
+        task,
+        "G9",
         tam.passed,
         f"{tam.metrics.get('blocked', 0)}/{tam.metrics.get('probes', 0)}",
         metrics=tam.metrics,
@@ -233,7 +249,9 @@ def verify_task(
     sec = _call("G5 second solution", _gate("second_solution").run, adapter, ws, cand)[
         0
     ]
-    checks["2nd-sol"] = _check(
+    checks["2nd-sol"] = _should_check(
+        task,
+        "G5",
         sec.passed,
         f"{sec.metrics.get('independent', 0)}/{sec.metrics.get('patches', 0)}",
         metrics=sec.metrics,

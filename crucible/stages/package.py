@@ -167,16 +167,48 @@ def package(adapter, cfg, dirs: Dirs, ids: list[str] | None = None) -> list[Path
     return [package_one(adapter, Workspace(dirs.work / i), dirs.tasks / i) for i in ids]
 
 
+def pick_distinct(
+    items: list[tuple[str, set[str]]],
+) -> tuple[list[str], dict[str, tuple[str, list[str]]]]:
+    """Walk `(id, top-level symbols)` in planner order; keep a task only when
+    it shares no symbol with a task already kept (TASK_TAXONOMY.md rule 4).
+    Returns the kept ids and {dropped id: (kept id it collides with, symbols)}."""
+    kept: list[tuple[str, set[str]]] = []
+    dropped: dict[str, tuple[str, list[str]]] = {}
+    for tid, symbols in items:
+        clash = next(((k, s & symbols) for k, s in kept if s & symbols), None)
+        if clash:
+            dropped[tid] = (clash[0], sorted(clash[1]))
+        else:
+            kept.append((tid, symbols))
+    return [k for k, _ in kept], dropped
+
+
 def set_gates(adapter, cfg, dirs: Dirs) -> list:
-    """[G15 cross-task, G16 variation] over every packaged task. Each gate
+    """[G16 selection, G15 cross-task, G16 variation] over the packaged tasks.
+    Two tasks that change the same top-level symbol cannot both ship: the one
+    planned later is rejected at G16 and its package removed. Each gate then
     writes its evidence/set/ file, which the report turns into the
     certificates' G15 and G16 entries."""
     from crucible.gates import cross_task, variation
+    from crucible.stages.forge import reject
 
     ids = sorted(p.parent.name for p in dirs.tasks.glob("*/task.toml"))
-    workspaces = [Workspace(dirs.work / i) for i in ids]
-    cands = [ws.load() for ws in workspaces]
+    by_id = {i: Workspace(dirs.work / i) for i in ids}
+    cands = {i: ws.load() for i, ws in by_id.items()}
+    order = sorted(ids, key=lambda i: (cands[i].slot.id, i))
+    keep, dropped = pick_distinct(
+        [(i, variation.changed_symbols(by_id[i].solution.read_text())) for i in order]
+    )
+    for tid, (other, symbols) in dropped.items():
+        reason = (
+            f"changes the same top-level symbol as {other}, planned earlier: "
+            f"{', '.join(symbols)}"
+        )
+        reject(dirs, by_id[tid], cands[tid], "G16 variation", reason, "set")
+        shutil.rmtree(dirs.tasks / tid)
+    workspaces = [by_id[i] for i in keep]
     return [
         cross_task.run(adapter, workspaces, dirs),
-        variation.run(cands, workspaces, cfg, dirs),
+        variation.run([cands[i] for i in keep], workspaces, cfg, dirs),
     ]

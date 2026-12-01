@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
-from crucible.config import Dirs
+from crucible.config import Dirs, rel_to_root
 from crucible.gates.harbor_matrix import lint_gate, matrix_gate
 from crucible.models import GateResult
 from crucible.verifier import write_lf
@@ -82,7 +82,7 @@ def parse_job(job_dir: Path) -> dict:
             "total": _seconds(res),
             **{p: _seconds(res.get(p)) for p in PHASES},
         },
-        "trial": str(trial),
+        "trial": rel_to_root(trial),
     }
 
 
