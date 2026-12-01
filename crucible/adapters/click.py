@@ -191,15 +191,30 @@ class ClickAdapter:
         return make_probes(self, scratch)
 
     def novelty_probes(self, names: list[str]) -> list[str]:
+        """One ERE per new name or flag, shaped by what kind of thing it is, so
+        a common English word used as a keyword (`unique=True`) is searched as
+        a keyword, not as the word."""
         probes = []
         for n in names:
             n = n.strip()
             if not n:
                 continue
-            bare = n.lstrip("-").split(".")[-1].split("=")[0].split("(")[0]
-            if len(bare) < 4:
-                continue  # too short to search without false hits
-            probes.append(rf"\b{re.escape(bare)}\b")
+            ident = r"[A-Za-z_][A-Za-z0-9_]*"
+            if re.fullmatch(rf"{ident}\s*=.*", n):  # keyword: `unique=True`
+                key = n.split("=")[0].strip()
+                probes.append(
+                    rf"\b{_ere_escape(key)}[[:space:]]*(=|:[[:space:]]*[A-Za-z])"
+                )
+            elif re.fullmatch(rf"{ident}(\.{ident})+", n):  # attribute: `Option.unique`
+                probes.append(rf"\.{_ere_escape(n.split('.')[-1])}\b")
+            elif re.fullmatch(r"--?[A-Za-z][\w-]*", n):  # command-line flag
+                probes.append(_ere_escape(n) + r"\b")
+            elif re.fullmatch(ident, n):
+                if len(n) < 4:
+                    continue  # too short to search without false hits
+                probes.append(rf"\b{_ere_escape(n)}\b")
+            else:  # a message or other phrase: literal text
+                probes.append(_ere_escape(n))
         return probes
 
     # --- agents (host-side test runs, planner seeds) -------------------------
@@ -219,3 +234,8 @@ class ClickAdapter:
         from crucible.adapters.click_codemap import SEED_IDEAS
 
         return [dict(i) for i in SEED_IDEAS]
+
+
+def _ere_escape(text: str) -> str:
+    """Escape POSIX ERE metacharacters only (spaces stay literal)."""
+    return re.sub(r"([.\[\](){}*+?|^$\\])", r"\\\1", text)

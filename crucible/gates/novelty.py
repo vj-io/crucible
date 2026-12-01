@@ -29,8 +29,12 @@ def nearest_existing(adapter, names: list[str], ref: str = "HEAD") -> list[str]:
 
 def run(adapter, cand: Candidate, ws: Workspace) -> GateResult:
     start = time.monotonic()
+    # Only the names and flags the candidate introduces are searched.
+    # changed_symbols also lists existing names the feature modifies (a class
+    # that gains a parameter), which exist by definition; they only feed the
+    # nearest-existing list the judge reads.
+    probes = adapter.novelty_probes(list(dict.fromkeys(cand.novelty_probes)))
     names = list(dict.fromkeys([*cand.novelty_probes, *cand.changed_symbols]))
-    probes = adapter.novelty_probes(names)
     refs = {"baseline": adapter.base_commit, "upstream_head": "HEAD"}
     pathspecs = adapter.novelty_pathspecs()
     rows, found, error = [], 0, ""

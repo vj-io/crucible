@@ -22,7 +22,23 @@ def test_existing_name_fails_at_both_refs(example_ws):
     assert "Choice" in g.metrics["nearest_existing"]
 
 
-def test_changed_symbols_are_searched_too(example_ws):
+def test_existing_changed_symbols_do_not_fail(example_ws):
+    # changed_symbols lists existing names a feature modifies; they exist by
+    # definition and must not make a new feature look old.
     ws, cand = example_ws
     cand.novelty_probes, cand.changed_symbols = ["ByteSize"], ["ParamType"]
-    assert not novelty.run(get_adapter("click"), cand, ws).passed
+    assert novelty.run(get_adapter("click"), cand, ws).passed
+
+
+def test_existing_keyword_attribute_and_phrase_probes_fail(example_ws):
+    ws, cand = example_ws
+    for probe in ("multiple=True", "Option.multiple", "is not a valid"):
+        cand.novelty_probes = [probe]
+        assert not novelty.run(get_adapter("click"), cand, ws).passed, probe
+
+
+def test_common_word_keyword_probe_is_searched_as_keyword(example_ws):
+    # "unique" appears as prose in the docs; `unique=` does not exist.
+    ws, cand = example_ws
+    cand.novelty_probes = ["unique=True", "Option.unique"]
+    assert novelty.run(get_adapter("click"), cand, ws).passed

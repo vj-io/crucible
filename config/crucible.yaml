@@ -46,7 +46,7 @@ agents:
     repair: opus
     solver: sonnet              # a different tier from the setter
   solver_attempts: 2
-  timeout_sec: 1800
+  timeout_sec: 3600                # bridge mode includes host queue time
 
 budgets:
   repair_rounds: 2

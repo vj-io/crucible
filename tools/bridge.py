@@ -50,6 +50,7 @@ def respond(
     model_resolved: str | None = None,
     seconds: float | None = None,
     error: bool = False,
+    tokens: int | None = None,
     root: Path = BRIDGE,
 ) -> Path:
     if not (root / "requests" / f"{call_id}.json").exists():
@@ -65,7 +66,8 @@ def respond(
                 "text": text,
                 "is_error": error,
                 "seconds": seconds,
-                "usage": {},
+                # The host reports one total for the whole agent run.
+                "usage": {} if tokens is None else {"total_tokens": tokens},
             },
             indent=1,
         )
@@ -86,6 +88,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--model-resolved")
     r.add_argument("--seconds", type=float)
     r.add_argument("--error", action="store_true", help="the call failed")
+    r.add_argument("--tokens", type=int, help="total tokens the host reported")
     args = p.parse_args(argv)
     if args.cmd == "pending":
         for req in pending(args.dir):
@@ -98,6 +101,7 @@ def main(argv: list[str] | None = None) -> int:
             model_resolved=args.model_resolved,
             seconds=args.seconds,
             error=args.error,
+            tokens=args.tokens,
             root=args.dir,
         )
     except FileNotFoundError as e:
