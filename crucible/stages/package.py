@@ -165,3 +165,18 @@ def package(adapter, cfg, dirs: Dirs, ids: list[str] | None = None) -> list[Path
             if Candidate.model_validate_json(f.read_text()).status == "shipped"
         ]
     return [package_one(adapter, Workspace(dirs.work / i), dirs.tasks / i) for i in ids]
+
+
+def set_gates(adapter, cfg, dirs: Dirs) -> list:
+    """[G15 cross-task, G16 variation] over every packaged task. Each gate
+    writes its evidence/set/ file, which the report turns into the
+    certificates' G15 and G16 entries."""
+    from crucible.gates import cross_task, variation
+
+    ids = sorted(p.parent.name for p in dirs.tasks.glob("*/task.toml"))
+    workspaces = [Workspace(dirs.work / i) for i in ids]
+    cands = [ws.load() for ws in workspaces]
+    return [
+        cross_task.run(adapter, workspaces, dirs),
+        variation.run(cands, workspaces, cfg, dirs),
+    ]

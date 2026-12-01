@@ -150,8 +150,12 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{c.id:<40} {c.status:<9} repairs={len(c.repairs)}{why}")
     elif args.cmd == "package":
         ids = [args.candidate] if args.candidate else None
-        for p in _stage("package").package(adapter(), cfg, dirs, ids):
+        a = adapter()
+        for p in _stage("package").package(a, cfg, dirs, ids):
             print(p)
+        if ids is None:  # set gates only make sense on the whole set
+            for g in _stage("package").set_gates(a, cfg, dirs):
+                print(f"{g.gate}: {'pass' if g.passed else 'FAIL'} {g.metrics}")
     elif args.cmd == "harbor":
         ids = [args.task] if args.task else None
         results = _stage("harbor").run(dirs, ids, args.runs or cfg.harbor.runs)
@@ -179,6 +183,8 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         for p in _stage("package").package(a, cfg, dirs, None):
             print(p)
+        for g in _stage("package").set_gates(a, cfg, dirs):
+            print(f"{g.gate}: {'pass' if g.passed else 'FAIL'} {g.metrics}")
         if not args.no_harbor:
             if _missing(["crucible.stages.harbor"]):
                 print("crucible all: harbor stage not built yet")

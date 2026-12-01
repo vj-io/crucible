@@ -174,7 +174,9 @@ def _edits(src: _Source, tree: ast.AST, lines: set[int]) -> list[Edit]:
                         "swap-dict-values",
                         f"swap `{t1}` and `{t2}`",
                     )
-        if isinstance(n, _SIMPLE_STMTS) and not (isinstance(n, ast.AnnAssign) and n.value is None):
+        if isinstance(n, _SIMPLE_STMTS) and not (
+            isinstance(n, ast.AnnAssign) and n.value is None
+        ):
             a, b = src.span(n)
             add(a, b, "pass", "delete-statement", f"delete `{src.text(a, b)[:60]}`")
     return out
