@@ -27,14 +27,29 @@ repos:
     artifact_path: /app/src
     test_dir: tests
     expected_baseline_passed: 2434          # measured on the host; confirm in the image
-  zod:                          # baseline stage only unless time allows
+  zod:                          # baseline stage only (one repository per submission)
     url: https://github.com/colinhacks/zod
-    base_commit: null           # choose a release tag; record the 40-char SHA
+    base_commit: e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653   # tag v4.5.4 (last release using pnpm; v4.6 moved to nub)
+    base_version: "v4.5.4"
+    license: MIT
     language: typescript
-  jsoncpp:
+    base_image: node:24.11.1-bookworm-slim@sha256:48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57
+    install: pnpm install --frozen-lockfile
+    source_dirs: [packages/zod/src, packages/mini/src]
+    artifact_path: /app/packages
+    test_dir: packages
+  jsoncpp:                      # baseline stage only
     url: https://github.com/open-source-parsers/jsoncpp
-    base_commit: null
+    base_commit: 8519b8381f3c741ad1421f88237b1deda0b11412   # tag 1.9.8
+    base_version: "1.9.8"
+    license: MIT
     language: cpp
+    base_image: debian:bookworm-20251117-slim@sha256:b4aa902587c2e61ce789849cb54c332b0400fe27b1ee33af4669e1f7e7c3e22f
+    system_packages: [git, ca-certificates, build-essential, cmake, ninja-build, python3]
+    install: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DJSONCPP_WITH_TESTS=ON && cmake --build build
+    source_dirs: [src, include]
+    artifact_path: /app/src
+    test_dir: src/test_lib_json
 
 agents:
   runner: bridge                # claude-cli | bridge; env CRUCIBLE_RUNNER overrides

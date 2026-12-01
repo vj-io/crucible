@@ -1,0 +1,22 @@
+# Verifier image for the zod baseline stage: pristine checkout at one commit,
+# dependencies installed from the lockfile, plus python3 for grade.py.
+# Everything needed to run the suite is baked in; test.sh needs no network.
+FROM {{ base_image }}
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends git ca-certificates python3 \
+ && rm -rf /var/lib/apt/lists/*
+
+RUN npm install -g pnpm@{{ pnpm_version }}
+
+WORKDIR /app
+
+RUN git init -q . \
+ && git remote add origin {{ repo_url }} \
+ && git fetch -q --depth 1 origin {{ base_commit }} \
+ && git checkout -q FETCH_HEAD \
+ && test "$(git rev-parse HEAD)" = "{{ base_commit }}"
+
+RUN {{ install }}
+
+COPY . /tests/

@@ -65,6 +65,13 @@ def write_lf(path: Path, text: str, executable: bool = False) -> None:
     os.chmod(path, 0o755 if executable else 0o644)
 
 
+def verifier_file(name: str, templates_dir: Path | None = None) -> str:
+    """A verifier file's text: the repository's own copy when its templates
+    dir has one (only the runner script differs), else the shared one."""
+    own = (templates_dir or TEMPLATES) / "tests" / name
+    return (own if own.exists() else TEMPLATES / "tests" / name).read_text()
+
+
 def assemble_tests_dir(
     dest: Path,
     feature_tests: dict[str, str],
@@ -72,6 +79,7 @@ def assemble_tests_dir(
     fail_to_pass: list[str] | None = None,
     pass_to_pass: list[str] | None = None,
     canary: list[str] | None = None,
+    templates_dir: Path | None = None,
 ) -> Path:
     """Write a complete tests/ directory: verifier scripts, hidden feature
     tests, the canary, and the test lists when they are known."""
@@ -79,9 +87,7 @@ def assemble_tests_dir(
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
     for name in VERIFIER_FILES:
-        write_lf(
-            dest / name, (TEMPLATES / "tests" / name).read_text(), name.endswith(".sh")
-        )
+        write_lf(dest / name, verifier_file(name, templates_dir), name.endswith(".sh"))
     for name, content in sorted(feature_tests.items()):
         write_lf(dest / name, content)
     write_lf(dest / canary_file_name(nonce), render_canary(nonce))

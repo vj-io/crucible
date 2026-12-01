@@ -1,0 +1,66 @@
+{
+ "repository": "https://github.com/open-source-parsers/jsoncpp",
+ "base_commit": "8519b8381f3c741ad1421f88237b1deda0b11412",
+ "image": "crucible-jsoncpp-verifier:8519b8381f3c",
+ "image_id": "sha256:3c3d064c9baeb85a1bef74cdf3bdb6601fed1e11da8396edbbe227ecf70246f1",
+ "dockerfile_sha256": "f9329b04f298fe672ec3830c45cea8146a5e7fa95d7576eb1bd195bd8d9e0d5c",
+ "runs": [
+  {
+   "scenario": "baseline#1",
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "error": 0,
+   "total": 3,
+   "status_digest": "8bdc9733d2d396acb0dd5353fc132019750ba766d01be08f7dc8933a78091612",
+   "runs_as": "ctest runs as: nobody",
+   "seconds": 3.65,
+   "reason": ""
+  },
+  {
+   "scenario": "baseline#2",
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "error": 0,
+   "total": 3,
+   "status_digest": "8bdc9733d2d396acb0dd5353fc132019750ba766d01be08f7dc8933a78091612",
+   "runs_as": "ctest runs as: nobody",
+   "seconds": 3.67,
+   "reason": ""
+  },
+  {
+   "scenario": "baseline#3",
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "error": 0,
+   "total": 3,
+   "status_digest": "8bdc9733d2d396acb0dd5353fc132019750ba766d01be08f7dc8933a78091612",
+   "runs_as": "ctest runs as: nobody",
+   "seconds": 3.45,
+   "reason": ""
+  }
+ ],
+ "stable_pass_count": 3,
+ "flaky": [],
+ "expected_passed": null,
+ "matches_expected": null,
+ "gate": {
+  "gate": "G0 baseline",
+  "group": "sound",
+  "priority": "must",
+  "passed": true,
+  "metrics": {
+   "runs": 3,
+   "stable_pass": 3,
+   "flaky": 0,
+   "min_passed": 3,
+   "expected_passed": null,
+   "matches_expected": null
+  },
+  "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/evidence/baseline-jsoncpp/summary.json",
+  "seconds": 7.29,
+  "skipped": null
+ }
+}

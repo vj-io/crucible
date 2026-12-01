@@ -5,18 +5,19 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 import tempfile
 import time
 from pathlib import Path
 
-from crucible.config import TEMPLATES, Dirs
+from crucible.config import Dirs, load_config
 from crucible.models import GateResult, ScenarioResult
 from crucible.sandbox import Scenario, build_image, render_verifier_dockerfile, run_many
-from crucible.verifier import VERIFIER_FILES, write_lf
+from crucible.verifier import VERIFIER_FILES, verifier_file, write_lf
 
 # Docker is shared by four workers on one VM (briefs/00-common.md).
-WORKERS = 4
+WORKERS = int(os.environ.get("CRUCIBLE_BASELINE_WORKERS", "4"))
 STATUSES = ("passed", "failed", "skipped", "error")
 
 
@@ -72,7 +73,7 @@ def run(adapter, dirs: Dirs, runs: int = 3) -> dict:
         for name in VERIFIER_FILES:
             write_lf(
                 tests / name,
-                (TEMPLATES / "tests" / name).read_text(),
+                verifier_file(name, getattr(adapter, "templates_dir", None)),
                 name.endswith(".sh"),
             )
         results = run_many(
@@ -83,7 +84,9 @@ def run(adapter, dirs: Dirs, runs: int = 3) -> dict:
         )
 
     s = summarize(results, getattr(adapter, "expected_baseline_passed", None))
-    out = dirs.evidence / "baseline"
+    # click's folder is cited by the README: other repositories get their own.
+    other = adapter.name != load_config().repo
+    out = dirs.evidence / (f"baseline-{adapter.name}" if other else "baseline")
     out.mkdir(parents=True, exist_ok=True)
     for i, r in enumerate(results):
         write_lf(

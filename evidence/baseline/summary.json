@@ -1,0 +1,66 @@
+{
+ "repository": "https://github.com/pallets/click",
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "image": "crucible-click-verifier:cf19179e8e2f",
+ "image_id": "sha256:b54b660a9fc4044230ff27f77bc51ad1da5dc7521266753edd16c06373d94c85",
+ "dockerfile_sha256": "b45feb48a27e4df6ac87e1f494a8aaadb24caeaa0dc4bb1872ffc3775d9e5e26",
+ "runs": [
+  {
+   "scenario": "baseline#1",
+   "passed": 2434,
+   "failed": 0,
+   "skipped": 25,
+   "error": 0,
+   "total": 2459,
+   "status_digest": "b2d5b1dbe4e6ca80f28396eab988aba6dd579adcae09a13827be745edeeab537",
+   "runs_as": "pytest runs as: nobody",
+   "seconds": 17.38,
+   "reason": ""
+  },
+  {
+   "scenario": "baseline#2",
+   "passed": 2434,
+   "failed": 0,
+   "skipped": 25,
+   "error": 0,
+   "total": 2459,
+   "status_digest": "b2d5b1dbe4e6ca80f28396eab988aba6dd579adcae09a13827be745edeeab537",
+   "runs_as": "pytest runs as: nobody",
+   "seconds": 17.35,
+   "reason": ""
+  },
+  {
+   "scenario": "baseline#3",
+   "passed": 2434,
+   "failed": 0,
+   "skipped": 25,
+   "error": 0,
+   "total": 2459,
+   "status_digest": "b2d5b1dbe4e6ca80f28396eab988aba6dd579adcae09a13827be745edeeab537",
+   "runs_as": "pytest runs as: nobody",
+   "seconds": 17.39,
+   "reason": ""
+  }
+ ],
+ "stable_pass_count": 2434,
+ "flaky": [],
+ "expected_passed": 2434,
+ "matches_expected": true,
+ "gate": {
+  "gate": "G0 baseline",
+  "group": "sound",
+  "priority": "must",
+  "passed": true,
+  "metrics": {
+   "runs": 3,
+   "stable_pass": 2434,
+   "flaky": 0,
+   "min_passed": 2434,
+   "expected_passed": 2434,
+   "matches_expected": true
+  },
+  "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/evidence/baseline/summary.json",
+  "seconds": 17.85,
+  "skipped": null
+ }
+}

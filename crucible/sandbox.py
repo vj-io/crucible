@@ -97,7 +97,8 @@ def render_verifier_dockerfile(adapter) -> str:
     """tests/Dockerfile.j2 rendered for the adapter, without the final
     `COPY . /tests/`: the sandbox passes the tests in on stdin instead."""
     ctx = adapter.dockerfile_context()
-    text = Template((TEMPLATES / "tests" / "Dockerfile.j2").read_text()).render(
+    templates = getattr(adapter, "templates_dir", TEMPLATES)
+    text = Template((templates / "tests" / "Dockerfile.j2").read_text()).render(
         base_image=ctx.base_image,
         repo_url=ctx.repo_url,
         base_commit=ctx.base_commit,
@@ -250,7 +251,11 @@ def _read_logs(logs: Path, sc: Scenario, result: ScenarioResult) -> None:
             result.reward = float(reward.read_text().strip())
         except ValueError:
             result.reason = "unreadable reward.txt"
-    pytest_log = logs / "pytest.log"
+    # The runner's log is named after the runner (pytest, ctest, vitest).
+    pytest_log = next(
+        (p for n in ("pytest", "ctest", "vitest") if (p := logs / f"{n}.log").exists()),
+        logs / "pytest.log",
+    )
     if pytest_log.exists():
         result.runs_as = (
             pytest_log.read_text().splitlines()[0][:80]
