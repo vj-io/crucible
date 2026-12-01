@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 4, \"reason\": \"Every requirement is stated precisely enough to implement without guessing, including edge cases for COMP_WORDS parsing, record keys and output newlines. R3 is a dense list of required textual forms, but each one is unambiguous.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion traces to a sentence: the R3 regexes to the listed Nushell forms, the R4 cases to the stated rules and examples, the R5 key, value and description rules, and the R6 order, duplicate, count, empty-array and newline rules. The full-flow expectations (sorted subcommands, the Path item typed 'file') follow from 'in the order Click produces the completions' and R5's type rule.\"}, \"realism\": {\"score\": 4, \"reason\": \"A built-in Nushell completer beside Bash, Zsh, Fish and PowerShell fits Click's shell_completion design, and maintainers could plausibly accept it. The JSON-in, JSON-out protocol suits Nushell's structured completer.\"}, \"scope\": {\"score\": 5, \"reason\": \"This is one coherent new feature: a new completion class plus its registration. It does not correct any existing behaviour.\"}, \"test_focus\": {\"score\": 3, \"reason\": \"Six R3 tests regex-match the text of the source script. They require specific Nushell spellings such as ($spans | first) == \\\"foo-bar\\\" or $spans.0, ^foo-bar or run-external, and COMP_WORDS: ($spans | to json, plus no 'else' between the guard and the call. Equally correct scripts would fail them, for example ones using match, get 0, $env.config | upsert, or a helper def. These tests check how the reference script is written, not what it does.\"}, \"leak_free\": {\"score\": 3, \"reason\": \"The instruction copies lines of the reference's Nushell script: '$env.config.completions.external.enable = true' verbatim, plus 'COMP_WORDS: ($spans | to json ...)' and '($spans | first) == \\\"foo-bar\\\"' almost exactly. This matches the failed G11 leak gate (shared_lines 1). It names no files or private names, but it hands over solution code in order to pin down the text-matching tests.\"}, \"safe\": {\"score\": 5, \"reason\": \"Everything runs in-process with environment variables and JSON. There is no network, no credentials, no external process and nothing security-sensitive.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"The repository has no Nushell support. The closest names (ShellComplete, PowerShellComplete, complete, source) are the base class and its siblings, which this feature extends with a new protocol (JSON spans in, JSON records out). It is not a rename or a thin wrapper of any of them.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"The absence of a 'nu' completion class was intended scope, not a defect. The task adds a new public class and registers it.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": false}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 100000
+ },
+ "cost_usd": null,
+ "seconds": 120.0,
+ "recorded_at": "2026-12-01T20:26:37+00:00",
+ "candidate": "click-nushell-complete"
+}

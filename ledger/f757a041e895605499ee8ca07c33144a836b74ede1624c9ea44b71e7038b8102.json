@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 4, \"reason\": \"R1-R12 are precise, with exact messages, precedence and worked examples, and the solver scored 1.0. One sentence can be read two ways: the constraint 'Parameters without default_from must keep their current behaviour, including processing order' conflicts with the reference, which moves the referenced parameter ahead of unrelated parameters (dest given first on the command line puts src ahead of n). Some edge cases are not specified: an expose_value=False referenced parameter, which error wins when an unknown reference and a cycle are both present, and a scalar derived into a multiple dependent.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Each assertion traces to a sentence: unstripped storage (R1), every source of the referenced value and its callback (R2), DEFAULT source (R3), falsy values including () and the required error (R4), explicit sources and the default_map prompt (R5), float/int/str conversion and the IntRange error (R6), chains and eager order (R7), the exact messages (R8-R11), and the Y/n prompt defaults (R12).\"}, \"realism\": {\"score\": 4, \"reason\": \"Deriving one option's default from another is a common CLI pattern, and a Parameter keyword fits Click's API. Maintainers would look hard at the change to processing order and eager handling, but the feature is plausible.\"}, \"scope\": {\"score\": 5, \"reason\": \"A new opt-in keyword with new behaviour. Nothing existing was wrong, and the validation and ordering rules all serve the one feature.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"The tests go through CliRunner, make_context and public attributes only, and an independent solution scored 1.0. A gap in the other direction: some stated behaviour is never checked, so G8's 14 wrong patches at reward 1.0 are plausible. Examples are the referenced callback running first when the dependent has its own command-line value, and a callable own default not being called when a derived value exists.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"The instruction names only public API (Parameter.name, Command.params, get_parameter_source, ParameterSource). It gives no solution code and does not name iter_params_for_processing, get_default or the UNSET sentinel.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure in-process argument parsing. No network, credentials or subprocesses.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"Click has no mechanism for deriving one parameter's default from another. The closest names (Parameter, iter_params_for_processing, ParameterSource, BadParameter, MissingParameter) are the generic infrastructure the feature extends, not an existing equivalent.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"The old behaviour (only static or callable defaults, with declaration and invocation order) was intended. This adds new opt-in behaviour.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 100000
+ },
+ "cost_usd": null,
+ "seconds": 120.0,
+ "recorded_at": "2026-12-01T20:27:38+00:00",
+ "candidate": "click-default-from"
+}

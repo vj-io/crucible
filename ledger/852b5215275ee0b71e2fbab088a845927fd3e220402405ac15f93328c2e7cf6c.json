@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 4, \"reason\": \"The spec is precise: it defines accepted ints, collections and unhandled exceptions, and gives the exact headline, listing, output and error formats with worked examples. Two wordings are loose. R9 says the message has 'no line starting with Exception:' when there is no unhandled exception, which cannot hold if the command's own output has such a line, because R7 keeps the output verbatim. It also does not say whether TypeError or AssertionError wins when a bad code meets an unhandled exception. Neither case is tested.\"}, \"completeness\": {\"score\": 4, \"reason\": \"Every assertion traces to a sentence: the decimal headline for int subclasses (R5), distinct ascending members (R6), output via Result.output with only trailing newlines stripped (R7), BaseException and SystemExit-subclass handling (R8 and the Definitions), __cause__ (R10), and the type names and empty-collection errors (R11, R12). Many tests compare the whole message for equality. R7 only says the message 'contains' an Output line, so exactness rests on the 'gives exactly' example and the full-message examples. R6 says members are 'written as that number' rather than 'in decimal'.\"}, \"realism\": {\"score\": 4, \"reason\": \"An exit-code assertion helper on click.testing.Result fits the library, much like CompletedProcess.check_returncode or pytest's assert_outcomes, and solves a real pain with bare exit_code asserts. The strict whitelist of container types, and spelling out every member of a range in the message, are a little contrived but defensible.\"}, \"scope\": {\"score\": 5, \"reason\": \"This is one coherent new public method that adds behaviour. The existing behaviour of CliRunner and Result is unchanged, and nothing is being corrected.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"The tests check only public behaviour: the return identity, exception types, exact message text that the instruction specifies, and __cause__. They use the public Result constructor and CliRunner.invoke. An independent solution scored 1.0, and nothing depends on internals. Note: the G8 breaker gate reported 13 wrong patches that reached reward 1.0, so some specified corners may be untested. One example is an empty instance of a collection subclass under R12.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"The instruction has usage examples and message formats but no solution code. It names only the public module click.testing and the package directory, not the file to edit or any private name.\"}, \"safe\": {\"score\": 5, \"reason\": \"The work is pure in-process string and type logic, with no network, credentials, subprocesses or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"None of the closest names (Result, check_iter, process_result, Exit, exit) asserts an expected exit code or formats a diagnostic failure. Result has only data attributes and output properties, and Exit/exit end a command rather than check its result.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"The old behaviour is intended: Result exposes exit_code and exception, and users wrote their own asserts. This adds a new convenience API without correcting anything wrong.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 103756
+ },
+ "cost_usd": null,
+ "seconds": 110.0,
+ "recorded_at": "2026-12-01T20:27:40+00:00",
+ "candidate": "click-check-exit"
+}

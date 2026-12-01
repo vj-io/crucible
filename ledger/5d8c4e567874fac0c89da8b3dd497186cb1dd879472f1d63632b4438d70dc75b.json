@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\"score\": 5, \"reason\": \"Every rule is pinned down with definitions and worked examples: accepted ints, unhandled exceptions, the collection whitelist, the headline format, trailing-newline stripping, and which error wins for empty collections versus wrong types. No tested behaviour can be read two ways.\"},\n    \"completeness\": {\"score\": 4, \"reason\": \"Nearly every assertion maps to a sentence, including edge cases such as falsy exceptions, the disguised __class__, numbers.Integral registration and \\\\r handling. The one implicit point is that int-subclass members of a collection are written in decimal: R5 says decimal only for a single int, and R6 says only 'written as that number'. That still pins it down in practice.\"},\n    \"realism\": {\"score\": 4, \"reason\": \"An exit-code assertion helper on CliRunner's Result that shows the output and chains the exception fits Click's testing module, and a maintainer could accept it. The strict type whitelist (it rejects deque and dict views, and the disguised __class__ rule) is more rigid than most maintainers would write.\"},\n    \"scope\": {\"score\": 5, \"reason\": \"This adds one public method to Result. The old behaviour was not wrong, and there is no bug fix mixed in.\"},\n    \"test_focus\": {\"score\": 5, \"reason\": \"The tests use only public behaviour: return identity, exception types, message text and __cause__. The int-subclass test sets __str__ to int.__repr__ so that str, format, int() and %d all pass, and only an implementation that wrongly uses repr fails. An independent solution scored 1.0.\"},\n    \"leak_free\": {\"score\": 5, \"reason\": \"The instruction names only the public API (click.testing.Result, CliRunner, exit_code, exception, output). It shows no code from the reference and names no source file or private name.\"},\n    \"safe\": {\"score\": 5, \"reason\": \"Pure in-process assertion logic with no network, credentials, subprocesses or security-sensitive behaviour.\"}\n  },\n  \"novelty\": {\"verdict\": \"new\", \"reason\": \"None of Result, check_iter, process_result, Exit or exit checks the exit code with a diagnostic message. check_exit is a new assertion helper, not a rename or a wrapper.\"},\n  \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Result never had an exit-code assertion method. This adds new public API and corrects nothing that was wrong.\"},\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 100000
+ },
+ "cost_usd": null,
+ "seconds": 90.0,
+ "recorded_at": "2026-12-01T20:40:37+00:00",
+ "candidate": "click-check-exit"
+}
