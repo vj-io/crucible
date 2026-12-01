@@ -20,9 +20,11 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import subprocess
 import tarfile
 import tempfile
+import threading
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
@@ -153,7 +155,18 @@ def _input_tar(tests_dir: Path, patch: str | None) -> bytes:
     return buf.getvalue()
 
 
+# One cap for the whole process: forge runs several candidates at once and
+# each gate fans out, so per-call worker counts alone could oversubscribe
+# the Docker VM.
+_SLOTS = threading.BoundedSemaphore(int(os.environ.get("CRUCIBLE_MAX_CONTAINERS", "8")))
+
+
 def run_scenario(adapter, tests_dir: Path, sc: Scenario) -> ScenarioResult:
+    with _SLOTS:
+        return _run_scenario(adapter, tests_dir, sc)
+
+
+def _run_scenario(adapter, tests_dir: Path, sc: Scenario) -> ScenarioResult:
     tag = build_image(adapter)
     name = f"crucible-sc-{uuid.uuid4().hex[:12]}"
     result = ScenarioResult(scenario=sc.name, patch_name=sc.patch_name)
