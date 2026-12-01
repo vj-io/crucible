@@ -27,8 +27,11 @@ def _parser_module():
         spec = importlib.util.spec_from_file_location(
             "crucible_junit_parser", TEMPLATES / "tests" / "parser.py"
         )
-        _parser = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(_parser)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        # Publish only once loaded: run_many's threads call this at the same
+        # time, and a half-loaded module has no parse_junit yet.
+        _parser = module
     return _parser
 
 

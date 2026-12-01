@@ -103,3 +103,9 @@ class RepoAdapter(Protocol):
 
     def source_pathspecs(self) -> list[str]:
         """git pathspecs for the source an agent may change (used for diffs)."""
+
+    def quick_test_command(self, files: list[str]) -> str:
+        """Shell words that run only the given hidden feature test files."""
+
+    def novelty_pathspecs(self) -> list[str]:
+        """git pathspecs searched for a candidate's new names (source and docs)."""

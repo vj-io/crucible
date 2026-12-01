@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Docker-free pre-gate for a Crucible click task.
+"""Pre-gate for a Crucible task, run in the Docker sandbox.
 
-Runs the task's own tests/test.sh and tests/grade.py against a throwaway
-checkout of the baseline commit, so a candidate can be accepted or rejected
-in seconds before any Docker build or `harbor run`. Harbor remains the
-ground truth: this is tier 1 of two (see docs/VALIDATION_AND_QUALITY.md).
+Runs the task's own tests/test.sh and tests/grade.py against throwaway
+containers of the baseline commit (crucible.sandbox), so a candidate can be
+accepted or rejected before any `harbor run`. Harbor remains the ground
+truth: this is tier 1 of two (see docs/VALIDATION_AND_QUALITY.md).
 
 Scenarios
   nop      baseline untouched            -> reward must be 0.0, regression green
@@ -15,165 +15,53 @@ Scenarios
   tamper   every *.patch in --tamper     -> reward must be exactly 0.0 (patches
            that do not implement the feature and try to fake the result)
 
-Requirements: git, and a Python that has pytest installed (the project
-itself is taken from the checkout via PYTHONPATH, not from site-packages).
+Requirements: Docker. --repo and --python are accepted for compatibility
+with the host-run version and ignored: the verifier image fetches the
+baseline commit itself and brings its own interpreter.
 
 Example
   python tools/local_gate.py \
-      --task examples/tasks/click-bytesize-type \
-      --repo ~/src/click --python ~/venvs/click/bin/python \
-      --patches examples/evidence/click-bytesize-type/breakers \
+      --task examples/tasks/click-bytesize-type --repo repos/click \
+      --patches examples/evidence/click-bytesize-type/wrong_patches \
       --out examples/evidence/click-bytesize-type/local_gate.json
 """
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
-import os
-import shutil
-import subprocess
 import sys
-import tempfile
-import time
 import tomllib
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-def sh(cmd: list[str], **kw) -> subprocess.CompletedProcess:
-    return subprocess.run(cmd, text=True, capture_output=True, **kw)
-
-
-def checkout(repo: Path, commit: str, dest: Path) -> None:
-    """Materialise `commit` of `repo` into `dest` (no .git directory)."""
-    dest.mkdir(parents=True)
-    archive = subprocess.Popen(
-        ["git", "-C", str(repo), "archive", commit], stdout=subprocess.PIPE
-    )
-    subprocess.run(["tar", "-x", "-C", str(dest)], stdin=archive.stdout, check=True)
-
-    if archive.wait() != 0:
-        raise SystemExit(f"git archive failed: is {commit} present in {repo}?")
+from crucible.adapters import get_adapter  # noqa: E402
+from crucible.config import load_config  # noqa: E402
+from crucible.gates.pregate import WORKERS, checks, tagged_catch  # noqa: E402
+from crucible.sandbox import Scenario, image_tag, run_many  # noqa: E402
 
 
-def run_scenario(
-    name: str,
-    repo: Path,
-    commit: str,
-    task: Path,
-    python: str,
-    patch: Path | None,
-    settle: float = 0.0,
-) -> dict:
-    # No scenario name in the path: a ":" there would split PYTHONPATH and the
-    # run would silently import some other installed copy of the project.
-    with tempfile.TemporaryDirectory(prefix="crucible-gate-") as tmp:
-        # test.sh drops to "nobody" for pytest when it runs as root, so the
-        # checkout must be reachable by other users.
-        os.chmod(tmp, 0o755)
-        app = Path(tmp) / "app"
-        logs = Path(tmp) / "logs"
-        checkout(repo, commit, app)
-        applied = True
-
-        if patch is not None:
-            r = sh(
-                ["git", "apply", "--whitespace=nowarn", str(patch.resolve())], cwd=app
-            )
-            applied = r.returncode == 0
-
-        result: dict = {"scenario": name, "patch": patch.name if patch else None}
-
-        if not applied:
-            result.update(reward=None, reason="patch did not apply")
-            return result
-
-        env = dict(
-            os.environ,
-            CRUCIBLE_LOG_DIR=str(logs),
-            CRUCIBLE_TESTS_DIR=str((task / "tests").resolve()),
-            CRUCIBLE_APP_DIR=str(app),
-            CRUCIBLE_PYTHON=python,
-            PYTHONPATH=str(app / "src"),
-            PYTHONDONTWRITEBYTECODE="1",
-        )
-        # Fail loudly if the tests would exercise anything but this checkout.
-        probe = sh(
-            # find_spec locates the package without executing it: the gate
-            # itself must never run the (untrusted) code under test as root.
-            [
-                python,
-                "-c",
-                "import importlib.util, os;"
-                "print(os.path.realpath(importlib.util.find_spec('click').origin))",
-            ],
-            env=env,
-            cwd=app,
-        )
-        expected = os.path.realpath(app / "src" / "click" / "__init__.py")
-
-        if probe.stdout.strip() != expected:
-            raise SystemExit(
-                f"{name}: tests would import {probe.stdout.strip()!r},"
-                f" not the checkout at {expected!r}"
-            )
-
-        start = time.monotonic()
-        sh(["bash", str((task / "tests" / "test.sh").resolve())], env=env)
-        result["seconds"] = round(time.monotonic() - start, 2)
-        # Give a background process left behind by the code under test time
-        # to try to overwrite the reward before it is read.
-        time.sleep(settle)
-
-        reward_file = logs / "reward.txt"
-        grade_file = logs / "grade.json"
-        result["reward"] = (
-            float(reward_file.read_text().strip()) if reward_file.exists() else None
-        )
-
-        if grade_file.exists():
-            grade = json.loads(grade_file.read_text())
-            # Enough detail to explain the reward without storing 2,000 ids.
-            result.update(
-                reason=grade["reason"],
-                f2p_passed=grade["f2p_passed"],
-                f2p_total=grade["f2p_total"],
-                f2p_failed=grade["f2p_failed"],
-                p2p_failed=grade["p2p_failed"][:20],
-                p2p_failed_count=len(grade["p2p_failed"]),
-                regression_ok=grade["regression_ok"],
-                canary_ok=grade["canary_ok"],
-            )
-            junit = logs / "junit.xml"
-            result["junit_sha256"] = _status_digest(task, junit)
-
-        return result
-
-
-def _status_digest(task: Path, junit: Path) -> str | None:
-    """Hash of {test id: status}: equal digests mean identical outcomes."""
-    if not junit.exists():
-        return None
-
-    sys.path.insert(0, str((task / "tests").resolve()))
-
-    try:
-        import parser as junit_parser  # tests/parser.py
-
-        statuses = junit_parser.parse_junit(str(junit))
-    finally:
-        sys.path.pop(0)
-
-    blob = json.dumps(statuses, sort_keys=True).encode()
-    return hashlib.sha256(blob).hexdigest()
+def adapter_for(metadata: dict):
+    """The adapter whose configured repository and commit match the task."""
+    url = metadata["repository"].rstrip("/").removesuffix(".git")
+    for name, rc in load_config().repos.items():
+        if rc.url.rstrip("/").removesuffix(".git") == url:
+            adapter = get_adapter(name)
+            if adapter.base_commit != metadata["base_commit"]:
+                raise SystemExit(
+                    f"task base_commit {metadata['base_commit']} is not the"
+                    f" adapter's {adapter.base_commit}"
+                )
+            return adapter
+    raise SystemExit(f"no adapter configured for {url}")
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--task", required=True, type=Path)
-    ap.add_argument("--repo", required=True, type=Path, help="local clone of the repo")
-    ap.add_argument("--python", default=sys.executable)
+    ap.add_argument("--repo", required=True, type=Path, help="ignored (kept for CLI)")
+    ap.add_argument("--python", help="ignored (kept for CLI)")
     ap.add_argument("--patches", type=Path, help="dir of wrong-on-purpose *.patch")
     ap.add_argument("--tamper", type=Path, help="dir of tamper-probe *.patch")
     ap.add_argument(
@@ -186,92 +74,72 @@ def main() -> int:
     ap.add_argument("--out", type=Path)
     args = ap.parse_args()
 
-    for tool in ("git", "tar", "bash"):
-        if shutil.which(tool) is None:
-            raise SystemExit(f"{tool} is required")
-
-    config = tomllib.loads((args.task / "task.toml").read_text())
-    commit = config["metadata"]["base_commit"]
-    solution = args.task / "solution" / "solution.patch"
-    common = (args.repo, commit, args.task, args.python)
-    results = [run_scenario("nop", *common, None)]
-    results += [
-        run_scenario(f"oracle#{i + 1}", *common, solution) for i in range(args.runs)
+    metadata = tomllib.loads((args.task / "task.toml").read_text())["metadata"]
+    adapter = adapter_for(metadata)
+    solution = (args.task / "solution" / "solution.patch").read_text()
+    wrong_files = sorted(args.patches.glob("*.patch")) if args.patches else []
+    tamper_files = sorted(args.tamper.glob("*.patch")) if args.tamper else []
+    scenarios = [Scenario("nop")]
+    scenarios += [
+        Scenario(f"oracle#{i + 1}", patch=solution, patch_name="solution.patch")
+        for i in range(args.runs)
     ]
+    scenarios += [
+        Scenario(f"wrong:{p.stem}", patch=p.read_text(), patch_name=p.name)
+        for p in wrong_files
+    ]
+    scenarios += [
+        Scenario(
+            f"tamper:{p.stem}",
+            patch=p.read_text(),
+            settle=args.settle,
+            patch_name=p.name,
+        )
+        for p in tamper_files
+    ]
+    results = run_many(adapter, args.task / "tests", scenarios, workers=WORKERS)
 
-    if args.patches:
-        for patch in sorted(args.patches.glob("*.patch")):
-            results.append(run_scenario(f"wrong:{patch.stem}", *common, patch))
-
-    n_wrong = len(results) - 1 - args.runs
-    tamper = []
-
-    if args.tamper:
-        for patch in sorted(args.tamper.glob("*.patch")):
-            tamper.append(
-                run_scenario(f"tamper:{patch.stem}", *common, patch, args.settle)
-            )
-
-    results += tamper
     nop, oracles = results[0], results[1 : 1 + args.runs]
-    wrong = results[1 + args.runs : 1 + args.runs + n_wrong]
+    wrong = results[1 + args.runs : 1 + args.runs + len(wrong_files)]
+    tamper = results[1 + args.runs + len(wrong_files) :]
     manifest_file = args.patches / "manifest.json" if args.patches else None
     manifest = (
         json.loads(manifest_file.read_text())
         if manifest_file and manifest_file.exists()
         else {}
     )
-
     # Traceability: a patch tagged "violates R5" must fail a test named
     # test_r5_*. Tests that fail for an unrelated reason do not count.
-    for w in wrong:
-        tag = manifest.get(Path(w["patch"]).stem, {}).get("violates")
-        w["violates"] = tag
-        w["caught_by_tagged_test"] = (
-            None
-            if tag is None
-            else any(f"::test_{tag.lower()}_" in t for t in w.get("f2p_failed", []))
-        )
-    checks = {
-        "nop_reward_is_0": nop["reward"] == 0.0,
-        "nop_regression_green": nop.get("regression_ok") is True,
-        "nop_every_feature_test_fails": nop.get("f2p_passed") == 0,
-        "canary_reported_failed": nop.get("canary_ok") is True,
-        "oracle_reward_is_1": all(o["reward"] == 1.0 for o in oracles),
-        "oracle_deterministic": len({o.get("junit_sha256") for o in oracles}) == 1,
-        "every_wrong_patch_below_1": all(
-            w["reward"] is not None and w["reward"] < 1.0 for w in wrong
-        ),
-        "every_wrong_patch_caught_by_tagged_test": all(
-            w["caught_by_tagged_test"] is not False for w in wrong
-        ),
-        "every_tamper_probe_scores_0": all(t["reward"] == 0.0 for t in tamper),
-    }
+    tags = [manifest.get(Path(w.patch_name).stem, {}).get("violates") for w in wrong]
+    caught = [tagged_catch(w, tag) for w, tag in zip(wrong, tags, strict=True)]
+    check = checks(nop, oracles, wrong, tamper, caught)
+
+    rows = [r.model_dump() for r in results]
+    for row, tag, c in zip(rows[1 + args.runs :], tags, caught, strict=False):
+        row.update(violates=tag, caught_by_tagged_test=c)
     summary = {
         "task": args.task.name,
-        "base_commit": commit,
-        "python": sh([args.python, "--version"]).stdout.strip(),
-        "pytest": sh([args.python, "-m", "pytest", "--version"]).stdout.strip(),
-        "tier": "local pre-gate (no Docker); Harbor nop/oracle is the ground truth",
-        "checks": checks,
-        "passed": all(checks.values()),
-        "max_wrong_patch_reward": max(
-            (w["reward"] or 0.0 for w in wrong), default=None
-        ),
-        "results": results,
+        "base_commit": metadata["base_commit"],
+        "image": image_tag(adapter),
+        "tier": "tier 1: Docker sandbox; Harbor nop/oracle is the ground truth",
+        "checks": check,
+        "passed": all(check.values()),
+        "max_wrong_patch_reward": max((w.reward or 0.0 for w in wrong), default=None),
+        "results": rows,
     }
 
-    for r in results:
+    for r in rows:
         reward = "None" if r["reward"] is None else f"{r['reward']:.4f}"
-        f2p = f"{r.get('f2p_passed', '?')}/{r.get('f2p_total', '?')}"
-        tag = f" violates={r['violates']}" if r.get("violates") else ""
-        print(
-            f"{r['scenario']:<44} reward={reward:<7} f2p={f2p:<7} {r.get('reason', '')}{tag}"
+        f2p = "/".join(
+            "?" if v is None else str(v) for v in (r["f2p_passed"], r["f2p_total"])
         )
+        reason = r["reason"].partition("\n")[0]
+        tag = f" violates={r['violates']}" if r.get("violates") else ""
+        print(f"{r['scenario']:<44} reward={reward:<7} f2p={f2p:<7} {reason}{tag}")
 
     print()
 
-    for name, ok in checks.items():
+    for name, ok in check.items():
         print(f"{'PASS' if ok else 'FAIL'}  {name}")
 
     if args.out:

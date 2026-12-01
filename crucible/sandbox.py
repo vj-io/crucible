@@ -262,8 +262,11 @@ def _read_logs(logs: Path, sc: Scenario, result: ScenarioResult) -> None:
             result.status_digest = status_digest(statuses)
             if sc.want_statuses:
                 result.statuses = statuses
-        except Exception as e:  # truncated report: the grade already says 0.0
-            result.reason = result.reason or f"unreadable junit: {e}"
+        except Exception as e:
+            # Keep the error visible: a None digest must never look like a
+            # clean run whose grade said "ok".
+            note = f"unreadable junit: {type(e).__name__}: {e}"
+            result.reason = f"{result.reason}; {note}" if result.reason else note
 
 
 def run_many(

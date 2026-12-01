@@ -128,6 +128,16 @@ class ClickAdapter:
     def source_pathspecs(self) -> list[str]:
         return list(self.source_dirs)
 
+    def quick_test_command(self, files: list[str]) -> str:
+        """Shell words that run only the hidden feature tests and stop at the
+        first failure (the sandbox's cheap first pass for mutants)."""
+        targets = " ".join(f"{self.test_dir}/{f}" for f in files)
+        return f"python -m pytest {targets} -x -q -p no:cacheprovider"
+
+    def novelty_pathspecs(self) -> list[str]:
+        """Where a new name must not already appear: the source and the docs."""
+        return [*self.source_dirs, "docs", "README.md", "CHANGES.md"]
+
     def feature_test_name(self, slug: str) -> str:
         return f"test_{re.sub(r'[^a-z0-9]+', '_', slug.lower()).strip('_')}_feature.py"
 
@@ -174,6 +184,12 @@ class ClickAdapter:
 
         return mutants_for_patch(patched, patch, max_mutants, seed, self.source_dirs)
 
+    def tamper_probes(self, scratch: Path) -> dict[str, dict[str, str]]:
+        """{name: {"description", "patch"}}: patches that fake a pass."""
+        from crucible.adapters.python_probes import make_probes
+
+        return make_probes(self, scratch)
+
     def novelty_probes(self, names: list[str]) -> list[str]:
         probes = []
         for n in names:
@@ -185,3 +201,21 @@ class ClickAdapter:
                 continue  # too short to search without false hits
             probes.append(rf"\b{re.escape(bare)}\b")
         return probes
+
+    # --- agents (host-side test runs, planner seeds) -------------------------
+
+    def host_env(self, checkout: Path) -> dict[str, str]:
+        """Environment that makes a host Python import the checkout's package
+        instead of any installed copy."""
+        return {"PYTHONPATH": str(checkout / Path(self.source_dirs[0]).parent)}
+
+    def host_test_argv(self, python: str) -> list[str]:
+        """Command prefix that runs the suite on the host; test paths and
+        options follow it."""
+        return [python, "-m", "pytest", "-p", "no:cacheprovider"]
+
+    def seed_ideas(self) -> list[dict[str, str]]:
+        """Planner seed ideas: name, subsystem, change_kind, depth, text."""
+        from crucible.adapters.click_codemap import SEED_IDEAS
+
+        return [dict(i) for i in SEED_IDEAS]
