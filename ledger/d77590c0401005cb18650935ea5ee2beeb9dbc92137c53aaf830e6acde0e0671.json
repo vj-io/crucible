@@ -1,0 +1,19 @@
+{
+ "agent": "solver",
+ "model": "sonnet",
+ "model_resolved": "claude-sonnet-5-5",
+ "inputs_digest": "24138083c805ab2ccb10db5cf7d19474e5149cc62b1c67e54a3e0b1c3c7227d5",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added NushellComplete (name nu, registered by default) with Nushell source script, JSON get_completion_args, format_completion and complete; existing suite passes; no ambiguities.\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py\nindex 9cf2314..93510e3 100644\n--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -547,9 +547,74 @@ class PowerShellComplete(ShellComplete):\n         return f\"{item.type}\\n{item.value}\\n{help_}\"\n \n \n+_SOURCE_NUSHELL = \"\"\"\\\n+# Nushell external completer for %(prog_name)s. The spans are passed to the\n+# program as a JSON array in COMP_WORDS and it answers with a JSON list of\n+# records.\n+let %(complete_func)s_previous = (\n+    $env.config?.completions?.external?.completer? | default null\n+)\n+\n+let %(complete_func)s = {|spans|\n+    if ($spans | is-empty) or ($spans | first) != \"%(prog_name)s\" {\n+        if $%(complete_func)s_previous != null {\n+            return (do $%(complete_func)s_previous $spans)\n+        }\n+        return []\n+    }\n+    with-env {COMP_WORDS: ($spans | to json --raw), %(complete_var)s: \"nu_complete\"} {\n+        ^%(prog_name)s | from json\n+    }\n+}\n+\n+$env.config = ($env.config? | default {} | upsert completions.external {\n+    enable: true\n+    completer: $%(complete_func)s\n+})\n+\"\"\"\n+\n+\n+class NushellComplete(ShellComplete):\n+    \"\"\"Shell completion for Nushell. The completer exchanges JSON with the\n+    shell script.\n+    \"\"\"\n+\n+    name: t.ClassVar[str] = \"nu\"\n+    source_template: t.ClassVar[str] = _SOURCE_NUSHELL\n+\n+    def get_completion_args(self) -> tuple[list[str], str]:\n+        import json\n+\n+        cwords = json.loads(os.environ[\"COMP_WORDS\"])\n+\n+        if len(cwords) < 2:\n+            return [], \"\"\n+\n+        return list(cwords[1:-1]), cwords[-1]\n+\n+    def format_completion(self, item: CompletionItem[t.Any]) -> str:\n+        import json\n+\n+        data: dict[str, str] = {\"value\": str(item.value), \"type\": item.type}\n+\n+        if item.help:\n+            data[\"description\"] = item.help\n+\n+        # json.dumps escapes control characters, so the result is one line.\n+        return json.dumps(data)\n+\n+    def complete(self) -> str:\n+        import json\n+\n+        args, incomplete = self.get_completion_args()\n+        completions = self.get_completions(args, incomplete)\n+        return json.dumps([json.loads(self.format_completion(i)) for i in completions])\n+\n+\n _available_shells: t.Final[dict[str, type[ShellComplete]]] = {\n     \"bash\": BashComplete,\n     \"fish\": FishComplete,\n+    \"nu\": NushellComplete,\n     \"powershell\": PowerShellComplete,\n     \"zsh\": ZshComplete,\n }\n"
+  }
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 64.08,
+ "recorded_at": "2026-12-01T13:41:22+00:00",
+ "candidate": "click-nushell-complete"
+}

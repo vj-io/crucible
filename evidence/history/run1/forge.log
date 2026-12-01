@@ -1,0 +1,17 @@
+[forge] click-keyvalue: setter done for slot s01: KeyValue parameter type
+[forge] click-unique: setter done for slot s02: unique=True for multiple options
+[forge] click-registration-order: setter done for slot s03: List group subcommands in registration order
+[forge] click-argument-show-default: setter done for slot s04: Show argument defaults in help
+[forge] click-table: setter done for slot s05: Add click.echo_table for aligned table output
+[forge] click-s06: rejected at setter: setter failed: bridge: no response after 1800s
+[forge] click-nushell-complete: setter done for slot s07: Nushell shell completion
+[forge] click-check-exit: setter done for slot s08: Add Result.check_exit() to the test runner
+[forge] click-registration-order: rejected at G13 novelty: G13 novelty failed: {"probes": 3, "hits": 168, "nearest_existing": "CommandCollection, Group, group, format_commands, list_commands", "reason": null}
+[forge] click-keyvalue: round 0
+[forge] click-unique: rejected at G13 novelty: G13 novelty failed: {"probes": 4, "hits": 163, "nearest_existing": "Option, option, add_option, help_option, NoSuchOption", "reason": null}
+[forge] click-table: round 0
+[forge] click-argument-show-default: rejected at G13 novelty: G13 novelty failed: {"probes": 6, "hits": 701, "nearest_existing": "Argument, Context, Option, argument, option", "reason": null}
+[forge] click-nushell-complete: round 0
+[forge] click-check-exit: rejected at G13 novelty: G13 novelty failed: {"probes": 3, "hits": 12, "nearest_existing": "Result, check_iter, process_result, Exit, exit", "reason": null}
+[forge] click-keyvalue: breaker failed: bridge: no response after 1800s
+[forge] click-nushell-complete: repair round 1: G8 breaker

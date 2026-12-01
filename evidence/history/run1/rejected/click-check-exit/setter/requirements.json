@@ -1,0 +1,62 @@
+[
+  {
+    "id": "R1",
+    "name": "Returns the result",
+    "text": "click.testing.Result has a new method check_exit(code=0). code can be passed positionally or by keyword. When the check passes, check_exit returns the same Result object it was called on (identity), so it can be chained after CliRunner.invoke."
+  },
+  {
+    "id": "R2",
+    "name": "Default expects success",
+    "text": "With no argument, check_exit passes only when exit_code is 0. Any other exit code, including negative ones, fails the check."
+  },
+  {
+    "id": "R3",
+    "name": "Single expected code",
+    "text": "When code is an int, the check passes only when exit_code equals code. Any int is accepted, including negative values and values above 255."
+  },
+  {
+    "id": "R4",
+    "name": "Several accepted codes",
+    "text": "code may be a tuple, list, set, frozenset or range of ints. The check then passes only when exit_code is a member of it."
+  },
+  {
+    "id": "R5",
+    "name": "Failure error and headline",
+    "text": "A failing check raises AssertionError. The first line of its message is 'Expected exit code <expected>, got <actual>.' where <actual> is exit_code in decimal and, when code is an int, <expected> is that int in decimal (for example 'Expected exit code 0, got 2.' or 'Expected exit code -1, got 3.')."
+  },
+  {
+    "id": "R6",
+    "name": "Listing several codes",
+    "text": "When code is a collection, <expected> lists its distinct members in ascending order: a single member is written as that number alone; two or more are written as all but the last separated by ', ', then ' or ', then the last (for example '0 or 2', '0, 1 or 2')."
+  },
+  {
+    "id": "R7",
+    "name": "Output section",
+    "text": "After the headline (and the exception line of R9, when present) the message contains the line 'Output:' followed by the result's output text with trailing newline characters removed. If removing them leaves an empty string, the section is the single line 'Output: (empty)' instead. Lines are joined with '\\n' and the message has no trailing newline."
+  },
+  {
+    "id": "R8",
+    "name": "Unhandled exception always fails",
+    "text": "When exception is not None and is not a SystemExit, the check fails even if exit_code is accepted, and the headline ends with ' from an unhandled exception.' instead of '.' (for example 'Expected exit code 1, got 1 from an unhandled exception.'). A SystemExit in exception (sys.exit, ctx.exit, usage errors) is not an unhandled exception."
+  },
+  {
+    "id": "R9",
+    "name": "Exception line",
+    "text": "When the result has an unhandled exception, the second line of the message is 'Exception: ' followed by repr() of the exception (for example \"Exception: ValueError('boom')\"). Without an unhandled exception there is no line starting with 'Exception:'."
+  },
+  {
+    "id": "R10",
+    "name": "Exception chaining",
+    "text": "When the result has an unhandled exception, the raised AssertionError has that exception object as its __cause__. Otherwise its __cause__ is None."
+  },
+  {
+    "id": "R11",
+    "name": "Rejects wrong types",
+    "text": "check_exit raises TypeError with the message \"code must be an int or a collection of ints, not '<type>'.\" when code is not an accepted int and not a tuple, list, set, frozenset or range, or when such a collection has a member that is not an accepted int. An accepted int is an int that is not a bool. <type> is the __name__ of the type of the offending value: the first such member in iteration order, or code itself. The TypeError is raised whatever the exit code is."
+  },
+  {
+    "id": "R12",
+    "name": "Rejects empty collection",
+    "text": "check_exit raises ValueError with the message 'code must not be empty.' when code is an empty tuple, list, set, frozenset or range. The ValueError is raised whatever the exit code is."
+  }
+]

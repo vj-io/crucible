@@ -47,7 +47,7 @@ def test_forge_unknown_candidate(tmp_path, capsys):
     cli.main(["plan", "--out", str(tmp_path)])
     capsys.readouterr()
     assert cli.main(["forge", "--candidate", "click-nope", "--out", str(tmp_path)]) == 1
-    assert "no slot or candidate 'click-nope'" in capsys.readouterr().out
+    assert "no slot or candidate for some of ['click-nope']" in capsys.readouterr().out
 
 
 def test_report_compare(tmp_path, capsys):

@@ -1,0 +1,19 @@
+{
+  "title": "List group subcommands in registration order",
+  "slug": "registration-order",
+  "summary": "Groups list subcommands in the order they were registered (help and completion follow), CommandCollection lists them in lookup order, and a new sort_commands option restores the sorted listing.",
+  "category": "command-routing",
+  "change_kind": "behaviour-change",
+  "changed_symbols": ["Group", "CommandCollection"],
+  "novelty_probes": ["sort_commands"],
+  "expected_changes": [
+    {
+      "test": "tests/test_commands.py::test_auto_shorthelp",
+      "why": "Asserts the help Commands section is sorted by name; it now follows registration order (short, special-chars, long)."
+    },
+    {
+      "test": "tests/test_shell_completion.py::test_chained",
+      "why": "Asserts subcommand completions are sorted by name; they now follow the order the commands were passed to the group (set, start, get)."
+    }
+  ]
+}

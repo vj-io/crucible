@@ -1,0 +1,36 @@
+{
+ "id": "click-argument-show-default",
+ "slot": {
+  "id": "s04",
+  "subsystem": "help-formatting",
+  "change_kind": "behaviour-change",
+  "depth": "paired",
+  "size": "small",
+  "idea": "help-default: a changed default in how help shows something that exists today (you propose which; the old behaviour must have been intended, not a bug)",
+  "avoid": [
+   "KeyValue",
+   "unique",
+   "registration-order",
+   "echo_table",
+   "default_from",
+   "NushellComplete",
+   "check_exit"
+  ]
+ },
+ "gate": "G13 novelty",
+ "reason": "G13 novelty failed: {\"probes\": 6, \"hits\": 701, \"nearest_existing\": \"Argument, Context, Option, argument, option\", \"reason\": null}",
+ "round": 0,
+ "repairs": [],
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "passed": false,
+   "metrics": {
+    "probes": 6,
+    "hits": 701,
+    "nearest_existing": "Argument, Context, Option, argument, option",
+    "reason": null
+   }
+  }
+ ]
+}

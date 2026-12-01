@@ -1,0 +1,10 @@
+{
+  "title": "Add Result.check_exit() to the test runner",
+  "slug": "check-exit",
+  "summary": "Add a check_exit() assertion helper to click.testing.Result that fails with the expected and actual exit codes, any unhandled exception and the captured output.",
+  "category": "testing-utils",
+  "change_kind": "new-public-api",
+  "changed_symbols": ["Result"],
+  "novelty_probes": ["check_exit", "Result.check_exit"],
+  "expected_changes": []
+}

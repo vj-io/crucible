@@ -1,0 +1,27 @@
+[
+  {
+    "id": "R1",
+    "name": "Default in the argument row",
+    "text": "When Context.show_default is True, the help row of an argument that has a default ends with `[default: <value>]`. When the argument has help text, the help text and the bracket are separated by exactly two spaces, for example `Source path  [default: .]`. This is the second item returned by Argument.get_help_record(ctx) and the description printed in the `Positional arguments` section of --help; the first item (the metavar) is unchanged. Required arguments that have a default are included."
+  },
+  {
+    "id": "R2",
+    "name": "Argument without help text",
+    "text": "When the argument has no help text (help is None or \"\"), its description is exactly `[default: <value>]`, with no leading spaces. A deprecation label counts as help text: a deprecated argument without help gets `(DEPRECATED)  [default: <value>]`. An undocumented argument listed in the Positional arguments section shows `[default: <value>]` as its description."
+  },
+  {
+    "id": "R3",
+    "name": "Controlled by Context.show_default",
+    "text": "The default is added only when the context's show_default is True. When it is None (the default) or False, the description is the help text alone (or \"\"), as before. The setting is inherited from the parent context as it is for options, and a subcommand whose own context_settings set show_default to False shows no argument defaults."
+  },
+  {
+    "id": "R4",
+    "name": "Which default is shown",
+    "text": "The value is the argument's default for that context: an entry for the argument's name in the context's default_map takes precedence over the default= value. Nothing is added when the argument has no default (not set, or None) or when the default renders as an empty string (an empty list or tuple). Every other default is shown, including falsy values such as 0, 0.0 and False."
+  },
+  {
+    "id": "R5",
+    "name": "How the value is rendered",
+    "text": "The value is rendered the same way as an option default: a list or tuple is the str() of each item joined with \", \"; an enum member is its name; a Python function (defined with def or lambda) is `(dynamic)` and is not called; any other callable object is rendered with str(); the empty string is `\"\"` (two double-quote characters); anything else is str(value)."
+  }
+]

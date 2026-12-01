@@ -1,0 +1,61 @@
+{
+ "probes": [
+  {
+   "probe": "\\bcheck_exit\\b",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "\\bcheck_exit\\b",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "\\bResult\\b",
+   "baseline": {
+    "count": 6,
+    "first": [
+     "docs/api.md:363:.. autoclass:: Result",
+     "docs/testing.md:28:  - {class}`Result` - returned from {meth}`CliRunner.invoke`. Captures output",
+     "src/click/testing.py:231:class Result:",
+     "src/click/testing.py:604:    ) -> Result:",
+     "src/click/testing.py:610:        This returns a :class:`Result` object."
+    ]
+   },
+   "upstream_head": {
+    "count": 6,
+    "first": [
+     "docs/api.md:363:.. autoclass:: Result",
+     "docs/testing.md:28:  - {class}`Result` - returned from {meth}`CliRunner.invoke`. Captures output",
+     "src/click/testing.py:255:class Result:",
+     "src/click/testing.py:635:    ) -> Result:",
+     "src/click/testing.py:641:        This returns a :class:`Result` object."
+    ]
+   }
+  }
+ ],
+ "nearest_existing": [
+  "Result",
+  "check_iter",
+  "process_result",
+  "Exit",
+  "exit"
+ ],
+ "refs": {
+  "baseline": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_head": "HEAD"
+ },
+ "error": ""
+}

@@ -1,0 +1,69 @@
+{
+ "probes": [
+  {
+   "probe": "\\bsort_commands\\b",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "\\bGroup\\b",
+   "baseline": {
+    "count": 81,
+    "first": [
+     "CHANGES.md:138:- A {class}`Group` with `invoke_without_command=True` marks its subcommand as",
+     "CHANGES.md:437:- `MultiCommand` is deprecated. `Group` is the base class for all group",
+     "CHANGES.md:664:  - `Group.resultcallback` is renamed to `result_callback`.",
+     "CHANGES.md:716:- A `Group` with `invoke_without_command=True` and `chain=False`",
+     "CHANGES.md:861:- A `Group` with `invoke_without_command=True` will always invoke"
+    ]
+   },
+   "upstream_head": {
+    "count": 81,
+    "first": [
+     "CHANGES.md:169:- A {class}`Group` with `invoke_without_command=True` marks its subcommand as",
+     "CHANGES.md:468:- `MultiCommand` is deprecated. `Group` is the base class for all group",
+     "CHANGES.md:695:  - `Group.resultcallback` is renamed to `result_callback`.",
+     "CHANGES.md:747:- A `Group` with `invoke_without_command=True` and `chain=False`",
+     "CHANGES.md:892:- A `Group` with `invoke_without_command=True` will always invoke"
+    ]
+   }
+  },
+  {
+   "probe": "\\bCommandCollection\\b",
+   "baseline": {
+    "count": 3,
+    "first": [
+     "docs/api.md:170:.. autoclass:: CommandCollection",
+     "src/click/__init__.py:12:from .core import CommandCollection as CommandCollection",
+     "src/click/core.py:2141:class CommandCollection(Group):"
+    ]
+   },
+   "upstream_head": {
+    "count": 3,
+    "first": [
+     "docs/api.md:170:.. autoclass:: CommandCollection",
+     "src/click/__init__.py:12:from .core import CommandCollection as CommandCollection",
+     "src/click/core.py:2164:class CommandCollection(Group):"
+    ]
+   }
+  }
+ ],
+ "nearest_existing": [
+  "CommandCollection",
+  "Group",
+  "group",
+  "format_commands",
+  "list_commands"
+ ],
+ "refs": {
+  "baseline": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_head": "HEAD"
+ },
+ "error": ""
+}

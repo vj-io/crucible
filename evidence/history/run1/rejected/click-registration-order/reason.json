@@ -1,0 +1,36 @@
+{
+ "id": "click-registration-order",
+ "slot": {
+  "id": "s03",
+  "subsystem": "command-routing",
+  "change_kind": "behaviour-change",
+  "depth": "paired",
+  "size": "large",
+  "idea": "registration-order: groups list their subcommands in the order they were added instead of sorted by name (help listing and completion follow)",
+  "avoid": [
+   "KeyValue",
+   "unique",
+   "help-default",
+   "echo_table",
+   "default_from",
+   "NushellComplete",
+   "check_exit"
+  ]
+ },
+ "gate": "G13 novelty",
+ "reason": "G13 novelty failed: {\"probes\": 3, \"hits\": 168, \"nearest_existing\": \"CommandCollection, Group, group, format_commands, list_commands\", \"reason\": null}",
+ "round": 0,
+ "repairs": [],
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "passed": false,
+   "metrics": {
+    "probes": 3,
+    "hits": 168,
+    "nearest_existing": "CommandCollection, Group, group, format_commands, list_commands",
+    "reason": null
+   }
+  }
+ ]
+}

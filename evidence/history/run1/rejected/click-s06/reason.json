@@ -1,0 +1,25 @@
+{
+ "id": "click-s06",
+ "slot": {
+  "id": "s06",
+  "subsystem": "context-sources",
+  "change_kind": "extension",
+  "depth": "paired",
+  "size": "large",
+  "idea": "default_from: `default_from=` on options: when not given, a parameter takes its default from another parameter's resolved value",
+  "avoid": [
+   "KeyValue",
+   "unique",
+   "registration-order",
+   "help-default",
+   "echo_table",
+   "NushellComplete",
+   "check_exit"
+  ]
+ },
+ "gate": "setter",
+ "reason": "setter failed: bridge: no response after 1800s",
+ "round": 0,
+ "repairs": [],
+ "gates": []
+}

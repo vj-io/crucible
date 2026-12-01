@@ -1,0 +1,62 @@
+[
+  {
+    "id": "R1",
+    "name": "Registration order by default",
+    "text": "Group.list_commands(ctx) returns a list of the group's subcommand names in the order each name was first registered (through Group.add_command or the Group.command and Group.group decorators), not sorted by name. A command added under an additional name is listed at the position where that additional name was registered."
+  },
+  {
+    "id": "R2",
+    "name": "Re-registration keeps position",
+    "text": "Registering a command under a name that is already registered replaces the command stored for that name and keeps the name at its original position in the listing."
+  },
+  {
+    "id": "R3",
+    "name": "Constructor order",
+    "text": "Commands passed through the commands argument of Group are listed in the given order: a sequence in sequence order, a mapping in its iteration order. Commands registered afterwards are listed after them."
+  },
+  {
+    "id": "R4",
+    "name": "Help follows the order",
+    "text": "The Commands: section of a group's --help output (including a CommandCollection's) lists the visible subcommands in list_commands order; hidden subcommands stay omitted."
+  },
+  {
+    "id": "R5",
+    "name": "Completion follows the order",
+    "text": "Shell completion of subcommand names, as returned by click.shell_completion.ShellComplete.get_completions, yields the matching non-hidden names in list_commands order, for top-level and nested groups."
+  },
+  {
+    "id": "R6",
+    "name": "sort_commands parameter",
+    "text": "Group and CommandCollection accept a sort_commands keyword argument, default False, stored on the sort_commands attribute. click.group(...) and Group.group(...) accept it and pass it to the group they create."
+  },
+  {
+    "id": "R7",
+    "name": "Sorted listing when enabled",
+    "text": "When sort_commands is True, list_commands returns the names sorted ascending with Python's default string ordering (by code point, so uppercase letters and '_' sort before lowercase letters). Help output and completion follow this order."
+  },
+  {
+    "id": "R8",
+    "name": "Setting read at listing time",
+    "text": "The sort_commands attribute is read on every list_commands call. Setting it after construction changes the next listing, and setting it back to False lists names in registration order again, including names registered while it was True."
+  },
+  {
+    "id": "R9",
+    "name": "Non-bool rejected",
+    "text": "Creating a Group or CommandCollection with a sort_commands value other than True or False (for example 0, 1, None, 1.0, 'yes', []) raises TypeError with the message \"'sort_commands' must be a bool, not '<type>'.\" where <type> is the __name__ of the value's type."
+  },
+  {
+    "id": "R10",
+    "name": "CommandCollection order",
+    "text": "When its sort_commands is False, CommandCollection.list_commands returns the collection's own registered names first, in its own order, then each source's names; sources come in the order they were given to the constructor and then added with add_source, and each source contributes its names in that source's own list_commands order (so a source with sort_commands=True contributes its names sorted)."
+  },
+  {
+    "id": "R11",
+    "name": "CommandCollection de-duplication",
+    "text": "A name provided more than once (by the collection itself and/or several sources) appears exactly once in CommandCollection.list_commands, at the position of its first occurrence in the order described by R10."
+  },
+  {
+    "id": "R12",
+    "name": "CommandCollection sorting",
+    "text": "When a CommandCollection's sort_commands is True, its list_commands returns the de-duplicated names sorted as in R7."
+  }
+]

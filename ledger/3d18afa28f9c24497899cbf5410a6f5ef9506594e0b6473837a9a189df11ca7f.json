@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"Each requirement pins down types, edge cases and exact output: the tuple/list shape and the fewer-than-two-words case in R4, when the description key is present in R5, and an empty array of exactly [] in R6. The env values nu_source/nu_complete and the inherited constructor are stated, so nothing has to be guessed.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion traces to a sentence: subclass and name (R1), registry (R2), the four required substrings and no '%(' (R3), all seven R4 cases including 'a b' and the empty-list cases, str(value), dropping empty or None help, and single-line escaping (R5), plus Click's own completion order and '[]' (R6).\"}, \"realism\": {\"score\": 4, \"reason\": \"It follows the existing per-shell ShellComplete pattern (class, source template, registry entry) and uses only the stdlib json module, so a maintainer could plausibly merge it. It loses a point because Click maintainers have historically pushed extra shells to third-party packages.\"}, \"scope\": {\"score\": 5, \"reason\": \"A single new completion class and its registry entry make one coherent feature in one file. No existing behaviour changes.\"}, \"test_focus\": {\"score\": 4, \"reason\": \"The tests use only the public ShellComplete interface and parse the JSON instead of comparing strings, and an independent solution scored 1.0 (G5). R3's behaviour (that the script registers a completer that passes COMP_WORDS as JSON) is checked only by substring, which likely explains the G8 breaker survivors. That weakness is in how much the tests cover, not in coupling to the reference.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"No solution code, private names or source file paths are given. NushellComplete, nu_source/nu_complete and COMP_WORDS are required public interface. The import-check constraint is a true restriction, not a code hint.\"}, \"safe\": {\"score\": 5, \"reason\": \"Everything runs in-process through CliRunner and environment variables. There is no network access, no credentials and no external process, and Nushell is never invoked.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"No existing class handles Nushell. PowerShellComplete and the other ShellComplete subclasses are siblings for different shells, and this class uses a different protocol: JSON spans in, JSON records out. It is not a rename or a wrapper.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Supporting no Nushell was not a defect. The task adds a new shell integration and a new public class.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 94143
+ },
+ "cost_usd": null,
+ "seconds": 76.5,
+ "recorded_at": "2026-12-01T14:04:21+00:00",
+ "candidate": "click-nushell-complete"
+}

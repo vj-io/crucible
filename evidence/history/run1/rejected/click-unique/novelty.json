@@ -1,0 +1,96 @@
+{
+ "probes": [
+  {
+   "probe": "\\bunique\\b",
+   "baseline": {
+    "count": 7,
+    "first": [
+     "docs/extending-click.md:84:command called `push`, it would accept `pus` as an alias (so long as it was unique):",
+     "docs/parameter-types.md:66:Choices should be unique after normalization, see {meth}`Choice.normalize_choice` for more info.",
+     "docs/testing.md:159:Because the directory is unique to the test and the command receives an",
+     "src/click/core.py:617:        The keys are supposed to be unique dotted strings.  For instance",
+     "src/click/core.py:1121:                        \"Remove its duplicate as parameters should be unique.\""
+    ]
+   },
+   "upstream_head": {
+    "count": 7,
+    "first": [
+     "docs/extending-click.md:84:command called `push`, it would accept `pus` as an alias (so long as it was unique):",
+     "docs/parameter-types.md:66:Choices should be unique after normalization, see {meth}`Choice.normalize_choice` for more info.",
+     "docs/testing.md:190:Because the directory is unique to the test and the command receives an",
+     "src/click/core.py:640:        The keys are supposed to be unique dotted strings.  For instance",
+     "src/click/core.py:1144:                        \"Remove its duplicate as parameters should be unique.\""
+    ]
+   }
+  },
+  {
+   "probe": "\\bunique\\b",
+   "baseline": {
+    "count": 7,
+    "first": [
+     "docs/extending-click.md:84:command called `push`, it would accept `pus` as an alias (so long as it was unique):",
+     "docs/parameter-types.md:66:Choices should be unique after normalization, see {meth}`Choice.normalize_choice` for more info.",
+     "docs/testing.md:159:Because the directory is unique to the test and the command receives an",
+     "src/click/core.py:617:        The keys are supposed to be unique dotted strings.  For instance",
+     "src/click/core.py:1121:                        \"Remove its duplicate as parameters should be unique.\""
+    ]
+   },
+   "upstream_head": {
+    "count": 7,
+    "first": [
+     "docs/extending-click.md:84:command called `push`, it would accept `pus` as an alias (so long as it was unique):",
+     "docs/parameter-types.md:66:Choices should be unique after normalization, see {meth}`Choice.normalize_choice` for more info.",
+     "docs/testing.md:190:Because the directory is unique to the test and the command receives an",
+     "src/click/core.py:640:        The keys are supposed to be unique dotted strings.  For instance",
+     "src/click/core.py:1144:                        \"Remove its duplicate as parameters should be unique.\""
+    ]
+   }
+  },
+  {
+   "probe": "\\bwas\\ given\\ more\\ than\\ once\\b",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "\\bOption\\b",
+   "baseline": {
+    "count": 64,
+    "first": [
+     "CHANGES.md:5:- Fix `copy.deepcopy()` and `pickle` on a `Parameter`, `Option` or `Command`. {pr}`3805`",
+     "CHANGES.md:9:- Add {meth}`Option.get_help_spec`, which returns the option's left help",
+     "CHANGES.md:10:  column even when the option is hidden. {meth}`Option.get_help_record` still",
+     "CHANGES.md:21:- {class}`Parameter` accepts a new `help` argument and {class}`Option` and {class}`Argument`",
+     "CHANGES.md:71:- Streamline `Option` flag handling: the flag-kind, type, lazy-default and"
+    ]
+   },
+   "upstream_head": {
+    "count": 71,
+    "first": [
+     "CHANGES.md:8:- An {class}`Option` name written as a Python identifier is deprecated when it",
+     "CHANGES.md:13:- Move {meth}`get_help_spec` from {class}`Option` to {class}`Parameter`, and give",
+     "CHANGES.md:36:- Fix `copy.deepcopy()` and `pickle` on a `Parameter`, `Option` or `Command`. {pr}`3805`",
+     "CHANGES.md:40:- Add {meth}`Option.get_help_spec`, which returns the option's left help",
+     "CHANGES.md:41:  column even when the option is hidden. {meth}`Option.get_help_record` still"
+    ]
+   }
+  }
+ ],
+ "nearest_existing": [
+  "Option",
+  "option",
+  "add_option",
+  "help_option",
+  "NoSuchOption"
+ ],
+ "refs": {
+  "baseline": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_head": "HEAD"
+ },
+ "error": ""
+}

@@ -1,0 +1,15 @@
+{
+  "title": "unique=True for multiple options",
+  "slug": "unique",
+  "summary": "Add a unique parameter to click.Option that rejects a multiple option's value when any converted value appears more than once, whatever the value's source.",
+  "category": "option-parsing",
+  "change_kind": "extension",
+  "changed_symbols": ["Option"],
+  "novelty_probes": [
+    "unique=True",
+    "Option.unique",
+    "'unique' is only valid with 'multiple'.",
+    "was given more than once"
+  ],
+  "expected_changes": []
+}

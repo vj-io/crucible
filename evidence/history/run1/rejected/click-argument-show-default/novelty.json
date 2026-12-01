@@ -1,0 +1,118 @@
+{
+ "probes": [
+  {
+   "probe": "\\bargument\\ default\\ in\\ help\\ with\\ show_default\\b",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "\\bget_help_record\\ show_default\\b",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "\\bPositional\\ arguments\\ \\[default:\\b",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "\\bArgument\\b",
+   "baseline": {
+    "count": 36,
+    "first": [
+     "CHANGES.md:15:- {meth}`Argument.get_help_record` always returns a tuple. It used to return",
+     "CHANGES.md:21:- {class}`Parameter` accepts a new `help` argument and {class}`Option` and {class}`Argument`",
+     "CHANGES.md:45:- {class}`Argument` accepts a `help` parameter, and help output includes",
+     "CHANGES.md:376:- Allow `default` to be set on `Argument` for `nargs = -1`. {issue}`2164`",
+     "CHANGES.md:447:  - `Parameter.add_to_parser` (on both `Argument` and `Option`) is"
+    ]
+   },
+   "upstream_head": {
+    "count": 41,
+    "first": [
+     "CHANGES.md:14:  {class}`Argument` an override that returns its metavar. {pr}`3877`",
+     "CHANGES.md:46:- {meth}`Argument.get_help_record` always returns a tuple. It used to return",
+     "CHANGES.md:52:- {class}`Parameter` accepts a new `help` argument and {class}`Option` and {class}`Argument`",
+     "CHANGES.md:76:- {class}`Argument` accepts a `help` parameter, and help output includes",
+     "CHANGES.md:407:- Allow `default` to be set on `Argument` for `nargs = -1`. {issue}`2164`"
+    ]
+   }
+  },
+  {
+   "probe": "\\bContext\\b",
+   "baseline": {
+    "count": 243,
+    "first": [
+     "CHANGES.md:200:    typed as `Context | None`, matching the runtime behavior.",
+     "CHANGES.md:351:  the `Context.invoke()` method. {issue}`3066` {issue}`3065` {pr}`3068`",
+     "CHANGES.md:387:  `click.core.Context.with_resource()`. {issue}`2447` {pr}`3058`",
+     "CHANGES.md:445:  - `Context.protected_args` is unneeded. `Context.args` contains any",
+     "CHANGES.md:477:- `Context.close` will be called on exit. This results in all"
+    ]
+   },
+   "upstream_head": {
+    "count": 246,
+    "first": [
+     "CHANGES.md:27:  passing settings to the {class}`Context` of the command which cannot be given as extra",
+     "CHANGES.md:231:    typed as `Context | None`, matching the runtime behavior.",
+     "CHANGES.md:382:  the `Context.invoke()` method. {issue}`3066` {issue}`3065` {pr}`3068`",
+     "CHANGES.md:418:  `click.core.Context.with_resource()`. {issue}`2447` {pr}`3058`",
+     "CHANGES.md:476:  - `Context.protected_args` is unneeded. `Context.args` contains any"
+    ]
+   }
+  },
+  {
+   "probe": "\\bOption\\b",
+   "baseline": {
+    "count": 64,
+    "first": [
+     "CHANGES.md:5:- Fix `copy.deepcopy()` and `pickle` on a `Parameter`, `Option` or `Command`. {pr}`3805`",
+     "CHANGES.md:9:- Add {meth}`Option.get_help_spec`, which returns the option's left help",
+     "CHANGES.md:10:  column even when the option is hidden. {meth}`Option.get_help_record` still",
+     "CHANGES.md:21:- {class}`Parameter` accepts a new `help` argument and {class}`Option` and {class}`Argument`",
+     "CHANGES.md:71:- Streamline `Option` flag handling: the flag-kind, type, lazy-default and"
+    ]
+   },
+   "upstream_head": {
+    "count": 71,
+    "first": [
+     "CHANGES.md:8:- An {class}`Option` name written as a Python identifier is deprecated when it",
+     "CHANGES.md:13:- Move {meth}`get_help_spec` from {class}`Option` to {class}`Parameter`, and give",
+     "CHANGES.md:36:- Fix `copy.deepcopy()` and `pickle` on a `Parameter`, `Option` or `Command`. {pr}`3805`",
+     "CHANGES.md:40:- Add {meth}`Option.get_help_spec`, which returns the option's left help",
+     "CHANGES.md:41:  column even when the option is hidden. {meth}`Option.get_help_record` still"
+    ]
+   }
+  }
+ ],
+ "nearest_existing": [
+  "Argument",
+  "Context",
+  "Option",
+  "argument",
+  "option"
+ ],
+ "refs": {
+  "baseline": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_head": "HEAD"
+ },
+ "error": ""
+}

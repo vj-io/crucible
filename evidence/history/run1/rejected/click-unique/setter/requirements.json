@@ -1,0 +1,32 @@
+[
+  {
+    "id": "R1",
+    "name": "unique parameter",
+    "text": "click.Option and the click.option decorator accept a keyword argument `unique` (bool, default False). The option stores it in the public attribute `Option.unique`. With unique=False a multiple=True option keeps repeated values exactly as before."
+  },
+  {
+    "id": "R2",
+    "name": "requires multiple",
+    "text": "Creating an option with unique=True that is not multiple=True raises TypeError with the message `'unique' is only valid with 'multiple'.` (this includes nargs > 1 without multiple). unique=False is accepted on any option."
+  },
+  {
+    "id": "R3",
+    "name": "repeated value rejected",
+    "text": "When the value of a unique=True option contains a value more than once, processing fails with click.BadParameter for that option, whose message is `Value <value> was given more than once.`, where <value> is repr() of the first value, scanning left to right, that equals an earlier value. The standard click usage-error output follows (exit code 2, `Error: Invalid value for <hint>: ...`). When no value repeats, the option's value is the tuple of values in the order given (an empty tuple when none)."
+  },
+  {
+    "id": "R4",
+    "name": "compared after conversion",
+    "text": "Values are compared with == after type conversion, so `1` and `01` for an int option, or `RED` and `red` for a case-insensitive Choice, are the same value; <value> in the message is the converted value. With nargs > 1 or a tuple type, each converted tuple is one value."
+  },
+  {
+    "id": "R5",
+    "name": "every value source",
+    "text": "The check applies to the option's final value whatever its source: command line, environment variable (explicit envvar or auto_envvar_prefix), default_map, or default. A source that is not used because a higher-priority source supplied the value is not checked."
+  },
+  {
+    "id": "R6",
+    "name": "before the callback",
+    "text": "The check runs before the option's callback: when the check fails the callback is not called; when it passes the callback receives the converted tuple."
+  }
+]

@@ -603,14 +603,18 @@ def forge(adapter, cfg: Config, dirs: Dirs, only: str | None = None) -> list[Can
     slots = plan_stage.load(dirs)
     existing = _existing(dirs)
     if only:
+        # A comma-separated list re-forges several candidates in one process,
+        # so their setters still run in the planned waves.
+        wanted = {w.strip() for w in only.split(",") if w.strip()}
         targets = {
             s.id
             for s in slots
-            if only == s.id or (s.id in existing and existing[s.id].id == only)
+            if s.id in wanted or (s.id in existing and existing[s.id].id in wanted)
         }
-        if not targets:
+        if len(targets) != len(wanted):
             raise KeyError(
-                f"no slot or candidate {only!r} in {dirs.work / 'plan.json'}"
+                f"no slot or candidate for some of {sorted(wanted)!r} in "
+                f"{dirs.work / 'plan.json'}"
             )
     else:
         targets = {

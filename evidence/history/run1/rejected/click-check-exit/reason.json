@@ -1,0 +1,36 @@
+{
+ "id": "click-check-exit",
+ "slot": {
+  "id": "s08",
+  "subsystem": "testing-utils",
+  "change_kind": "new-public-api",
+  "depth": "isolated",
+  "size": "large",
+  "idea": "check_exit: an assertion helper on the test runner's `Result` that fails with the output, exit code and original exception when the exit code is not the expected one",
+  "avoid": [
+   "KeyValue",
+   "unique",
+   "registration-order",
+   "help-default",
+   "echo_table",
+   "default_from",
+   "NushellComplete"
+  ]
+ },
+ "gate": "G13 novelty",
+ "reason": "G13 novelty failed: {\"probes\": 3, \"hits\": 12, \"nearest_existing\": \"Result, check_iter, process_result, Exit, exit\", \"reason\": null}",
+ "round": 0,
+ "repairs": [],
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "passed": false,
+   "metrics": {
+    "probes": 3,
+    "hits": 12,
+    "nearest_existing": "Result, check_iter, process_result, Exit, exit",
+    "reason": null
+   }
+  }
+ ]
+}
