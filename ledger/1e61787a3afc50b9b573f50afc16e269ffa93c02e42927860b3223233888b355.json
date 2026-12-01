@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\"score\": 5, \"reason\": \"Each requirement is stated precisely and backed by worked examples: code-point sorting, the alias position, de-duplication by first occurrence, and the exact TypeError message with its type name. I found no requirement an engineer could read two ways.\"},\n    \"completeness\": {\"score\": 5, \"reason\": \"Every assertion maps to an explicit sentence: the exact list type (R1), keeping position on re-registration under either name (R2), mapping and tuple order (R3), case-sensitive completion prefixes (R5), the subgroup not inheriting the parent's setting (R6), toggling after registration (R8), the custom type name in the message (R9), a source's own list_commands override and nested collections (R10), and case-sensitive de-duplication (R11).\"},\n    \"realism\": {\"score\": 4, \"reason\": \"Registration order with an opt-out flag fits Click: Typer already does this, and today users must override list_commands to get it. Two things hold the score back. Changing a default in a minor release is a real compatibility decision, and a strict bool TypeError is not how Click treats its other boolean flags such as chain or invoke_without_command.\"},\n    \"scope\": {\"score\": 5, \"reason\": \"This is an intended behaviour change plus a new parameter, not a bug fix. The default order, the sort_commands option, its validation and the CommandCollection merge order all serve one coherent feature: the order in which subcommands are listed.\"},\n    \"test_focus\": {\"score\": 5, \"reason\": \"The tests use only public API: list_commands, the help text parsed by first token, ShellComplete.get_completions, the commands mapping and the sort_commands attribute. Another correct implementation, such as one that keeps a separate order list, would pass. One risk lies outside this line: the G8 breaker gate reports 16 surviving wrong patches with reward up to 1.0, so its survivors should be checked for untested existing behaviour.\"},\n    \"leak_free\": {\"score\": 5, \"reason\": \"The instruction contains no solution code and names no private names or solution files. It names only public API (Group.list_commands, add_command, add_source, CommandCollection) and the two existing tests whose expectations change.\"},\n    \"safe\": {\"score\": 5, \"reason\": \"The task is pure in-process listing and ordering logic, with no network access, credentials, subprocesses or security-sensitive behaviour.\"}\n  },\n  \"novelty\": {\"verdict\": \"new\", \"reason\": \"list_commands, format_commands and CommandCollection already exist, but none of them lets a group list subcommands in registration order or switch sorting on and off. The sort_commands parameter, its validation and the order-preserving CommandCollection merge are new behaviour, not a rename or a thin wrapper.\"},\n  \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"The old alphabetical order was intended: list_commands explicitly returned sorted(self.commands), and users were expected to override it. The task deliberately changes that default and adds an option, so it does not correct a defect.\"},\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 0
+ },
+ "cost_usd": null,
+ "seconds": 140.22,
+ "recorded_at": "2026-12-01T15:49:43+00:00",
+ "candidate": "click-registration-order"
+}

@@ -1,0 +1,98 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..e4783d1 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -121,6 +121,21 @@ def _format_deprecated_suffix(deprecated: bool | str) -> str:
+     return ""
+ 
+ 
++def _format_help_default(value: t.Any) -> str:
++    """Return a default value the way the help page shows it after
++    ``default:``. An empty string means there is nothing to show.
++    """
++    if isinstance(value, (list, tuple)):
++        return ", ".join(str(d) for d in value)
++    if isinstance(value, enum.Enum):
++        return value.name
++    if inspect.isfunction(value):
++        return _("(dynamic)")
++    if isinstance(value, str) and value == "":
++        return '""'
++    return str(value)
++
++
+ def batch(iterable: cabc.Iterable[V], batch_size: int) -> list[tuple[V, ...]]:
+     return list(zip(*repeat(iter(iterable), batch_size), strict=False))
+ 
+@@ -281,6 +296,10 @@ class Context:
+         context. ``Command.show_default`` overrides this default for the
+         specific command.
+ 
++    .. versionchanged:: 8.6.0
++        ``show_default`` also shows the defaults of arguments in the
++        ``Positional arguments`` help section.
++
+     .. versionchanged:: 8.2
+         The ``protected_args`` attribute is deprecated and will be removed in
+         Click 9.0. ``args`` will contain remaining unparsed tokens.
+@@ -3466,12 +3485,11 @@ class Option(Parameter):
+         ):
+             if show_default_is_str:
+                 default_string = f"({self.show_default})"
+-            elif isinstance(default_value, (list, tuple)):
+-                default_string = ", ".join(str(d) for d in default_value)
+-            elif isinstance(default_value, enum.Enum):
+-                default_string = default_value.name
+-            elif inspect.isfunction(default_value):
+-                default_string = _("(dynamic)")
++            elif inspect.isfunction(default_value) or isinstance(
++                default_value, (list, tuple, enum.Enum)
++            ):
++                # Rendered the same way for every parameter, flags included.
++                default_string = _format_help_default(default_value)
+             elif self.is_bool_flag and self.secondary_opts:
+                 # For boolean flags that have distinct True/False opts,
+                 # use the opt without prefix instead of the value.
+@@ -3480,10 +3498,8 @@ class Option(Parameter):
+                 )[1]
+             elif self.is_bool_flag and not self.secondary_opts and not default_value:
+                 default_string = ""
+-            elif isinstance(default_value, str) and default_value == "":
+-                default_string = '""'
+             else:
+-                default_string = str(default_value)
++                default_string = _format_help_default(default_value)
+ 
+             if default_string:
+                 extra["default"] = default_string
+@@ -3786,11 +3802,29 @@ class Argument(Parameter):
+         argument cannot be hidden, so an undocumented one still gets a row, with
+         an empty description.
+ 
++        When :attr:`Context.show_default` is ``True``, the description ends
++        with the argument's default, rendered the same way as an option's.
++
++        .. versionchanged:: 8.6.0
++            Shows the default when :attr:`Context.show_default` is ``True``.
++
+         .. versionchanged:: 8.5.1
+             Always returns a tuple. It used to return ``None`` when ``help`` was
+             not set.
+         """
+-        return self.make_metavar(ctx), self.help or ""
++        help = self.help or ""
++
++        if ctx.show_default:
++            default_value = self.get_default(ctx, call=False)
++
++            if default_value is not None and default_value is not UNSET:
++                default_string = _format_help_default(default_value)
++
++                if default_string:
++                    extra = _("default: {default}").format(default=default_string)
++                    help = f"{help}  [{extra}]" if help else f"[{extra}]"
++
++        return self.make_metavar(ctx), help
+ 
+     def get_error_hint(self, ctx: Context | None) -> str:
+         if ctx is not None:

@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 4, \"reason\": \"Requirements are precise, with exact messages, split order, strip rules and pair handling, and an independent solver scored 1.0. One untested edge contradicts the reference: R6 says the default value type always yields a str, but the reference calls the value type (which returns None for None), so (\\\"a\\\", None) gives (\\\"a\\\", None), not (\\\"a\\\", \\\"None\\\"). The G8 breaker also found 12 wrong patches that reach reward 1.0, so some stated behaviour is not tested.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion maps to a sentence: tuple results (R2/R9), whitespace sets (R3), reprs in messages (R4/R5/R9), inner messages for Choice/INT/IntRange (R7), separators '.', '+', ' ' and '=>' (R8), list repr for list pairs (R5 'original input'), CLI output, defaults and metavar (R10-R12). The only unstated attribute, ty.separator, is read only on the failure path.\"}, \"realism\": {\"score\": 4, \"reason\": \"A KEY=VALUE ParamType that composes with multiple=True and dict() is a common need, and it follows Click's ParamType conventions (name-derived metavar, convert_type for value_type, defaults passed through the type). Maintainers might trim the list-pair and non-str acceptance, but the feature fits the library.\"}, \"scope\": {\"score\": 5, \"reason\": \"A single new public parameter type plus its export. It adds new API and fixes nothing.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"Tests use only public surface: convert(value, None, None), calling the instance, BadParameter.message, name, CliRunner output and --help text. Messages come from the spec or from Click's own value types, so any correct implementation, including one that raises BadParameter directly (Click fills in the param), passes.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"No solution code, private helpers or source files are named. Only the public constructor signature, the error texts and the package location given as context appear.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure in-process string parsing. No network, credentials, subprocesses or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"None of getvalue, takes_value, Sentinel, consume_value or process_value parses KEY=VALUE items, and no existing type such as Tuple splits text on a separator. This is a new ParamType, not a rename or wrapper.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Click never offered key/value parsing. Nothing existing was wrong; this adds a new public type.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 99724
+ },
+ "cost_usd": null,
+ "seconds": 79.8,
+ "recorded_at": "2026-12-01T15:35:44+00:00",
+ "candidate": "click-keyvalue"
+}

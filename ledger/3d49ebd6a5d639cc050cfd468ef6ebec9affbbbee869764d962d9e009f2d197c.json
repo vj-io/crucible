@@ -1,0 +1,19 @@
+{
+ "agent": "solver",
+ "model": "sonnet",
+ "model_resolved": "claude-sonnet-5-5",
+ "inputs_digest": "304935c6ed7a492305e1472908b5c4b00479c12bd2ebaaeae77560fd8cb8acfd",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Implemented Argument.get_help_record to append [default: <value>] when ctx.show_default is True (default_map via get_default; list, enum, dynamic and empty-string rendering as for options); full suite passes; no ambiguities.\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..670b72e 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3790,7 +3790,37 @@ class Argument(Parameter):\n             Always returns a tuple. It used to return ``None`` when ``help`` was\n             not set.\n         \"\"\"\n-        return self.make_metavar(ctx), self.help or \"\"\n+        help = self.help or \"\"\n+\n+        if ctx.show_default is True:\n+            # Same resilient-parsing guard as Option.get_help_record.\n+            resilient = ctx.resilient_parsing\n+            ctx.resilient_parsing = True\n+\n+            try:\n+                default_value = self.get_default(ctx, call=False)\n+            finally:\n+                ctx.resilient_parsing = resilient\n+\n+            if default_value is not None and default_value is not UNSET:\n+                if isinstance(default_value, (list, tuple)):\n+                    default_string = \", \".join(str(d) for d in default_value)\n+                elif isinstance(default_value, enum.Enum):\n+                    default_string = default_value.name\n+                elif inspect.isfunction(default_value):\n+                    default_string = _(\"(dynamic)\")\n+                elif isinstance(default_value, str) and default_value == \"\":\n+                    default_string = '\"\"'\n+                else:\n+                    default_string = str(default_value)\n+\n+                if default_string:\n+                    default_text = (\n+                        f\"[{_('default: {default}').format(default=default_string)}]\"\n+                    )\n+                    help = f\"{help}  {default_text}\" if help else default_text\n+\n+        return self.make_metavar(ctx), help\n \n     def get_error_hint(self, ctx: Context | None) -> str:\n         if ctx is not None:\n"
+  }
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 66.12,
+ "recorded_at": "2026-12-01T15:03:14+00:00",
+ "candidate": "click-argument-show-default"
+}

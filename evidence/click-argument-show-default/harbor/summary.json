@@ -1,0 +1,126 @@
+{
+ "task": "click-argument-show-default",
+ "lint": {
+  "passed": true,
+  "findings": [],
+  "default": {
+   "exit": 0,
+   "findings": []
+  },
+  "all": {
+   "exit": 0,
+   "findings": []
+  }
+ },
+ "nop": [
+  {
+   "reward": 0.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 53.21,
+    "environment_setup": 9.13,
+    "agent_setup": 0.0,
+    "agent_execution": 0.0,
+    "verifier": 38.16
+   }
+  },
+  {
+   "reward": 0.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 51.54,
+    "environment_setup": 5.57,
+    "agent_setup": 0.0,
+    "agent_execution": 0.0,
+    "verifier": 40.04
+   }
+  },
+  {
+   "reward": 0.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 62.38,
+    "environment_setup": 6.77,
+    "agent_setup": 0.0,
+    "agent_execution": 0.0,
+    "verifier": 49.84
+   }
+  }
+ ],
+ "oracle": [
+  {
+   "reward": 1.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 66.88,
+    "environment_setup": 7.55,
+    "agent_setup": 0.0,
+    "agent_execution": 1.49,
+    "verifier": 51.36
+   }
+  },
+  {
+   "reward": 1.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 78.62,
+    "environment_setup": 9.96,
+    "agent_setup": 0.0,
+    "agent_execution": 1.6,
+    "verifier": 59.62
+   }
+  },
+  {
+   "reward": 1.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 89.09,
+    "environment_setup": 8.75,
+    "agent_setup": 0.0,
+    "agent_execution": 1.65,
+    "verifier": 70.65
+   }
+  }
+ ],
+ "runs": 3,
+ "gates": [
+  {
+   "gate": "G17 lint",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "findings_default": 0,
+    "findings_all": 0,
+    "exit_default": 0,
+    "exit_all": 0
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/evidence/click-argument-show-default/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G18 matrix",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "nop_runs": 3,
+    "oracle_runs": 3,
+    "nop_at_0_green": 3,
+    "oracle_at_1": 3,
+    "null_rewards": 0
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/evidence/click-argument-show-default/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ]
+}

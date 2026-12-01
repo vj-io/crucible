@@ -1,0 +1,19 @@
+{
+ "agent": "solver",
+ "model": "sonnet",
+ "model_resolved": "claude-sonnet-5-5",
+ "inputs_digest": "50451282ed03de0ff11aad33fde01511b82d6e9f6ae18c5e8b66489b82aec801",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added click.KeyValue (types.py, exported); existing suite passes; no ambiguities.\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/__init__.py b/src/click/__init__.py\nindex a34ab02..702da98 100644\n--- a/src/click/__init__.py\n+++ b/src/click/__init__.py\n@@ -61,6 +61,7 @@ from .types import FLOAT as FLOAT\n from .types import FloatRange as FloatRange\n from .types import INT as INT\n from .types import IntRange as IntRange\n+from .types import KeyValue as KeyValue\n from .types import ParamType as ParamType\n from .types import Path as Path\n from .types import STRING as STRING\ndiff --git a/src/click/types.py b/src/click/types.py\nindex b6e98a9..eb72ed9 100644\n--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1308,6 +1308,61 @@ class Tuple(CompositeParamType[tuple[t.Any, ...]]):\n         )\n \n \n+class KeyValue(ParamType[tuple[str, t.Any]]):\n+    \"\"\"Converts a ``KEY=VALUE`` item into a ``(key, value)`` tuple. The value\n+    is converted with ``value_type``. Already split two item pairs are\n+    accepted too.\n+\n+    :param value_type: Anything accepted as a parameter ``type``. ``None``\n+        converts the value as a string.\n+    :param separator: Non-empty text that separates key and value.\n+    \"\"\"\n+\n+    def __init__(self, value_type: t.Any = None, separator: str = \"=\") -> None:\n+        if not separator:\n+            raise ValueError(\"'separator' must not be empty.\")\n+\n+        self.value_type: ParamType[t.Any] = convert_type(value_type)\n+        self.separator = separator\n+        self.name = f\"key{separator}value\"\n+\n+    def convert(\n+        self, value: t.Any, param: Parameter | None, ctx: Context | None\n+    ) -> tuple[str, t.Any]:\n+        if isinstance(value, str):\n+            key, sep, val = value.partition(self.separator)\n+            if not sep:\n+                self._fail_format(value, param, ctx)\n+        elif (\n+            isinstance(value, (tuple, list))\n+            and len(value) == 2\n+            and isinstance(value[0], str)\n+        ):\n+            key, val = value\n+        else:\n+            self._fail_format(value, param, ctx)\n+\n+        key = key.strip()\n+\n+        if not key:\n+            self.fail(f\"{value!r} has an empty key.\", param, ctx)\n+\n+        try:\n+            val = self.value_type.convert(val, param, ctx)\n+        except BadParameter as exc:\n+            self.fail(f\"Invalid value for key {key!r}: {exc.message}\", param, ctx)\n+\n+        return (key, val)\n+\n+    def _fail_format(\n+        self, value: t.Any, param: Parameter | None, ctx: Context | None\n+    ) -> t.NoReturn:\n+        self.fail(f\"{value!r} is not in {self.name.upper()} format.\", param, ctx)\n+\n+    def __repr__(self) -> str:\n+        return f\"KeyValue({self.value_type!r}, {self.separator!r})\"\n+\n+\n def _guess_type(\n     ty: type[t.Any] | ParamType[t.Any] | None,\n     default: t.Any | None,\n"
+  }
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 112.12,
+ "recorded_at": "2026-12-01T16:05:46+00:00",
+ "candidate": "click-keyvalue"
+}

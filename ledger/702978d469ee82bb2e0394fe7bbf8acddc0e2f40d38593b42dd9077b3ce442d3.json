@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"Every requirement is stated with exact types, edge cases and worked examples (fewer than two words, COMP_CWORD ignored, whitespace-only help, str(value), exact [] and one trailing newline). No requirement reads two ways.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Each assertion maps to a sentence: the script substrings and the absence of %( to R3, tuple/list types and verbatim elements to R4, exact keys, str(value), custom types and one-line round-trip to R5, order, duplicates, exact [] and [] plus newline to R6. Command order and empty short help come from existing Click behaviour, which the instruction defers to.\"}, \"realism\": {\"score\": 4, \"reason\": \"A sibling of the existing Bash/Zsh/Fish/PowerShell classes using Nushell's real external-completer model (spans in, records out), so it fits the module. Click maintainers have sometimes pushed extra shells to third-party packages, so acceptance is plausible but not certain.\"}, \"scope\": {\"score\": 5, \"reason\": \"A new public completion class and its registration, one coherent feature in one file. Nothing broken is being corrected.\"}, \"test_focus\": {\"score\": 4, \"reason\": \"The Python side is tested through public behaviour (get_completion_args, format_completion, complete, end-to-end CLI runs), and the JSON is compared after parsing, so formatting choices do not matter. The R3 script is checked only for required substrings because Nushell cannot run in the test environment. A script that does not work but contains those texts would still pass, which is probably why the G8 breaker gate has survivors at reward 1.0.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"No file paths beyond the checkout context and no private names. The only quoted texts are public API names, environment variable names and the Nushell command the spec requires. The note about the import-time stdlib check is a constraint, not solution code.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure string and JSON generation and environment variable reads. No network, credentials or subprocesses in the Python code or the tests.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"No Nushell support exists. ShellComplete is the base class and PowerShellComplete is a sibling for another shell, so this is a new shell integration with its own argument protocol (JSON spans) and output format (JSON records), not a rename or wrapper.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"get_completion_class('nu') returning None was the intended state: Click simply did not support Nushell. Adding a shell is new functionality.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 0
+ },
+ "cost_usd": null,
+ "seconds": 120.28,
+ "recorded_at": "2026-12-01T17:00:48+00:00",
+ "candidate": "click-nushell-complete"
+}

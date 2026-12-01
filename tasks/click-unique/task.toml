@@ -1,0 +1,62 @@
+# Harbor task config. Schema verified against harbor==0.25.0
+# (`harbor init --task` output and harbor/models/task/config.py).
+schema_version = "1.4"
+
+# Carried from the agent container into the separate verifier container.
+# Only the library source crosses over: tests, conftest.py and pyproject.toml
+# in the verifier are pristine.
+artifacts = ["/app/src"]
+
+[task]
+name = "crucible/click-unique"
+version = "1.0.0"
+description = "Add a unique parameter to click.Option that rejects a multiple option's value when any converted value appears more than once, whatever the value's source."
+authors = [{ name = "Crucible task factory" }]
+keywords = ["click", "python", "feature", "option-parsing"]
+
+# [metadata] is free-form in Harbor (dict[str, Any]). The official guide says
+# to record the 40-character hash "in task.toml under base_commit", plus
+# repository details and licensing. See docs/HARBOR_TASK_SPEC.md.
+[metadata]
+author_name = "Crucible task factory"
+author_email = "unknown"
+difficulty = "unknown"
+category = "option-parsing"
+tags = ["click", "python", "feature-development", "option-parsing"]
+task_type = "feature"
+change_kind = "extension"
+subsystem = "option-parsing"
+depth = "paired"
+repository = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_version = "8.5.1"
+license = "BSD-3-Clause"
+language = "python"
+generator = "crucible 0.1.0"
+difficulty_source = "not calibrated yet: set by measured agent solve rates"
+expert_time_estimate_min = "unknown"
+junior_time_estimate_min = "unknown"
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+network_mode = "no-network"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 1800.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 2
+memory_mb = 4096
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"Every behaviour is pinned down with an exact message and worked examples: the TypeError text and when it fires, BadParameter with the repr of the first left-to-right repeat, the hint format, comparison after conversion including Choice and tuple values, which sources are checked and which are not, and ordering relative to the callback. No requirement reads two ways.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion traces to a sentence: the attribute and default (R1), the four TypeError constructions including nargs=2 and the decorator (R2), exit code 2, the command not running, the format_message text, the first-repeat examples, () and order preservation, exact string comparison (R3/R4), int/Choice/nargs/tuple-type conversion (R4), envvar, auto_envvar_prefix, default_map, default and the command line overriding the envvar (R5), and callback ordering (R6).\"}, \"realism\": {\"score\": 4, \"reason\": \"A small opt-in flag on multiple options that replaces a common hand-written callback fits Click's style of declarative option flags. Click's maintainers are conservative and might still point users to callbacks, and the reference inserts the new parameter before allow_from_autoenv in a non-keyword-only signature, which a maintainer would likely ask to move.\"}, \"scope\": {\"score\": 5, \"reason\": \"One coherent, opt-in feature that adds new behaviour. Default behaviour is unchanged, and it is not a fix for wrong existing behaviour.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"Tests go through CliRunner, the public Option/option API, the public attribute and the documented exception type and message. They never depend on where the check sits (the independent solver scored 1.0). G8's 8 surviving wrong patches point to under-testing of some edges rather than over-fitting, and they are not listed, so they are not judged here.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"The instruction shows only usage examples, names no source file beyond the package root and uses no private names. It does not reveal where the reference hooks in (type_cast_value).\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure in-process option validation: no network, credentials, subprocesses or security-sensitive behaviour. The env vars are set only through CliRunner.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"None of Option, option, add_option, help_option or NoSuchOption rejects repeated values. Option and option are just the classes being extended, and Click has no existing way to enforce uniqueness without a custom callback.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Keeping repeated values in a multiple option is intended, documented behaviour and stays the default. The task adds an opt-in check.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 103762
+ },
+ "cost_usd": null,
+ "seconds": 145.9,
+ "recorded_at": "2026-12-01T15:03:19+00:00",
+ "candidate": "click-unique"
+}

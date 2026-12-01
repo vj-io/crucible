@@ -1,0 +1,301 @@
+{
+ "task_id": "click-unique",
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "repository": "https://github.com/pallets/click",
+ "package_sha256": "0897bbe5ba4970da5c2066403dba301e05dea5857c51d90f3127d7a543cfed60",
+ "slot": {
+  "id": "s02",
+  "subsystem": "option-parsing",
+  "change_kind": "extension",
+  "depth": "paired",
+  "size": "small",
+  "idea": "unique: `unique=True` for `multiple=True` options: repeated values are rejected with a usage error",
+  "avoid": [
+   "KeyValue",
+   "registration-order",
+   "help-default",
+   "echo_table",
+   "default_from",
+   "NushellComplete",
+   "check_exit"
+  ]
+ },
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 4,
+    "hits": 0,
+    "nearest_existing": "Option, option, add_option, help_option, NoSuchOption",
+    "reason": null
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/novelty.json",
+   "seconds": 0.69,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 1,
+    "added_lines": 40,
+    "patch_size_warning": null,
+    "change_kind": "extension"
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/scope.json",
+   "seconds": 0.01,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 38,
+    "fail_to_pass": 38,
+    "canary": 1,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/lists.json",
+   "seconds": 128.41,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 2434,
+    "regressions": 0,
+    "expected_changes": 0
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 38,
+    "canary_ok": true,
+    "runs_as": "pytest runs as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/pregate.json",
+   "seconds": 41.25,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 6,
+    "tests": 38,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/traceability.json",
+   "seconds": 0.23,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/leak.json",
+   "seconds": 0.05,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 2,
+    "statuses_same_as_nop": 3
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/tamper.json",
+   "seconds": 93.72,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 6,
+    "covered": 6,
+    "patches": 6,
+    "survivors": 0
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/ablation.json",
+   "seconds": 25.82,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 15,
+    "killed": 15,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 0,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/mutation.json",
+   "seconds": 10.56,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": false,
+   "metrics": {
+    "patches": 39,
+    "valid": 39,
+    "caught": 27,
+    "survivors": 12,
+    "min_patches": 8,
+    "highest_wrong_reward": 1.0
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/breaker.json",
+   "seconds": 518.73,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/second_solution.json",
+   "seconds": 10.88,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "harbor": {},
+ "wrong_patches": [],
+ "tamper_probes": [],
+ "mutation": {},
+ "second_solutions": [],
+ "judge": {},
+ "solve_rates": {},
+ "difficulty": "unknown",
+ "provenance": {
+  "ledger_keys": [
+   "19fdf9aa7f0faa0443cfd8a659fc89509994e79362d89a0fc7694447b00e130f",
+   "e63b5caeef8abae4f58eb3665831e39f2bbd1030631589c212889fcfc48cd18c",
+   "de94fe78792a6b5086a2299d181d965f91c33708383e3024e6f5688de5d8613f",
+   "0d9c04795102a5cf4eca9ee20ee0764251778322b2d0caf2e60c53f375b6ff8a",
+   "2427dee57a8b7960468fe8c1edb387342194bad8b98bb499a25cec91222a9287",
+   "f3bfbd2cf4aa6a2e76097523c93b4657cbeda2f88da3d0f849bb1563b1eda87f",
+   "6e2a6e79df32e000c61e42ecd202b168579d8f216ca3065a4b3d4746b82a2f0f",
+   "36633a3c8bec537523903180381be4340c2713cbc74e09a04b5ba444dc50676a",
+   "4ecddffc244361605054aa266f4c24153d26670a30c440e843e39f32919f09cb",
+   "7bc06fcf2f28a67d100956d521493f4b6a2b3ef3d280878b4bf3a34d777a5841",
+   "e5e8c2a280e02f89eeb8772e0d177afe4e013814cc55667ca0cbfec0856e27e6",
+   "4589f5d722394aeb1baffb8323c63e88df4dbedc80b0ddafd34cfc6cdd17e7ed",
+   "c0bbabe3531b75814ec99ce4abd8aabe33b07cc815ab999ac276d872223b4bce",
+   "e0c288f69fc61683e9f1d4434191b63e3719b13e2d02178fe2749fd1526eaae8",
+   "369c95cef22b4e84e2a209a303e598e0de41f59ec2747a5fcf813e077dfc8fb7"
+  ],
+  "repairs": [
+   {
+    "round": "1",
+    "gate": "G8 breaker",
+    "change": "G8 breaker: added test_r1_existing_positional_parameters_unchanged, test_r2_multiple_flag_is_allowed, test_r3_message_uses_repr, test_r3_reports_the_repeating_value, test_r4_float_values_compared_with_eq, test_r4_unhashable_values_compared, test_r5_unused_default_map_not_checked, test_r6_callback_result_not_checked (each fails on its survivor, checked by simulating it in the source) and the matching sentences in instruction.md/requirements.json R1-R6, because 8 wrong patches scored 1.0; moved `unique` to the end of Option.__init__ in the reference because placing it after `count` shifted the positional slots of allow_from_autoenv onward, breaking positional callers the instruction says must behave as before."
+   },
+   {
+    "round": "2",
+    "gate": "G8 breaker",
+    "change": "G8 breaker (round 2): added tests for all 12 survivors so each fails under its own requirement: test_r2_requires_multiple covers is_flag and count without multiple, plus new test_r2_multiple_prompt_option_is_allowed; test_r3_reports_first_repeat adds non-palindrome cases; new test_r3_message_uses_repr_of_non_string_values (DateTime, UUID); test_r4_compares_converted_int_values covers -1/-2 hash collision; new tests test_r4_values_compared_with_eq_across_types (1 == 1.0), test_r4_case_sensitive_choice_values_distinct, test_r4_envvar_values_compared_after_conversion, test_r4_default_map_values_compared_after_conversion, test_r5_tuple_default_and_default_map_checked, test_r5_unused_default_not_checked and test_r6_callback_none_result_becomes_value. R2 in instruction.md and requirements.json now names flag/count without multiple and prompt with multiple. Each survivor was rebuilt as a temporary edit to the reference and failed its test. The reference source is unchanged."
+   }
+  ],
+  "human_edits": []
+ }
+}

@@ -1,0 +1,301 @@
+{
+ "task_id": "click-registration-order",
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "repository": "https://github.com/pallets/click",
+ "package_sha256": "f6939c4a439ab2299eddca792faa5ffbdb754404f41668fa3363c5a76aa49710",
+ "slot": {
+  "id": "s03",
+  "subsystem": "command-routing",
+  "change_kind": "behaviour-change",
+  "depth": "paired",
+  "size": "large",
+  "idea": "registration-order: groups list their subcommands in the order they were added instead of sorted by name (help listing and completion follow)",
+  "avoid": [
+   "KeyValue",
+   "unique",
+   "help-default",
+   "echo_table",
+   "default_from",
+   "NushellComplete",
+   "check_exit"
+  ]
+ },
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 1,
+    "hits": 0,
+    "nearest_existing": "CommandCollection, Group, group, format_commands, list_commands",
+    "reason": null
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/novelty.json",
+   "seconds": 0.31,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 1,
+    "added_lines": 46,
+    "patch_size_warning": null,
+    "change_kind": "behaviour-change"
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/scope.json",
+   "seconds": 0.01,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 53,
+    "fail_to_pass": 53,
+    "canary": 1,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/lists.json",
+   "seconds": 87.21,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 2432,
+    "regressions": 0,
+    "expected_changes": 2
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 53,
+    "canary_ok": true,
+    "runs_as": "pytest runs as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/pregate.json",
+   "seconds": 46.32,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "tests": 53,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/traceability.json",
+   "seconds": 0.38,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/leak.json",
+   "seconds": 0.07,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 2,
+    "statuses_same_as_nop": 3
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/tamper.json",
+   "seconds": 99.24,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "covered": 12,
+    "patches": 12,
+    "survivors": 0
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/ablation.json",
+   "seconds": 129.27,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 14,
+    "killed": 14,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 0,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/mutation.json",
+   "seconds": 42.52,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": false,
+   "metrics": {
+    "patches": 61,
+    "valid": 61,
+    "caught": 47,
+    "survivors": 14,
+    "min_patches": 8,
+    "highest_wrong_reward": 1.0
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/breaker.json",
+   "seconds": 632.95,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/second_solution.json",
+   "seconds": 23.66,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   },
+   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "harbor": {},
+ "wrong_patches": [],
+ "tamper_probes": [],
+ "mutation": {},
+ "second_solutions": [],
+ "judge": {},
+ "solve_rates": {},
+ "difficulty": "unknown",
+ "provenance": {
+  "ledger_keys": [
+   "a3412d2438b9bfbbb8fcd5227b070b73a189e33f8b570011a80adfc8b9956b30",
+   "cbd955fcefa1e8b72f76eeae6e231a143a422837ae7bb6ebe27b7fb56da8d1e8",
+   "664f79cd0a1c38f40962339a68b5ea35b4fea6d46a34818c5f03369896d80e15",
+   "2845c3db317c97bc55a4604b84455f0bfbef5f8f65fe61ab3ced66b7f7955e3e",
+   "473d4b60b4239bfa43cd22b15560a4e64bebb7398b43699420e7436e761a8c27",
+   "015da32ea14d6fcfa9e47fb861b1ee59e2fba1d05d6e26b60d60930e05e3f103",
+   "62fc013da370f435cbac655582c0227c6ea29e114af2ee1bbabe9f33e3d135f5",
+   "15e7d5abea804c71d32da4f917393aecd14e8da5562bde4a1bb2de47e7efd34e",
+   "a0fc45f9dffc7db3e8caca33009cc25de02a8aed565e73137b073f4142103045",
+   "1e61787a3afc50b9b573f50afc16e269ffa93c02e42927860b3223233888b355",
+   "9649abb8b62e48d2d0decd395bf9ae86714da85904316cf5fcbacb09b6490a28",
+   "b70ea40c639760578642b98b7e188175c7c0c8e2af816762be38e858fb26fd00",
+   "ba44ae7b9ba23da410a451fda2cfe11654a53012886cd7ea3bb7e65d75a1cb42",
+   "635de2a16d3353d26bcb3e56c95b3a3578e0f3093a71ae655cff1c3f4ebcc3e1",
+   "c49f09a69fc573bac543eae025955558687248635cf87e049a2a3c2f4d0fc836"
+  ],
+  "repairs": [
+   {
+    "round": "1",
+    "gate": "G8 breaker",
+    "change": "G8 breaker: added/tightened tests for the 15 survivors (R1 hidden names listed and chain-mode order; R2 explicit-name re-registration replaces the command; R3 tuple sequence; R4 help lists additional names; R5 case-sensitive prefix and CommandCollection completion; R6 Group.group child defaults to False; R7 digits by code point; R8 CommandCollection attribute read at listing time; R9 all non-bools incl. None for CommandCollection and __name__ for a local class; R10 source list_commands override and nested collection; R11 case-sensitive de-dup; R12 code-point sort of a sorted collection) and added matching clarifying sentences to R1, R5, R6, R7, R11 in instruction.md and requirements.json, because each wrong patch scored 1.0 against the old tests."
+   },
+   {
+    "round": "2",
+    "gate": "G8 breaker",
+    "change": "G8 breaker (round 2): added 16 tests, one per surviving patch (R1 direct commands-dict edits, R2 duplicate names in constructor sequence, R3 UserList, R4 hidden alias and sorted CommandCollection help, R5 prefix-only and alias completion, R6 group_class=type child, R7 '-' code point and alias sorted by registered name, R8 same Context reused, R9 'true'/'False' strings, R10 hidden source names, R11 '-' vs '_' and dedup by name not object, R12 no sources), and stated each behaviour in instruction.md and requirements.json; all pass on the reference and fail at baseline, because each survivor scored 1.0 with no test for its violated requirement."
+   }
+  ],
+  "human_edits": []
+ }
+}

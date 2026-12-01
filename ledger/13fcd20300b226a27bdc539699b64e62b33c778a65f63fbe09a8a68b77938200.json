@@ -1,0 +1,19 @@
+{
+ "agent": "solver",
+ "model": "sonnet",
+ "model_resolved": "claude-sonnet-5-5",
+ "inputs_digest": "196f9015149e1e3be9ee3c90099a32213f10a5b64e1156f19e7e4b2441b00554",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Changed Argument.get_help_record to append [default: <value>] when ctx.show_default is True (get_default with call=False; option-default rendering rules); existing suite passes; no ambiguities.\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..e16a639 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3790,7 +3790,28 @@ class Argument(Parameter):\n             Always returns a tuple. It used to return ``None`` when ``help`` was\n             not set.\n         \"\"\"\n-        return self.make_metavar(ctx), self.help or \"\"\n+        help = self.help or \"\"\n+\n+        if ctx.show_default is True:\n+            value = self.get_default(ctx, call=False)\n+\n+            if value is not None and value is not UNSET:\n+                if isinstance(value, (list, tuple)):\n+                    default_string = \", \".join(str(d) for d in value)\n+                elif isinstance(value, enum.Enum):\n+                    default_string = value.name\n+                elif inspect.isfunction(value):\n+                    default_string = _(\"(dynamic)\")\n+                elif isinstance(value, str) and value == \"\":\n+                    default_string = '\"\"'\n+                else:\n+                    default_string = str(value)\n+\n+                if default_string:\n+                    extra = _(\"default: {default}\").format(default=default_string)\n+                    help = f\"{help}  [{extra}]\" if help else f\"[{extra}]\"\n+\n+        return self.make_metavar(ctx), help\n \n     def get_error_hint(self, ctx: Context | None) -> str:\n         if ctx is not None:\n"
+  }
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 68.09,
+ "recorded_at": "2026-12-01T16:15:36+00:00",
+ "candidate": "click-argument-show-default"
+}

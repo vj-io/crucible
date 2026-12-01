@@ -1,0 +1,21 @@
+{
+ "agent": "solver",
+ "model": "sonnet",
+ "model_resolved": "claude-sonnet-5-5",
+ "inputs_digest": "eaa12d3cd4d26e3b9defb43fd6e3297820860648240ce35b08ce5f94f3fb4a87",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Implemented sort_commands on Group (bool-only TypeError), registration-order list_commands, CommandCollection ordering and de-duplication; suite: 2431 passed, 2 exempted failures; no ambiguities.\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..0ad3aae 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1738,10 +1738,20 @@ class Group(Command):\n         subcommand_metavar: str | None = None,\n         chain: bool = False,\n         result_callback: t.Callable[..., t.Any] | None = None,\n+        sort_commands: bool = False,\n         **kwargs: t.Any,\n     ) -> None:\n         super().__init__(name, **kwargs)\n \n+        if not isinstance(sort_commands, bool):\n+            raise TypeError(\n+                \"'sort_commands' must be a bool,\"\n+                f\" not '{type(sort_commands).__name__}'.\"\n+            )\n+\n+        #: List subcommands sorted by name instead of registration order.\n+        self.sort_commands = sort_commands\n+\n         if commands is None:\n             commands = {}\n         elif isinstance(commands, abc.Sequence):\n@@ -1964,7 +1974,10 @@ class Group(Command):\n \n     def list_commands(self, ctx: Context) -> list[str]:\n         \"\"\"Returns a list of subcommand names in the order they should appear.\"\"\"\n-        return sorted(self.commands)\n+        if self.sort_commands:\n+            return sorted(self.commands)\n+\n+        return list(self.commands)\n \n     def collect_usage_pieces(self, ctx: Context) -> list[str]:\n         rv = super().collect_usage_pieces(ctx)\n@@ -2188,12 +2201,12 @@ class CommandCollection(Group):\n         return None\n \n     def list_commands(self, ctx: Context) -> list[str]:\n-        rv: set[str] = set(super().list_commands(ctx))\n+        rv = dict.fromkeys(self.commands)\n \n         for source in self.sources:\n-            rv.update(source.list_commands(ctx))\n+            rv.update(dict.fromkeys(source.list_commands(ctx)))\n \n-        return sorted(rv)\n+        return sorted(rv) if self.sort_commands else list(rv)\n \n \n def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:\n"
+  }
+ },
+ "usage": {
+  "total_tokens": 100196
+ },
+ "cost_usd": null,
+ "seconds": 102.3,
+ "recorded_at": "2026-12-01T16:37:53+00:00",
+ "candidate": "click-registration-order"
+}

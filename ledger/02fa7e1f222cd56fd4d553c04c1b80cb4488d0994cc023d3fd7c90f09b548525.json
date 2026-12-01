@@ -1,0 +1,21 @@
+{
+ "agent": "solver",
+ "model": "sonnet",
+ "model_resolved": "claude-sonnet-5-5",
+ "inputs_digest": "e9f4972665dd28d15bb433b3655683c8f5ff40ca3753c561516a089b17fa68a2",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added click.echo_table in utils.py and exported it; existing suite passes; no ambiguities.\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/__init__.py b/src/click/__init__.py\nindex a34ab02..cf6a14c 100644\n--- a/src/click/__init__.py\n+++ b/src/click/__init__.py\n@@ -68,6 +68,7 @@ from .types import Tuple as Tuple\n from .types import UNPROCESSED as UNPROCESSED\n from .types import UUID as UUID\n from .utils import echo as echo\n+from .utils import echo_table as echo_table\n from .utils import format_filename as format_filename\n from .utils import get_app_dir as get_app_dir\n from .utils import open_file as open_file\ndiff --git a/src/click/utils.py b/src/click/utils.py\nindex 617ff5e..c4b747e 100644\n--- a/src/click/utils.py\n+++ b/src/click/utils.py\n@@ -334,6 +334,85 @@ def echo(\n     file.flush()\n \n \n+def echo_table(\n+    rows: cabc.Iterable[cabc.Sequence[object]],\n+    headers: cabc.Sequence[object] | None = None,\n+    max_width: int | None = None,\n+    file: t.IO[t.Any] | None = None,\n+    err: bool = False,\n+    color: bool | None = None,\n+) -> None:\n+    \"\"\"Print rows as a table of left-aligned columns, aligned by visible\n+    width (ANSI style codes are not counted).\n+\n+    :param rows: An iterable of sequences of cells.\n+    :param headers: Optional header cells, followed by a rule line.\n+    :param max_width: Narrow the widest columns and shorten cells with\n+        ``...`` until the table fits, down to 3 characters per column.\n+    :param file: The file to write to. Defaults to ``stdout``.\n+    :param err: Write to ``stderr`` instead of ``stdout``.\n+    :param color: Controls if styles are kept or stripped, as in\n+        :func:`echo`.\n+    \"\"\"\n+\n+    def to_str(cell: object) -> str:\n+        return \"\" if cell is None else str(cell)\n+\n+    body = [[to_str(c) for c in row] for row in rows]\n+    head = None if headers is None else [to_str(c) for c in headers]\n+    expected = len(head) if head is not None else (len(body[0]) if body else 0)\n+\n+    for index, row in enumerate(body):\n+        if len(row) != expected:\n+            raise ValueError(\n+                f\"Row {index} has the wrong number of cells:\"\n+                f\" expected {expected}, got {len(row)}.\"\n+            )\n+\n+    if head is None and not body:\n+        return\n+\n+    all_rows = ([head] if head is not None else []) + body\n+    widths = [\n+        max((len(strip_ansi(row[i])) for row in all_rows), default=0)\n+        for i in range(expected)\n+    ]\n+\n+    if max_width is not None and widths:\n+        total = sum(widths) + 2 * (len(widths) - 1)\n+\n+        while total > max_width and max(widths) > 3:\n+            widest = max(widths)\n+            # Rightmost of the equally widest columns.\n+            i = len(widths) - 1 - widths[::-1].index(widest)\n+            widths[i] -= 1\n+            total -= 1\n+\n+    def fit(cell: str, width: int) -> str:\n+        visible = strip_ansi(cell)\n+\n+        if len(visible) > width:\n+            return visible[: width - 3] + \"...\"\n+\n+        return cell + \" \" * (width - len(visible))\n+\n+    def line(row: cabc.Sequence[str]) -> None:\n+        text = \"  \".join(fit(c, w) for c, w in zip(row, widths, strict=True))\n+        echo(text.rstrip(\" \"), file=file, err=err, color=color)\n+\n+    if head is not None:\n+        line(head)\n+        echo(\n+            \"  \".join(\"-\" * w for w in widths).rstrip(\" \"),\n+            file=file,\n+            err=err,\n+            color=color,\n+        )\n+\n+    for row in body:\n+        line(row)\n+\n+\n def _get_binary_stream(name: t.Literal[\"stdin\", \"stdout\", \"stderr\"]) -> t.BinaryIO:\n     \"\"\"Returns a system stream for byte processing.\n \n"
+  }
+ },
+ "usage": {
+  "total_tokens": 85216
+ },
+ "cost_usd": null,
+ "seconds": 75.5,
+ "recorded_at": "2026-12-01T16:57:19+00:00",
+ "candidate": "click-table"
+}

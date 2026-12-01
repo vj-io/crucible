@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"Every rule is stated exactly: visible width, two-space gaps, trailing spaces (not other whitespace) stripped, the narrowing order with the rightmost tie-break and the stop at 3, the truncation formula, and the exact error message with its index. Worked examples and the narrowing sequence resolve the remaining edge cases. The independent solver scored 1.0.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion traces to a sentence. Bytes cells come from 'converted with str()', CJK width from 'number of characters', the kept tab from 'trailing spaces', headers=() giving two empty lines from 'not None ... both lines are written', max_width=0 from 'is an int', and the COLUMNS test from 'whatever the terminal size'.\"}, \"realism\": {\"score\": 4, \"reason\": \"An aligned-table helper next to echo, secho and echo_via_pager fits click.termui, and it measures width by characters the same way click's own term_len does. Click maintainers are conservative about output helpers, and character-count width misaligns CJK text, so this is plausible but not certain to be accepted.\"}, \"scope\": {\"score\": 5, \"reason\": \"One new public function. Layout, header, fitting, truncation and output are all parts of the same feature. Nothing existing is corrected.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"The tests check only the printed text, the raised message and the return value through the public click.echo_table, so any implementation that follows the spec passes. The G8 breaker failure (13 wrong patches survived) points to under-tested details, not over-fitting. That is outside this line, and the survivors were not shown.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"Only the public call signature and expected outputs are given. The instruction does not name the target module, term_len, strip_ansi or any other private helper, and G11 found no shared lines.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure string formatting written to a file or the standard streams. No network, subprocesses or credentials.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"measure_table is a private help-formatting helper that only measures columns. echo, echo_via_pager and the others print or page text without any table layout. Nothing in Click offers a public table printer with header, rule, width fitting and truncation.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"It adds a new public API. No existing behaviour changes, and the regression gate shows 0 expected changes.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 101160
+ },
+ "cost_usd": null,
+ "seconds": 121.2,
+ "recorded_at": "2026-12-01T17:01:10+00:00",
+ "candidate": "click-table"
+}

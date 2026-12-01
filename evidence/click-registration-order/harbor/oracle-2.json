@@ -1,0 +1,45 @@
+{
+ "reward": 1.0,
+ "regression_ok": true,
+ "grade": {
+  "reward": 1.0,
+  "reason": "ok",
+  "f2p_total": 53,
+  "f2p_passed": 53,
+  "f2p_failed": [],
+  "p2p_total": 2432,
+  "p2p_failed": [],
+  "regression_ok": true,
+  "canary_ok": true
+ },
+ "logs": {
+  "pytest.log": {
+   "head": [
+    "pytest runs as: nobody",
+    "........................................................................ [  2%]",
+    "........................................................................ [  5%]",
+    "........................................................................ [  8%]",
+    "................................x............F.......................... [ 11%]"
+   ],
+   "tail": [
+    "FAILED tests/test_commands.py::test_auto_shorthelp - AssertionError: assert N...",
+    "FAILED tests/test_shell_completion.py::test_chained - AssertionError: assert ...",
+    "FAILED tests/test_zz_canary_b39429.py::test_canary_b39429_must_fail - Asserti...",
+    "3 failed, 2485 passed, 24 skipped, 31000 deselected, 1 xfailed in 15.34s",
+    "pytest exit code: 1"
+   ]
+  }
+ },
+ "exception": null,
+ "seconds": {
+  "total": 51.83,
+  "environment_setup": 6.5,
+  "agent_setup": 0.0,
+  "agent_execution": 1.32,
+  "verifier": 37.74
+ },
+ "trial": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/jobs/click-registration-order/oracle-2/2026-12-01__22-28-32/click-registration-order__DSVd7dV",
+ "agent": "oracle",
+ "exit": 0,
+ "wall_seconds": 74.61
+}

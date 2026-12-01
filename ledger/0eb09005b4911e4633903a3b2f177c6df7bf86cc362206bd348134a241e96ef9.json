@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"Each requirement states an exact algorithm: visible width, two-space joins, trailing-space removal, rightmost-widest narrowing with a floor of 3, and truncation to width-3 plus '...'. Worked examples (the narrowing sequence 8/4/6, the max_width=16 case) remove the remaining doubt, and the blind solver scored 1.0.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion traces to a sentence: None to empty and str() conversion (R1), zero-width columns and trailing-space removal (R1/R2), the exact ValueError text and 'nothing is written' (R3), the narrowing sequence, ties and the 3-char floor, plus 'whatever the terminal size' for the COLUMNS test (R4), styled truncation (R5), and the return value, stdout/stderr and stripping (R6).\"}, \"realism\": {\"score\": 4, \"reason\": \"A small aligned-table helper sits naturally beside echo, secho and echo_via_pager, and reuses Click's ANSI-aware width handling. Click maintainers have often sent table rendering to third-party libraries, so acceptance is plausible but not certain.\"}, \"scope\": {\"score\": 5, \"reason\": \"One new public function with one coherent purpose. The change is new API, not a fix to existing behaviour.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"The tests only call click.echo_table and compare the exact output, the return value and the exception message, all fixed by the spec. An independent implementation scored 1.0, and all 60 mutants were killed. The G8 breaker survivors cannot be judged from this text, because their patches are not shown.\"}, \"leak_free\": {\"score\": 4, \"reason\": \"The instruction gives no implementation code and names no internal helpers (term_len, strip_ansi) or module files beyond the package directory. G11 flagged one shared line of about 30 characters. It is most likely the error-message template or the public usage example, which the tests require verbatim, so it is interface rather than solution code.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure in-process string formatting written to a file or stdio stream. No network, credentials, subprocesses or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"measure_table is an internal helper in formatting that computes column widths for help definition lists. It prints nothing, does not handle ANSI-aware alignment, fit to max_width or truncate. echo and echo_via_pager print raw text. No existing public API renders an aligned table, so this is not a rename or a thin wrapper.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Nothing existing is corrected. It adds a new public function; the 'Why' section describes a missing capability, not wrong behaviour.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 0
+ },
+ "cost_usd": null,
+ "seconds": 110.22,
+ "recorded_at": "2026-12-01T16:18:46+00:00",
+ "candidate": "click-table"
+}

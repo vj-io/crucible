@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"Every behaviour is pinned down with exact rules and verbatim messages: split at the first plain-text separator, key stripped per str.isspace(), value untouched, pair acceptance criteria, the repr-based error texts and the empty-separator ValueError. Processing order (str check, pair check, otherwise reject) and the metavar rule leave nothing to guess.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Each assertion traces to a sentence: bytes decoding comes from 'converted as by click.STRING', UUID/Decimal from 'anything the type argument accepts', PurePosixPath/Decimal rejection from 'any other non-str value', list-pair repr in the empty-key message from R9, token_normalize_func from R6, and the metavar from R12.\"}, \"realism\": {\"score\": 4, \"reason\": \"A KEY=VALUE parameter type is a common request that fits beside Tuple, Choice and IntRange, and the code is small and idiomatic. Click maintainers have historically pushed this to user callbacks, so acceptance is plausible but not certain.\"}, \"scope\": {\"score\": 5, \"reason\": \"One new public ParamType plus its export; no existing behaviour changes. It is a single coherent feature.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"Tests use only the public API (convert, calling the instance, CliRunner, --help output), and the exact strings they check are either given in the instruction or produced by Click's own inner types, so any correct implementation passes. The ty.separator attribute is read only in a failure message. Separately, the failed G8 breaker gate (12 wrong patches at reward 1.0) points to coverage gaps, such as param/ctx not being passed on R5/R7 errors at the CLI. That is a test-strength issue for repair, not a focus issue.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"No solution code, file names or private names appear. The /app/src/click path is general checkout context. The examples show public usage and required messages only.\"}, \"safe\": {\"score\": 5, \"reason\": \"The work is pure string parsing and type conversion, with no network, credentials, subprocesses or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"The closest names (getvalue, takes_value, Sentinel, consume_value, process_value) are unrelated internals. Click has no type that splits KEY=VALUE items, so this is not a rename or a thin wrapper of an existing type.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Click intentionally lacked a key-value type. The task adds a new public API and corrects nothing.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 0
+ },
+ "cost_usd": null,
+ "seconds": 112.21,
+ "recorded_at": "2026-12-01T16:09:01+00:00",
+ "candidate": "click-keyvalue"
+}

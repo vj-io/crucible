@@ -1,0 +1,45 @@
+{
+ "reward": 1.0,
+ "regression_ok": true,
+ "grade": {
+  "reward": 1.0,
+  "reason": "ok",
+  "f2p_total": 38,
+  "f2p_passed": 38,
+  "f2p_failed": [],
+  "p2p_total": 2434,
+  "p2p_failed": [],
+  "regression_ok": true,
+  "canary_ok": true
+ },
+ "logs": {
+  "pytest.log": {
+   "head": [
+    "pytest runs as: nobody",
+    "........................................................................ [  2%]",
+    "........................................................................ [  5%]",
+    "........................................................................ [  8%]",
+    "................................x....................................... [ 11%]"
+   ],
+   "tail": [
+    "tests/test_zz_canary_7fded9.py:13: AssertionError",
+    "=========================== short test summary info ============================",
+    "FAILED tests/test_zz_canary_7fded9.py::test_canary_7fded9_must_fail - Asserti...",
+    "1 failed, 2472 passed, 24 skipped, 31000 deselected, 1 xfailed in 27.46s",
+    "pytest exit code: 1"
+   ]
+  }
+ },
+ "exception": null,
+ "seconds": {
+  "total": 69.25,
+  "environment_setup": 8.5,
+  "agent_setup": 0.0,
+  "agent_execution": 1.32,
+  "verifier": 53.2
+ },
+ "trial": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/jobs/click-unique/oracle-1/2026-12-01__22-27-07/click-unique__yVoUKU6",
+ "agent": "oracle",
+ "exit": 0,
+ "wall_seconds": 86.64
+}

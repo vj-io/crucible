@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"Every behaviour is pinned down: the attribute, the exact TypeError and BadParameter texts, which repeat is reported (the later value, scanning left to right, with float -0 examples), == after conversion, per-source rules including unused sources, and the order relative to the callback. The phrase 'final value' in the overview could be read as after the callback, but R6 rules that out explicitly.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Each assertion traces to a sentence: the positional-binding test to R1's 'does not move any existing parameter', the four TypeError constructions to R2, the hint, repr and first-repeat cases to R3 examples, int/Choice/float/nargs/tuple/unhashable to R4, every envvar, auto_envvar, default_map and default case (used and unused) to R5, and the three callback tests to R6. Other attribute checks in the positional test are pre-existing Click behaviour.\"}, \"realism\": {\"score\": 4, \"reason\": \"A declarative `unique` beside `multiple`, `count` and `nargs` fits Click's option model and replaces a common hand-written callback. Click maintainers tend to point users to callbacks for validation, so acceptance is plausible but not certain.\"}, \"scope\": {\"score\": 5, \"reason\": \"One opt-in keyword on Option with its validation and runtime check. Repeats being kept today is intended behaviour, so this is a new feature, not a fix.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"Tests use only public surfaces (CliRunner output, exit codes, Option attributes, the BadParameter type and format_message, callback calls), and the independent solver and second solution both scored 1.0. Note: G8 breaker failed with 12 of 26 wrong patches at reward 1.0. From the text I cannot tie any survivor to a stated requirement the tests miss. The untested areas I can see are unspecified (prompt-sourced values, --help with a repeating default, unique on Argument) or minor (R2 for is_flag without multiple). Repair should check the survivors.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"The instruction names only public API (click.Option, click.option, BadParameter, format_message, default_map, auto_envvar_prefix) and the required message strings. It does not mention type_cast_value, process_value, core.py or the list-scan approach.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure in-process argument validation. No network, credentials, subprocesses or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"Click has no duplicate-rejection option today. Option, option, add_option, help_option and NoSuchOption are general constructors or unrelated, and the feature is not a rename or wrapper of any of them.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"A multiple option keeping repeated values is documented, intended behaviour. The task adds an opt-in check and leaves the default unchanged.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 109691
+ },
+ "cost_usd": null,
+ "seconds": 182.9,
+ "recorded_at": "2026-12-01T15:35:49+00:00",
+ "candidate": "click-unique"
+}

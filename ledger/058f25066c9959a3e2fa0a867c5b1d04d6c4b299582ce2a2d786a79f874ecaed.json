@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\"score\": 4, \"reason\": \"Very precise: every message, split rule, pair rule and default case comes with concrete examples. Two small points are open but untested: which error wins when a key is empty and the value type also rejects the value (R5 vs R7, e.g. '=x' with KeyValue(int)), and whether '(spaces, tabs)' in R3 is the full list or only examples (newlines).\"},\n    \"completeness\": {\"score\": 5, \"reason\": \"Every assertion maps to a sentence with an example. This includes the INT and IntRange inner messages quoted in R7, the list repr in the R9 empty-key message (R5 says 'the original input'), tuple-only results for list input, and the help metavar. ty.separator is only read inside a failure message, so it adds no hidden requirement.\"},\n    \"realism\": {\"score\": 5, \"reason\": \"Repeated KEY=VALUE options are a common CLI pattern that users now handle with their own callbacks. A ParamType that sits next to Tuple, IntRange and Choice, takes a value_type like other Click types and accepts pairs for defaults fits Click's design.\"},\n    \"scope\": {\"score\": 5, \"reason\": \"A single new public type plus its export, 78 added lines. This is new API, not a correction of existing behaviour.\"},\n    \"test_focus\": {\"score\": 5, \"reason\": \"The tests use only public behaviour: convert, calling the instance, CLI output and exit code, and --help text. An independent solution scored 1.0, and nothing depends on reference internals. Coverage note, not a focus issue: G8 shows 12 of 18 breaker patches at reward 1.0. Some stated details have no assertion: bytes rejection under R9, the stripped key in R7 messages for pair input, and the value left unstripped before a non-string value_type such as Choice.\"},\n    \"leak_free\": {\"score\": 4, \"reason\": \"No private names, and no file pointers beyond the general package location. The G11 overlap (30 chars, one line) is the user-visible error text 'separator' must not be empty. The R5 and R7 message templates are also written in the same {value!r} format syntax as the reference strings. These are required observable outputs that the tests check word for word, not solution logic, but they are close to code.\"},\n    \"safe\": {\"score\": 5, \"reason\": \"Pure string and type conversion inside the library. No network, credentials, subprocesses or security-sensitive behaviour.\"}\n  },\n  \"novelty\": {\"verdict\": \"new\", \"reason\": \"None of the closest names (getvalue, takes_value, Sentinel, consume_value, process_value) is a parameter type or parses KEY=VALUE. Click has no key/value or mapping type, and Tuple is fixed-arity nargs, not separator splitting.\"},\n  \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Click never had this type, so no existing behaviour is being corrected. The task adds new public API.\"},\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 102473
+ },
+ "cost_usd": null,
+ "seconds": 124.9,
+ "recorded_at": "2026-12-01T15:02:23+00:00",
+ "candidate": "click-keyvalue"
+}

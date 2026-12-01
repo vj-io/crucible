@@ -1,0 +1,19 @@
+{
+ "agent": "solver",
+ "model": "sonnet",
+ "model_resolved": "claude-sonnet-5-5",
+ "inputs_digest": "4eaa8abc08242e6a26388c16c04fd65fdfda515b0a90169506ea762c905854b2",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added unique to click.Option (last named parameter, exact TypeError); duplicate check in Parameter.process_value after conversion and before the callback with ==; existing suite passes; no ambiguities.\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..f3c62a2 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2664,6 +2664,16 @@ class Parameter(ABC):\n         if self.required and self.value_is_missing(value):\n             raise MissingParameter(ctx=ctx, param=self)\n \n+        if getattr(self, \"unique\", False):\n+            # Converted values may be unhashable, so compare with ``==`` pairwise.\n+            for i, item in enumerate(value):\n+                if any(item == earlier for earlier in value[:i]):\n+                    raise BadParameter(\n+                        f\"Value {item!r} was given more than once.\",\n+                        ctx=ctx,\n+                        param=self,\n+                    )\n+\n         if self.callback is not None:\n             # Legacy case: UNSET is not exposed directly to the callback, but converted\n             # to None.\n@@ -2999,8 +3009,13 @@ class Option(Parameter):\n         show_choices: bool = True,\n         show_envvar: bool = False,\n         deprecated: bool | str = False,\n+        unique: bool = False,\n         **attrs: t.Any,\n     ) -> None:\n+        if unique and not multiple:\n+            raise TypeError(\"'unique' is only valid with 'multiple'.\")\n+        self.unique = unique\n+\n         super().__init__(\n             param_decls,\n             type=type,\n"
+  }
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 60.13,
+ "recorded_at": "2026-12-01T16:08:30+00:00",
+ "candidate": "click-unique"
+}

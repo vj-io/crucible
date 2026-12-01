@@ -1,0 +1,19 @@
+{
+ "agent": "solver",
+ "model": "sonnet",
+ "model_resolved": "claude-sonnet-5-5",
+ "inputs_digest": "a8cb0b2dcebe8ba8b0727bbd3f3e297004c4fee0f779689f031f7c45d59e22c5",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added unique to click.Option: R2 TypeError, unique attribute, duplicate check after type conversion and before the callback for every value source; existing suite passes; no ambiguities.\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..34b5be4 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2661,6 +2661,19 @@ class Parameter(ABC):\n         else:\n             value = self.type_cast_value(ctx, value)\n \n+        if getattr(self, \"unique\", False) and value is not UNSET:\n+            seen: list[t.Any] = []\n+            for item in value:\n+                if item in seen:\n+                    raise BadParameter(\n+                        _(\"Value {value} was given more than once.\").format(\n+                            value=repr(item)\n+                        ),\n+                        ctx=ctx,\n+                        param=self,\n+                    )\n+                seen.append(item)\n+\n         if self.required and self.value_is_missing(value):\n             raise MissingParameter(ctx=ctx, param=self)\n \n@@ -2999,8 +3012,12 @@ class Option(Parameter):\n         show_choices: bool = True,\n         show_envvar: bool = False,\n         deprecated: bool | str = False,\n+        unique: bool = False,\n         **attrs: t.Any,\n     ) -> None:\n+        if unique and not multiple:\n+            raise TypeError(\"'unique' is only valid with 'multiple'.\")\n+\n         super().__init__(\n             param_decls,\n             type=type,\n@@ -3027,6 +3044,7 @@ class Option(Parameter):\n         self.prompt_required = prompt_required\n         self.hide_input = hide_input\n         self.hidden = hidden\n+        self.unique = unique\n \n         # Phase 2: flag-kind inference.\n         self.is_flag, self._flag_needs_value = self._infer_flag_kind(\n"
+  }
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 64.17,
+ "recorded_at": "2026-12-01T15:00:24+00:00",
+ "candidate": "click-unique"
+}

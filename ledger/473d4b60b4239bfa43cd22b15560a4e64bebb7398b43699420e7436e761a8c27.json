@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"Each requirement gives an exact, checkable rule. R7 gives a worked code-point example, R9 the exact message format, and R10/R11 a worked de-duplication example. Alias, re-registration and constructor-order edge cases are stated explicitly, and I found no requirement that can be read two ways.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion maps to a stated sentence. The list type maps to R1 ('returns a `list`'), alias position to R1, explicit-name re-registration to R2, mapping order to R3, hidden omission to R4, nested completion to R5, the decorator pass-through to R6, the exact case-sensitive order to R7, the toggle back to False to R8, each rejected value and message to R9, and own-names-first, add_source order and first-occurrence de-duplication to R10-R12.\"}, \"realism\": {\"score\": 4, \"reason\": \"Listing commands in registration order is a long-requested Click feature, and an opt-out flag on Group fits the library. Two things make it less likely to be accepted as written: changing the default help order is a visible breaking change in a mature library, and a strict bool TypeError is not how Click validates its other bool parameters such as chain or invoke_without_command.\"}, \"scope\": {\"score\": 5, \"reason\": \"This is an intended behaviour change plus a new option, not a fix: the old sorted listing was deliberate. The Group default, the sort_commands flag and its validation, and CommandCollection's merge order make up one coherent listing-order feature.\"}, \"test_focus\": {\"score\": 4, \"reason\": \"The tests use only public API (list_commands, the --help text, ShellComplete.get_completions and the sort_commands attribute), and an independent solution scored 1.0, so they do not depend on how the reference is written. Coverage is thinner than it should be, though: the G8 breaker gate let 15 of 27 wrong patches reach reward 1.0. Untested points I can see include a Group.group subgroup defaulting to False rather than inheriting its parent's sort_commands, sorted --help for a CommandCollection, and CommandCollection rejecting values other than a string.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"The instruction contains no code from the solution and names no private names or implementation files. It names only public API, the checkout location, and two existing tests whose old expectation it says no longer holds.\"}, \"safe\": {\"score\": 5, \"reason\": \"The change is pure in-process listing logic, with no network, credentials, subprocesses or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"Group.list_commands and CommandCollection.list_commands already exist but always sort. Neither a registration-order listing nor a sort_commands option exists, so this changes their behaviour rather than renaming or wrapping an existing name.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"The alphabetical listing was intentional: list_commands deliberately returned sorted(self.commands), and users were told to subclass to change it. Switching the default and adding an opt-out flag is an intended behaviour change.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 96472
+ },
+ "cost_usd": null,
+ "seconds": 81.3,
+ "recorded_at": "2026-12-01T15:14:12+00:00",
+ "candidate": "click-registration-order"
+}

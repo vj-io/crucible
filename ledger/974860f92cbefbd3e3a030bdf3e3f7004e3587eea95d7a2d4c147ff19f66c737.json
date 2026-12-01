@@ -1,0 +1,19 @@
+{
+ "agent": "solver",
+ "model": "sonnet",
+ "model_resolved": "claude-sonnet-5-5",
+ "inputs_digest": "0e57ae60f9ac0825e7882cdcf3dad47fa2f1f4a134baf3d445805d2daa3776fa",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added NushellComplete (name nu, registered) with Nushell source template and JSON args, record and response handling; json imported lazily; existing suite passes; no ambiguities.\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py\nindex 9cf2314..e94ded5 100644\n--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -268,6 +268,22 @@ Register-ArgumentCompleter -Native -CommandName %(prog_name)s -ScriptBlock {\n \"\"\"\n \n \n+_SOURCE_NUSHELL = \"\"\"\\\n+# Nushell completion for %(prog_name)s. Load this file from your config.\n+let %(complete_func)s = {|spans|\n+    if ($spans | first) == \"%(prog_name)s\" {\n+        with-env {%(complete_var)s: \"nu_complete\", COMP_WORDS: ($spans | to json)} {\n+            ^\"%(prog_name)s\" | from json\n+        }\n+    }\n+}\n+$env.config = ($env.config | upsert completions.external {\n+    enable: true\n+    completer: $%(complete_func)s\n+})\n+\"\"\"\n+\n+\n class _SourceVarsDict(t.TypedDict):\n     complete_func: str\n     complete_var: str\n@@ -547,9 +563,41 @@ class PowerShellComplete(ShellComplete):\n         return f\"{item.type}\\n{item.value}\\n{help_}\"\n \n \n+class NushellComplete(ShellComplete):\n+    \"\"\"Shell completion for Nushell. Words and results are JSON.\"\"\"\n+\n+    name: t.ClassVar[str] = \"nu\"\n+    source_template: t.ClassVar[str] = _SOURCE_NUSHELL\n+\n+    def get_completion_args(self) -> tuple[list[str], str]:\n+        import json  # lazy: ``import click`` must not import new stdlib modules\n+\n+        words = json.loads(os.environ[\"COMP_WORDS\"])\n+        if len(words) < 2:\n+            return [], \"\"\n+        return list(words[1:-1]), words[-1]\n+\n+    def format_completion(self, item: CompletionItem[t.Any]) -> str:\n+        import json\n+\n+        obj: dict[str, t.Any] = {\"value\": str(item.value), \"type\": item.type}\n+        if isinstance(item.help, str) and item.help:\n+            obj[\"description\"] = item.help\n+        # ensure_ascii escapes control characters, so no raw newlines remain.\n+        return json.dumps(obj)\n+\n+    def complete(self) -> str:\n+        import json\n+\n+        args, incomplete = self.get_completion_args()\n+        completions = self.get_completions(args, incomplete)\n+        return json.dumps([json.loads(self.format_completion(i)) for i in completions])\n+\n+\n _available_shells: t.Final[dict[str, type[ShellComplete]]] = {\n     \"bash\": BashComplete,\n     \"fish\": FishComplete,\n+    \"nu\": NushellComplete,\n     \"powershell\": PowerShellComplete,\n     \"zsh\": ZshComplete,\n }\n"
+  }
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 92.09,
+ "recorded_at": "2026-12-01T16:57:08+00:00",
+ "candidate": "click-nushell-complete"
+}

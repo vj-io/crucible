@@ -1,0 +1,21 @@
+{
+ "agent": "solver",
+ "model": "sonnet",
+ "model_resolved": "claude-sonnet-5-5",
+ "inputs_digest": "fd9e71d21ae77218762de54ae6917c1638ef16e083b81698db603135814c3e15",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Implemented sort_commands in core.py: Group takes sort_commands=False with exact TypeError for non-bool; list_commands registration order or sorted; CommandCollection own names first then sources, de-duplicated, sorted only when sort_commands is true. Suite: 2431 passed, 2 expected failures. No ambiguities.\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..af64203 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1738,10 +1738,19 @@ class Group(Command):\n         subcommand_metavar: str | None = None,\n         chain: bool = False,\n         result_callback: t.Callable[..., t.Any] | None = None,\n+        sort_commands: bool = False,\n         **kwargs: t.Any,\n     ) -> None:\n         super().__init__(name, **kwargs)\n \n+        if not isinstance(sort_commands, bool):\n+            raise TypeError(\n+                f\"'sort_commands' must be a bool, not '{type(sort_commands).__name__}'.\"\n+            )\n+\n+        #: List subcommands sorted by name instead of in registration order.\n+        self.sort_commands = sort_commands\n+\n         if commands is None:\n             commands = {}\n         elif isinstance(commands, abc.Sequence):\n@@ -1964,7 +1973,8 @@ class Group(Command):\n \n     def list_commands(self, ctx: Context) -> list[str]:\n         \"\"\"Returns a list of subcommand names in the order they should appear.\"\"\"\n-        return sorted(self.commands)\n+        names = list(self.commands)\n+        return sorted(names) if self.sort_commands else names\n \n     def collect_usage_pieces(self, ctx: Context) -> list[str]:\n         rv = super().collect_usage_pieces(ctx)\n@@ -2188,12 +2198,13 @@ class CommandCollection(Group):\n         return None\n \n     def list_commands(self, ctx: Context) -> list[str]:\n-        rv: set[str] = set(super().list_commands(ctx))\n+        # dict keeps first-occurrence order and drops duplicates.\n+        rv = dict.fromkeys(self.commands)\n \n         for source in self.sources:\n-            rv.update(source.list_commands(ctx))\n+            rv.update(dict.fromkeys(source.list_commands(ctx)))\n \n-        return sorted(rv)\n+        return sorted(rv) if self.sort_commands else list(rv)\n \n \n def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:\n"
+  }
+ },
+ "usage": {
+  "total_tokens": 94340
+ },
+ "cost_usd": null,
+ "seconds": 51.4,
+ "recorded_at": "2026-12-01T15:12:24+00:00",
+ "candidate": "click-registration-order"
+}

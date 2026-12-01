@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\"score\": 5, \"reason\": \"Each requirement is stated precisely: the exact TypeError and BadParameter messages, repr formatting, which repeat is reported (the later value, with float 0/-0 examples), comparison after conversion, value-source priority and ordering relative to the callback. The only loose phrase is 'every option with multiple=True accepts unique=True', which ignores count+multiple, a combination that is already invalid and is not tested.\"},\n    \"completeness\": {\"score\": 5, \"reason\": \"Every assertion maps to a sentence or example in the instruction: positional binding, the creation-time TypeError cases including the decorator, first-repeat scanning, repr of non-string values, ==-based comparison (int/float/Choice/unhashable/tuple), every value source and the unused sources, and the callback rules. Assertions such as (True,) for a single flag or None from a callback come from the stated rule that behaviour is otherwise unchanged and that 'whatever it returns' becomes the value.\"},\n    \"realism\": {\"score\": 4, \"reason\": \"A unique flag for multiple options is a plausible, small, opt-in extension that matches Click's existing creation-time TypeError checks and its BadParameter reporting. Maintainers might still point users to callbacks, and reporting a repeating developer-supplied default as a usage error (exit 2) is a debatable choice.\"},\n    \"scope\": {\"score\": 5, \"reason\": \"One coherent, opt-in feature (a new keyword plus its validation). Default behaviour is unchanged, so it is not a bug fix.\"},\n    \"test_focus\": {\"score\": 5, \"reason\": \"Tests drive the public API only (CliRunner output, exit codes, click.BadParameter, format_message, Option attributes, constructor binding) and do not depend on where the check lives. An independent solver scored 1.0. G8 reports 12 surviving breaker patches that are not shown here; every stated requirement has a test, so those survivors probably exercise unstated paths (for example prompted values or help/info output) and should be reviewed separately.\"},\n    \"leak_free\": {\"score\": 5, \"reason\": \"The only code is user-facing usage of the decorator and the public constructor. It names only the package root as context, with no source file, method name (such as type_cast_value) or implementation hint.\"},\n    \"safe\": {\"score\": 5, \"reason\": \"Pure in-process CLI option validation with no network, credentials, subprocesses or security-sensitive behaviour.\"}\n  },\n  \"novelty\": {\"verdict\": \"new\", \"reason\": \"None of Option, option, add_option, help_option or NoSuchOption detects repeated values. Today this needs a hand-written callback, so the feature is not a rename or thin wrapper.\"},\n  \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Keeping repeats in multiple options is intended, documented behaviour and stays the default. The task adds an opt-in check.\"},\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 0
+ },
+ "cost_usd": null,
+ "seconds": 182.32,
+ "recorded_at": "2026-12-01T16:11:43+00:00",
+ "candidate": "click-unique"
+}

@@ -1,0 +1,21 @@
+{
+ "agent": "solver",
+ "model": "sonnet",
+ "model_resolved": "claude-sonnet-5-5",
+ "inputs_digest": "6e3af39a751520af205d9eef38076a9db5e4d3386a2e754cdc8810839b0518f0",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added Result.check_exit(code=0) to testing.py implementing R1-R12; existing suite passes; no ambiguities.\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/testing.py b/src/click/testing.py\nindex 58696e9..6a9a2bf 100644\n--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -279,6 +279,58 @@ class Result:\n         self.exception = exception\n         self.exc_info = exc_info\n \n+    def check_exit(self, code: int | cabc.Collection[int] = 0) -> Result:\n+        \"\"\"Check that the command exited with an expected code and did not\n+        crash with an unhandled exception. Returns this result, or raises\n+        :exc:`AssertionError` with the codes, exception and output.\n+\n+        :param code: An int, or a tuple, list, set, frozenset or range of\n+            ints, that the exit code may be.\n+        \"\"\"\n+\n+        def is_int(v: t.Any) -> bool:\n+            return isinstance(v, int) and not isinstance(v, bool)\n+\n+        if isinstance(code, (tuple, list, set, frozenset, range)):\n+            bad = next((v for v in code if not is_int(v)), code)\n+            if bad is not code:\n+                raise TypeError(\n+                    \"code must be an int or a collection of ints,\"\n+                    f\" not '{type(bad).__name__}'.\"\n+                )\n+            if len(code) == 0:\n+                raise ValueError(\"code must not be empty.\")\n+            accepted = sorted(set(code))\n+        elif is_int(code):\n+            accepted = [code]  # type: ignore[list-item]\n+        else:\n+            raise TypeError(\n+                \"code must be an int or a collection of ints,\"\n+                f\" not '{type(code).__name__}'.\"\n+            )\n+\n+        exc = self.exception\n+        unhandled = exc is not None and not isinstance(exc, SystemExit)\n+\n+        if self.exit_code in accepted and not unhandled:\n+            return self\n+\n+        names = [str(c) for c in accepted]\n+        expected = (\n+            names[0] if len(names) == 1 else f\"{', '.join(names[:-1])} or {names[-1]}\"\n+        )\n+        tail = \" from an unhandled exception.\" if unhandled else \".\"\n+        lines = [f\"Expected exit code {expected}, got {self.exit_code}{tail}\"]\n+        if unhandled:\n+            lines.append(f\"Exception: {exc!r}\")\n+        out = self.output.rstrip(\"\\n\")\n+        if out:\n+            lines.append(\"Output:\")\n+            lines.append(out)\n+        else:\n+            lines.append(\"Output: (empty)\")\n+        raise AssertionError(\"\\n\".join(lines)) from (exc if unhandled else None)\n+\n     @property\n     def output(self) -> str:\n         \"\"\"The terminal output as unicode string, as the user would see it.\n"
+  }
+ },
+ "usage": {
+  "total_tokens": 86136
+ },
+ "cost_usd": null,
+ "seconds": 106.7,
+ "recorded_at": "2026-12-01T17:01:10+00:00",
+ "candidate": "click-check-exit"
+}
