@@ -191,3 +191,15 @@ def test_expected_changes_excuse_only_behaviour_change(example_ws, monkeypatch):
     assert _verdicts(gates) == {"G1": True, "G2": True, "G3": True}
     assert json.loads((ws.tests / "pass_to_pass.json").read_text()) == []
     assert ws.load().fail_to_pass == expected and len(expected) == 25
+
+
+def test_expected_changes_accept_pytest_node_ids(example_ws, monkeypatch):
+    # Setters name tests as pytest prints them; the lists use JUnit ids.
+    ws, cand = example_ws
+    _stub(monkeypatch, cand, solved_up="failed")
+    module, name = U.split("::")
+    node_id = module.replace(".", "/") + ".py::" + name
+    cand.change_kind = "behaviour-change"
+    cand.expected_changes = [{"test": node_id, "why": "the default changed"}]
+    gates = derive_lists(get_adapter("click"), ws, cand)
+    assert _verdicts(gates) == {"G1": True, "G2": True, "G3": True}

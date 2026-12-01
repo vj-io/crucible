@@ -138,6 +138,17 @@ class ClickAdapter:
         """Where a new name must not already appear: the source and the docs."""
         return [*self.source_dirs, "docs", "README.md", "CHANGES.md"]
 
+    def normalize_test_id(self, test_id: str) -> str:
+        """Map a pytest node id (`tests/test_x.py::Cls::test_y`) to the JUnit
+        report id the lists use (`tests.test_x.Cls::test_y`). Report ids pass
+        through unchanged."""
+        parts = test_id.strip().split("::")
+        if len(parts) < 2 or not parts[0].endswith(".py"):
+            return test_id.strip()
+        module = parts[0][: -len(".py")].replace("/", ".")
+        classname = ".".join([module, *parts[1:-1]])
+        return f"{classname}::{parts[-1]}"
+
     def feature_test_name(self, slug: str) -> str:
         return f"test_{re.sub(r'[^a-z0-9]+', '_', slug.lower()).strip('_')}_feature.py"
 

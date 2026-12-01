@@ -115,7 +115,10 @@ def derive_lists(adapter, ws: Workspace, cand, runs: int = 3) -> list[GateResult
     results = run_many(adapter, ws.tests, scenarios, workers=WORKERS)
 
     change_kind = cand.change_kind or cand.slot.change_kind
-    named = {e["test"] for e in cand.expected_changes}
+    # Agents name tests the way their test runner prints them; the lists use
+    # report ids. The adapter maps one onto the other.
+    norm = getattr(adapter, "normalize_test_id", lambda test_id: test_id)
+    named = {norm(e["test"]) for e in cand.expected_changes}
     excused = named if change_kind == "behaviour-change" else set()
     broken = [
         f"{r.scenario}: {r.reason or 'no test report'}"
