@@ -37,13 +37,14 @@ repos:
     language: cpp
 
 agents:
-  runner: claude-cli            # agents/runner.py wraps the `claude` CLI
-  models:                       # fill in with the model names you use
-    setter: null
-    breaker: null
-    judge: null
-    repair: null
-    solver: null                # use a different tier from the setter
+  runner: bridge                # claude-cli | bridge; env CRUCIBLE_RUNNER overrides
+  models:                       # CLI aliases; the ledger records the resolved id
+    setter: opus
+    ablator: sonnet
+    breaker: opus
+    judge: opus
+    repair: opus
+    solver: sonnet              # a different tier from the setter
   solver_attempts: 2
   timeout_sec: 1800
 

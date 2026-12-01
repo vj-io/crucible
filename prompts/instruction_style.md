@@ -17,8 +17,6 @@ tests they cannot read.
    run the suite, dependency limits, what need not be done (docs,
    changelog).
 
-See `examples/tasks/click-bytesize-type/instruction.md`.
-
 ## Rules
 
 - State behaviour, not implementation. Name the public API (class,

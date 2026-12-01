@@ -79,6 +79,7 @@ class RepoConfig(BaseModel):
 
 class AgentModels(BaseModel):
     setter: str | None = None
+    ablator: str | None = None
     breaker: str | None = None
     judge: str | None = None
     repair: str | None = None

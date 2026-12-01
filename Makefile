@@ -7,7 +7,7 @@ EXAMPLE  = examples/tasks/click-bytesize-type
 EVIDENCE = examples/evidence/click-bytesize-type
 
 .PHONY: help setup example baseline plan forge package harbor calibrate \
-        report all verify replay lint clean
+        report all verify replay audit lint clean
 
 help:
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/'
@@ -30,11 +30,11 @@ baseline: ## build the image, run the suite 3 times, save the stable pass list
 plan: ## choose candidate slots that differ on purpose
 	$(CRUCIBLE) plan --repo $(REPO)
 
-forge: ## write candidates and run them through the gates and repair loop
-	$(CRUCIBLE) forge --repo $(REPO)
+forge: ## write candidates and run them through the gates and repair loop (CANDIDATE=id for one)
+	$(CRUCIBLE) forge --repo $(REPO) $(if $(CANDIDATE),--candidate $(CANDIDATE))
 
 package: ## render Harbor task packages into tasks/
-	$(CRUCIBLE) package
+	$(CRUCIBLE) package --repo $(REPO)
 
 harbor: ## harbor lint, then the official nop and oracle commands, 3 runs each
 	$(CRUCIBLE) harbor --runs 3
@@ -45,14 +45,18 @@ calibrate: ## agent solve rates per task and model (optional)
 report: ## certificates, funnel, variation matrix, dashboard
 	$(CRUCIBLE) report
 
-all: baseline plan forge package harbor report ## the whole pipeline
+all: ## the whole pipeline: baseline, plan, forge, package, harbor, report
+	$(CRUCIBLE) all --repo $(REPO)
 
 verify: ## re-run every gate on tasks/ with Docker only; no model calls
 	CRUCIBLE_MODE=replay $(CRUCIBLE) verify
 
 replay: ## rebuild tasks/ from the ledger into dist/replay and compare hashes
-	CRUCIBLE_MODE=replay $(CRUCIBLE) all --repo $(REPO) --out dist/replay
-	$(CRUCIBLE) report --compare tasks dist/replay
+	CRUCIBLE_MODE=replay $(CRUCIBLE) all --repo $(REPO) --out dist/replay --no-harbor
+	$(CRUCIBLE) report --compare tasks dist/replay/tasks
+
+audit: ## novelty of the shipped tasks re-checked against upstream HEAD
+	$(CRUCIBLE) audit --repo $(REPO)
 
 lint: ## ruff, and harbor lint on every task
 	.venv/bin/ruff check crucible tools

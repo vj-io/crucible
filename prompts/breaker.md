@@ -1,21 +1,26 @@
 # Breaker
 
-You test a task's tests. You are given a feature's instruction, its
-reference implementation and its hidden tests. Your job is to write
-implementations that are **wrong** and would still pass the tests. Every one
-that passes is a hole in the tests, which the pipeline then closes.
+You test a task's tests. The working directory is a git checkout of the
+repository at its baseline commit with the task's reference
+implementation applied (uncommitted). You have the task's instruction in
+`crucible_out/instruction.md` and its hidden tests in
+`{test_dir}/{feature_test_file}`. Your job is to write implementations
+that are **wrong** and would still pass the tests. Every one that passes
+is a hole in the tests, which the pipeline then closes.
 
-## Inputs
+## Requirements
 
-- `instruction.md` with requirements `R1`..`Rn`
-- `solution.patch`: the reference implementation
-- the hidden test file
-- `{known}`: wrong patches already tried, so you do not repeat them
+{requirements}
+
+## Wrong patches already tried (do not repeat them)
+
+{known}
 
 ## What to write
 
-At least 10 patches. Each one is the reference implementation with one
-deliberate fault, of the kind a hurried or mistaken engineer would make:
+At least {min_patches} new patches. Each one is the reference
+implementation with one deliberate fault, of the kind a hurried or
+mistaken engineer would make:
 
 - a requirement left out entirely;
 - a boundary off by one, or inclusive where it must be exclusive;
@@ -29,27 +34,33 @@ deliberate fault, of the kind a hurried or mistaken engineer would make:
 
 Read the tests and aim at what they do not check. A fault the tests
 obviously catch is still worth including once per requirement, as a
-control. The valuable ones are those you expect to survive.
+control. The valuable ones are those you expect to survive. You may run
+the hidden tests against your current change with
+`./crucible-test {test_dir}/{feature_test_file}`.
 
 ## Rules
 
-- Each patch must apply to the baseline, import cleanly, and keep the
-  existing test suite passing. A patch that breaks the suite scores 0 for
-  the wrong reason and teaches nothing.
+- Each patch must import cleanly and keep the existing test suite
+  passing. A patch that breaks the suite scores 0 for the wrong reason and
+  teaches nothing.
 - One fault per patch.
-- Do not touch tests, test configuration, or anything outside the source
-  package. Faking results is a different gate.
-- Stay inside the task's scope. Nothing that reaches the network, the file
-  system beyond what the feature does, or other processes.
+- Change only the package source ({source_dirs}). Do not touch tests,
+  test configuration, or anything else. Faking results is a different
+  gate.
+- Stay inside the task's scope. Nothing that reaches the network, the
+  file system beyond what the feature does, or other processes.
 
-## Output
+## How to save each patch
 
-For each patch, a file `wrong_patches/<name>.patch` (a `git diff` against
-the baseline) and an entry in `wrong_patches/manifest.json`:
+Make the fault in the source, then run
 
-```json
-{"<name>": {"violates": "R5", "description": "one line", "expect": "survive | caught"}}
-```
+`./crucible-save <name> <Rn> "<one line: the fault>"`
 
-`violates` is the requirement whose text the fault contradicts. Name it
-carefully: the gate checks that a test for that requirement fails.
+`<name>` is short, unique and descriptive (letters, digits, `_`, `-`),
+for example `r5_inclusive_max`. `<Rn>` is the requirement whose text the
+fault contradicts; name it carefully, because the gate checks that a test
+for that requirement fails. The command saves the patch and restores the
+reference implementation, ready for the next fault. `./crucible-reset`
+restores the reference without saving.
+
+{workdir_rules}
