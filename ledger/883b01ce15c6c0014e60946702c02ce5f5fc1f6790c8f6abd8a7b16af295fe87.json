@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 4, \"reason\": \"Very precise: headline, listing, output stripping, exception line, cause, and the TypeError/ValueError messages are all spelled out with examples. One small point can be read two ways: 'a collection is a tuple, list, set, frozenset or range' does not say whether subclasses (e.g. a namedtuple) count, while ints are explicitly defined via isinstance. No test exercises it.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion traces to a sentence: exact messages (R5-R9), identity return and keyword use (R1), __cause__ (R10), every TypeError type name including bytes/dict/list_iterator/nested list (R11), empty ranges (R12), stderr mixing in output (R7), and the constructed-Result case (Definitions). The preconditions on exit_code and 'No such option' are existing Click behaviour.\"}, \"realism\": {\"score\": 4, \"reason\": \"An assertion helper on Result that shows the output and exception on failure, much like CompletedProcess.check_returncode or pytest's assert_outcomes, fits Click's testing module and answers a real complaint. The strict type validation with exact messages is heavier than a maintainer would usually ask for, but plausible.\"}, \"scope\": {\"score\": 5, \"reason\": \"One new public method on click.testing.Result in one file, with no change to existing behaviour. It is a feature, not a fix.\"}, \"test_focus\": {\"score\": 4, \"reason\": \"Tests use only the public API and exact strings the instruction defines, and an independent solution scored 1.0. However, several stated clauses are never checked, which fits the G6 ablation survivor and the 13 breaker patches at reward 1.0: codes above 255 (R3), 'no other container type is accepted' (no deque or dict_keys case, so a patch accepting any non-str Collection survives), int subclasses other than bool such as IntEnum, and 'nothing else is stripped' for a trailing '\\\\r'.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"No solution code, no private names, and no source file named. It mentions only the public module click.testing and the package root as context. G11 found no shared lines.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure in-process string formatting and type checks. No network, credentials, subprocesses or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"None of Result, check_iter, process_result, Exit or exit asserts an exit code or formats a failure report. Result has only exit_code/exception/output attributes and __repr__, so check_exit adds new behaviour rather than renaming or thinly wrapping an existing name.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"The old behaviour (no such method; a bare exit_code comparison) was intended and works. This adds a new convenience API.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 0
+ },
+ "cost_usd": null,
+ "seconds": 140.29,
+ "recorded_at": "2026-12-01T17:04:18+00:00",
+ "candidate": "click-check-exit"
+}

@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\"score\": 4, \"reason\": \"Very precise: precedence, sources, falsy values, ordering, exact error texts and the cycle-naming rule are all stated with examples. Small two-way readings remain: the constraint that parameters without default_from keep their processing order conflicts with R7, which moves a non-eager referenced parameter ahead of other eager parameters. The spec is also silent on a referenced parameter with expose_value=False, duplicate parameter names, help/show_default display, and which error wins when both R10 and R11 apply. None of these is tested.\"},\n    \"completeness\": {\"score\": 5, \"reason\": \"Every assertion maps to a sentence: exact messages (R8-R11), type-preserving conversions (R6), falsy values including () (R4), the eager callback order ['src','dest'] (R7), the chain outcomes (R7), the --help case (R10) and the prompt strings 'Dest [x]:'/'Dest [own]:' (R12).\"},\n    \"realism\": {\"score\": 4, \"reason\": \"A well-motivated, Click-shaped extension of the existing default/default_map machinery. Click maintainers often push this pattern to callbacks, and the change alters core parameter-processing order, so acceptance is plausible but not certain.\"},\n    \"scope\": {\"score\": 5, \"reason\": \"A new opt-in keyword with its validation and ordering is one coherent feature, not a correction of existing behaviour.\"},\n    \"test_focus\": {\"score\": 4, \"reason\": \"The tests use only public behaviour (CliRunner, make_context, the documented attribute and messages), and an independent solution scored 1.0. Two weaknesses: R10/R11 compare type(e).__name__ exactly, so a ValueError subclass that the wording arguably allows would fail. G8 also left 13 of 25 wrong patches at reward 1.0, and some instruction sentences are never exercised: a referenced value that comes from a prompt, the R3 source for an argument dependent, and a required dependent that falls back to its own default.\"},\n    \"leak_free\": {\"score\": 5, \"reason\": \"Only public API names and the package location are mentioned. There are no private helpers (iter_params_for_processing, UNSET, _default_map_has) and no solution code.\"},\n    \"safe\": {\"score\": 5, \"reason\": \"Pure in-process argument parsing. Environment variables are only injected through CliRunner, with no network, credentials or subprocesses.\"}\n  },\n  \"novelty\": {\"verdict\": \"new\", \"reason\": \"Click has no way to default one parameter from another parameter's resolved value. The listed names are the sites the patch extends, not an existing equivalent feature.\"},\n  \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"The old behaviour (no cross-parameter defaults) was intended. This adds new opt-in API.\"},\n  \"spec_gaps\": [],\n  \"mutants\": [\n    {\"id\": \"m023\", \"verdict\": \"equivalent\", \"test_needed\": \"None needed: reaches() is a local helper whose result is used only in the boolean condition `param.default_from is not None and reaches(...)`. Returning None instead of False is equally falsy, so cycle detection and every observable outcome are unchanged.\"}\n  ],\n  \"pass\": true\n}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 0
+ },
+ "cost_usd": null,
+ "seconds": 162.32,
+ "recorded_at": "2026-12-01T17:04:53+00:00",
+ "candidate": "click-default-from"
+}
