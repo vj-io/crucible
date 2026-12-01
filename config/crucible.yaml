@@ -65,6 +65,7 @@ agents:
 
 budgets:
   repair_rounds: 2
+  closing_round: true            # close the last breaker round's survivors, re-score, no new attacks
   model_calls_per_candidate: 40
   docker_builds_in_parallel: 2
   candidates_in_parallel: 4

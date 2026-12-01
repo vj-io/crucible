@@ -17,6 +17,7 @@ NEEDS = {
     "plan": ["crucible.stages.plan"],
     "codemap": ["crucible.stages.codemap"],
     "forge": ["crucible.stages.forge"],
+    "close": ["crucible.stages.forge"],
     "package": ["crucible.stages.package"],
     "harbor": ["crucible.stages.harbor"],
     "calibrate": ["crucible.stages.calibrate"],
@@ -57,6 +58,10 @@ def _parser() -> argparse.ArgumentParser:
     sub.add_parser("codemap", parents=[common], help="build and summarise the code map")
     s = sub.add_parser("forge", parents=[common], help="setter, gates, attacks, repair")
     s.add_argument("--candidate", help="only this candidate id or slot id")
+    s = sub.add_parser(
+        "close", parents=[common], help="closing round on finished candidates"
+    )
+    s.add_argument("--candidate", help="only these candidate or slot ids (comma list)")
     s = sub.add_parser("package", parents=[common], help="write Harbor packages")
     s.add_argument("--candidate", help="only this candidate id")
     s = sub.add_parser("harbor", parents=[common], help="harbor lint, nop, oracle")
@@ -135,6 +140,14 @@ def main(argv: list[str] | None = None) -> int:
         _print(cm.summary(cm.build(adapter(), dirs)))
     elif args.cmd == "forge":
         return _forge(adapter(), cfg, dirs, args.candidate)
+    elif args.cmd == "close":
+        for c in _stage("forge").close(adapter(), cfg, dirs, args.candidate):
+            why = (
+                f"  {c.reject_gate}: {c.reject_reason}"
+                if c.status == "rejected"
+                else ""
+            )
+            print(f"{c.id:<40} {c.status:<9} repairs={len(c.repairs)}{why}")
     elif args.cmd == "package":
         ids = [args.candidate] if args.candidate else None
         for p in _stage("package").package(adapter(), cfg, dirs, ids):

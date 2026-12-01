@@ -59,6 +59,9 @@ AGENTS = {
 # Failures the repair agent cannot fix: the tamper probes test the verifier,
 # and a solver failure reaches repair only as the judge's spec-gap verdicts.
 NOT_REPAIRED = {"G5", "G9"}
+# The order a round reports its failures in; it is part of the repair prompt
+# and so of the repair call's ledger key.
+ROUND_ORDER = ("G10", "G11", "G9", "G6", "G8", "G7", "G5", "G12")
 STRICT_DETAILS = {"G6": "ablation", "G7": "mutation", "G8": "breaker"}
 SURVIVOR_DIRS = {"ablation": "ablation", "mutation": "mutants", "breaker": "breaker"}
 
@@ -243,22 +246,58 @@ class _Pipeline:
                 if not failures or rnd == last:
                     break
                 self.repair(rnd + 1, failures)
-            # After the last round a failing Must gate rejects; failing Should
-            # gates stay in the record.
-            failed_musts = [
-                g for g in cand.gates if g.priority == "must" and not g.passed
-            ]
-            if failed_musts:
-                raise Reject(failed_musts[0].gate, _reason(failed_musts[0]))
-            cand.status = "shipped"
-            self.ws.save(cand)
-            _say(cand.id, "shipped")
+            if cfg.budgets.closing_round:
+                self.close()
+            self.finish()
         except Reject as e:
             reject(self.dirs, self.ws, cand, e.gate, e.reason, self.round)
         return cand
 
-    def attempt(self, rnd: int) -> list[GateResult]:
-        """One round. Returns the failures repair should see (empty: done)."""
+    def finish(self) -> None:
+        """After the last round a failing Must gate rejects; failing Should
+        gates stay in the record."""
+        cand = self.cand
+        failed_musts = [g for g in cand.gates if g.priority == "must" and not g.passed]
+        if failed_musts:
+            raise Reject(failed_musts[0].gate, _reason(failed_musts[0]))
+        cand.status, cand.reject_gate, cand.reject_reason = "shipped", None, None
+        self.ws.save(cand)
+        _say(cand.id, "shipped")
+
+    def open_failures(self) -> list[GateResult]:
+        """Repairable failures still on record, in the order a round reports
+        them. Computed from the record alone, so the closing round asks the
+        same question whether it runs inside forge or later on its own."""
+        by_code = {_code(g): g for g in self.latest.values()}
+        out = []
+        for code in ROUND_ORDER:
+            g = by_code.get(code)
+            if g is None or g.passed or code in NOT_REPAIRED:
+                continue
+            if code in ("G7", "G8") and not _survivors(g, self.ws):
+                continue
+            out.append(g)
+        return out
+
+    def close(self) -> None:
+        """Closing round: the last breaker round's survivors (and any other
+        open repairable failure) get one more repair, then every gate runs
+        again on the attack patches already collected. No new breaker or
+        solver call, so the attack set is final and every known wrong patch
+        is scored against the tests that ship."""
+        failures = self.open_failures()
+        if not failures:
+            return
+        rnd = self.cfg.budgets.repair_rounds + 1
+        self.repair(rnd, failures)
+        self.round = rnd
+        _say(self.cand.id, f"closing round {rnd}")
+        self.attempt(rnd, closing=True)
+
+    def attempt(self, rnd: int, closing: bool = False) -> list[GateResult]:
+        """One round. Returns the failures repair should see (empty: done).
+        A closing round scores the existing breaker and solver patches and
+        makes no new breaker or solver call."""
         a, ws, cand, cfg = self.adapter, self.ws, self.cand, self.cfg
         self.refresh()
         runs = cfg.gates.determinism_runs
@@ -285,11 +324,12 @@ class _Pipeline:
         self.agent("ablator", a, cfg, ws, cand, rnd)
         round_gates += self.record(_call("ablation")(a, ws, cand))
         mutation = self.record(self._mutation())[0]
-        self.agent("breaker", a, cfg, ws, cand, rnd)
+        if not closing:
+            self.agent("breaker", a, cfg, ws, cand, rnd)
         round_gates += self.record(
             _call("breaker")(a, ws, cand, cfg.gates.breaker["min_patches"])
         )
-        second = self._solve()
+        second = _call("second_solution")(a, ws, cand) if closing else self._solve()
         self.record(second)
         judge = self._judge(rnd, second, mutation)
         mutation = self.latest[mutation.gate]
@@ -654,3 +694,38 @@ def forge(adapter, cfg: Config, dirs: Dirs, only: str | None = None) -> list[Can
             )
         )
     return [done.get(c.id, c) for _, c in adopted]
+
+
+def close(adapter, cfg: Config, dirs: Dirs, only: str | None = None) -> list[Candidate]:
+    """Run the closing round on finished candidates that forged before it
+    existed (shipped, or rejected after the last round). Same calls, in the
+    same order, as the closing round inside forge, so a replay hits the
+    ledger for them."""
+    existing = _existing(dirs)
+    wanted = {w.strip() for w in (only or "").split(",") if w.strip()}
+    todo = [
+        c
+        for c in existing.values()
+        if c.status != "draft" and (not wanted or c.id in wanted or c.slot.id in wanted)
+    ]
+
+    def one(cand: Candidate) -> Candidate:
+        ws = Workspace(dirs.work / cand.id)
+        pipe = _Pipeline(adapter, cfg, dirs, ws, cand)
+        pipe.round = cfg.budgets.repair_rounds
+        try:
+            pipe.close()
+            pipe.finish()
+            if (dirs.rejected / cand.id).exists():
+                shutil.rmtree(dirs.rejected / cand.id)
+        except Reject as e:
+            reject(dirs, ws, cand, e.gate, e.reason, pipe.round)
+        except Exception:  # one candidate's crash must not stop the others
+            (ws.root / "error.txt").write_text(traceback.format_exc())
+            _say(cand.id, f"closing round crashed; see {ws.root / 'error.txt'}")
+        return cand
+
+    with ThreadPoolExecutor(
+        max_workers=max(1, cfg.budgets.candidates_in_parallel)
+    ) as pool:
+        return list(pool.map(one, todo))

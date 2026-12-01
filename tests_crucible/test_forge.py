@@ -378,22 +378,46 @@ def test_novelty_failure_rejects_without_repair(env):
     assert (dirs.rejected / cand.id / "setter" / "instruction.md").exists()
 
 
-def test_must_gate_failing_after_the_last_round_rejects(env):
-    env.gates.fail = {"G6 ablation": {0, 1, 2}}
+def test_must_gate_failing_after_the_closing_round_rejects(env):
+    env.gates.fail = {"G6 ablation": {0, 1, 2, 3}}
     dirs, (cand,) = _forge(env)
     assert cand.status == "rejected" and cand.reject_gate == "G6 ablation"
-    assert len(cand.repairs) == 2 and env.agents.calls.count("repair") == 2
+    assert len(cand.repairs) == 3 and env.agents.calls.count("repair") == 3
     assert (
-        json.loads((dirs.rejected / cand.id / "reason.json").read_text())["round"] == 2
+        json.loads((dirs.rejected / cand.id / "reason.json").read_text())["round"] == 3
     )
 
 
-def test_should_gate_failing_after_the_last_round_still_ships(env):
-    env.gates.fail = {"G8 breaker": {0, 1, 2}, "G9 tamper": {0, 1, 2}}
+def test_should_gate_failing_after_the_closing_round_still_ships(env):
+    env.gates.fail = {"G8 breaker": {0, 1, 2, 3}, "G9 tamper": {0, 1, 2, 3}}
     _, (cand,) = _forge(env)
-    assert cand.status == "shipped" and len(cand.repairs) == 2
+    assert cand.status == "shipped" and len(cand.repairs) == 3
     failed = {g.gate for g in cand.gates if not g.passed}
     assert failed == {"G8 breaker", "G9 tamper"}
+
+
+def test_closing_round_kills_last_survivors_without_new_attacks(env):
+    # The breaker finds survivors in every round; the closing repair adds the
+    # tests and the closing round re-scores the same patches: no new breaker
+    # or solver call, so the attack set is final.
+    env.gates.fail = {"G8 breaker": {0, 1, 2}}
+    _, (cand,) = _forge(env)
+    assert cand.status == "shipped" and len(cand.repairs) == 3
+    assert env.agents.calls.count("breaker") == 3
+    calls = env.agents.calls
+    closing = calls[len(calls) - 1 - calls[::-1].index("repair") :]
+    assert "breaker" not in closing and "solver" not in closing
+    assert "judge" in closing
+    assert all(g.passed for g in cand.gates if g.gate == "G8 breaker")
+
+
+def test_closing_round_can_be_switched_off(env):
+    cfg = load_config().model_copy(deep=True)
+    cfg.budgets.closing_round = False
+    env.gates.fail = {"G8 breaker": {0, 1, 2}}
+    _, (cand,) = _forge(env, cfg=cfg)
+    assert cand.status == "shipped" and len(cand.repairs) == 2
+    assert any(not g.passed for g in cand.gates if g.gate == "G8 breaker")
 
 
 def test_strict_failure_without_survivors_is_not_repaired(env):

@@ -95,6 +95,9 @@ class AgentsConfig(BaseModel):
 
 class Budgets(BaseModel):
     repair_rounds: int = 2
+    # One more repair after the last round, then every gate again on the
+    # existing attack patches (no new breaker or solver call).
+    closing_round: bool = True
     model_calls_per_candidate: int = 40
     docker_builds_in_parallel: int = 2
     candidates_in_parallel: int = 3
