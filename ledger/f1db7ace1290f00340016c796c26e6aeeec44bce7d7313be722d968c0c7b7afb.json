@@ -1,0 +1,19 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\"score\": 4, \"reason\": \"Twelve precise requirements with exact messages, worked examples and edge cases (falsy values, chains, feature-switch groups, cycle naming) cover every tested behaviour without guessing. A few untested corners can still be read two ways: the parameter source when a prompted dependent accepts the derived default (R3 says DEFAULT, Click usually records PROMPT), which error wins when a command has both an unknown and a circular reference, and the quoting of '<ref>' for str subclasses with a custom repr, where the reference's !r formatting would diverge from the literal spec.\"},\n    \"completeness\": {\"score\": 5, \"reason\": \"Each assertion maps to an explicit sentence: the stored attribute (R1), source checks (R3/R5), falsy and type-checked values (R4), conversion examples 5->'5', '7'->7, 3->3.0 and the multiple cases (R6), the chain tables and feature-switch case (R7), exact error messages and the cycle-naming rule with its c/b/a example (R8-R11), and the exact prompt strings (R5, R12). The reverse does not hold: G8 had 11 breaker patches scoring 1.0, so some spec text goes untested, but that is outside this line.\"},\n    \"realism\": {\"score\": 4, \"reason\": \"A default that follows another parameter is a long-requested CLI pattern that Click users now patch in callbacks. A small keyword plus dependency-ordered processing in one file fits Click's existing processing-order and get_default design. Maintainers might still prefer callbacks, so it is not a certain accept.\"},\n    \"scope\": {\"score\": 5, \"reason\": \"A new opt-in keyword. Parameters without it keep their old behaviour, and the 2434 regression tests show that. Ordering, validation and prompt support all serve one coherent feature.\"},\n    \"test_focus\": {\"score\": 5, \"reason\": \"The tests use only public API: the constructors and decorators, the default_from attribute, CliRunner results, ctx.get_parameter_source, make_context errors and prompt output. They never touch iter_params_for_processing, get_default or UNSET, and an independent solution scored 1.0.\"},\n    \"leak_free\": {\"score\": 5, \"reason\": \"The instruction names only public API (Parameter, Option, Argument, Context.default_map, ParameterSource, Command.params, make_context). The one snippet is user-facing usage, not solution code, and no internal function, file or private name is mentioned beyond the standard repo-location context.\"},\n    \"safe\": {\"score\": 5, \"reason\": \"Pure in-process argument parsing. No network, credentials, subprocesses or security-sensitive behaviour.\"}\n  },\n  \"novelty\": {\"verdict\": \"new\", \"reason\": \"None of the closest names (Parameter, iter_params_for_processing, BadParameter, ParameterSource, MissingParameter) lets one parameter's default come from another parameter's resolved value. The task adds a new keyword and dependency-ordered processing, not a rename or wrapper, and G13 found 0 hits.\"},\n  \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Today's behaviour (no cross-parameter defaults, users patch values in the callback) is intended and documented. The task adds an opt-in capability and leaves existing behaviour unchanged.\"},\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}\n",
+  "files": {}
+ },
+ "usage": {
+  "total_tokens": 100000
+ },
+ "cost_usd": null,
+ "seconds": 120.0,
+ "recorded_at": "2026-12-01T21:11:16+00:00",
+ "candidate": "click-default-from"
+}
