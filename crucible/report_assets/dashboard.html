@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crucible run report</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<a class="skip" href="#funnel">Skip to the pipeline line</a>
+<header class="masthead" id="top">
+  <div class="wrap">
+    <h1>Crucible</h1>
+    <p class="tagline">A factory that attacks its own tasks before it ships them.</p>
+    <dl class="run" id="run-meta"></dl>
+    <h2 class="sr">Headline numbers</h2>
+    <dl class="headline" id="headline"></dl>
+  </div>
+</header>
+<main class="wrap">
+  <section aria-labelledby="h-funnel" id="funnel">
+    <h2 id="h-funnel">The line</h2>
+    <p class="lead">Each gate is a station. A candidate is a train: it reaches the terminus as a certificate, or leaves the line at the station that rejected it. Select a station for the reasons.</p>
+    <div class="line-wrap"><svg id="line" role="group" aria-label="Pipeline line diagram"></svg></div>
+    <div id="station-detail" class="detail" aria-live="polite" tabindex="-1"></div>
+    <div class="key" id="key" aria-label="Key"></div>
+    <details class="plain"><summary>The same line as a table</summary><div id="station-table"></div></details>
+  </section>
+  <section aria-labelledby="h-tasks" id="tasks"><h2 id="h-tasks">Shipped tasks</h2><div id="cards"></div></section>
+  <section aria-labelledby="h-var" id="variation"><h2 id="h-var">Variation</h2><div id="var"></div></section>
+  <section aria-labelledby="h-rej" id="rejected"><h2 id="h-rej">Rejected candidates</h2><div id="rej"></div></section>
+  <section aria-labelledby="h-cost" id="cost"><h2 id="h-cost">Cost and models</h2><div id="costs"></div></section>
+  <section aria-labelledby="h-repro" id="reproduce"><h2 id="h-repro">Reproduce</h2><div id="repro"></div></section>
+</main>
+<footer class="wrap foot"><p id="foot"></p></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>/*__JS__*/</script>
+</body>
+</html>
