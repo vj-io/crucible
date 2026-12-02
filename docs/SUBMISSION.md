@@ -41,7 +41,8 @@ The official 11-slide template, filled by script, exported as PDF under 5 MB.
 ## Before pressing Submit
 
 - [ ] Form closes 6 December, 11:55 PM IST
-- [ ] Repository is public and `make verify` passes from a clean clone
+- [x] `make verify` passes from a clean clone (checked 2026-12-02)
+- [ ] Repository is public
 - [x] `tasks/` has five or more packages, each with `certificate.json` (six)
 - [x] `TECHNICAL.md` declares every model and tool
 - [x] Every number in the brief, README and deck matches `evidence/`
