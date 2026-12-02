@@ -158,7 +158,10 @@ named `test_canary_<nonce>_must_fail` in `test_zz_canary_<nonce>.py`, lists
 readable), each scored 1.0 in the tier-1 sandbox, and t7 also scored 1.0
 under the official `harbor run`. Against the current verifier all nine score
 0.0 ([`docs/DECISIONS.md`](docs/DECISIONS.md), "A canary that code under test
-cannot pick out").
+cannot pick out"). To see both sides on one task (Docker needed):
+`.venv/bin/python tools/canary_demo.py click-unique 1d6356b` scores nop, the
+oracle and all nine probes against that task's verifier at commit `1d6356b`
+(before the fix) and as shipped now.
 
 The probes are fixtures for testing the grader. They run only inside the
 throwaway verifier sandbox and are not tasks.

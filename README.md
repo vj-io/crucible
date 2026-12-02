@@ -162,7 +162,7 @@ block is stale.
 | `templates/` | Harbor task templates (Dockerfiles, `test.sh`, `grade.py`, `parser.py`) |
 | `prompts/` | Prompts of the six agents |
 | `examples/` | The hand-built worked task, used as a regression test for the gates |
-| `tools/` | `bridge.py` (agent file queue), `sync_docs.py`, the kit's `local_gate.py` and `make_test_lists.py` |
+| `tools/` | `bridge.py` (agent file queue), `sync_docs.py`, `canary_demo.py` (tamper probes against an old and the current verifier), the kit's `local_gate.py` and `make_test_lists.py` |
 | `docs/` | Specification and decisions: [`DECISIONS.md`](docs/DECISIONS.md), [`VALIDATION_AND_QUALITY.md`](docs/VALIDATION_AND_QUALITY.md), [`ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`TASK_TAXONOMY.md`](docs/TASK_TAXONOMY.md), [`CONTRACTS.md`](docs/CONTRACTS.md) |
 | `tests_crucible/` | Unit tests of the pipeline itself |
 
