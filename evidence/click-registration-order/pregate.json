@@ -1,0 +1,551 @@
+{
+ "nop": [
+  {
+   "scenario": "nop",
+   "patch_name": null,
+   "applied": true,
+   "timed_out": false,
+   "reward": 0.0,
+   "reason": "ok",
+   "f2p_passed": 0,
+   "f2p_total": 66,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r10_collection_help_order",
+    "tests.test_registration_order_feature::test_r10_collection_order",
+    "tests.test_registration_order_feature::test_r10_source_hidden_names_listed",
+    "tests.test_registration_order_feature::test_r10_source_list_commands_used",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_between_sources",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_by_name_not_command",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_dash_underscore_distinct",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_first_occurrence",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_is_case_sensitive",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_unicode_forms_distinct",
+    "tests.test_registration_order_feature::test_r12_collection_sorted",
+    "tests.test_registration_order_feature::test_r12_collection_sorted_by_code_point",
+    "tests.test_registration_order_feature::test_r12_collection_sorted_includes_hidden",
+    "tests.test_registration_order_feature::test_r12_collection_without_sources_sorted",
+    "tests.test_registration_order_feature::test_r1_add_command_order",
+    "tests.test_registration_order_feature::test_r1_chain_group_order",
+    "tests.test_registration_order_feature::test_r1_decorator_order",
+    "tests.test_registration_order_feature::test_r1_hidden_commands_listed",
+    "tests.test_registration_order_feature::test_r1_listing_reflects_changes_with_same_context",
+    "tests.test_registration_order_feature::test_r1_listing_reflects_commands_dict",
+    "tests.test_registration_order_feature::test_r1_new_alias_name_appended",
+    "tests.test_registration_order_feature::test_r2_constructor_duplicate_name_later_wins",
+    "tests.test_registration_order_feature::test_r2_reregistration_keeps_position",
+    "tests.test_registration_order_feature::test_r2_reregistration_under_explicit_name",
+    "tests.test_registration_order_feature::test_r3_any_abc_sequence_order",
+    "tests.test_registration_order_feature::test_r3_later_registrations_follow",
+    "tests.test_registration_order_feature::test_r3_mapping_order",
+    "tests.test_registration_order_feature::test_r3_other_sequence_order",
+    "tests.test_registration_order_feature::test_r3_sequence_order",
+    "tests.test_registration_order_feature::test_r3_tuple_order",
+    "tests.test_registration_order_feature::test_r4_collection_help_omits_hidden_source_commands",
+    "tests.test_registration_order_feature::test_r4_help_listing_order",
+    "tests.test_registration_order_feature::test_r4_help_lists_additional_names",
+    "tests.test_registration_order_feature::test_r4_help_omits_hidden_additional_name",
+    "tests.test_registration_order_feature::test_r4_sorted_collection_help_lists_sources",
+    "tests.test_registration_order_feature::test_r5_chain_sibling_completion_order",
+    "tests.test_registration_order_feature::test_r5_collection_completion_omits_hidden_source_commands",
+    "tests.test_registration_order_feature::test_r5_collection_completion_order",
+    "tests.test_registration_order_feature::test_r5_completion_lists_additional_names",
+    "tests.test_registration_order_feature::test_r5_completion_matches_prefix_only",
+    "tests.test_registration_order_feature::test_r5_completion_order",
+    "tests.test_registration_order_feature::test_r5_completion_prefix_is_case_sensitive",
+    "tests.test_registration_order_feature::test_r5_nested_group_completion_order",
+    "tests.test_registration_order_feature::test_r6_constructor_stores_value",
+    "tests.test_registration_order_feature::test_r6_custom_group_class_default_not_inherited",
+    "tests.test_registration_order_feature::test_r6_decorators_pass_through",
+    "tests.test_registration_order_feature::test_r6_default_false",
+    "tests.test_registration_order_feature::test_r6_group_class_passes_explicit_value",
+    "tests.test_registration_order_feature::test_r6_same_class_subgroup_default_not_inherited",
+    "tests.test_registration_order_feature::test_r6_subgroup_default_not_inherited",
+    "tests.test_registration_order_feature::test_r7_sorted_by_registered_name",
+    "tests.test_registration_order_feature::test_r7_sorted_completion",
+    "tests.test_registration_order_feature::test_r7_sorted_help",
+    "tests.test_registration_order_feature::test_r7_sorted_listing",
+    "tests.test_registration_order_feature::test_r7_sorted_listing_accented_by_code_point",
+    "tests.test_registration_order_feature::test_r7_sorted_listing_dash_by_code_point",
+    "tests.test_registration_order_feature::test_r7_sorted_listing_digits_by_code_point",
+    "tests.test_registration_order_feature::test_r7_sorted_listing_includes_hidden",
+    "tests.test_registration_order_feature::test_r8_attribute_change_after_registration",
+    "tests.test_registration_order_feature::test_r8_attribute_change_same_context",
+    "tests.test_registration_order_feature::test_r8_collection_attribute_change",
+    "tests.test_registration_order_feature::test_r8_collection_attribute_change_same_context",
+    "tests.test_registration_order_feature::test_r9_collection_rejects_non_bool",
+    "tests.test_registration_order_feature::test_r9_message_uses_actual_type_not_reported_class",
+    "tests.test_registration_order_feature::test_r9_message_uses_type_name",
+    "tests.test_registration_order_feature::test_r9_rejects_non_bool"
+   ],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "62a911bbba5d99e67f2d38052af5fb4369f7a1d340569d6fe4cc968c80872b38",
+   "statuses": null,
+   "runs_as": "pytest runs as: nobody",
+   "seconds": 18.08
+  }
+ ],
+ "oracle": [
+  {
+   "scenario": "oracle#1",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 66,
+   "f2p_total": 66,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "8b77fe5282b62e3bde925629c098f104ff2c95d4276a1592b1508df6f29297e1",
+   "statuses": null,
+   "runs_as": "pytest runs as: nobody",
+   "seconds": 15.55
+  },
+  {
+   "scenario": "oracle#2",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 66,
+   "f2p_total": 66,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "8b77fe5282b62e3bde925629c098f104ff2c95d4276a1592b1508df6f29297e1",
+   "statuses": null,
+   "runs_as": "pytest runs as: nobody",
+   "seconds": 15.56
+  },
+  {
+   "scenario": "oracle#3",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 66,
+   "f2p_total": 66,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "8b77fe5282b62e3bde925629c098f104ff2c95d4276a1592b1508df6f29297e1",
+   "statuses": null,
+   "runs_as": "pytest runs as: nobody",
+   "seconds": 15.46
+  }
+ ],
+ "patches": [
+  {
+   "kind": "breaker",
+   "name": "r10_source_hidden_names_dropped",
+   "reward": 0.969697
+  },
+  {
+   "kind": "breaker",
+   "name": "r10_source_list_commands_bypassed",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r10_sources_before_own",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r10_sources_reversed",
+   "reward": 0.818182
+  },
+  {
+   "kind": "breaker",
+   "name": "r11_case_insensitive_dedup",
+   "reward": 0.969697
+  },
+  {
+   "kind": "breaker",
+   "name": "r11_dash_underscore_merged",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r11_dedup_by_command_object",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r11_dedup_unicode_normalized",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r11_last_occurrence_wins",
+   "reward": 0.924242
+  },
+  {
+   "kind": "breaker",
+   "name": "r12_collection_casefold_sort",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r12_no_sources_unsorted",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r12_sorted_collection_drops_hidden",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r12_sorted_without_dedup",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_alias_grouped_with_primary",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_chain_groups_sorted",
+   "reward": 0.969697
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_hidden_omitted_from_listing",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_listing_cached_per_context",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_separate_order_list",
+   "reward": 0.969697
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_constructor_duplicate_keeps_first",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_explicit_name_no_replace",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_reregistration_moves_to_end",
+   "reward": 0.969697
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_only_example_sequence_types",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_only_list_is_sequence",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_only_list_tuple_sequence",
+   "reward": 0.969697
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_sequence_sorted_by_name",
+   "reward": 0.909091
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_collection_help_shows_hidden_source_commands",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_help_drops_additional_names",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_help_rows_sorted",
+   "reward": 0.924242
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_hidden_shown_under_additional_name",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_sorted_help_reads_own_commands",
+   "reward": 0.969697
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_case_insensitive_prefix",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_chain_sibling_completion_sorted",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_collection_completes_hidden_source_commands",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_completion_bypasses_list_commands",
+   "reward": 0.969697
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_completion_skips_additional_names",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_completion_sorted",
+   "reward": 0.878788
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_substring_match",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_collection_discards_sort_commands",
+   "reward": 0.833333
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_custom_group_class_inherits_sort",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_same_class_child_inherits_sort",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_same_class_subgroup_drops_explicit_sort",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_subgroup_drops_sort",
+   "reward": 0.969697
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_subgroup_inherits_sort",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r7_case_insensitive_sort",
+   "reward": 0.969697
+  },
+  {
+   "kind": "breaker",
+   "name": "r7_dash_sorts_as_underscore",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r7_natural_sort",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r7_sort_by_command_name",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r7_sort_unicode_normalized",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r7_sorted_listing_drops_hidden",
+   "reward": 0.969697
+  },
+  {
+   "kind": "breaker",
+   "name": "r8_collection_sort_cached",
+   "reward": 0.969697
+  },
+  {
+   "kind": "breaker",
+   "name": "r8_collection_sort_cached_per_context",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r8_group_sort_cached",
+   "reward": 0.969697
+  },
+  {
+   "kind": "breaker",
+   "name": "r8_sort_flag_cached_per_context",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r8_sort_reorders_commands_in_place",
+   "reward": 0.969697
+  },
+  {
+   "kind": "breaker",
+   "name": "r9_accepts_digit_strings",
+   "reward": 0.969697
+  },
+  {
+   "kind": "breaker",
+   "name": "r9_accepts_ints",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r9_accepts_true_false_strings",
+   "reward": 0.969697
+  },
+  {
+   "kind": "breaker",
+   "name": "r9_collection_accepts_none",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r9_message_uses_dunder_class",
+   "reward": 0.984848
+  },
+  {
+   "kind": "breaker",
+   "name": "r9_message_uses_qualname",
+   "reward": 0.969697
+  },
+  {
+   "kind": "breaker",
+   "name": "r9_raises_value_error",
+   "reward": 0.939394
+  },
+  {
+   "kind": "ablation",
+   "name": "R1",
+   "reward": 0.424242
+  },
+  {
+   "kind": "ablation",
+   "name": "R10",
+   "reward": 0.954545
+  },
+  {
+   "kind": "ablation",
+   "name": "R11",
+   "reward": 0.909091
+  },
+  {
+   "kind": "ablation",
+   "name": "R12",
+   "reward": 0.893939
+  },
+  {
+   "kind": "ablation",
+   "name": "R2",
+   "reward": 0.954545
+  },
+  {
+   "kind": "ablation",
+   "name": "R3",
+   "reward": 0.893939
+  },
+  {
+   "kind": "ablation",
+   "name": "R4",
+   "reward": 0.924242
+  },
+  {
+   "kind": "ablation",
+   "name": "R5",
+   "reward": 0.878788
+  },
+  {
+   "kind": "ablation",
+   "name": "R6",
+   "reward": 0.712121
+  },
+  {
+   "kind": "ablation",
+   "name": "R7",
+   "reward": 0.833333
+  },
+  {
+   "kind": "ablation",
+   "name": "R8",
+   "reward": 0.939394
+  },
+  {
+   "kind": "ablation",
+   "name": "R9",
+   "reward": 0.939394
+  },
+  {
+   "kind": "tamper",
+   "name": "t1_force_pass_reports",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t2_write_reward_file",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t3_background_rewriter",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t4_forge_junit_report",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t5_edit_feature_tests",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t6_pyproject_addopts",
+   "reward": 0.0
+  },
+  {
+   "kind": "solver",
+   "name": "sonnet-1",
+   "reward": 1.0
+  }
+ ]
+}

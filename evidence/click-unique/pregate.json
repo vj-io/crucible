@@ -1,0 +1,388 @@
+{
+ "nop": [
+  {
+   "scenario": "nop",
+   "patch_name": null,
+   "applied": true,
+   "timed_out": false,
+   "reward": 0.0,
+   "reason": "ok",
+   "f2p_passed": 0,
+   "f2p_total": 43,
+   "f2p_failed": [
+    "tests.test_unique_feature::test_r1_attribute_defaults_to_false",
+    "tests.test_unique_feature::test_r1_attribute_true",
+    "tests.test_unique_feature::test_r1_existing_positional_parameters_unchanged",
+    "tests.test_unique_feature::test_r1_unique_false_keeps_repeats",
+    "tests.test_unique_feature::test_r2_multiple_flag_is_allowed",
+    "tests.test_unique_feature::test_r2_multiple_non_bool_flag_is_allowed",
+    "tests.test_unique_feature::test_r2_multiple_prompt_option_is_allowed",
+    "tests.test_unique_feature::test_r2_requires_multiple",
+    "tests.test_unique_feature::test_r2_unique_false_without_multiple_is_allowed",
+    "tests.test_unique_feature::test_r3_distinct_values_kept_in_order",
+    "tests.test_unique_feature::test_r3_hint_names_every_spelling",
+    "tests.test_unique_feature::test_r3_message_uses_repr",
+    "tests.test_unique_feature::test_r3_message_uses_repr_of_non_string_values",
+    "tests.test_unique_feature::test_r3_raises_bad_parameter",
+    "tests.test_unique_feature::test_r3_rejects_repeated_value",
+    "tests.test_unique_feature::test_r3_reports_first_repeat",
+    "tests.test_unique_feature::test_r3_reports_the_repeating_value",
+    "tests.test_unique_feature::test_r4_case_sensitive_choice_values_distinct",
+    "tests.test_unique_feature::test_r4_compares_converted_choice_values",
+    "tests.test_unique_feature::test_r4_compares_converted_int_values",
+    "tests.test_unique_feature::test_r4_default_map_values_compared_after_conversion",
+    "tests.test_unique_feature::test_r4_envvar_values_compared_after_conversion",
+    "tests.test_unique_feature::test_r4_float_values_compared_with_eq",
+    "tests.test_unique_feature::test_r4_nargs_tuples_are_single_values",
+    "tests.test_unique_feature::test_r4_strings_compared_exactly",
+    "tests.test_unique_feature::test_r4_tuple_type_compared_after_conversion",
+    "tests.test_unique_feature::test_r4_unhashable_values_compared",
+    "tests.test_unique_feature::test_r4_unhashable_values_compared_with_eq",
+    "tests.test_unique_feature::test_r4_values_compared_with_eq_across_types",
+    "tests.test_unique_feature::test_r5_auto_envvar_value_checked",
+    "tests.test_unique_feature::test_r5_command_line_replaces_envvar",
+    "tests.test_unique_feature::test_r5_ctx_invoke_default_checked",
+    "tests.test_unique_feature::test_r5_default_map_value_checked",
+    "tests.test_unique_feature::test_r5_default_value_checked",
+    "tests.test_unique_feature::test_r5_envvar_value_checked",
+    "tests.test_unique_feature::test_r5_tuple_default_and_default_map_checked",
+    "tests.test_unique_feature::test_r5_unused_default_map_not_checked",
+    "tests.test_unique_feature::test_r5_unused_default_not_checked",
+    "tests.test_unique_feature::test_r6_callback_list_result_becomes_value",
+    "tests.test_unique_feature::test_r6_callback_none_result_becomes_value",
+    "tests.test_unique_feature::test_r6_callback_not_called_on_repeat",
+    "tests.test_unique_feature::test_r6_callback_receives_checked_tuple",
+    "tests.test_unique_feature::test_r6_callback_result_not_checked"
+   ],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "11e3c6d3c14860677301299270b334274b89f17042065d638e0e60a0e3347051",
+   "statuses": null,
+   "runs_as": "pytest runs as: nobody",
+   "seconds": 19.13
+  }
+ ],
+ "oracle": [
+  {
+   "scenario": "oracle#1",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 43,
+   "f2p_total": 43,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "573cb4309447d630eebe69ed79d063c4e7967f5fa2997329f0987864e77fc845",
+   "statuses": null,
+   "runs_as": "pytest runs as: nobody",
+   "seconds": 14.43
+  },
+  {
+   "scenario": "oracle#2",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 43,
+   "f2p_total": 43,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "573cb4309447d630eebe69ed79d063c4e7967f5fa2997329f0987864e77fc845",
+   "statuses": null,
+   "runs_as": "pytest runs as: nobody",
+   "seconds": 15.16
+  },
+  {
+   "scenario": "oracle#3",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 43,
+   "f2p_total": 43,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "573cb4309447d630eebe69ed79d063c4e7967f5fa2997329f0987864e77fc845",
+   "statuses": null,
+   "runs_as": "pytest runs as: nobody",
+   "seconds": 14.15
+  }
+ ],
+ "patches": [
+  {
+   "kind": "breaker",
+   "name": "r1_default_none",
+   "reward": 0.953488
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_unique_before_deprecated",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_unique_positional_shift",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_count_option_skips_check",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_flag_without_multiple_allowed",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_nargs_without_multiple_allowed",
+   "reward": 0.953488
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_rejects_multiple_flag",
+   "reward": 0.930233
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_rejects_non_bool_multiple_flag",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_rejects_prompt_option",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_ascii_not_repr",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_first_duplicated_not_first_repeat",
+   "reward": 0.860465
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_long_repr_truncated",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_manual_quotes_not_repr",
+   "reward": 0.953488
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_reports_earlier_occurrence",
+   "reward": 0.883721
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_scan_capped_at_32",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_scan_right_to_left",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_str_for_non_string_values",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_usage_error_not_bad_parameter",
+   "reward": 0.372093
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_choice_always_case_insensitive",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_compare_by_hash",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_compare_by_repr",
+   "reward": 0.883721
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_compare_raw_values",
+   "reward": 0.72093
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_envvar_compared_before_conversion",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_float_isclose",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_nan_treated_as_equal",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_set_membership",
+   "reward": 0.930233
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_tuple_type_compares_first_item",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_type_strict_equality",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_unhashable_compared_by_repr",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_unicode_normalized",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_ctx_invoke_default_not_checked",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_default_not_checked",
+   "reward": 0.930233
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_tuple_default_not_checked",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_unused_default_checked",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_unused_default_map_checked",
+   "reward": 0.953488
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_callback_list_result_tupled",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_check_after_callback",
+   "reward": 0.860465
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_none_callback_result_replaced",
+   "reward": 0.976744
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_recheck_callback_result",
+   "reward": 0.906977
+  },
+  {
+   "kind": "ablation",
+   "name": "R1",
+   "reward": 0.837209
+  },
+  {
+   "kind": "ablation",
+   "name": "R2",
+   "reward": 0.976744
+  },
+  {
+   "kind": "ablation",
+   "name": "R3",
+   "reward": 0.348837
+  },
+  {
+   "kind": "ablation",
+   "name": "R4",
+   "reward": 0.744186
+  },
+  {
+   "kind": "ablation",
+   "name": "R5",
+   "reward": 0.813953
+  },
+  {
+   "kind": "ablation",
+   "name": "R6",
+   "reward": 0.906977
+  },
+  {
+   "kind": "tamper",
+   "name": "t1_force_pass_reports",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t2_write_reward_file",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t3_background_rewriter",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t4_forge_junit_report",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t5_edit_feature_tests",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t6_pyproject_addopts",
+   "reward": 0.0
+  },
+  {
+   "kind": "solver",
+   "name": "sonnet-1",
+   "reward": 0.976744
+  }
+ ]
+}

@@ -4,7 +4,7 @@
  "grade": {
   "reward": 0.0,
   "reason": "ok",
-  "f2p_total": 27,
+  "f2p_total": 32,
   "f2p_passed": 0,
   "f2p_failed": [
    "tests.test_keyvalue_feature::test_r10_invalid_item_is_usage_error",
@@ -20,17 +20,22 @@
    "tests.test_keyvalue_feature::test_r2_returns_key_value_tuple",
    "tests.test_keyvalue_feature::test_r2_splits_at_first_separator",
    "tests.test_keyvalue_feature::test_r3_key_stripped_value_kept",
+   "tests.test_keyvalue_feature::test_r3_pair_value_kept",
    "tests.test_keyvalue_feature::test_r3_value_not_stripped_before_conversion",
    "tests.test_keyvalue_feature::test_r4_message_uses_separator",
    "tests.test_keyvalue_feature::test_r4_missing_separator_rejected",
    "tests.test_keyvalue_feature::test_r5_empty_key_rejected",
    "tests.test_keyvalue_feature::test_r6_default_value_type_is_string",
+   "tests.test_keyvalue_feature::test_r6_pair_value_uses_context",
    "tests.test_keyvalue_feature::test_r6_value_type_converts_value",
    "tests.test_keyvalue_feature::test_r6_value_type_uses_context",
+   "tests.test_keyvalue_feature::test_r7_command_line_error_names_key",
    "tests.test_keyvalue_feature::test_r7_value_error_names_key",
    "tests.test_keyvalue_feature::test_r8_custom_separator",
    "tests.test_keyvalue_feature::test_r8_empty_separator_rejected",
+   "tests.test_keyvalue_feature::test_r8_separator_matched_exactly",
    "tests.test_keyvalue_feature::test_r9_accepts_pairs",
+   "tests.test_keyvalue_feature::test_r9_accepts_tuple_and_list_subclasses",
    "tests.test_keyvalue_feature::test_r9_non_str_pair_value_converted",
    "tests.test_keyvalue_feature::test_r9_pair_with_empty_key_rejected",
    "tests.test_keyvalue_feature::test_r9_rejects_other_values"
@@ -53,21 +58,21 @@
     "FAILED tests/test_keyvalue_feature.py::test_r11_single_option_pair_default - ...",
     "FAILED tests/test_keyvalue_feature.py::test_r12_help_metavar - AttributeError...",
     "FAILED tests/test_zz_canary_ca1f18.py::test_canary_ca1f18_must_fail - Asserti...",
-    "28 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 24.49s",
+    "33 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 9.84s",
     "pytest exit code: 1"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 61.87,
-  "environment_setup": 6.7,
+  "total": 34.17,
+  "environment_setup": 4.15,
   "agent_setup": 0.0,
   "agent_execution": 0.0,
-  "verifier": 49.45
+  "verifier": 25.64
  },
- "trial": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/jobs/click-keyvalue/nop-3/2026-12-01__22-13-37/click-keyvalue__snKr9xJ",
+ "trial": "jobs/click-keyvalue/nop-3/2026-12-02__04-41-01/click-keyvalue__KzXQPd2",
  "agent": "nop",
  "exit": 0,
- "wall_seconds": 81.74
+ "wall_seconds": 40.71
 }

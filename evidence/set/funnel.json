@@ -1,0 +1,169 @@
+{
+ "planned": 8,
+ "shipped": 6,
+ "shipped_ids": [
+  "click-check-exit",
+  "click-default-from",
+  "click-keyvalue",
+  "click-registration-order",
+  "click-table",
+  "click-unique"
+ ],
+ "rejected": 2,
+ "unfinished": 0,
+ "rejected_per_gate": {
+  "G16 variation": [
+   {
+    "id": "click-argument-show-default",
+    "reason": "changes the same top-level symbol as click-unique, planned earlier: src/click/core.py::Option"
+   }
+  ],
+  "G11 leak": [
+   {
+    "id": "click-nushell-complete",
+    "reason": "G11 leak failed: {\"shared_lines\": 1, \"source_paths_named\": 0, \"private_names\": 0, \"max_chars\": 30}"
+   }
+  ]
+ },
+ "before_gates": [],
+ "stations": [
+  {
+   "code": "G13",
+   "name": "novelty",
+   "group": "distinct",
+   "arrived": 8,
+   "rejected": []
+  },
+  {
+   "code": "G14",
+   "name": "scope",
+   "group": "distinct",
+   "arrived": 8,
+   "rejected": []
+  },
+  {
+   "code": "G1",
+   "name": "fail-to-pass",
+   "group": "sound",
+   "arrived": 8,
+   "rejected": []
+  },
+  {
+   "code": "G2",
+   "name": "regression",
+   "group": "sound",
+   "arrived": 8,
+   "rejected": []
+  },
+  {
+   "code": "G3",
+   "name": "determinism",
+   "group": "sound",
+   "arrived": 8,
+   "rejected": []
+  },
+  {
+   "code": "G4",
+   "name": "oracle",
+   "group": "solvable",
+   "arrived": 8,
+   "rejected": []
+  },
+  {
+   "code": "G10",
+   "name": "traceability",
+   "group": "specified",
+   "arrived": 8,
+   "rejected": []
+  },
+  {
+   "code": "G11",
+   "name": "leak",
+   "group": "specified",
+   "arrived": 8,
+   "rejected": [
+    {
+     "id": "click-nushell-complete",
+     "gate": "G11 leak",
+     "reason": "G11 leak failed: {\"shared_lines\": 1, \"source_paths_named\": 0, \"private_names\": 0, \"max_chars\": 30}"
+    }
+   ]
+  },
+  {
+   "code": "G6",
+   "name": "ablation",
+   "group": "strict",
+   "arrived": 7,
+   "rejected": []
+  },
+  {
+   "code": "G7",
+   "name": "mutation",
+   "group": "strict",
+   "arrived": 7,
+   "rejected": []
+  },
+  {
+   "code": "G8",
+   "name": "breaker",
+   "group": "strict",
+   "arrived": 7,
+   "rejected": []
+  },
+  {
+   "code": "G9",
+   "name": "tamper",
+   "group": "strict",
+   "arrived": 7,
+   "rejected": []
+  },
+  {
+   "code": "G5",
+   "name": "second solution",
+   "group": "solvable",
+   "arrived": 7,
+   "rejected": []
+  },
+  {
+   "code": "G12",
+   "name": "judge",
+   "group": "specified",
+   "arrived": 7,
+   "rejected": []
+  },
+  {
+   "code": "G17",
+   "name": "lint",
+   "group": "harbor",
+   "arrived": 7,
+   "rejected": []
+  },
+  {
+   "code": "G18",
+   "name": "matrix",
+   "group": "harbor",
+   "arrived": 7,
+   "rejected": []
+  },
+  {
+   "code": "G15",
+   "name": "cross-task",
+   "group": "distinct",
+   "arrived": 7,
+   "rejected": []
+  },
+  {
+   "code": "G16",
+   "name": "variation",
+   "group": "distinct",
+   "arrived": 7,
+   "rejected": [
+    {
+     "id": "click-argument-show-default",
+     "gate": "G16 variation",
+     "reason": "changes the same top-level symbol as click-unique, planned earlier: src/click/core.py::Option"
+    }
+   ]
+  }
+ ]
+}

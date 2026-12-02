@@ -1,0 +1,92 @@
+{
+ "reward": 0.0,
+ "regression_ok": true,
+ "grade": {
+  "reward": 0.0,
+  "reason": "ok",
+  "f2p_total": 46,
+  "f2p_passed": 0,
+  "f2p_failed": [
+   "tests.test_check_exit_feature::test_r10_cause_for_constructed_result",
+   "tests.test_check_exit_feature::test_r10_cause_is_unhandled_exception",
+   "tests.test_check_exit_feature::test_r10_cause_when_exit_code_also_mismatches",
+   "tests.test_check_exit_feature::test_r10_no_cause_without_unhandled_exception",
+   "tests.test_check_exit_feature::test_r11_accepts_int_subclasses",
+   "tests.test_check_exit_feature::test_r11_rejects_wrong_types",
+   "tests.test_check_exit_feature::test_r12_negative_step_range_is_not_empty",
+   "tests.test_check_exit_feature::test_r12_rejects_empty_collection",
+   "tests.test_check_exit_feature::test_r1_chains_after_invoke",
+   "tests.test_check_exit_feature::test_r1_returns_same_result_on_success",
+   "tests.test_check_exit_feature::test_r2_default_fails_on_nonzero",
+   "tests.test_check_exit_feature::test_r2_default_passes_on_zero",
+   "tests.test_check_exit_feature::test_r3_ints_beyond_32_bits",
+   "tests.test_check_exit_feature::test_r3_matching_int_passes",
+   "tests.test_check_exit_feature::test_r3_other_int_fails",
+   "tests.test_check_exit_feature::test_r3_other_int_fails_for_exit_code_zero",
+   "tests.test_check_exit_feature::test_r4_collection_member_passes",
+   "tests.test_check_exit_feature::test_r4_collection_non_member_fails",
+   "tests.test_check_exit_feature::test_r4_collection_subclasses",
+   "tests.test_check_exit_feature::test_r5_actual_is_decimal_for_int_subclass",
+   "tests.test_check_exit_feature::test_r5_headline_for_int",
+   "tests.test_check_exit_feature::test_r5_headline_is_decimal_for_int_subclass",
+   "tests.test_check_exit_feature::test_r5_raises_assertion_error",
+   "tests.test_check_exit_feature::test_r6_headline_for_collection",
+   "tests.test_check_exit_feature::test_r7_empty_output",
+   "tests.test_check_exit_feature::test_r7_long_output_is_kept_whole",
+   "tests.test_check_exit_feature::test_r7_other_characters_are_kept",
+   "tests.test_check_exit_feature::test_r7_output_includes_stderr",
+   "tests.test_check_exit_feature::test_r7_output_keeps_write_order",
+   "tests.test_check_exit_feature::test_r7_output_of_constructed_result",
+   "tests.test_check_exit_feature::test_r7_output_section",
+   "tests.test_check_exit_feature::test_r7_output_uses_result_output_line_endings",
+   "tests.test_check_exit_feature::test_r7_trailing_newlines_removed_only",
+   "tests.test_check_exit_feature::test_r7_usage_error_output",
+   "tests.test_check_exit_feature::test_r8_base_exceptions_are_unhandled",
+   "tests.test_check_exit_feature::test_r8_click_exit_is_unhandled",
+   "tests.test_check_exit_feature::test_r8_falsy_exception_is_unhandled",
+   "tests.test_check_exit_feature::test_r8_headline_for_unhandled_exception",
+   "tests.test_check_exit_feature::test_r8_system_exit_is_not_unhandled",
+   "tests.test_check_exit_feature::test_r8_system_exit_subclass_is_not_unhandled",
+   "tests.test_check_exit_feature::test_r8_unhandled_exception_fails_when_code_matches",
+   "tests.test_check_exit_feature::test_r9_exception_line",
+   "tests.test_check_exit_feature::test_r9_exception_line_for_base_exceptions",
+   "tests.test_check_exit_feature::test_r9_exception_line_for_constructed_result",
+   "tests.test_check_exit_feature::test_r9_exception_line_is_repr",
+   "tests.test_check_exit_feature::test_r9_no_exception_line_for_system_exit"
+  ],
+  "p2p_total": 2434,
+  "p2p_failed": [],
+  "regression_ok": true,
+  "canary_ok": true
+ },
+ "logs": {
+  "pytest.log": {
+   "head": [
+    "pytest runs as: nobody",
+    "........................................................................ [  2%]",
+    "........................................................................ [  5%]",
+    "........................................................................ [  8%]",
+    "................................xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 11%]"
+   ],
+   "tail": [
+    "FAILED tests/test_check_exit_feature.py::test_r12_rejects_empty_collection - ...",
+    "FAILED tests/test_check_exit_feature.py::test_r12_negative_step_range_is_not_empty",
+    "FAILED tests/test_zz_canary_0b56f6.py::test_canary_0b56f6_must_fail - Asserti...",
+    "47 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 8.36s",
+    "pytest exit code: 1"
+   ]
+  }
+ },
+ "exception": null,
+ "seconds": {
+  "total": 33.6,
+  "environment_setup": 3.94,
+  "agent_setup": 0.0,
+  "agent_execution": 0.0,
+  "verifier": 25.22
+ },
+ "trial": "jobs/click-check-exit/nop-3/2026-12-02__04-36-53/click-check-exit__WRVcxtv",
+ "agent": "nop",
+ "exit": 0,
+ "wall_seconds": 40.05
+}

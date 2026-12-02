@@ -1,0 +1,102 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..cf6a14c 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -68,6 +68,7 @@ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
+ from .utils import echo as echo
++from .utils import echo_table as echo_table
+ from .utils import format_filename as format_filename
+ from .utils import get_app_dir as get_app_dir
+ from .utils import open_file as open_file
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..c4b747e 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -334,6 +334,85 @@ def echo(
+     file.flush()
+ 
+ 
++def echo_table(
++    rows: cabc.Iterable[cabc.Sequence[object]],
++    headers: cabc.Sequence[object] | None = None,
++    max_width: int | None = None,
++    file: t.IO[t.Any] | None = None,
++    err: bool = False,
++    color: bool | None = None,
++) -> None:
++    """Print rows as a table of left-aligned columns, aligned by visible
++    width (ANSI style codes are not counted).
++
++    :param rows: An iterable of sequences of cells.
++    :param headers: Optional header cells, followed by a rule line.
++    :param max_width: Narrow the widest columns and shorten cells with
++        ``...`` until the table fits, down to 3 characters per column.
++    :param file: The file to write to. Defaults to ``stdout``.
++    :param err: Write to ``stderr`` instead of ``stdout``.
++    :param color: Controls if styles are kept or stripped, as in
++        :func:`echo`.
++    """
++
++    def to_str(cell: object) -> str:
++        return "" if cell is None else str(cell)
++
++    body = [[to_str(c) for c in row] for row in rows]
++    head = None if headers is None else [to_str(c) for c in headers]
++    expected = len(head) if head is not None else (len(body[0]) if body else 0)
++
++    for index, row in enumerate(body):
++        if len(row) != expected:
++            raise ValueError(
++                f"Row {index} has the wrong number of cells:"
++                f" expected {expected}, got {len(row)}."
++            )
++
++    if head is None and not body:
++        return
++
++    all_rows = ([head] if head is not None else []) + body
++    widths = [
++        max((len(strip_ansi(row[i])) for row in all_rows), default=0)
++        for i in range(expected)
++    ]
++
++    if max_width is not None and widths:
++        total = sum(widths) + 2 * (len(widths) - 1)
++
++        while total > max_width and max(widths) > 3:
++            widest = max(widths)
++            # Rightmost of the equally widest columns.
++            i = len(widths) - 1 - widths[::-1].index(widest)
++            widths[i] -= 1
++            total -= 1
++
++    def fit(cell: str, width: int) -> str:
++        visible = strip_ansi(cell)
++
++        if len(visible) > width:
++            return visible[: width - 3] + "..."
++
++        return cell + " " * (width - len(visible))
++
++    def line(row: cabc.Sequence[str]) -> None:
++        text = "  ".join(fit(c, w) for c, w in zip(row, widths, strict=True))
++        echo(text.rstrip(" "), file=file, err=err, color=color)
++
++    if head is not None:
++        line(head)
++        echo(
++            "  ".join("-" * w for w in widths).rstrip(" "),
++            file=file,
++            err=err,
++            color=color,
++        )
++
++    for row in body:
++        line(row)
++
++
+ def _get_binary_stream(name: t.Literal["stdin", "stdout", "stderr"]) -> t.BinaryIO:
+     """Returns a system stream for byte processing.
+ 

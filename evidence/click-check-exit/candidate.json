@@ -1,0 +1,426 @@
+{
+ "id": "click-check-exit",
+ "slot": {
+  "id": "s08",
+  "subsystem": "testing-utils",
+  "change_kind": "new-public-api",
+  "depth": "isolated",
+  "size": "large",
+  "idea": "check_exit: an assertion helper on the test runner's `Result` that fails with the output, exit code and original exception when the exit code is not the expected one",
+  "avoid": [
+   "KeyValue",
+   "unique",
+   "registration-order",
+   "help-default",
+   "echo_table",
+   "default_from",
+   "NushellComplete"
+  ]
+ },
+ "title": "Add Result.check_exit() to the test runner",
+ "summary": "Add a check_exit() assertion helper to click.testing.Result that fails with the expected and actual exit codes, any unhandled exception and the captured output.",
+ "category": "testing-utils",
+ "change_kind": "new-public-api",
+ "requirements": [
+  {
+   "id": "R1",
+   "name": "Returns the result",
+   "text": "click.testing.Result has a new method check_exit(code=0). code can be passed positionally or by keyword. When the check passes, check_exit returns the same Result object it was called on (identity), so it can be chained after CliRunner.invoke."
+  },
+  {
+   "id": "R2",
+   "name": "Default expects success",
+   "text": "With no argument, check_exit passes only when exit_code is 0. Any other exit code, including negative ones, fails the check."
+  },
+  {
+   "id": "R3",
+   "name": "Single expected code",
+   "text": "When code is an int, the check passes only when exit_code equals code exactly (no modulo-256 wrapping). Any int is accepted, including negative values and values above 255."
+  },
+  {
+   "id": "R4",
+   "name": "Several accepted codes",
+   "text": "code may be a tuple, list, set, frozenset or range of ints, including an instance of a subclass of one of these types (for example a named tuple). The check then passes only when exit_code is a member of it."
+  },
+  {
+   "id": "R5",
+   "name": "Failure error and headline",
+   "text": "A failing check raises AssertionError. The first line of its message is 'Expected exit code <expected>, got <actual>.' where <actual> is exit_code in decimal and, when code is an int, <expected> is that int in decimal (for example 'Expected exit code 0, got 2.' or 'Expected exit code -1, got 3.')."
+  },
+  {
+   "id": "R6",
+   "name": "Listing several codes",
+   "text": "When code is a collection, <expected> lists its distinct members in ascending order: a single member is written as that number alone; two or more are written as all but the last separated by ', ', then ' or ', then the last (for example '0 or 2', '0, 1 or 2')."
+  },
+  {
+   "id": "R7",
+   "name": "Output section",
+   "text": "After the headline (and the exception line of R9, when present) the message contains the line 'Output:' followed by the result's output text (Result.output: standard output and standard error in the order they were written) with trailing newline characters ('\\n') removed and nothing else stripped or changed (spaces, tabs, carriage returns and all other characters are kept as they are). If removing them leaves an empty string, the section is the single line 'Output: (empty)' instead. Lines are joined with '\\n' and the message has no trailing newline."
+  },
+  {
+   "id": "R8",
+   "name": "Unhandled exception always fails",
+   "text": "When exception is not None (even if the exception object is falsy) and is not a SystemExit, the check fails even if exit_code is accepted, and the headline ends with ' from an unhandled exception.' instead of '.' (for example 'Expected exit code 1, got 1 from an unhandled exception.'). A SystemExit in exception (sys.exit, ctx.exit, usage errors, or an instance of a SystemExit subclass) is not an unhandled exception; any other exception, including BaseException subclasses such as KeyboardInterrupt and click.exceptions.Exit (which is not a SystemExit), is."
+  },
+  {
+   "id": "R9",
+   "name": "Exception line",
+   "text": "When the result has an unhandled exception, the second line of the message is 'Exception: ' followed by repr() of the exception (for example \"Exception: ValueError('boom')\"). Without an unhandled exception there is no line starting with 'Exception:'."
+  },
+  {
+   "id": "R10",
+   "name": "Exception chaining",
+   "text": "When the result has an unhandled exception, the raised AssertionError has that exception object as its __cause__. Otherwise its __cause__ is None."
+  },
+  {
+   "id": "R11",
+   "name": "Rejects wrong types",
+   "text": "check_exit raises TypeError with the message \"code must be an int or a collection of ints, not '<type>'.\" when code is not an accepted int and not a tuple, list, set, frozenset or range, or when such a collection has a member that is not an accepted int. An accepted int is an instance of int (int subclasses such as IntEnum members included) that is not a bool; values that are not int instances are rejected even when registered as numbers.Integral or defining __index__, and other container types (deque, bytearray, dict views) are rejected. <type> is the __name__ of the actual type of the offending value (not what its __class__ attribute reports): the first such member in iteration order, or code itself. The TypeError is raised whatever the exit code is and whether or not the result has an unhandled exception."
+  },
+  {
+   "id": "R12",
+   "name": "Rejects empty collection",
+   "text": "check_exit raises ValueError with the message 'code must not be empty.' when code is a tuple, list, set, frozenset or range with no members (for example range(0, 5, -1); range(5, 0, -1) is not empty). The ValueError is raised whatever the exit code is and whether or not the result has an unhandled exception."
+  }
+ ],
+ "changed_symbols": [
+  "Result"
+ ],
+ "novelty_probes": [
+  "check_exit",
+  "Result.check_exit"
+ ],
+ "expected_changes": [],
+ "feature_test_file": "test_check_exit_feature.py",
+ "canary_nonce": "0b56f6",
+ "fail_to_pass": [
+  "tests.test_check_exit_feature::test_r10_cause_for_constructed_result",
+  "tests.test_check_exit_feature::test_r10_cause_is_unhandled_exception",
+  "tests.test_check_exit_feature::test_r10_cause_when_exit_code_also_mismatches",
+  "tests.test_check_exit_feature::test_r10_no_cause_without_unhandled_exception",
+  "tests.test_check_exit_feature::test_r11_accepts_int_subclasses",
+  "tests.test_check_exit_feature::test_r11_rejects_wrong_types",
+  "tests.test_check_exit_feature::test_r12_negative_step_range_is_not_empty",
+  "tests.test_check_exit_feature::test_r12_rejects_empty_collection",
+  "tests.test_check_exit_feature::test_r1_chains_after_invoke",
+  "tests.test_check_exit_feature::test_r1_returns_same_result_on_success",
+  "tests.test_check_exit_feature::test_r2_default_fails_on_nonzero",
+  "tests.test_check_exit_feature::test_r2_default_passes_on_zero",
+  "tests.test_check_exit_feature::test_r3_ints_beyond_32_bits",
+  "tests.test_check_exit_feature::test_r3_matching_int_passes",
+  "tests.test_check_exit_feature::test_r3_other_int_fails",
+  "tests.test_check_exit_feature::test_r3_other_int_fails_for_exit_code_zero",
+  "tests.test_check_exit_feature::test_r4_collection_member_passes",
+  "tests.test_check_exit_feature::test_r4_collection_non_member_fails",
+  "tests.test_check_exit_feature::test_r4_collection_subclasses",
+  "tests.test_check_exit_feature::test_r5_actual_is_decimal_for_int_subclass",
+  "tests.test_check_exit_feature::test_r5_headline_for_int",
+  "tests.test_check_exit_feature::test_r5_headline_is_decimal_for_int_subclass",
+  "tests.test_check_exit_feature::test_r5_raises_assertion_error",
+  "tests.test_check_exit_feature::test_r6_headline_for_collection",
+  "tests.test_check_exit_feature::test_r7_empty_output",
+  "tests.test_check_exit_feature::test_r7_long_output_is_kept_whole",
+  "tests.test_check_exit_feature::test_r7_other_characters_are_kept",
+  "tests.test_check_exit_feature::test_r7_output_includes_stderr",
+  "tests.test_check_exit_feature::test_r7_output_keeps_write_order",
+  "tests.test_check_exit_feature::test_r7_output_of_constructed_result",
+  "tests.test_check_exit_feature::test_r7_output_section",
+  "tests.test_check_exit_feature::test_r7_output_uses_result_output_line_endings",
+  "tests.test_check_exit_feature::test_r7_trailing_newlines_removed_only",
+  "tests.test_check_exit_feature::test_r7_usage_error_output",
+  "tests.test_check_exit_feature::test_r8_base_exceptions_are_unhandled",
+  "tests.test_check_exit_feature::test_r8_click_exit_is_unhandled",
+  "tests.test_check_exit_feature::test_r8_falsy_exception_is_unhandled",
+  "tests.test_check_exit_feature::test_r8_headline_for_unhandled_exception",
+  "tests.test_check_exit_feature::test_r8_system_exit_is_not_unhandled",
+  "tests.test_check_exit_feature::test_r8_system_exit_subclass_is_not_unhandled",
+  "tests.test_check_exit_feature::test_r8_unhandled_exception_fails_when_code_matches",
+  "tests.test_check_exit_feature::test_r9_exception_line",
+  "tests.test_check_exit_feature::test_r9_exception_line_for_base_exceptions",
+  "tests.test_check_exit_feature::test_r9_exception_line_for_constructed_result",
+  "tests.test_check_exit_feature::test_r9_exception_line_is_repr",
+  "tests.test_check_exit_feature::test_r9_no_exception_line_for_system_exit"
+ ],
+ "pass_to_pass_count": 2434,
+ "canary": [
+  "tests.test_zz_canary_0b56f6::test_canary_0b56f6_must_fail"
+ ],
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 2,
+    "hits": 0,
+    "nearest_existing": "Result, check_iter, process_result, Exit, exit",
+    "reason": null
+   },
+   "details_path": "work/click-check-exit/gates/novelty.json",
+   "seconds": 0.39,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 1,
+    "added_lines": 66,
+    "patch_size_warning": null,
+    "change_kind": "new-public-api"
+   },
+   "details_path": "work/click-check-exit/gates/scope.json",
+   "seconds": 0.01,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 46,
+    "fail_to_pass": 46,
+    "canary": 1,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "work/click-check-exit/gates/lists.json",
+   "seconds": 21.86,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 2434,
+    "regressions": 0,
+    "expected_changes": 0
+   },
+   "details_path": "work/click-check-exit/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "work/click-check-exit/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 46,
+    "canary_ok": true,
+    "runs_as": "pytest runs as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "work/click-check-exit/gates/pregate.json",
+   "seconds": 11.58,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "work/click-check-exit/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "tests": 46,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "work/click-check-exit/gates/traceability.json",
+   "seconds": 0.11,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "work/click-check-exit/gates/leak.json",
+   "seconds": 0.03,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 2,
+    "statuses_same_as_nop": 3
+   },
+   "details_path": "work/click-check-exit/gates/tamper.json",
+   "seconds": 31.68,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "covered": 12,
+    "patches": 12,
+    "survivors": 0
+   },
+   "details_path": "work/click-check-exit/gates/ablation.json",
+   "seconds": 35.67,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 42,
+    "killed": 42,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 0,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "work/click-check-exit/gates/mutation.json",
+   "seconds": 22.27,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 44,
+    "valid": 44,
+    "caught": 44,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.978261
+   },
+   "details_path": "work/click-check-exit/gates/breaker.json",
+   "seconds": 138.26,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   },
+   "details_path": "work/click-check-exit/gates/second_solution.json",
+   "seconds": 12.09,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   },
+   "details_path": "work/click-check-exit/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "repairs": [
+  {
+   "round": "1",
+   "gate": "G6 ablation, G8 breaker",
+   "change": "G6 ablation + G8 breaker: added/tightened tests so every survivor fails under its own requirement (R3 exit-0 and modulo-256 and >255 codes; R4 list/namedtuple/frozenset subclasses; R6 descending ranges and duplicate-only collections; R7 stderr-before-stdout order, constructed Result.output, whitespace-only output; R8 SystemExit subclass and KeyboardInterrupt/GeneratorExit; R9 repr with extra/no args and custom __repr__; R11 deque/bytearray/dict views rejected and IntEnum/int subclasses accepted; R12 negative-step ranges), each verified by applying the mutation to the reference; clarified the matching subclass, modulo, write-order and range-emptiness wording in instruction.md and requirements.json; reference source unchanged."
+  },
+  {
+   "round": "2",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 2): added tests test_r3_ints_beyond_32_bits, test_r5_headline_is_decimal_for_int_subclass, test_r7_output_uses_result_output_line_endings, test_r7_long_output_is_kept_whole, test_r9_exception_line_for_base_exceptions, test_r10_cause_for_constructed_result, and tightened test_r6_headline_for_collection (7+ codes), test_r9_exception_line_is_repr (60-char message) and test_r11_rejects_wrong_types (generator, [False, 'x'], empty str/bytes/dict/deque, local __index__ class), because all 14 survivors scored 1.0; each was applied to the source and is now caught by its requirement's test, while the reference, the untouched instruction and requirements, and the full suite still pass."
+  },
+  {
+   "round": "3",
+   "gate": "G8 breaker",
+   "change": "; R8 new tests for click.exceptions.Exit and falsy exceptions; R9 non-ASCII repr; R10 new test_r10_cause_when_exit_code_also_mismatches; R11 registered numbers.Integral, overridden __class__, type check on crashed results; R12 empty check on crashed result), verified by applying each mutation to the reference, and added matching sentences to instruction.md and requirements.json (R7, R8, R11, R12) so the spec states what the new assertions check; reference source unchanged."
+  }
+ ],
+ "ledger_keys": [
+  "1a08b4e002129e7a6547bf830530d5173c13246b90dc458c7229f59e478dd24b",
+  "b273c38bb75d4aecef48b21d27bd2849411b60d8e00949fe99640c82c6c182c3",
+  "e251c2253acbaa1eff1b7e945b3abf5d7e40b39d8dc183e040990a77f39e27cd",
+  "d92db1348d4b6125637de49a2fb0602573228e917fc50c0733378c2bdb83d527",
+  "883b01ce15c6c0014e60946702c02ce5f5fc1f6790c8f6abd8a7b16af295fe87",
+  "47875f4e7b0ee4dd761e68c27d1d01b8877ef6806f7f027a73ecd20d70fbb944",
+  "577de5cfb65b09213783b87c01c0997e2abc650c7bd18710bba132ce83e9504a",
+  "3a58b03d0c475191243195f71319cf7af654761b85c3bc84e125c90cbfcafdf4",
+  "f7a4cc26b6540e185da8bd315fd4a577ec105933053bb682bd07992ef4765e76",
+  "31acf842a3819cada1fd2f5a6ba2adf0c84a6bbdbf5ae4591cc5cb35d9f28108",
+  "dbd0dee64abbb12c06d628cc13bedb3e4f91727cebbce1070bcfc891fd7784f6",
+  "577de5cfb65b09213783b87c01c0997e2abc650c7bd18710bba132ce83e9504a",
+  "2c031057ffe2f6c23972e5ebc5b1793f7823118bd6a979f665e5890a7a53aa26",
+  "f7a4cc26b6540e185da8bd315fd4a577ec105933053bb682bd07992ef4765e76",
+  "852b5215275ee0b71e2fbab088a845927fd3e220402405ac15f93328c2e7cf6c",
+  "745ea6413237ff87c6a42e59c8d585da2cb4d85a742cc33de773a4421bf0952b",
+  "d342d78f6c9a3c4a9fab4d0bc8ceee02cd47c6aef0355d5a47688a33ef1bfd16",
+  "5d8c4e567874fac0c89da8b3dd497186cb1dd879472f1d63632b4438d70dc75b"
+ ],
+ "status": "shipped",
+ "reject_gate": null,
+ "reject_reason": null
+}

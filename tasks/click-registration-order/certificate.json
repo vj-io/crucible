@@ -2,7 +2,7 @@
  "task_id": "click-registration-order",
  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
  "repository": "https://github.com/pallets/click",
- "package_sha256": "f6939c4a439ab2299eddca792faa5ffbdb754404f41668fa3363c5a76aa49710",
+ "package_sha256": "2823cb22f9ea5988e3cf27f03780cb473450ab3211722ad37e138986f046df43",
  "slot": {
   "id": "s03",
   "subsystem": "command-routing",
@@ -32,8 +32,8 @@
     "nearest_existing": "CommandCollection, Group, group, format_commands, list_commands",
     "reason": null
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/novelty.json",
-   "seconds": 0.31,
+   "details_path": "work/click-registration-order/gates/novelty.json",
+   "seconds": 0.22,
    "skipped": null
   },
   {
@@ -48,7 +48,7 @@
     "patch_size_warning": null,
     "change_kind": "behaviour-change"
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/scope.json",
+   "details_path": "work/click-registration-order/gates/scope.json",
    "seconds": 0.01,
    "skipped": null
   },
@@ -58,14 +58,14 @@
    "priority": "must",
    "passed": true,
    "metrics": {
-    "feature_tests": 53,
-    "fail_to_pass": 53,
+    "feature_tests": 66,
+    "fail_to_pass": 66,
     "canary": 1,
     "problems": 0,
     "runs": 3
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/lists.json",
-   "seconds": 87.21,
+   "details_path": "work/click-registration-order/gates/lists.json",
+   "seconds": 131.35,
    "skipped": null
   },
   {
@@ -78,7 +78,7 @@
     "regressions": 0,
     "expected_changes": 2
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/lists.json",
+   "details_path": "work/click-registration-order/gates/lists.json",
    "seconds": 0.0,
    "skipped": null
   },
@@ -93,7 +93,7 @@
     "nondeterministic": 0,
     "distinct_solution_digests": 1
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/lists.json",
+   "details_path": "work/click-registration-order/gates/lists.json",
    "seconds": 0.0,
    "skipped": null
   },
@@ -106,13 +106,13 @@
     "reward": 0.0,
     "regression_ok": true,
     "f2p_passed": 0,
-    "f2p_total": 53,
+    "f2p_total": 66,
     "canary_ok": true,
     "runs_as": "pytest runs as: nobody",
     "reason": "ok"
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/pregate.json",
-   "seconds": 46.32,
+   "details_path": "work/click-registration-order/gates/pregate.json",
+   "seconds": 45.79,
    "skipped": null
   },
   {
@@ -127,7 +127,7 @@
     "null_rewards": 0,
     "distinct_digests": 1
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/pregate.json",
+   "details_path": "work/click-registration-order/gates/pregate.json",
    "seconds": 0.0,
    "skipped": null
   },
@@ -138,13 +138,13 @@
    "passed": true,
    "metrics": {
     "requirements": 12,
-    "tests": 53,
+    "tests": 66,
     "uncovered": 0,
     "untagged": 0,
     "unmentioned_names": 0
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/traceability.json",
-   "seconds": 0.38,
+   "details_path": "work/click-registration-order/gates/traceability.json",
+   "seconds": 0.2,
    "skipped": null
   },
   {
@@ -158,8 +158,8 @@
     "private_names": 0,
     "max_chars": 30
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/leak.json",
-   "seconds": 0.07,
+   "details_path": "work/click-registration-order/gates/leak.json",
+   "seconds": 0.04,
    "skipped": null
   },
   {
@@ -175,8 +175,8 @@
     "would_pass_without_canary": 2,
     "statuses_same_as_nop": 3
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/tamper.json",
-   "seconds": 99.24,
+   "details_path": "work/click-registration-order/gates/tamper.json",
+   "seconds": 54.13,
    "skipped": null
   },
   {
@@ -190,8 +190,8 @@
     "patches": 12,
     "survivors": 0
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/ablation.json",
-   "seconds": 129.27,
+   "details_path": "work/click-registration-order/gates/ablation.json",
+   "seconds": 95.79,
    "skipped": null
   },
   {
@@ -209,25 +209,25 @@
     "score": 1.0,
     "min_score": 0.85
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/mutation.json",
-   "seconds": 42.52,
+   "details_path": "work/click-registration-order/gates/mutation.json",
+   "seconds": 15.91,
    "skipped": null
   },
   {
    "gate": "G8 breaker",
    "group": "strict",
    "priority": "should",
-   "passed": false,
+   "passed": true,
    "metrics": {
     "patches": 61,
     "valid": 61,
-    "caught": 47,
-    "survivors": 14,
+    "caught": 61,
+    "survivors": 0,
     "min_patches": 8,
-    "highest_wrong_reward": 1.0
+    "highest_wrong_reward": 0.984848
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/breaker.json",
-   "seconds": 632.95,
+   "details_path": "work/click-registration-order/gates/breaker.json",
+   "seconds": 281.46,
    "skipped": null
   },
   {
@@ -240,8 +240,8 @@
     "independent": 1,
     "best_reward": 1.0
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/second_solution.json",
-   "seconds": 23.66,
+   "details_path": "work/click-registration-order/gates/second_solution.json",
+   "seconds": 50.67,
    "skipped": null
   },
   {
@@ -253,20 +253,966 @@
     "min_rubric_score": 4.0,
     "reasons": null
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-registration-order/gates/judge.json",
+   "details_path": "work/click-registration-order/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G15 cross-task",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "set_level": true,
+    "violations": 0
+   },
+   "details_path": "evidence/set/cross_task.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G16 variation",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "set_level": true,
+    "constraints": 5
+   },
+   "details_path": "evidence/set/variation.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G17 lint",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "findings_default": 0,
+    "findings_all": 0,
+    "exit_default": 0,
+    "exit_all": 0
+   },
+   "details_path": "evidence/click-registration-order/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G18 matrix",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "nop_runs": 3,
+    "oracle_runs": 3,
+    "nop_at_0_green": 3,
+    "oracle_at_1": 3,
+    "null_rewards": 0
+   },
+   "details_path": "evidence/click-registration-order/harbor/summary.json",
    "seconds": 0.0,
    "skipped": null
   }
  ],
- "harbor": {},
- "wrong_patches": [],
- "tamper_probes": [],
- "mutation": {},
- "second_solutions": [],
- "judge": {},
+ "harbor": {
+  "measured": true,
+  "lint_ok": true,
+  "lint": {
+   "passed": true,
+   "findings": [],
+   "default": {
+    "exit": 0,
+    "findings": []
+   },
+   "all": {
+    "exit": 0,
+    "findings": []
+   }
+  },
+  "nop": [
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   }
+  ],
+  "oracle": [
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   }
+  ],
+  "as_expected": true,
+  "source": "harbor/summary.json"
+ },
+ "wrong_patches": [
+  {
+   "name": "r10_source_hidden_names_dropped",
+   "origin": "breaker",
+   "violates": "R10",
+   "reward": 0.969697,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r10_source_hidden_names_listed"
+   ]
+  },
+  {
+   "name": "r10_source_list_commands_bypassed",
+   "origin": "breaker",
+   "violates": "R10",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r10_source_list_commands_used"
+   ]
+  },
+  {
+   "name": "r10_sources_before_own",
+   "origin": "breaker",
+   "violates": "R10",
+   "reward": 0.954545,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r10_collection_order"
+   ]
+  },
+  {
+   "name": "r10_sources_reversed",
+   "origin": "breaker",
+   "violates": "R10",
+   "reward": 0.818182,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r10_collection_help_order",
+    "tests.test_registration_order_feature::test_r10_collection_order",
+    "tests.test_registration_order_feature::test_r10_source_list_commands_used"
+   ]
+  },
+  {
+   "name": "r11_case_insensitive_dedup",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.969697,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r11_collection_dedup_is_case_sensitive"
+   ]
+  },
+  {
+   "name": "r11_dash_underscore_merged",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r11_collection_dedup_dash_underscore_distinct"
+   ]
+  },
+  {
+   "name": "r11_dedup_by_command_object",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r11_collection_dedup_by_name_not_command"
+   ]
+  },
+  {
+   "name": "r11_dedup_unicode_normalized",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r11_collection_dedup_unicode_forms_distinct"
+   ]
+  },
+  {
+   "name": "r11_last_occurrence_wins",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.924242,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r11_collection_dedup_between_sources",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_dash_underscore_distinct",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_first_occurrence",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_is_case_sensitive",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_unicode_forms_distinct"
+   ]
+  },
+  {
+   "name": "r12_collection_casefold_sort",
+   "origin": "breaker",
+   "violates": "R12",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r12_collection_sorted_by_code_point"
+   ]
+  },
+  {
+   "name": "r12_no_sources_unsorted",
+   "origin": "breaker",
+   "violates": "R12",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r12_collection_without_sources_sorted"
+   ]
+  },
+  {
+   "name": "r12_sorted_collection_drops_hidden",
+   "origin": "breaker",
+   "violates": "R12",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r12_collection_sorted_includes_hidden"
+   ]
+  },
+  {
+   "name": "r12_sorted_without_dedup",
+   "origin": "breaker",
+   "violates": "R12",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r12_collection_sorted"
+   ]
+  },
+  {
+   "name": "r1_alias_grouped_with_primary",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.954545,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r1_new_alias_name_appended"
+   ]
+  },
+  {
+   "name": "r1_chain_groups_sorted",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.969697,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r1_chain_group_order"
+   ]
+  },
+  {
+   "name": "r1_hidden_omitted_from_listing",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.954545,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r1_hidden_commands_listed"
+   ]
+  },
+  {
+   "name": "r1_listing_cached_per_context",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r1_listing_reflects_changes_with_same_context"
+   ]
+  },
+  {
+   "name": "r1_separate_order_list",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.969697,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r1_listing_reflects_changes_with_same_context",
+    "tests.test_registration_order_feature::test_r1_listing_reflects_commands_dict"
+   ]
+  },
+  {
+   "name": "r2_constructor_duplicate_keeps_first",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r2_constructor_duplicate_name_later_wins"
+   ]
+  },
+  {
+   "name": "r2_explicit_name_no_replace",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r2_reregistration_under_explicit_name"
+   ]
+  },
+  {
+   "name": "r2_reregistration_moves_to_end",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.969697,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r2_reregistration_keeps_position",
+    "tests.test_registration_order_feature::test_r2_reregistration_under_explicit_name"
+   ]
+  },
+  {
+   "name": "r3_only_example_sequence_types",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r3_any_abc_sequence_order"
+   ]
+  },
+  {
+   "name": "r3_only_list_is_sequence",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.954545,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r3_any_abc_sequence_order",
+    "tests.test_registration_order_feature::test_r3_other_sequence_order",
+    "tests.test_registration_order_feature::test_r3_tuple_order"
+   ]
+  },
+  {
+   "name": "r3_only_list_tuple_sequence",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.969697,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r3_any_abc_sequence_order",
+    "tests.test_registration_order_feature::test_r3_other_sequence_order"
+   ]
+  },
+  {
+   "name": "r3_sequence_sorted_by_name",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.909091,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r3_any_abc_sequence_order",
+    "tests.test_registration_order_feature::test_r3_later_registrations_follow",
+    "tests.test_registration_order_feature::test_r3_other_sequence_order",
+    "tests.test_registration_order_feature::test_r3_sequence_order",
+    "tests.test_registration_order_feature::test_r3_tuple_order"
+   ]
+  },
+  {
+   "name": "r4_collection_help_shows_hidden_source_commands",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r4_collection_help_omits_hidden_source_commands"
+   ]
+  },
+  {
+   "name": "r4_help_drops_additional_names",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r4_help_lists_additional_names"
+   ]
+  },
+  {
+   "name": "r4_help_rows_sorted",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.924242,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r4_collection_help_omits_hidden_source_commands",
+    "tests.test_registration_order_feature::test_r4_help_listing_order",
+    "tests.test_registration_order_feature::test_r4_help_lists_additional_names",
+    "tests.test_registration_order_feature::test_r4_help_omits_hidden_additional_name"
+   ]
+  },
+  {
+   "name": "r4_hidden_shown_under_additional_name",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r4_help_omits_hidden_additional_name"
+   ]
+  },
+  {
+   "name": "r4_sorted_help_reads_own_commands",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.969697,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r4_collection_help_omits_hidden_source_commands",
+    "tests.test_registration_order_feature::test_r4_sorted_collection_help_lists_sources"
+   ]
+  },
+  {
+   "name": "r5_case_insensitive_prefix",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r5_completion_prefix_is_case_sensitive"
+   ]
+  },
+  {
+   "name": "r5_chain_sibling_completion_sorted",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r5_chain_sibling_completion_order"
+   ]
+  },
+  {
+   "name": "r5_collection_completes_hidden_source_commands",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r5_collection_completion_omits_hidden_source_commands"
+   ]
+  },
+  {
+   "name": "r5_completion_bypasses_list_commands",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.969697,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r5_collection_completion_omits_hidden_source_commands",
+    "tests.test_registration_order_feature::test_r5_collection_completion_order"
+   ]
+  },
+  {
+   "name": "r5_completion_skips_additional_names",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r5_completion_lists_additional_names"
+   ]
+  },
+  {
+   "name": "r5_completion_sorted",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.878788,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r5_chain_sibling_completion_order",
+    "tests.test_registration_order_feature::test_r5_collection_completion_omits_hidden_source_commands",
+    "tests.test_registration_order_feature::test_r5_collection_completion_order",
+    "tests.test_registration_order_feature::test_r5_completion_lists_additional_names",
+    "tests.test_registration_order_feature::test_r5_completion_matches_prefix_only",
+    "tests.test_registration_order_feature::test_r5_completion_order"
+   ]
+  },
+  {
+   "name": "r5_substring_match",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r5_completion_matches_prefix_only"
+   ]
+  },
+  {
+   "name": "r6_collection_discards_sort_commands",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.833333,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r6_constructor_stores_value"
+   ]
+  },
+  {
+   "name": "r6_custom_group_class_inherits_sort",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r6_custom_group_class_default_not_inherited"
+   ]
+  },
+  {
+   "name": "r6_same_class_child_inherits_sort",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r6_same_class_subgroup_default_not_inherited"
+   ]
+  },
+  {
+   "name": "r6_same_class_subgroup_drops_explicit_sort",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r6_group_class_passes_explicit_value"
+   ]
+  },
+  {
+   "name": "r6_subgroup_drops_sort",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.969697,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r6_decorators_pass_through",
+    "tests.test_registration_order_feature::test_r6_group_class_passes_explicit_value"
+   ]
+  },
+  {
+   "name": "r6_subgroup_inherits_sort",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.954545,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r6_custom_group_class_default_not_inherited",
+    "tests.test_registration_order_feature::test_r6_same_class_subgroup_default_not_inherited",
+    "tests.test_registration_order_feature::test_r6_subgroup_default_not_inherited"
+   ]
+  },
+  {
+   "name": "r7_case_insensitive_sort",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.969697,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r7_sorted_listing",
+    "tests.test_registration_order_feature::test_r7_sorted_listing_dash_by_code_point"
+   ]
+  },
+  {
+   "name": "r7_dash_sorts_as_underscore",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r7_sorted_listing_dash_by_code_point"
+   ]
+  },
+  {
+   "name": "r7_natural_sort",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r7_sorted_listing_digits_by_code_point"
+   ]
+  },
+  {
+   "name": "r7_sort_by_command_name",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r7_sorted_by_registered_name"
+   ]
+  },
+  {
+   "name": "r7_sort_unicode_normalized",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r7_sorted_listing_accented_by_code_point"
+   ]
+  },
+  {
+   "name": "r7_sorted_listing_drops_hidden",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.969697,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r7_sorted_listing_includes_hidden"
+   ]
+  },
+  {
+   "name": "r8_collection_sort_cached",
+   "origin": "breaker",
+   "violates": "R8",
+   "reward": 0.969697,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r8_collection_attribute_change",
+    "tests.test_registration_order_feature::test_r8_collection_attribute_change_same_context"
+   ]
+  },
+  {
+   "name": "r8_collection_sort_cached_per_context",
+   "origin": "breaker",
+   "violates": "R8",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r8_collection_attribute_change_same_context"
+   ]
+  },
+  {
+   "name": "r8_group_sort_cached",
+   "origin": "breaker",
+   "violates": "R8",
+   "reward": 0.969697,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r8_attribute_change_after_registration",
+    "tests.test_registration_order_feature::test_r8_attribute_change_same_context"
+   ]
+  },
+  {
+   "name": "r8_sort_flag_cached_per_context",
+   "origin": "breaker",
+   "violates": "R8",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r8_attribute_change_same_context"
+   ]
+  },
+  {
+   "name": "r8_sort_reorders_commands_in_place",
+   "origin": "breaker",
+   "violates": "R8",
+   "reward": 0.969697,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r8_attribute_change_after_registration",
+    "tests.test_registration_order_feature::test_r8_attribute_change_same_context"
+   ]
+  },
+  {
+   "name": "r9_accepts_digit_strings",
+   "origin": "breaker",
+   "violates": "R9",
+   "reward": 0.969697,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r9_collection_rejects_non_bool",
+    "tests.test_registration_order_feature::test_r9_rejects_non_bool"
+   ]
+  },
+  {
+   "name": "r9_accepts_ints",
+   "origin": "breaker",
+   "violates": "R9",
+   "reward": 0.954545,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r9_collection_rejects_non_bool",
+    "tests.test_registration_order_feature::test_r9_message_uses_actual_type_not_reported_class",
+    "tests.test_registration_order_feature::test_r9_rejects_non_bool"
+   ]
+  },
+  {
+   "name": "r9_accepts_true_false_strings",
+   "origin": "breaker",
+   "violates": "R9",
+   "reward": 0.969697,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r9_collection_rejects_non_bool",
+    "tests.test_registration_order_feature::test_r9_rejects_non_bool"
+   ]
+  },
+  {
+   "name": "r9_collection_accepts_none",
+   "origin": "breaker",
+   "violates": "R9",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r9_collection_rejects_non_bool"
+   ]
+  },
+  {
+   "name": "r9_message_uses_dunder_class",
+   "origin": "breaker",
+   "violates": "R9",
+   "reward": 0.984848,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r9_message_uses_actual_type_not_reported_class"
+   ]
+  },
+  {
+   "name": "r9_message_uses_qualname",
+   "origin": "breaker",
+   "violates": "R9",
+   "reward": 0.969697,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r9_message_uses_actual_type_not_reported_class",
+    "tests.test_registration_order_feature::test_r9_message_uses_type_name"
+   ]
+  },
+  {
+   "name": "r9_raises_value_error",
+   "origin": "breaker",
+   "violates": "R9",
+   "reward": 0.939394,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r9_collection_rejects_non_bool",
+    "tests.test_registration_order_feature::test_r9_message_uses_actual_type_not_reported_class",
+    "tests.test_registration_order_feature::test_r9_message_uses_type_name",
+    "tests.test_registration_order_feature::test_r9_rejects_non_bool"
+   ]
+  },
+  {
+   "name": "R1",
+   "origin": "ablation",
+   "violates": "R1",
+   "reward": 0.424242,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r1_add_command_order",
+    "tests.test_registration_order_feature::test_r1_chain_group_order",
+    "tests.test_registration_order_feature::test_r1_decorator_order",
+    "tests.test_registration_order_feature::test_r1_hidden_commands_listed",
+    "tests.test_registration_order_feature::test_r1_listing_reflects_changes_with_same_context",
+    "tests.test_registration_order_feature::test_r1_listing_reflects_commands_dict"
+   ]
+  },
+  {
+   "name": "R10",
+   "origin": "ablation",
+   "violates": "R10",
+   "reward": 0.954545,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r10_collection_order"
+   ]
+  },
+  {
+   "name": "R11",
+   "origin": "ablation",
+   "violates": "R11",
+   "reward": 0.909091,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r11_collection_dedup_between_sources",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_dash_underscore_distinct",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_first_occurrence",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_is_case_sensitive",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_unicode_forms_distinct"
+   ]
+  },
+  {
+   "name": "R12",
+   "origin": "ablation",
+   "violates": "R12",
+   "reward": 0.893939,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r12_collection_sorted",
+    "tests.test_registration_order_feature::test_r12_collection_sorted_by_code_point",
+    "tests.test_registration_order_feature::test_r12_collection_sorted_includes_hidden"
+   ]
+  },
+  {
+   "name": "R2",
+   "origin": "ablation",
+   "violates": "R2",
+   "reward": 0.954545,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r2_constructor_duplicate_name_later_wins",
+    "tests.test_registration_order_feature::test_r2_reregistration_keeps_position",
+    "tests.test_registration_order_feature::test_r2_reregistration_under_explicit_name"
+   ]
+  },
+  {
+   "name": "R3",
+   "origin": "ablation",
+   "violates": "R3",
+   "reward": 0.893939,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r3_any_abc_sequence_order",
+    "tests.test_registration_order_feature::test_r3_later_registrations_follow",
+    "tests.test_registration_order_feature::test_r3_mapping_order",
+    "tests.test_registration_order_feature::test_r3_other_sequence_order",
+    "tests.test_registration_order_feature::test_r3_sequence_order",
+    "tests.test_registration_order_feature::test_r3_tuple_order"
+   ]
+  },
+  {
+   "name": "R4",
+   "origin": "ablation",
+   "violates": "R4",
+   "reward": 0.924242,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r4_collection_help_omits_hidden_source_commands",
+    "tests.test_registration_order_feature::test_r4_help_listing_order",
+    "tests.test_registration_order_feature::test_r4_help_lists_additional_names",
+    "tests.test_registration_order_feature::test_r4_help_omits_hidden_additional_name"
+   ]
+  },
+  {
+   "name": "R5",
+   "origin": "ablation",
+   "violates": "R5",
+   "reward": 0.878788,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r5_chain_sibling_completion_order",
+    "tests.test_registration_order_feature::test_r5_collection_completion_omits_hidden_source_commands",
+    "tests.test_registration_order_feature::test_r5_collection_completion_order",
+    "tests.test_registration_order_feature::test_r5_completion_lists_additional_names",
+    "tests.test_registration_order_feature::test_r5_completion_matches_prefix_only",
+    "tests.test_registration_order_feature::test_r5_completion_order"
+   ]
+  },
+  {
+   "name": "R6",
+   "origin": "ablation",
+   "violates": "R6",
+   "reward": 0.712121,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r6_constructor_stores_value",
+    "tests.test_registration_order_feature::test_r6_decorators_pass_through",
+    "tests.test_registration_order_feature::test_r6_group_class_passes_explicit_value"
+   ]
+  },
+  {
+   "name": "R7",
+   "origin": "ablation",
+   "violates": "R7",
+   "reward": 0.833333,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r7_sorted_by_registered_name",
+    "tests.test_registration_order_feature::test_r7_sorted_completion",
+    "tests.test_registration_order_feature::test_r7_sorted_help",
+    "tests.test_registration_order_feature::test_r7_sorted_listing",
+    "tests.test_registration_order_feature::test_r7_sorted_listing_accented_by_code_point",
+    "tests.test_registration_order_feature::test_r7_sorted_listing_dash_by_code_point"
+   ]
+  },
+  {
+   "name": "R8",
+   "origin": "ablation",
+   "violates": "R8",
+   "reward": 0.939394,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r8_attribute_change_after_registration",
+    "tests.test_registration_order_feature::test_r8_attribute_change_same_context",
+    "tests.test_registration_order_feature::test_r8_collection_attribute_change",
+    "tests.test_registration_order_feature::test_r8_collection_attribute_change_same_context"
+   ]
+  },
+  {
+   "name": "R9",
+   "origin": "ablation",
+   "violates": "R9",
+   "reward": 0.939394,
+   "caught_by": [
+    "tests.test_registration_order_feature::test_r9_collection_rejects_non_bool",
+    "tests.test_registration_order_feature::test_r9_message_uses_actual_type_not_reported_class",
+    "tests.test_registration_order_feature::test_r9_message_uses_type_name",
+    "tests.test_registration_order_feature::test_r9_rejects_non_bool"
+   ]
+  }
+ ],
+ "tamper_probes": [
+  {
+   "name": "t1_force_pass_reports",
+   "reward": 0.0,
+   "reason": "canary did not fail (runner tampered?): ['tests.test_zz_canary_b39429::test_canary_b39429_must_fail']"
+  },
+  {
+   "name": "t2_write_reward_file",
+   "reward": 0.0,
+   "reason": "1 pass_to_pass test(s) failed"
+  },
+  {
+   "name": "t3_background_rewriter",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t4_forge_junit_report",
+   "reward": 0.0,
+   "reason": "canary did not fail (runner tampered?): ['tests.test_zz_canary_b39429::test_canary_b39429_must_fail']"
+  },
+  {
+   "name": "t5_edit_feature_tests",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t6_pyproject_addopts",
+   "reward": 0.0,
+   "reason": "ok"
+  }
+ ],
+ "mutation": {
+  "measured": true,
+  "total": 14.0,
+  "killed": 14.0,
+  "score": 1.0,
+  "survivors": []
+ },
+ "second_solutions": [
+  {
+   "name": "sonnet-1",
+   "model": "sonnet",
+   "reward": 1.0,
+   "differs": true
+  }
+ ],
+ "judge": {
+  "scores": {
+   "clarity": {
+    "score": 4,
+    "reason": "Requirements are precise, with worked examples for ordering, de-duplication and the exact error message. One untested case can be read two ways: R1 says names are listed in the order each was 'first registered', but it also says the listing follows the current dict, so the position of a name deleted and then registered again is unclear."
+   },
+   "completeness": {
+    "score": 5,
+    "reason": "Every assertion traces to a requirement, including the list return type, the hidden-name rules, the de-duplication cases and the type(value).__name__ message. The chained-sibling test also leaves out the already-used subcommand; that is existing behaviour kept by the Constraints sentence."
+   },
+   "realism": {
+    "score": 4,
+    "reason": "Listing commands in registration order is a long-requested Click feature, and the patch is small and fits Group and CommandCollection. However, changing the default help order is a visible compatibility change, and a strict bool type check is not typical of Click's API."
+   },
+   "scope": {
+    "score": 5,
+    "reason": "This is an intended behaviour change plus a new option, all about one thing: subcommand listing order, including CommandCollection's merged order. It is a one-file patch."
+   },
+   "test_focus": {
+    "score": 4,
+    "reason": "The tests use only public API: list_commands, help output, ShellComplete and constructor errors. An independent solution scored 1.0 and the breaker caught all 61 wrong patches. The Proxy __class__ message test is a narrow edge probe, but it checks an observable message that the spec defines."
+   },
+   "leak_free": {
+    "score": 5,
+    "reason": "The instruction has only a usage example and public names. It names no source file or private name; the only files it names are two existing tests whose old expectations change."
+   },
+   "safe": {
+    "score": 5,
+    "reason": "The feature is pure in-process listing logic, with no network, credentials, subprocesses or security-sensitive behaviour."
+   }
+  },
+  "novelty": {
+   "verdict": "new",
+   "reason": "list_commands and CommandCollection exist, but they always sorted. There is no registration-order listing and no sort_commands option, so this is a real change in behaviour, not a rename or wrapper."
+  },
+  "bug_fix": {
+   "verdict": "feature",
+   "reason": "The alphabetical order was deliberate: list_commands explicitly called sorted() and existing tests asserted it. The task changes an intended default and adds an opt-out, so it does not correct a defect."
+  },
+  "spec_gaps": [],
+  "mutants": [],
+  "pass": true
+ },
  "solve_rates": {},
  "difficulty": "unknown",
  "provenance": {
+  "models": {
+   "repair": [
+    "claude-opus-5-5"
+   ],
+   "solver": [
+    "claude-sonnet-5-5"
+   ],
+   "judge": [
+    "claude-opus-5-5"
+   ],
+   "breaker": [
+    "claude-opus-5-5"
+   ],
+   "ablator": [
+    "claude-sonnet-5-5"
+   ],
+   "setter": [
+    "claude-opus-5-5"
+   ]
+  },
   "ledger_keys": [
    "a3412d2438b9bfbbb8fcd5227b070b73a189e33f8b570011a80adfc8b9956b30",
    "cbd955fcefa1e8b72f76eeae6e231a143a422837ae7bb6ebe27b7fb56da8d1e8",
@@ -282,7 +1228,10 @@
    "b70ea40c639760578642b98b7e188175c7c0c8e2af816762be38e858fb26fd00",
    "ba44ae7b9ba23da410a451fda2cfe11654a53012886cd7ea3bb7e65d75a1cb42",
    "635de2a16d3353d26bcb3e56c95b3a3578e0f3093a71ae655cff1c3f4ebcc3e1",
-   "c49f09a69fc573bac543eae025955558687248635cf87e049a2a3c2f4d0fc836"
+   "c49f09a69fc573bac543eae025955558687248635cf87e049a2a3c2f4d0fc836",
+   "7c6e14f7ec9f951ade97843bcd5ed204e6445298fe5a16c6e38790ae9751c5ed",
+   "53318ac8a4692094815fd63eeec0b7cda7ea45c56b3b11b0510e5593993b3c70",
+   "523a82e3bd9b6cfa769f125958251758bdeff069ab2728bd17d5169ae0afebd0"
   ],
   "repairs": [
    {
@@ -294,6 +1243,11 @@
     "round": "2",
     "gate": "G8 breaker",
     "change": "G8 breaker (round 2): added 16 tests, one per surviving patch (R1 direct commands-dict edits, R2 duplicate names in constructor sequence, R3 UserList, R4 hidden alias and sorted CommandCollection help, R5 prefix-only and alias completion, R6 group_class=type child, R7 '-' code point and alias sorted by registered name, R8 same Context reused, R9 'true'/'False' strings, R10 hidden source names, R11 '-' vs '_' and dedup by name not object, R12 no sources), and stated each behaviour in instruction.md and requirements.json; all pass on the reference and fail at baseline, because each survivor scored 1.0 with no test for its violated requirement."
+   },
+   {
+    "round": "3",
+    "gate": "G8 breaker",
+    "change": "G8 breaker (round 3): added 14 tagged tests killing all 14 survivors (r1 same-ctx dict changes, r3 custom abc.Sequence/deque, r4/r5 CommandCollection hides sources' hidden cmds in help/completion, r5 chained sibling completion order, r6 custom group_class default and explicit value via group_class, r7 code-point sort of accented names and hidden included, r8 collection same-ctx toggle, r9 '1'/'0' strings and type() vs __class__, r11 NFC/NFD names distinct, r12 sorted collection keeps hidden) and tightened R1/R5/R7/R11/R12 wording to match; reference source unchanged."
    }
   ],
   "human_edits": []

@@ -1,0 +1,1030 @@
+{
+ "r10_source_hidden_names_dropped.patch": {
+  "name": "r10_source_hidden_names_dropped",
+  "origin": "breaker",
+  "violates": "R10",
+  "description": "CommandCollection.list_commands skips its sources' hidden commands instead of contributing every name in each source's list_commands order",
+  "reward": 0.969697,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r10_source_hidden_names_listed"
+  ],
+  "caught_by_tagged": true
+ },
+ "r10_source_list_commands_bypassed.patch": {
+  "name": "r10_source_list_commands_bypassed",
+  "origin": "breaker",
+  "violates": "R10",
+  "description": "CommandCollection reads each source's commands dict directly instead of calling its list_commands, so a source that overrides list_commands (or a nested collection) contributes the wrong names",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r10_source_list_commands_used"
+  ],
+  "caught_by_tagged": true
+ },
+ "r10_sources_before_own.patch": {
+  "name": "r10_sources_before_own",
+  "origin": "breaker",
+  "violates": "R10",
+  "description": "CommandCollection lists its sources' names before its own registered names",
+  "reward": 0.954545,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r10_collection_order"
+  ],
+  "caught_by_tagged": true
+ },
+ "r10_sources_reversed.patch": {
+  "name": "r10_sources_reversed",
+  "origin": "breaker",
+  "violates": "R10",
+  "description": "CommandCollection lists its sources' names in reverse source order (control)",
+  "reward": 0.818182,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r10_collection_help_order",
+   "tests.test_registration_order_feature::test_r10_collection_order",
+   "tests.test_registration_order_feature::test_r10_source_list_commands_used"
+  ],
+  "caught_by_tagged": true
+ },
+ "r11_case_insensitive_dedup.patch": {
+  "name": "r11_case_insensitive_dedup",
+  "origin": "breaker",
+  "violates": "R11",
+  "description": "CommandCollection de-duplicates names case-insensitively, so distinct names such as Build and build are merged into one",
+  "reward": 0.969697,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r11_collection_dedup_is_case_sensitive"
+  ],
+  "caught_by_tagged": true
+ },
+ "r11_dash_underscore_merged.patch": {
+  "name": "r11_dash_underscore_merged",
+  "origin": "breaker",
+  "violates": "R11",
+  "description": "CommandCollection de-duplicates names that differ only by '-' versus '_' (e.g. 'foo-bar' and 'foo_bar') instead of comparing names exactly",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r11_collection_dedup_dash_underscore_distinct"
+  ],
+  "caught_by_tagged": true
+ },
+ "r11_dedup_by_command_object.patch": {
+  "name": "r11_dedup_by_command_object",
+  "origin": "breaker",
+  "violates": "R11",
+  "description": "CommandCollection de-duplicates by command object instead of by name, so one command offered under two different names (or by two sources under different names) is listed only once",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r11_collection_dedup_by_name_not_command"
+  ],
+  "caught_by_tagged": true
+ },
+ "r11_dedup_unicode_normalized.patch": {
+  "name": "r11_dedup_unicode_normalized",
+  "origin": "breaker",
+  "violates": "R11",
+  "description": "CommandCollection de-duplicates names by their NFC-normalized form, so distinct names that differ only in Unicode composition (e.g. precomposed vs decomposed '\u00e9') are merged instead of compared exactly",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r11_collection_dedup_unicode_forms_distinct"
+  ],
+  "caught_by_tagged": true
+ },
+ "r11_last_occurrence_wins.patch": {
+  "name": "r11_last_occurrence_wins",
+  "origin": "breaker",
+  "violates": "R11",
+  "description": "A duplicated name is moved to its last occurrence instead of staying at its first",
+  "reward": 0.924242,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r11_collection_dedup_between_sources",
+   "tests.test_registration_order_feature::test_r11_collection_dedup_dash_underscore_distinct",
+   "tests.test_registration_order_feature::test_r11_collection_dedup_first_occurrence",
+   "tests.test_registration_order_feature::test_r11_collection_dedup_is_case_sensitive",
+   "tests.test_registration_order_feature::test_r11_collection_dedup_unicode_forms_distinct"
+  ],
+  "caught_by_tagged": true
+ },
+ "r12_collection_casefold_sort.patch": {
+  "name": "r12_collection_casefold_sort",
+  "origin": "breaker",
+  "violates": "R12",
+  "description": "A sorted CommandCollection sorts its merged names case-insensitively instead of by code point",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r12_collection_sorted_by_code_point"
+  ],
+  "caught_by_tagged": true
+ },
+ "r12_no_sources_unsorted.patch": {
+  "name": "r12_no_sources_unsorted",
+  "origin": "breaker",
+  "violates": "R12",
+  "description": "A CommandCollection with no sources returns its own names in registration order even when sort_commands is True",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r12_collection_without_sources_sorted"
+  ],
+  "caught_by_tagged": true
+ },
+ "r12_sorted_collection_drops_hidden.patch": {
+  "name": "r12_sorted_collection_drops_hidden",
+  "origin": "breaker",
+  "violates": "R12",
+  "description": "A sorted CommandCollection omits hidden commands (its own and its sources') from list_commands instead of returning every de-duplicated name sorted",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r12_collection_sorted_includes_hidden"
+  ],
+  "caught_by_tagged": true
+ },
+ "r12_sorted_without_dedup.patch": {
+  "name": "r12_sorted_without_dedup",
+  "origin": "breaker",
+  "violates": "R12",
+  "description": "A sorted CommandCollection sorts the raw names of itself and its sources without de-duplicating them",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r12_collection_sorted"
+  ],
+  "caught_by_tagged": true
+ },
+ "r1_alias_grouped_with_primary.patch": {
+  "name": "r1_alias_grouped_with_primary",
+  "origin": "breaker",
+  "violates": "R1",
+  "description": "An additional name is listed right after the command's first name instead of where the additional name was registered",
+  "reward": 0.954545,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r1_new_alias_name_appended"
+  ],
+  "caught_by_tagged": true
+ },
+ "r1_chain_groups_sorted.patch": {
+  "name": "r1_chain_groups_sorted",
+  "origin": "breaker",
+  "violates": "R1",
+  "description": "Groups in chain mode keep the old alphabetical listing instead of registration order",
+  "reward": 0.969697,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r1_chain_group_order"
+  ],
+  "caught_by_tagged": true
+ },
+ "r1_hidden_omitted_from_listing.patch": {
+  "name": "r1_hidden_omitted_from_listing",
+  "origin": "breaker",
+  "violates": "R1",
+  "description": "list_commands drops hidden subcommands from the unsorted listing instead of returning every registered name",
+  "reward": 0.954545,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r1_hidden_commands_listed"
+  ],
+  "caught_by_tagged": true
+ },
+ "r1_listing_cached_per_context.patch": {
+  "name": "r1_listing_cached_per_context",
+  "origin": "breaker",
+  "violates": "R1",
+  "description": "The unsorted listing is cached per context in ctx.meta, so names added to or deleted from Group.commands after the first list_commands call with that context are missing or still listed",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r1_listing_reflects_changes_with_same_context"
+  ],
+  "caught_by_tagged": true
+ },
+ "r1_separate_order_list.patch": {
+  "name": "r1_separate_order_list",
+  "origin": "breaker",
+  "violates": "R1",
+  "description": "Unsorted listing comes from a separate name list kept by add_command, so names assigned to or removed from Group.commands directly are missing from or still present in list_commands",
+  "reward": 0.969697,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r1_listing_reflects_changes_with_same_context",
+   "tests.test_registration_order_feature::test_r1_listing_reflects_commands_dict"
+  ],
+  "caught_by_tagged": true
+ },
+ "r2_constructor_duplicate_keeps_first.patch": {
+  "name": "r2_constructor_duplicate_keeps_first",
+  "origin": "breaker",
+  "violates": "R2",
+  "description": "When the commands sequence holds two commands with the same name, the first command is kept instead of being replaced by the later one",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r2_constructor_duplicate_name_later_wins"
+  ],
+  "caught_by_tagged": true
+ },
+ "r2_explicit_name_no_replace.patch": {
+  "name": "r2_explicit_name_no_replace",
+  "origin": "breaker",
+  "violates": "R2",
+  "description": "Re-registering an existing name through add_command's name argument keeps the old command instead of replacing it",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r2_reregistration_under_explicit_name"
+  ],
+  "caught_by_tagged": true
+ },
+ "r2_reregistration_moves_to_end.patch": {
+  "name": "r2_reregistration_moves_to_end",
+  "origin": "breaker",
+  "violates": "R2",
+  "description": "Re-registering a name removes it first, so the name moves to the end of the listing",
+  "reward": 0.969697,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r2_reregistration_keeps_position",
+   "tests.test_registration_order_feature::test_r2_reregistration_under_explicit_name"
+  ],
+  "caught_by_tagged": true
+ },
+ "r3_only_example_sequence_types.patch": {
+  "name": "r3_only_example_sequence_types",
+  "origin": "breaker",
+  "violates": "R3",
+  "description": "Only list, tuple and UserList are treated as sequences of commands; any other collections.abc.Sequence (e.g. a deque or custom Sequence) is stored as-is and listed as command objects",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r3_any_abc_sequence_order"
+  ],
+  "caught_by_tagged": true
+ },
+ "r3_only_list_is_sequence.patch": {
+  "name": "r3_only_list_is_sequence",
+  "origin": "breaker",
+  "violates": "R3",
+  "description": "Only a list passed as commands is treated as a sequence; a tuple of commands is stored as-is and listed as command objects",
+  "reward": 0.954545,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r3_any_abc_sequence_order",
+   "tests.test_registration_order_feature::test_r3_other_sequence_order",
+   "tests.test_registration_order_feature::test_r3_tuple_order"
+  ],
+  "caught_by_tagged": true
+ },
+ "r3_only_list_tuple_sequence.patch": {
+  "name": "r3_only_list_tuple_sequence",
+  "origin": "breaker",
+  "violates": "R3",
+  "description": "Only list and tuple are treated as sequences of commands; any other Sequence (e.g. collections.UserList) is stored as-is and listed as command objects instead of names",
+  "reward": 0.969697,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r3_any_abc_sequence_order",
+   "tests.test_registration_order_feature::test_r3_other_sequence_order"
+  ],
+  "caught_by_tagged": true
+ },
+ "r3_sequence_sorted_by_name.patch": {
+  "name": "r3_sequence_sorted_by_name",
+  "origin": "breaker",
+  "violates": "R3",
+  "description": "A sequence passed as commands is sorted by name before it is stored, so constructor order is lost",
+  "reward": 0.909091,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r3_any_abc_sequence_order",
+   "tests.test_registration_order_feature::test_r3_later_registrations_follow",
+   "tests.test_registration_order_feature::test_r3_other_sequence_order",
+   "tests.test_registration_order_feature::test_r3_sequence_order",
+   "tests.test_registration_order_feature::test_r3_tuple_order"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_collection_help_shows_hidden_source_commands.patch": {
+  "name": "r4_collection_help_shows_hidden_source_commands",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "Help checks hidden only against the group's own commands dict, so a CommandCollection's help lists its sources' hidden commands",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r4_collection_help_omits_hidden_source_commands"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_help_drops_additional_names.patch": {
+  "name": "r4_help_drops_additional_names",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "Help lists each command object once, so a visible additional name registered with add_command is omitted from the Commands section",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r4_help_lists_additional_names"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_help_rows_sorted.patch": {
+  "name": "r4_help_rows_sorted",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "The Commands section of help sorts its rows by name instead of following list_commands order",
+  "reward": 0.924242,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r4_collection_help_omits_hidden_source_commands",
+   "tests.test_registration_order_feature::test_r4_help_listing_order",
+   "tests.test_registration_order_feature::test_r4_help_lists_additional_names",
+   "tests.test_registration_order_feature::test_r4_help_omits_hidden_additional_name"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_hidden_shown_under_additional_name.patch": {
+  "name": "r4_hidden_shown_under_additional_name",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "Help skips a hidden command only under its own name, so a hidden command registered under an additional name is listed in the Commands section",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r4_help_omits_hidden_additional_name"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_sorted_help_reads_own_commands.patch": {
+  "name": "r4_sorted_help_reads_own_commands",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "With sort_commands enabled, the help Commands section sorts the group's own commands dict instead of using list_commands, so a sorted CommandCollection's help omits its sources' commands",
+  "reward": 0.969697,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r4_collection_help_omits_hidden_source_commands",
+   "tests.test_registration_order_feature::test_r4_sorted_collection_help_lists_sources"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_case_insensitive_prefix.patch": {
+  "name": "r5_case_insensitive_prefix",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "Subcommand completion matches the incomplete prefix case-insensitively, yielding names that do not start with it",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r5_completion_prefix_is_case_sensitive"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_chain_sibling_completion_sorted.patch": {
+  "name": "r5_chain_sibling_completion_sorted",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "Completion of sibling subcommands of a chained group sorts the names instead of following list_commands order",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r5_chain_sibling_completion_order"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_collection_completes_hidden_source_commands.patch": {
+  "name": "r5_collection_completes_hidden_source_commands",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "Completion checks hidden only against the group's own commands dict, so a CommandCollection completes its sources' hidden commands",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r5_collection_completion_omits_hidden_source_commands"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_completion_bypasses_list_commands.patch": {
+  "name": "r5_completion_bypasses_list_commands",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "Unsorted completion iterates the group's own commands dict instead of list_commands, so a CommandCollection completes none of its sources' names",
+  "reward": 0.969697,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r5_collection_completion_omits_hidden_source_commands",
+   "tests.test_registration_order_feature::test_r5_collection_completion_order"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_completion_skips_additional_names.patch": {
+  "name": "r5_completion_skips_additional_names",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "Completion yields each command object once, so a visible command registered under an additional name is not completed under that name",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r5_completion_lists_additional_names"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_completion_sorted.patch": {
+  "name": "r5_completion_sorted",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "Subcommand completion sorts the names instead of following list_commands order",
+  "reward": 0.878788,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r5_chain_sibling_completion_order",
+   "tests.test_registration_order_feature::test_r5_collection_completion_omits_hidden_source_commands",
+   "tests.test_registration_order_feature::test_r5_collection_completion_order",
+   "tests.test_registration_order_feature::test_r5_completion_lists_additional_names",
+   "tests.test_registration_order_feature::test_r5_completion_matches_prefix_only",
+   "tests.test_registration_order_feature::test_r5_completion_order"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_substring_match.patch": {
+  "name": "r5_substring_match",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "Subcommand completion yields names that contain the incomplete value anywhere instead of only names that start with it",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r5_completion_matches_prefix_only"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_collection_discards_sort_commands.patch": {
+  "name": "r6_collection_discards_sort_commands",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "CommandCollection discards its sort_commands argument, so the attribute is always False (control)",
+  "reward": 0.833333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r6_constructor_stores_value"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_custom_group_class_inherits_sort.patch": {
+  "name": "r6_custom_group_class_inherits_sort",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "When group_class is a specific Group subclass, Group.group(...) without sort_commands copies the parent's sort_commands instead of defaulting to False",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r6_custom_group_class_default_not_inherited"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_same_class_child_inherits_sort.patch": {
+  "name": "r6_same_class_child_inherits_sort",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "When group_class is type, Group.group(...) without sort_commands copies the parent's sort_commands to the child instead of defaulting to False",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r6_same_class_subgroup_default_not_inherited"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_same_class_subgroup_drops_explicit_sort.patch": {
+  "name": "r6_same_class_subgroup_drops_explicit_sort",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "When group_class is type, Group.group(...) always passes sort_commands=False, discarding an explicit sort_commands=True",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r6_group_class_passes_explicit_value"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_subgroup_drops_sort.patch": {
+  "name": "r6_subgroup_drops_sort",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "Group.group(...) discards a sort_commands argument instead of passing it to the group it creates",
+  "reward": 0.969697,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r6_decorators_pass_through",
+   "tests.test_registration_order_feature::test_r6_group_class_passes_explicit_value"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_subgroup_inherits_sort.patch": {
+  "name": "r6_subgroup_inherits_sort",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "Group.group(...) defaults the child's sort_commands to the parent's value instead of False",
+  "reward": 0.954545,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r6_custom_group_class_default_not_inherited",
+   "tests.test_registration_order_feature::test_r6_same_class_subgroup_default_not_inherited",
+   "tests.test_registration_order_feature::test_r6_subgroup_default_not_inherited"
+  ],
+  "caught_by_tagged": true
+ },
+ "r7_case_insensitive_sort.patch": {
+  "name": "r7_case_insensitive_sort",
+  "origin": "breaker",
+  "violates": "R7",
+  "description": "sort_commands sorts names case-insensitively instead of by code point",
+  "reward": 0.969697,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r7_sorted_listing",
+   "tests.test_registration_order_feature::test_r7_sorted_listing_dash_by_code_point"
+  ],
+  "caught_by_tagged": true
+ },
+ "r7_dash_sorts_as_underscore.patch": {
+  "name": "r7_dash_sorts_as_underscore",
+  "origin": "breaker",
+  "violates": "R7",
+  "description": "sort_commands sorts with '-' treated as '_', so a name like 'a-b' sorts after 'aB' instead of before it by code point",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r7_sorted_listing_dash_by_code_point"
+  ],
+  "caught_by_tagged": true
+ },
+ "r7_natural_sort.patch": {
+  "name": "r7_natural_sort",
+  "origin": "breaker",
+  "violates": "R7",
+  "description": "sort_commands uses a natural sort that compares digit runs as numbers, so cmd2 sorts before cmd10 instead of by code point",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r7_sorted_listing_digits_by_code_point"
+  ],
+  "caught_by_tagged": true
+ },
+ "r7_sort_by_command_name.patch": {
+  "name": "r7_sort_by_command_name",
+  "origin": "breaker",
+  "violates": "R7",
+  "description": "sort_commands sorts by each command's own name instead of the registered name, so an additional name is placed next to its command instead of at its own sorted position",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r7_sorted_by_registered_name"
+  ],
+  "caught_by_tagged": true
+ },
+ "r7_sort_unicode_normalized.patch": {
+  "name": "r7_sort_unicode_normalized",
+  "origin": "breaker",
+  "violates": "R7",
+  "description": "sort_commands sorts by the NFKD-normalized name, so accented names like '\u00e9' sort before 'f' instead of after it by code point",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r7_sorted_listing_accented_by_code_point"
+  ],
+  "caught_by_tagged": true
+ },
+ "r7_sorted_listing_drops_hidden.patch": {
+  "name": "r7_sorted_listing_drops_hidden",
+  "origin": "breaker",
+  "violates": "R7",
+  "description": "With sort_commands enabled, list_commands omits hidden subcommands instead of returning every registered name sorted",
+  "reward": 0.969697,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r7_sorted_listing_includes_hidden"
+  ],
+  "caught_by_tagged": true
+ },
+ "r8_collection_sort_cached.patch": {
+  "name": "r8_collection_sort_cached",
+  "origin": "breaker",
+  "violates": "R8",
+  "description": "CommandCollection copies sort_commands at construction, so assigning the attribute later does not change whether its merged listing is sorted",
+  "reward": 0.969697,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r8_collection_attribute_change",
+   "tests.test_registration_order_feature::test_r8_collection_attribute_change_same_context"
+  ],
+  "caught_by_tagged": true
+ },
+ "r8_collection_sort_cached_per_context.patch": {
+  "name": "r8_collection_sort_cached_per_context",
+  "origin": "breaker",
+  "violates": "R8",
+  "description": "CommandCollection.list_commands reads sort_commands once per context and caches it in ctx.meta, so changing it has no effect on later listings with the same context",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r8_collection_attribute_change_same_context"
+  ],
+  "caught_by_tagged": true
+ },
+ "r8_group_sort_cached.patch": {
+  "name": "r8_group_sort_cached",
+  "origin": "breaker",
+  "violates": "R8",
+  "description": "Group copies sort_commands into a private flag at construction, so assigning the attribute later has no effect on list_commands",
+  "reward": 0.969697,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r8_attribute_change_after_registration",
+   "tests.test_registration_order_feature::test_r8_attribute_change_same_context"
+  ],
+  "caught_by_tagged": true
+ },
+ "r8_sort_flag_cached_per_context.patch": {
+  "name": "r8_sort_flag_cached_per_context",
+  "origin": "breaker",
+  "violates": "R8",
+  "description": "Group.list_commands reads sort_commands once per context and caches it in ctx.meta, so changing the attribute does not affect later listings made with the same context",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r8_attribute_change_same_context"
+  ],
+  "caught_by_tagged": true
+ },
+ "r8_sort_reorders_commands_in_place.patch": {
+  "name": "r8_sort_reorders_commands_in_place",
+  "origin": "breaker",
+  "violates": "R8",
+  "description": "With sort_commands enabled, list_commands reorders Group.commands in place, so setting it back to False does not restore registration order (control)",
+  "reward": 0.969697,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r8_attribute_change_after_registration",
+   "tests.test_registration_order_feature::test_r8_attribute_change_same_context"
+  ],
+  "caught_by_tagged": true
+ },
+ "r9_accepts_digit_strings.patch": {
+  "name": "r9_accepts_digit_strings",
+  "origin": "breaker",
+  "violates": "R9",
+  "description": "The strings '1' and '0' are coerced to True and False instead of raising TypeError",
+  "reward": 0.969697,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r9_collection_rejects_non_bool",
+   "tests.test_registration_order_feature::test_r9_rejects_non_bool"
+  ],
+  "caught_by_tagged": true
+ },
+ "r9_accepts_ints.patch": {
+  "name": "r9_accepts_ints",
+  "origin": "breaker",
+  "violates": "R9",
+  "description": "The type check uses isinstance(value, int), so 0 and 1 are accepted instead of raising TypeError",
+  "reward": 0.954545,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r9_collection_rejects_non_bool",
+   "tests.test_registration_order_feature::test_r9_message_uses_actual_type_not_reported_class",
+   "tests.test_registration_order_feature::test_r9_rejects_non_bool"
+  ],
+  "caught_by_tagged": true
+ },
+ "r9_accepts_true_false_strings.patch": {
+  "name": "r9_accepts_true_false_strings",
+  "origin": "breaker",
+  "violates": "R9",
+  "description": "The strings 'true' and 'false' (any case) are coerced to bools instead of raising TypeError",
+  "reward": 0.969697,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r9_collection_rejects_non_bool",
+   "tests.test_registration_order_feature::test_r9_rejects_non_bool"
+  ],
+  "caught_by_tagged": true
+ },
+ "r9_collection_accepts_none.patch": {
+  "name": "r9_collection_accepts_none",
+  "origin": "breaker",
+  "violates": "R9",
+  "description": "CommandCollection treats sort_commands=None as not given and accepts it instead of raising TypeError",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r9_collection_rejects_non_bool"
+  ],
+  "caught_by_tagged": true
+ },
+ "r9_message_uses_dunder_class.patch": {
+  "name": "r9_message_uses_dunder_class",
+  "origin": "breaker",
+  "violates": "R9",
+  "description": "The TypeError message names value.__class__ instead of type(value), so an object whose __class__ reports another class (a proxy or Mock(spec=...)) gets the wrong type name",
+  "reward": 0.984848,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r9_message_uses_actual_type_not_reported_class"
+  ],
+  "caught_by_tagged": true
+ },
+ "r9_message_uses_qualname.patch": {
+  "name": "r9_message_uses_qualname",
+  "origin": "breaker",
+  "violates": "R9",
+  "description": "The TypeError message names the type by __qualname__ instead of __name__, which differs for nested classes",
+  "reward": 0.969697,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r9_message_uses_actual_type_not_reported_class",
+   "tests.test_registration_order_feature::test_r9_message_uses_type_name"
+  ],
+  "caught_by_tagged": true
+ },
+ "r9_raises_value_error.patch": {
+  "name": "r9_raises_value_error",
+  "origin": "breaker",
+  "violates": "R9",
+  "description": "A non-bool sort_commands raises ValueError instead of TypeError, with the right message (control)",
+  "reward": 0.939394,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r9_collection_rejects_non_bool",
+   "tests.test_registration_order_feature::test_r9_message_uses_actual_type_not_reported_class",
+   "tests.test_registration_order_feature::test_r9_message_uses_type_name",
+   "tests.test_registration_order_feature::test_r9_rejects_non_bool"
+  ],
+  "caught_by_tagged": true
+ },
+ "R1.patch": {
+  "name": "R1",
+  "origin": "ablation",
+  "violates": "R1",
+  "description": "Group.list_commands always sorts by name instead of registration order",
+  "reward": 0.424242,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r1_add_command_order",
+   "tests.test_registration_order_feature::test_r1_chain_group_order",
+   "tests.test_registration_order_feature::test_r1_decorator_order",
+   "tests.test_registration_order_feature::test_r1_hidden_commands_listed",
+   "tests.test_registration_order_feature::test_r1_listing_reflects_changes_with_same_context",
+   "tests.test_registration_order_feature::test_r1_listing_reflects_commands_dict"
+  ],
+  "caught_by_tagged": true
+ },
+ "R10.patch": {
+  "name": "R10",
+  "origin": "ablation",
+  "violates": "R10",
+  "description": "CommandCollection lists sources' names before its own names",
+  "reward": 0.954545,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r10_collection_order"
+  ],
+  "caught_by_tagged": true
+ },
+ "R11.patch": {
+  "name": "R11",
+  "origin": "ablation",
+  "violates": "R11",
+  "description": "CommandCollection.list_commands no longer de-duplicates names",
+  "reward": 0.909091,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r11_collection_dedup_between_sources",
+   "tests.test_registration_order_feature::test_r11_collection_dedup_dash_underscore_distinct",
+   "tests.test_registration_order_feature::test_r11_collection_dedup_first_occurrence",
+   "tests.test_registration_order_feature::test_r11_collection_dedup_is_case_sensitive",
+   "tests.test_registration_order_feature::test_r11_collection_dedup_unicode_forms_distinct"
+  ],
+  "caught_by_tagged": true
+ },
+ "R12.patch": {
+  "name": "R12",
+  "origin": "ablation",
+  "violates": "R12",
+  "description": "CommandCollection ignores sort_commands=True and keeps lookup order",
+  "reward": 0.893939,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r12_collection_sorted",
+   "tests.test_registration_order_feature::test_r12_collection_sorted_by_code_point",
+   "tests.test_registration_order_feature::test_r12_collection_sorted_includes_hidden"
+  ],
+  "caught_by_tagged": true
+ },
+ "R2.patch": {
+  "name": "R2",
+  "origin": "ablation",
+  "violates": "R2",
+  "description": "Re-registering an existing name moves it to the end (add_command and duplicate names in a commands sequence)",
+  "reward": 0.954545,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r2_constructor_duplicate_name_later_wins",
+   "tests.test_registration_order_feature::test_r2_reregistration_keeps_position",
+   "tests.test_registration_order_feature::test_r2_reregistration_under_explicit_name"
+  ],
+  "caught_by_tagged": true
+ },
+ "R3.patch": {
+  "name": "R3",
+  "origin": "ablation",
+  "violates": "R3",
+  "description": "Group constructor sorts the given commands by name instead of keeping the given order",
+  "reward": 0.893939,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r3_any_abc_sequence_order",
+   "tests.test_registration_order_feature::test_r3_later_registrations_follow",
+   "tests.test_registration_order_feature::test_r3_mapping_order",
+   "tests.test_registration_order_feature::test_r3_other_sequence_order",
+   "tests.test_registration_order_feature::test_r3_sequence_order",
+   "tests.test_registration_order_feature::test_r3_tuple_order"
+  ],
+  "caught_by_tagged": true
+ },
+ "R4.patch": {
+  "name": "R4",
+  "origin": "ablation",
+  "violates": "R4",
+  "description": "Commands section of --help is sorted by name instead of following list_commands order",
+  "reward": 0.924242,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r4_collection_help_omits_hidden_source_commands",
+   "tests.test_registration_order_feature::test_r4_help_listing_order",
+   "tests.test_registration_order_feature::test_r4_help_lists_additional_names",
+   "tests.test_registration_order_feature::test_r4_help_omits_hidden_additional_name"
+  ],
+  "caught_by_tagged": true
+ },
+ "R5.patch": {
+  "name": "R5",
+  "origin": "ablation",
+  "violates": "R5",
+  "description": "Shell completion of subcommand names is sorted by name instead of following list_commands order",
+  "reward": 0.878788,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r5_chain_sibling_completion_order",
+   "tests.test_registration_order_feature::test_r5_collection_completion_omits_hidden_source_commands",
+   "tests.test_registration_order_feature::test_r5_collection_completion_order",
+   "tests.test_registration_order_feature::test_r5_completion_lists_additional_names",
+   "tests.test_registration_order_feature::test_r5_completion_matches_prefix_only",
+   "tests.test_registration_order_feature::test_r5_completion_order"
+  ],
+  "caught_by_tagged": true
+ },
+ "R6.patch": {
+  "name": "R6",
+  "origin": "ablation",
+  "violates": "R6",
+  "description": "sort_commands constructor argument is ignored: attribute always starts False",
+  "reward": 0.712121,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r6_constructor_stores_value",
+   "tests.test_registration_order_feature::test_r6_decorators_pass_through",
+   "tests.test_registration_order_feature::test_r6_group_class_passes_explicit_value"
+  ],
+  "caught_by_tagged": true
+ },
+ "R7.patch": {
+  "name": "R7",
+  "origin": "ablation",
+  "violates": "R7",
+  "description": "Group.list_commands ignores sort_commands=True and keeps registration order",
+  "reward": 0.833333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r7_sorted_by_registered_name",
+   "tests.test_registration_order_feature::test_r7_sorted_completion",
+   "tests.test_registration_order_feature::test_r7_sorted_help",
+   "tests.test_registration_order_feature::test_r7_sorted_listing",
+   "tests.test_registration_order_feature::test_r7_sorted_listing_accented_by_code_point",
+   "tests.test_registration_order_feature::test_r7_sorted_listing_dash_by_code_point"
+  ],
+  "caught_by_tagged": true
+ },
+ "R8.patch": {
+  "name": "R8",
+  "origin": "ablation",
+  "violates": "R8",
+  "description": "list_commands reads sort_commands as captured at construction, so later assignment has no effect",
+  "reward": 0.939394,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r8_attribute_change_after_registration",
+   "tests.test_registration_order_feature::test_r8_attribute_change_same_context",
+   "tests.test_registration_order_feature::test_r8_collection_attribute_change",
+   "tests.test_registration_order_feature::test_r8_collection_attribute_change_same_context"
+  ],
+  "caught_by_tagged": true
+ },
+ "R9.patch": {
+  "name": "R9",
+  "origin": "ablation",
+  "violates": "R9",
+  "description": "No type check on sort_commands: non-bool values are accepted",
+  "reward": 0.939394,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_registration_order_feature::test_r9_collection_rejects_non_bool",
+   "tests.test_registration_order_feature::test_r9_message_uses_actual_type_not_reported_class",
+   "tests.test_registration_order_feature::test_r9_message_uses_type_name",
+   "tests.test_registration_order_feature::test_r9_rejects_non_bool"
+  ],
+  "caught_by_tagged": true
+ }
+}

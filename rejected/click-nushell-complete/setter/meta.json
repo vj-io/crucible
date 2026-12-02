@@ -1,0 +1,10 @@
+{
+  "title": "Nushell shell completion",
+  "slug": "nushell-complete",
+  "summary": "Add a NushellComplete shell completion class, registered under the name nu, that reads the command-line spans as a JSON array and answers with a JSON array of completion records.",
+  "category": "shell-completion",
+  "change_kind": "new-public-api",
+  "changed_symbols": ["NushellComplete"],
+  "novelty_probes": ["NushellComplete", "nu_complete", "nu_source"],
+  "expected_changes": []
+}

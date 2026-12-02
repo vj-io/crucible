@@ -1,0 +1,101 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..702da98 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -61,6 +61,7 @@ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+ from .types import INT as INT
+ from .types import IntRange as IntRange
++from .types import KeyValue as KeyValue
+ from .types import ParamType as ParamType
+ from .types import Path as Path
+ from .types import STRING as STRING
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..ee41ede 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1308,6 +1308,84 @@ class Tuple(CompositeParamType[tuple[t.Any, ...]]):
+         )
+ 
+ 
++class KeyValue(ParamType[tuple[str, t.Any]]):
++    """Converts a ``KEY=VALUE`` item into a ``(key, value)`` tuple.
++
++    The item is split at the first occurrence of ``separator``, so the
++    value may itself contain the separator. Whitespace around the key is
++    removed, the value is kept as given and then converted with
++    ``value_type``. An already split ``(key, value)`` pair, such as one
++    given as a default, is accepted and validated the same way.
++
++    Combined with ``multiple=True``, the parameter receives a tuple of
++    pairs in command line order, which ``dict()`` turns into a mapping
++    where a later key overrides an earlier one.
++
++    .. code-block:: python
++
++        @click.option("--set", "settings", type=click.KeyValue(int), multiple=True)
++        def cli(settings):
++            settings = dict(settings)
++
++    :param value_type: The type used to convert each value. Accepts the
++        same values as the ``type`` argument of a parameter. Defaults to
++        :data:`STRING`.
++    :param separator: The string separating the key from the value. Must
++        not be empty.
++
++    .. versionadded:: 8.6
++    """
++
++    def __init__(
++        self,
++        value_type: type[t.Any] | ParamType[t.Any] | None = None,
++        separator: str = "=",
++    ) -> None:
++        if not separator:
++            raise ValueError("'separator' must not be empty.")
++
++        self.value_type: ParamType[t.Any] = convert_type(value_type)
++        self.separator = separator
++        self.name = f"key{separator}value"
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> tuple[str, t.Any]:
++        if isinstance(value, str) and self.separator in value:
++            key, raw = value.split(self.separator, 1)
++        elif (
++            isinstance(value, (tuple, list))
++            and len(value) == 2
++            and isinstance(value[0], str)
++        ):
++            joined = f"{value[0]}{self.separator}{value[1]}"
++            key, raw = joined.split(self.separator, 1)
++        else:
++            self.fail(
++                _("{value!r} is not in {format} format.").format(
++                    value=value, format=self.name.upper()
++                ),
++                param,
++                ctx,
++            )
++
++        key = key.strip()
++
++        if not key:
++            self.fail(_("{value!r} has an empty key.").format(value=value), param, ctx)
++
++        try:
++            return key, self.value_type(raw, param, ctx)
++        except BadParameter as e:
++            self.fail(
++                _("Invalid value for key {key!r}: {message}").format(
++                    key=key, message=e.message
++                ),
++                param,
++                ctx,
++            )
++
++
+ def _guess_type(
+     ty: type[t.Any] | ParamType[t.Any] | None,
+     default: t.Any | None,

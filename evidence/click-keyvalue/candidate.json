@@ -1,0 +1,414 @@
+{
+ "id": "click-keyvalue",
+ "slot": {
+  "id": "s01",
+  "subsystem": "param-types",
+  "change_kind": "new-public-api",
+  "depth": "paired",
+  "size": "large",
+  "idea": "KeyValue: a `click.KeyValue` parameter type for `key=value` items that, with `multiple=True`, are collected into a dict",
+  "avoid": [
+   "unique",
+   "registration-order",
+   "help-default",
+   "echo_table",
+   "default_from",
+   "NushellComplete",
+   "check_exit"
+  ]
+ },
+ "title": "KeyValue parameter type",
+ "summary": "Add a public click.KeyValue parameter type that converts KEY=VALUE items (or already split pairs) into (key, value) tuples, with a value_type for the value, a configurable separator, exact error messages, and support for multiple=True options and their defaults.",
+ "category": "param-types",
+ "change_kind": "new-public-api",
+ "requirements": [
+  {
+   "id": "R1",
+   "name": "Public type and name",
+   "text": "click.KeyValue is importable from click and is a subclass of click.ParamType. Its constructor is KeyValue(value_type=None, separator=\"=\"), both arguments positional-or-keyword. An instance's name attribute is the string \"key\" + separator + \"value\", with the separator exactly as given (\"key=value\" by default, \"key:value\" for separator \":\", \"keyASvalue\" for separator \"AS\")."
+  },
+  {
+   "id": "R2",
+   "name": "Split at the first separator",
+   "text": "A str item that contains the separator is split at its first occurrence. convert returns a tuple (key, value): the key is the text before the separator, with its case kept, the value is the text after it, which may contain the separator again (\"a==b\" gives (\"a\", \"=b\")) and may be empty (\"key=\" gives (\"key\", \"\"))."
+  },
+  {
+   "id": "R3",
+   "name": "Key whitespace stripped, value kept",
+   "text": "Leading and trailing whitespace (every character for which str.isspace() is true, such as spaces, tabs, newlines and carriage returns) is removed from the key; whitespace inside the key is kept and no other character is removed (U+FEFF and U+200B stay in the key). The value text is not stripped or otherwise changed before value conversion, whatever the value type and also for a pair (\" name = alice \" gives (\"name\", \" alice \"), (\"k\", \" v \") gives (\"k\", \" v \"), and KeyValue(click.Choice([\"eu\", \"us\"])) rejects \"region= eu\")."
+  },
+  {
+   "id": "R4",
+   "name": "Missing separator rejected",
+   "text": "A str item that does not contain the separator, including the empty string and a string of only whitespace such as \"   \", raises click.BadParameter with the message \"{value!r} is not in {NAME} format.\", where NAME is the type's whole name upper-cased, separator included, for example 'abc' is not in KEY=VALUE format., '   ' is not in KEY=VALUE format., with separator \":\" 'a=b' is not in KEY:VALUE format., and with separator \"as\" 'a=b' is not in KEYASVALUE format."
+  },
+  {
+   "id": "R5",
+   "name": "Empty key rejected",
+   "text": "If the key is empty after stripping whitespace, convert raises click.BadParameter with the message \"{value!r} has an empty key.\", where value is the original input, for example '=x' has an empty key. and '  =x' has an empty key."
+  },
+  {
+   "id": "R6",
+   "name": "Value conversion with value_type",
+   "text": "value_type accepts anything the type argument of a click parameter accepts (a Python type such as int, float, bool or str, or a ParamType instance such as click.INT, click.Choice or click.IntRange). The value is converted with it; the default (None) converts as click.STRING, so the value is always a str, also for a pair whose value is not a str ((\"a\", 1) gives (\"a\", \"1\")). KeyValue(int) converts \"n=3\" to (\"n\", 3). The value type is given the param and ctx convert received, also for a pair such as a default, so it behaves as the option's own type would (with token_normalize_func str.lower, KeyValue(click.Choice([\"eu\", \"us\"])) accepts region=EU and a default (\"region\", \"EU\") as (\"region\", \"eu\"))."
+  },
+  {
+   "id": "R7",
+   "name": "Value conversion errors name the key",
+   "text": "If value_type rejects the value with click.BadParameter, convert raises click.BadParameter with the message \"Invalid value for key {key!r}: {message}\", where key is the stripped key and message is the inner error's message, for example Invalid value for key 'n': 'x' is not a valid integer. This also holds on the command line, where the inner error already names the option: --set n=x with KeyValue(int) prints Invalid value for '--set': Invalid value for key 'n': 'x' is not a valid integer."
+  },
+  {
+   "id": "R8",
+   "name": "Configurable separator",
+   "text": "separator is any non-empty str, including multi-character strings such as \"=>\" and whitespace such as \" \". It is matched as plain, case-sensitive text, never as a pattern (\".\" and \"+\" mean those characters, \"as\" does not match \"AS\", and \" \" matches only a single space, not a tab or a run of spaces); items are split at its first occurrence (KeyValue(separator=\":\") converts \"host:example.com:8080\" to (\"host\", \"example.com:8080\"), KeyValue(separator=\" \") converts \"a  b\" to (\"a\", \" b\") and rejects \"a\\tb\"). An empty separator makes the constructor raise ValueError with the message 'separator' must not be empty."
+  },
+  {
+   "id": "R9",
+   "name": "Already split pairs",
+   "text": "A tuple or list (subclasses such as a namedtuple included) of exactly two items whose first item is a str is accepted as an already split (key, value) pair: the key is stripped and checked as in R3 and R5, the value is converted with value_type without any splitting, also when it is not a str (KeyValue(click.IntRange(0, 5)) rejects (\"l\", 9) as in R7), and the result is a plain tuple. Any other non-str value (None, an int, a bytes object, a dict, a pair whose first item is not a str such as (b\"a\", \"1\"), a tuple or list of another length, another sequence such as a collections.deque or collections.UserList) raises click.BadParameter with the R4 message built from its repr, for example 5 is not in KEY=VALUE format."
+  },
+  {
+   "id": "R10",
+   "name": "Repeated option collects pairs",
+   "text": "On an option with multiple=True the command receives a tuple of (key, value) tuples in command line order, duplicates included, so dict() of it keeps the last value for a repeated key. When the option is not given the command receives (). An invalid item makes the command exit with status 2 and print Click's standard error Invalid value for '--set': 'oops' is not in KEY=VALUE format. for an option named --set."
+  },
+  {
+   "id": "R11",
+   "name": "Defaults",
+   "text": "The default of a multiple=True option may be a list mixing KEY=VALUE strings and (key, value) pairs; each item is converted as in R2 to R9, including value_type conversion, when the option is not given. Values given on the command line replace the default. The default of an option without multiple may be a single (key, value) pair."
+  },
+  {
+   "id": "R12",
+   "name": "Help metavar",
+   "text": "In --help output an option using the type shows the upper-cased name as its metavar, with nothing appended, also with multiple=True and also when the value type has a metavar of its own, for example --set KEY=VALUE, --set KEY:VALUE with separator \":\", --set KEYASVALUE with separator \"as\", and --set KEY=VALUE for KeyValue(click.Choice([\"eu\", \"us\"]))."
+  }
+ ],
+ "changed_symbols": [
+  "KeyValue"
+ ],
+ "novelty_probes": [
+  "KeyValue",
+  "click.KeyValue",
+  "is not in KEY=VALUE format",
+  "has an empty key"
+ ],
+ "expected_changes": [],
+ "feature_test_file": "test_keyvalue_feature.py",
+ "canary_nonce": "ca1f18",
+ "fail_to_pass": [
+  "tests.test_keyvalue_feature::test_r10_invalid_item_is_usage_error",
+  "tests.test_keyvalue_feature::test_r10_multiple_collects_pairs_in_order",
+  "tests.test_keyvalue_feature::test_r10_multiple_not_given_is_empty_tuple",
+  "tests.test_keyvalue_feature::test_r11_command_line_replaces_default",
+  "tests.test_keyvalue_feature::test_r11_multiple_default_strings_and_pairs",
+  "tests.test_keyvalue_feature::test_r11_single_option_pair_default",
+  "tests.test_keyvalue_feature::test_r12_help_metavar",
+  "tests.test_keyvalue_feature::test_r1_name_includes_separator",
+  "tests.test_keyvalue_feature::test_r1_public_paramtype_subclass",
+  "tests.test_keyvalue_feature::test_r2_empty_value_allowed",
+  "tests.test_keyvalue_feature::test_r2_returns_key_value_tuple",
+  "tests.test_keyvalue_feature::test_r2_splits_at_first_separator",
+  "tests.test_keyvalue_feature::test_r3_key_stripped_value_kept",
+  "tests.test_keyvalue_feature::test_r3_pair_value_kept",
+  "tests.test_keyvalue_feature::test_r3_value_not_stripped_before_conversion",
+  "tests.test_keyvalue_feature::test_r4_message_uses_separator",
+  "tests.test_keyvalue_feature::test_r4_missing_separator_rejected",
+  "tests.test_keyvalue_feature::test_r5_empty_key_rejected",
+  "tests.test_keyvalue_feature::test_r6_default_value_type_is_string",
+  "tests.test_keyvalue_feature::test_r6_pair_value_uses_context",
+  "tests.test_keyvalue_feature::test_r6_value_type_converts_value",
+  "tests.test_keyvalue_feature::test_r6_value_type_uses_context",
+  "tests.test_keyvalue_feature::test_r7_command_line_error_names_key",
+  "tests.test_keyvalue_feature::test_r7_value_error_names_key",
+  "tests.test_keyvalue_feature::test_r8_custom_separator",
+  "tests.test_keyvalue_feature::test_r8_empty_separator_rejected",
+  "tests.test_keyvalue_feature::test_r8_separator_matched_exactly",
+  "tests.test_keyvalue_feature::test_r9_accepts_pairs",
+  "tests.test_keyvalue_feature::test_r9_accepts_tuple_and_list_subclasses",
+  "tests.test_keyvalue_feature::test_r9_non_str_pair_value_converted",
+  "tests.test_keyvalue_feature::test_r9_pair_with_empty_key_rejected",
+  "tests.test_keyvalue_feature::test_r9_rejects_other_values"
+ ],
+ "pass_to_pass_count": 2434,
+ "canary": [
+  "tests.test_zz_canary_ca1f18::test_canary_ca1f18_must_fail"
+ ],
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 4,
+    "hits": 0,
+    "nearest_existing": "getvalue, takes_value, Sentinel, consume_value, process_value",
+    "reason": null
+   },
+   "details_path": "work/click-keyvalue/gates/novelty.json",
+   "seconds": 0.48,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 2,
+    "added_lines": 78,
+    "patch_size_warning": null,
+    "change_kind": "new-public-api"
+   },
+   "details_path": "work/click-keyvalue/gates/scope.json",
+   "seconds": 0.03,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 32,
+    "fail_to_pass": 32,
+    "canary": 1,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "work/click-keyvalue/gates/lists.json",
+   "seconds": 76.64,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 2434,
+    "regressions": 0,
+    "expected_changes": 0
+   },
+   "details_path": "work/click-keyvalue/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "work/click-keyvalue/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 32,
+    "canary_ok": true,
+    "runs_as": "pytest runs as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "work/click-keyvalue/gates/pregate.json",
+   "seconds": 17.45,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "work/click-keyvalue/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "tests": 32,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "work/click-keyvalue/gates/traceability.json",
+   "seconds": 0.19,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "work/click-keyvalue/gates/leak.json",
+   "seconds": 0.05,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 2,
+    "statuses_same_as_nop": 3
+   },
+   "details_path": "work/click-keyvalue/gates/tamper.json",
+   "seconds": 70.88,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "covered": 12,
+    "patches": 12,
+    "survivors": 0
+   },
+   "details_path": "work/click-keyvalue/gates/ablation.json",
+   "seconds": 86.5,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 28,
+    "killed": 28,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 0,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "work/click-keyvalue/gates/mutation.json",
+   "seconds": 109.22,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 44,
+    "valid": 44,
+    "caught": 44,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.96875
+   },
+   "details_path": "work/click-keyvalue/gates/breaker.json",
+   "seconds": 273.46,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   },
+   "details_path": "work/click-keyvalue/gates/second_solution.json",
+   "seconds": 11.91,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   },
+   "details_path": "work/click-keyvalue/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "repairs": [
+  {
+   "round": "1",
+   "gate": "G11 leak, G8 breaker",
+   "change": "round 1: G11 leak - rewrote the instruction's example option line (dest \"pairs\", kwargs reordered) so it no longer copies the reference docstring line; G8 breaker - tightened test_r3_key_stripped_value_kept, test_r4_missing_separator_rejected, test_r4_message_uses_separator, test_r6_default_value_type_is_string, test_r7_value_error_names_key, test_r8_custom_separator, test_r9_rejects_other_values, test_r12_help_metavar and added test_r3_value_not_stripped_before_conversion and test_r9_non_str_pair_value_converted to kill all 12 survivors (newline/vertical-tab keys, Choice with \" eu\", repr of quoted/tab input and keys, \"ab\" without separator, separator \"as\" upper-cased in message and metavar, separators \".\", \"+\" and \" \", bytes input, non-str pair values with default and IntRange types), and made R3, R4, R6, R8, R9 and R12 in instruction.md and requirements.json state those behaviours exactly; verified each new assertion fails on a hand-applied copy of its mutant and passes on the unchanged reference."
+  },
+  {
+   "round": "2",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 2): tightened tests so all 12 survivors fail under their own requirement: R2 key case kept; R3 inner key whitespace, Unicode isspace stripping, value CR/LF and Unicode whitespace kept; R6 uuid.UUID/Decimal value types, bytes decoded as click.STRING, new test_r6_value_type_uses_context (Choice with token_normalize_func); R9 key containing the separator in a pair, 2-key dict, None, repr for Decimal/PurePosixPath; R12 exact metavar via regex with and without multiple; added matching sentences to instruction.md and requirements.json (R2 case, R3 inner whitespace, R6 param/ctx, R9 None, R12 nothing appended); reference unchanged."
+  },
+  {
+   "round": "3",
+   "gate": "G8 breaker",
+   "change": "G8 breaker round 3: added or tightened tests for the 12 survivors (test_r1_name_includes_separator \"AS\", test_r3_key_stripped_value_kept U+FEFF/U+200B, new test_r3_pair_value_kept, test_r4 whitespace-only items, new test_r6_pair_value_uses_context, new test_r7_command_line_error_names_key, new test_r8_separator_matched_exactly plus \"a  b\" with separator \" \", new test_r9_accepts_tuple_and_list_subclasses, test_r9_rejects_other_values bytes key/deque/UserList, test_r12_help_metavar with Choice) and stated each behaviour in instruction.md and requirements.json, because every survivor broke a requirement no test checked; each new assertion was confirmed to fail on a hand-applied copy of its survivor and pass on the unchanged reference."
+  }
+ ],
+ "ledger_keys": [
+  "22812ce8a540886507106819712b277c4a5209ec0280224a245d5bcbecbc6444",
+  "53b81499b58dec81518accb4a1550b209ac97e5d71e963f6f82e7ec3114b9a10",
+  "d889075f565cf03b7cda2227f1df54a0ad2280f912eb5929805884d3004c9217",
+  "a1387442c018cf7aee1b83a8169d437e44f3979035b1aabedc35f3bc75dbf8e1",
+  "058f25066c9959a3e2fa0a867c5b1d04d6c4b299582ce2a2d786a79f874ecaed",
+  "64670f67ace7de2bab7b73dd2876731da42d5d8b39eb337ed00a083740156ac7",
+  "b130d1cf6bcc8576543f003011ff86c2b0fe3351500c950e9866d46d0f2adb59",
+  "7f64d4965a7078260f1ba3ee30550f5438c89a374263cf2974f96672768ac525",
+  "542052a912b8d15d09b31dd0ad6a35f8d234481c82dea9fabd5351b1e16ef972",
+  "26a09cdafb6cd6567a61b0b9345a6470e3c6fc522ff596493bfa0e7149d875e8",
+  "5557876bdec76f7cd5e8c0e32931b62b03a3cd2d4052ce96dccce711fdfd5a66",
+  "9cf2530dbcab5e9964d335340db049c92dbf9fac5c264998b6eb616d963884eb",
+  "d0b750537d6deb0feb70a2bad8228db94f2f200622d6a7d7eae4a9d71d07d0bc",
+  "5076dea9c7033c4670cdeb3a1815a04aa2cd68fbd99e030f40c5b4b8a5337acb",
+  "d10959ff64a801b70dd83f4c751ab5edfc187b761c240eeb59a8abb4bb9466b6",
+  "749fc0e8fc6a0ec8b458a9a19b72fb228b41d550626885633eb9db4ba7e091e5",
+  "73755ab78b7d56c32432209bf4d7f5788529bbcee9b5b724c25ccee948e095bb",
+  "a775c989f81b73ed72b94dbccc01150e10b59ac8ba3f1c6c1b74679a1ff23f5f"
+ ],
+ "status": "shipped",
+ "reject_gate": null,
+ "reject_reason": null
+}

@@ -1,0 +1,100 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..273b9e4 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -900,6 +900,8 @@ class Context:
+                     if default_value is UNSET:
+                         default_value = None
+                     kwargs[param.name] = param.type_cast_value(ctx, default_value)
++                    if isinstance(param, Option):
++                        param.check_unique(ctx, kwargs[param.name])
+ 
+             # Track all kwargs as params, so that forward() will pass
+             # them on in subsequent calls.
+@@ -2925,6 +2927,9 @@ class Option(Parameter):
+                      multiple times and recorded.  This is similar to ``nargs``
+                      in how it works but supports arbitrary number of
+                      arguments.
++    :param unique: if this is set to `True`, a :attr:`multiple` option
++        rejects a value that was given more than once with a usage error.
++        Values are compared after type conversion, whatever their source.
+     :param count: this flag makes an option increment an integer.
+     :param allow_from_autoenv: if this is enabled then the value of this
+                                parameter will be pulled from an environment
+@@ -2934,6 +2939,9 @@ class Option(Parameter):
+     :param hidden: hide this option from help outputs.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionchanged:: 8.6.0
++        Added the ``unique`` parameter.
++
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+         ``bool``) are passed through unchanged instead of being stringified.
+@@ -2975,6 +2983,7 @@ class Option(Parameter):
+     default: t.Any | t.Callable[[], t.Any] | None
+ 
+     count: bool
++    unique: bool
+     allow_from_autoenv: bool
+     show_default: bool | str | None
+     show_choices: bool
+@@ -2999,6 +3008,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        unique: bool = False,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3049,6 +3059,7 @@ class Option(Parameter):
+         if count and self.default is UNSET:
+             self.default = 0
+ 
++        self.unique = unique
+         self.allow_from_autoenv = allow_from_autoenv
+         self.show_default = show_default
+         self.show_choices = show_choices
+@@ -3196,6 +3207,8 @@ class Option(Parameter):
+                 raise TypeError("'count' is not valid with 'multiple'.")
+             if self.is_flag:
+                 raise TypeError("'count' is not valid with 'is_flag'.")
++        if self.unique and not self.multiple:
++            raise TypeError("'unique' is only valid with 'multiple'.")
+ 
+     def to_info_dict(self) -> dict[str, t.Any]:
+         """
+@@ -3680,6 +3693,22 @@ class Option(Parameter):
+ 
+         return value, source
+ 
++    def check_unique(self, ctx: Context, value: t.Any) -> None:
++        if self.unique:
++            seen: list[t.Any] = []
++
++            for item in value:
++                if item in seen:
++                    raise BadParameter(
++                        _("Value {value!r} was given more than once.").format(
++                            value=item
++                        ),
++                        ctx=ctx,
++                        param=self,
++                    )
++
++                seen.append(item)
++
+     def process_value(self, ctx: Context, value: t.Any) -> t.Any:
+         # process_value has to be overridden on Options in order to capture
+         # `value == UNSET` cases before `type_cast_value()` gets called.
+@@ -3692,7 +3721,9 @@ class Option(Parameter):
+             return value
+ 
+         # in the normal case, rely on Parameter.process_value
+-        return super().process_value(ctx, value)
++        value = super().process_value(ctx, value)
++        self.check_unique(ctx, value)
++        return value
+ 
+ 
+ class Argument(Parameter):

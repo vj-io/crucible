@@ -1,0 +1,455 @@
+{
+ "id": "click-registration-order",
+ "slot": {
+  "id": "s03",
+  "subsystem": "command-routing",
+  "change_kind": "behaviour-change",
+  "depth": "paired",
+  "size": "large",
+  "idea": "registration-order: groups list their subcommands in the order they were added instead of sorted by name (help listing and completion follow)",
+  "avoid": [
+   "KeyValue",
+   "unique",
+   "help-default",
+   "echo_table",
+   "default_from",
+   "NushellComplete",
+   "check_exit"
+  ]
+ },
+ "title": "List group subcommands in registration order",
+ "summary": "Groups list subcommands in the order they were registered (help and completion follow), CommandCollection lists them in lookup order, and a new sort_commands option restores the sorted listing.",
+ "category": "command-routing",
+ "change_kind": "behaviour-change",
+ "requirements": [
+  {
+   "id": "R1",
+   "name": "Registration order by default",
+   "text": "Group.list_commands(ctx) returns a list of the group's subcommand names in the order each name was first registered (through Group.add_command or the Group.command and Group.group decorators), not sorted by name, including hidden subcommands. A command added under an additional name is listed at the position where that additional name was registered. The listing reflects the current contents of Group.commands at the time of the call, even when the same Context is passed again: a new name assigned directly into that dict is listed after the names already there, and a name deleted from it is no longer listed."
+  },
+  {
+   "id": "R2",
+   "name": "Re-registration keeps position",
+   "text": "Registering a command under a name that is already registered replaces the command stored for that name and keeps the name at its original position in the listing. This also holds for a commands sequence passed to Group that contains two commands with the same name: the later command is stored, at the position of the first."
+  },
+  {
+   "id": "R3",
+   "name": "Constructor order",
+   "text": "Commands passed through the commands argument of Group are listed in the given order: a sequence (any collections.abc.Sequence, such as a list, a tuple or a collections.UserList) in sequence order, a mapping in its iteration order. Commands registered afterwards are listed after them."
+  },
+  {
+   "id": "R4",
+   "name": "Help follows the order",
+   "text": "The Commands: section of a group's --help output (including a CommandCollection's, whether or not sort_commands is set) lists the visible subcommands in list_commands order; hidden subcommands stay omitted, including a hidden command registered under an additional name."
+  },
+  {
+   "id": "R5",
+   "name": "Completion follows the order",
+   "text": "Shell completion of subcommand names, as returned by click.shell_completion.ShellComplete.get_completions, yields the non-hidden names that start with the incomplete value (compared case-sensitively; names that only contain it elsewhere are not yielded) in list_commands order, for top-level groups, nested groups, the sibling subcommands offered after a subcommand of a chained group, and CommandCollection. A visible command registered under several names is yielded under each matching name."
+  },
+  {
+   "id": "R6",
+   "name": "sort_commands parameter",
+   "text": "Group and CommandCollection accept a sort_commands keyword argument, default False, stored on the sort_commands attribute. click.group(...) and Group.group(...) accept it and pass it to the group they create; a group created through Group.group(...) without sort_commands gets False, whatever the parent's setting, also when the parent's group_class is type."
+  },
+  {
+   "id": "R7",
+   "name": "Sorted listing when enabled",
+   "text": "When sort_commands is True, list_commands returns all the registered names, hidden ones included, sorted ascending with Python's default string ordering (by code point, with no Unicode normalization, so uppercase letters and '_' sort before lowercase letters, '-' sorts before uppercase letters and '_', and 'cmd10' sorts before 'cmd2'). A command registered under an additional name is sorted by that name, not by the command's own name. Help output and completion follow this order."
+  },
+  {
+   "id": "R8",
+   "name": "Setting read at listing time",
+   "text": "The sort_commands attribute is read on every list_commands call. Setting it after construction changes the next listing, even when the same Context is passed again, and setting it back to False lists names in registration order again, including names registered while it was True."
+  },
+  {
+   "id": "R9",
+   "name": "Non-bool rejected",
+   "text": "Creating a Group or CommandCollection with a sort_commands value other than True or False (for example 0, 1, None, 1.0, [], and any string including 'yes', 'true' and 'False') raises TypeError with the message \"'sort_commands' must be a bool, not '<type>'.\" where <type> is the __name__ of the value's type."
+  },
+  {
+   "id": "R10",
+   "name": "CommandCollection order",
+   "text": "When its sort_commands is False, CommandCollection.list_commands returns the collection's own registered names first, in its own order, then each source's names; sources come in the order they were given to the constructor and then added with add_source, and each source contributes every name its own list_commands returns, hidden ones included, in that order (so a source with sort_commands=True contributes its names sorted)."
+  },
+  {
+   "id": "R11",
+   "name": "CommandCollection de-duplication",
+   "text": "A name provided more than once (by the collection itself and/or several sources) appears exactly once in CommandCollection.list_commands, at the position of its first occurrence in the order described by R10. Names are compared exactly, so 'Build' and 'build' are different names, and so are 'foo-bar' and 'foo_bar', and a precomposed '\u00e9' and 'e' followed by a combining accent. Only names are de-duplicated: the same command object provided under two different names is listed under both."
+  },
+  {
+   "id": "R12",
+   "name": "CommandCollection sorting",
+   "text": "When a CommandCollection's sort_commands is True, its list_commands returns all the de-duplicated names, hidden ones included, sorted as in R7, also when it has no sources."
+  }
+ ],
+ "changed_symbols": [
+  "Group",
+  "CommandCollection"
+ ],
+ "novelty_probes": [
+  "sort_commands"
+ ],
+ "expected_changes": [
+  {
+   "test": "tests/test_commands.py::test_auto_shorthelp",
+   "why": "Asserts the help Commands section is sorted by name; it now follows registration order (short, special-chars, long)."
+  },
+  {
+   "test": "tests/test_shell_completion.py::test_chained",
+   "why": "Asserts subcommand completions are sorted by name; they now follow the order the commands were passed to the group (set, start, get)."
+  }
+ ],
+ "feature_test_file": "test_registration_order_feature.py",
+ "canary_nonce": "b39429",
+ "fail_to_pass": [
+  "tests.test_registration_order_feature::test_r10_collection_help_order",
+  "tests.test_registration_order_feature::test_r10_collection_order",
+  "tests.test_registration_order_feature::test_r10_source_hidden_names_listed",
+  "tests.test_registration_order_feature::test_r10_source_list_commands_used",
+  "tests.test_registration_order_feature::test_r11_collection_dedup_between_sources",
+  "tests.test_registration_order_feature::test_r11_collection_dedup_by_name_not_command",
+  "tests.test_registration_order_feature::test_r11_collection_dedup_dash_underscore_distinct",
+  "tests.test_registration_order_feature::test_r11_collection_dedup_first_occurrence",
+  "tests.test_registration_order_feature::test_r11_collection_dedup_is_case_sensitive",
+  "tests.test_registration_order_feature::test_r11_collection_dedup_unicode_forms_distinct",
+  "tests.test_registration_order_feature::test_r12_collection_sorted",
+  "tests.test_registration_order_feature::test_r12_collection_sorted_by_code_point",
+  "tests.test_registration_order_feature::test_r12_collection_sorted_includes_hidden",
+  "tests.test_registration_order_feature::test_r12_collection_without_sources_sorted",
+  "tests.test_registration_order_feature::test_r1_add_command_order",
+  "tests.test_registration_order_feature::test_r1_chain_group_order",
+  "tests.test_registration_order_feature::test_r1_decorator_order",
+  "tests.test_registration_order_feature::test_r1_hidden_commands_listed",
+  "tests.test_registration_order_feature::test_r1_listing_reflects_changes_with_same_context",
+  "tests.test_registration_order_feature::test_r1_listing_reflects_commands_dict",
+  "tests.test_registration_order_feature::test_r1_new_alias_name_appended",
+  "tests.test_registration_order_feature::test_r2_constructor_duplicate_name_later_wins",
+  "tests.test_registration_order_feature::test_r2_reregistration_keeps_position",
+  "tests.test_registration_order_feature::test_r2_reregistration_under_explicit_name",
+  "tests.test_registration_order_feature::test_r3_any_abc_sequence_order",
+  "tests.test_registration_order_feature::test_r3_later_registrations_follow",
+  "tests.test_registration_order_feature::test_r3_mapping_order",
+  "tests.test_registration_order_feature::test_r3_other_sequence_order",
+  "tests.test_registration_order_feature::test_r3_sequence_order",
+  "tests.test_registration_order_feature::test_r3_tuple_order",
+  "tests.test_registration_order_feature::test_r4_collection_help_omits_hidden_source_commands",
+  "tests.test_registration_order_feature::test_r4_help_listing_order",
+  "tests.test_registration_order_feature::test_r4_help_lists_additional_names",
+  "tests.test_registration_order_feature::test_r4_help_omits_hidden_additional_name",
+  "tests.test_registration_order_feature::test_r4_sorted_collection_help_lists_sources",
+  "tests.test_registration_order_feature::test_r5_chain_sibling_completion_order",
+  "tests.test_registration_order_feature::test_r5_collection_completion_omits_hidden_source_commands",
+  "tests.test_registration_order_feature::test_r5_collection_completion_order",
+  "tests.test_registration_order_feature::test_r5_completion_lists_additional_names",
+  "tests.test_registration_order_feature::test_r5_completion_matches_prefix_only",
+  "tests.test_registration_order_feature::test_r5_completion_order",
+  "tests.test_registration_order_feature::test_r5_completion_prefix_is_case_sensitive",
+  "tests.test_registration_order_feature::test_r5_nested_group_completion_order",
+  "tests.test_registration_order_feature::test_r6_constructor_stores_value",
+  "tests.test_registration_order_feature::test_r6_custom_group_class_default_not_inherited",
+  "tests.test_registration_order_feature::test_r6_decorators_pass_through",
+  "tests.test_registration_order_feature::test_r6_default_false",
+  "tests.test_registration_order_feature::test_r6_group_class_passes_explicit_value",
+  "tests.test_registration_order_feature::test_r6_same_class_subgroup_default_not_inherited",
+  "tests.test_registration_order_feature::test_r6_subgroup_default_not_inherited",
+  "tests.test_registration_order_feature::test_r7_sorted_by_registered_name",
+  "tests.test_registration_order_feature::test_r7_sorted_completion",
+  "tests.test_registration_order_feature::test_r7_sorted_help",
+  "tests.test_registration_order_feature::test_r7_sorted_listing",
+  "tests.test_registration_order_feature::test_r7_sorted_listing_accented_by_code_point",
+  "tests.test_registration_order_feature::test_r7_sorted_listing_dash_by_code_point",
+  "tests.test_registration_order_feature::test_r7_sorted_listing_digits_by_code_point",
+  "tests.test_registration_order_feature::test_r7_sorted_listing_includes_hidden",
+  "tests.test_registration_order_feature::test_r8_attribute_change_after_registration",
+  "tests.test_registration_order_feature::test_r8_attribute_change_same_context",
+  "tests.test_registration_order_feature::test_r8_collection_attribute_change",
+  "tests.test_registration_order_feature::test_r8_collection_attribute_change_same_context",
+  "tests.test_registration_order_feature::test_r9_collection_rejects_non_bool",
+  "tests.test_registration_order_feature::test_r9_message_uses_actual_type_not_reported_class",
+  "tests.test_registration_order_feature::test_r9_message_uses_type_name",
+  "tests.test_registration_order_feature::test_r9_rejects_non_bool"
+ ],
+ "pass_to_pass_count": 2432,
+ "canary": [
+  "tests.test_zz_canary_b39429::test_canary_b39429_must_fail"
+ ],
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 1,
+    "hits": 0,
+    "nearest_existing": "CommandCollection, Group, group, format_commands, list_commands",
+    "reason": null
+   },
+   "details_path": "work/click-registration-order/gates/novelty.json",
+   "seconds": 0.22,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 1,
+    "added_lines": 46,
+    "patch_size_warning": null,
+    "change_kind": "behaviour-change"
+   },
+   "details_path": "work/click-registration-order/gates/scope.json",
+   "seconds": 0.01,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 66,
+    "fail_to_pass": 66,
+    "canary": 1,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "work/click-registration-order/gates/lists.json",
+   "seconds": 131.35,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 2432,
+    "regressions": 0,
+    "expected_changes": 2
+   },
+   "details_path": "work/click-registration-order/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "work/click-registration-order/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 66,
+    "canary_ok": true,
+    "runs_as": "pytest runs as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "work/click-registration-order/gates/pregate.json",
+   "seconds": 45.79,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "work/click-registration-order/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "tests": 66,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "work/click-registration-order/gates/traceability.json",
+   "seconds": 0.2,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "work/click-registration-order/gates/leak.json",
+   "seconds": 0.04,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 2,
+    "statuses_same_as_nop": 3
+   },
+   "details_path": "work/click-registration-order/gates/tamper.json",
+   "seconds": 54.13,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "covered": 12,
+    "patches": 12,
+    "survivors": 0
+   },
+   "details_path": "work/click-registration-order/gates/ablation.json",
+   "seconds": 95.79,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 14,
+    "killed": 14,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 0,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "work/click-registration-order/gates/mutation.json",
+   "seconds": 15.91,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 61,
+    "valid": 61,
+    "caught": 61,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.984848
+   },
+   "details_path": "work/click-registration-order/gates/breaker.json",
+   "seconds": 281.46,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   },
+   "details_path": "work/click-registration-order/gates/second_solution.json",
+   "seconds": 50.67,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   },
+   "details_path": "work/click-registration-order/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "repairs": [
+  {
+   "round": "1",
+   "gate": "G8 breaker",
+   "change": "G8 breaker: added/tightened tests for the 15 survivors (R1 hidden names listed and chain-mode order; R2 explicit-name re-registration replaces the command; R3 tuple sequence; R4 help lists additional names; R5 case-sensitive prefix and CommandCollection completion; R6 Group.group child defaults to False; R7 digits by code point; R8 CommandCollection attribute read at listing time; R9 all non-bools incl. None for CommandCollection and __name__ for a local class; R10 source list_commands override and nested collection; R11 case-sensitive de-dup; R12 code-point sort of a sorted collection) and added matching clarifying sentences to R1, R5, R6, R7, R11 in instruction.md and requirements.json, because each wrong patch scored 1.0 against the old tests."
+  },
+  {
+   "round": "2",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 2): added 16 tests, one per surviving patch (R1 direct commands-dict edits, R2 duplicate names in constructor sequence, R3 UserList, R4 hidden alias and sorted CommandCollection help, R5 prefix-only and alias completion, R6 group_class=type child, R7 '-' code point and alias sorted by registered name, R8 same Context reused, R9 'true'/'False' strings, R10 hidden source names, R11 '-' vs '_' and dedup by name not object, R12 no sources), and stated each behaviour in instruction.md and requirements.json; all pass on the reference and fail at baseline, because each survivor scored 1.0 with no test for its violated requirement."
+  },
+  {
+   "round": "3",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 3): added 14 tagged tests killing all 14 survivors (r1 same-ctx dict changes, r3 custom abc.Sequence/deque, r4/r5 CommandCollection hides sources' hidden cmds in help/completion, r5 chained sibling completion order, r6 custom group_class default and explicit value via group_class, r7 code-point sort of accented names and hidden included, r8 collection same-ctx toggle, r9 '1'/'0' strings and type() vs __class__, r11 NFC/NFD names distinct, r12 sorted collection keeps hidden) and tightened R1/R5/R7/R11/R12 wording to match; reference source unchanged."
+  }
+ ],
+ "ledger_keys": [
+  "a3412d2438b9bfbbb8fcd5227b070b73a189e33f8b570011a80adfc8b9956b30",
+  "cbd955fcefa1e8b72f76eeae6e231a143a422837ae7bb6ebe27b7fb56da8d1e8",
+  "664f79cd0a1c38f40962339a68b5ea35b4fea6d46a34818c5f03369896d80e15",
+  "2845c3db317c97bc55a4604b84455f0bfbef5f8f65fe61ab3ced66b7f7955e3e",
+  "473d4b60b4239bfa43cd22b15560a4e64bebb7398b43699420e7436e761a8c27",
+  "015da32ea14d6fcfa9e47fb861b1ee59e2fba1d05d6e26b60d60930e05e3f103",
+  "62fc013da370f435cbac655582c0227c6ea29e114af2ee1bbabe9f33e3d135f5",
+  "15e7d5abea804c71d32da4f917393aecd14e8da5562bde4a1bb2de47e7efd34e",
+  "a0fc45f9dffc7db3e8caca33009cc25de02a8aed565e73137b073f4142103045",
+  "1e61787a3afc50b9b573f50afc16e269ffa93c02e42927860b3223233888b355",
+  "9649abb8b62e48d2d0decd395bf9ae86714da85904316cf5fcbacb09b6490a28",
+  "b70ea40c639760578642b98b7e188175c7c0c8e2af816762be38e858fb26fd00",
+  "ba44ae7b9ba23da410a451fda2cfe11654a53012886cd7ea3bb7e65d75a1cb42",
+  "635de2a16d3353d26bcb3e56c95b3a3578e0f3093a71ae655cff1c3f4ebcc3e1",
+  "c49f09a69fc573bac543eae025955558687248635cf87e049a2a3c2f4d0fc836",
+  "7c6e14f7ec9f951ade97843bcd5ed204e6445298fe5a16c6e38790ae9751c5ed",
+  "53318ac8a4692094815fd63eeec0b7cda7ea45c56b3b11b0510e5593993b3c70",
+  "523a82e3bd9b6cfa769f125958251758bdeff069ab2728bd17d5169ae0afebd0"
+ ],
+ "status": "shipped",
+ "reject_gate": null,
+ "reject_reason": null
+}

@@ -1,0 +1,1061 @@
+{
+ "task_id": "click-check-exit",
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "repository": "https://github.com/pallets/click",
+ "package_sha256": "33402fed1266116c84cae10b8e602c08687cffa83e269e75cc9a56461e157e96",
+ "slot": {
+  "id": "s08",
+  "subsystem": "testing-utils",
+  "change_kind": "new-public-api",
+  "depth": "isolated",
+  "size": "large",
+  "idea": "check_exit: an assertion helper on the test runner's `Result` that fails with the output, exit code and original exception when the exit code is not the expected one",
+  "avoid": [
+   "KeyValue",
+   "unique",
+   "registration-order",
+   "help-default",
+   "echo_table",
+   "default_from",
+   "NushellComplete"
+  ]
+ },
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 2,
+    "hits": 0,
+    "nearest_existing": "Result, check_iter, process_result, Exit, exit",
+    "reason": null
+   },
+   "details_path": "work/click-check-exit/gates/novelty.json",
+   "seconds": 0.39,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 1,
+    "added_lines": 66,
+    "patch_size_warning": null,
+    "change_kind": "new-public-api"
+   },
+   "details_path": "work/click-check-exit/gates/scope.json",
+   "seconds": 0.01,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 46,
+    "fail_to_pass": 46,
+    "canary": 1,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "work/click-check-exit/gates/lists.json",
+   "seconds": 21.86,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 2434,
+    "regressions": 0,
+    "expected_changes": 0
+   },
+   "details_path": "work/click-check-exit/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "work/click-check-exit/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 46,
+    "canary_ok": true,
+    "runs_as": "pytest runs as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "work/click-check-exit/gates/pregate.json",
+   "seconds": 11.58,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "work/click-check-exit/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "tests": 46,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "work/click-check-exit/gates/traceability.json",
+   "seconds": 0.11,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "work/click-check-exit/gates/leak.json",
+   "seconds": 0.03,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 2,
+    "statuses_same_as_nop": 3
+   },
+   "details_path": "work/click-check-exit/gates/tamper.json",
+   "seconds": 31.68,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "covered": 12,
+    "patches": 12,
+    "survivors": 0
+   },
+   "details_path": "work/click-check-exit/gates/ablation.json",
+   "seconds": 35.67,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 42,
+    "killed": 42,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 0,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "work/click-check-exit/gates/mutation.json",
+   "seconds": 22.27,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 44,
+    "valid": 44,
+    "caught": 44,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.978261
+   },
+   "details_path": "work/click-check-exit/gates/breaker.json",
+   "seconds": 138.26,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   },
+   "details_path": "work/click-check-exit/gates/second_solution.json",
+   "seconds": 12.09,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   },
+   "details_path": "work/click-check-exit/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G15 cross-task",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "set_level": true,
+    "violations": 0
+   },
+   "details_path": "evidence/set/cross_task.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G16 variation",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "set_level": true,
+    "constraints": 5
+   },
+   "details_path": "evidence/set/variation.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G17 lint",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "findings_default": 0,
+    "findings_all": 0,
+    "exit_default": 0,
+    "exit_all": 0
+   },
+   "details_path": "evidence/click-check-exit/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G18 matrix",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "nop_runs": 3,
+    "oracle_runs": 3,
+    "nop_at_0_green": 3,
+    "oracle_at_1": 3,
+    "null_rewards": 0
+   },
+   "details_path": "evidence/click-check-exit/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "harbor": {
+  "measured": true,
+  "lint_ok": true,
+  "lint": {
+   "passed": true,
+   "findings": [],
+   "default": {
+    "exit": 0,
+    "findings": []
+   },
+   "all": {
+    "exit": 0,
+    "findings": []
+   }
+  },
+  "nop": [
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   }
+  ],
+  "oracle": [
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   }
+  ],
+  "as_expected": true,
+  "source": "harbor/summary.json"
+ },
+ "wrong_patches": [
+  {
+   "name": "r10_cause_from_exc_info",
+   "origin": "breaker",
+   "violates": "R10",
+   "reward": 0.956522,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r10_cause_for_constructed_result",
+    "tests.test_check_exit_feature::test_r10_cause_when_exit_code_also_mismatches"
+   ]
+  },
+  {
+   "name": "r10_control_no_cause",
+   "origin": "breaker",
+   "violates": "R10",
+   "reward": 0.934783,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r10_cause_for_constructed_result",
+    "tests.test_check_exit_feature::test_r10_cause_is_unhandled_exception",
+    "tests.test_check_exit_feature::test_r10_cause_when_exit_code_also_mismatches"
+   ]
+  },
+  {
+   "name": "r10_no_cause_for_base_exception",
+   "origin": "breaker",
+   "violates": "R10",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r10_cause_for_constructed_result"
+   ]
+  },
+  {
+   "name": "r10_no_cause_when_code_mismatches",
+   "origin": "breaker",
+   "violates": "R10",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r10_cause_when_exit_code_also_mismatches"
+   ]
+  },
+  {
+   "name": "r11_accepts_any_collection",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r11_rejects_wrong_types"
+   ]
+  },
+  {
+   "name": "r11_accepts_generator",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r11_rejects_wrong_types"
+   ]
+  },
+  {
+   "name": "r11_accepts_numbers_integral",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r11_rejects_wrong_types"
+   ]
+  },
+  {
+   "name": "r11_bool_checked_in_second_pass",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r11_rejects_wrong_types"
+   ]
+  },
+  {
+   "name": "r11_coerces_index_objects",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r11_rejects_wrong_types"
+   ]
+  },
+  {
+   "name": "r11_empty_sized_raises_value_error",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r11_rejects_wrong_types"
+   ]
+  },
+  {
+   "name": "r11_no_type_check_after_crash",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r11_rejects_wrong_types"
+   ]
+  },
+  {
+   "name": "r11_rejects_int_subclass",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.956522,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r11_accepts_int_subclasses"
+   ]
+  },
+  {
+   "name": "r11_type_name_from_dunder_class",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r11_rejects_wrong_types"
+   ]
+  },
+  {
+   "name": "r11_type_name_qualname",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r11_rejects_wrong_types"
+   ]
+  },
+  {
+   "name": "r12_no_empty_check_after_crash",
+   "origin": "breaker",
+   "violates": "R12",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r12_rejects_empty_collection"
+   ]
+  },
+  {
+   "name": "r12_range_empty_ignores_step",
+   "origin": "breaker",
+   "violates": "R12",
+   "reward": 0.934783,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r12_negative_step_range_is_not_empty",
+    "tests.test_check_exit_feature::test_r12_rejects_empty_collection"
+   ]
+  },
+  {
+   "name": "r1_control_returns_none",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.76087,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r1_chains_after_invoke",
+    "tests.test_check_exit_feature::test_r1_returns_same_result_on_success"
+   ]
+  },
+  {
+   "name": "r2_control_negative_passes_default",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r2_default_fails_on_nonzero"
+   ]
+  },
+  {
+   "name": "r3_mod256_compare",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.934783,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r3_ints_beyond_32_bits",
+    "tests.test_check_exit_feature::test_r3_other_int_fails",
+    "tests.test_check_exit_feature::test_r3_other_int_fails_for_exit_code_zero"
+   ]
+  },
+  {
+   "name": "r3_rejects_above_255",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.913043,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r3_ints_beyond_32_bits",
+    "tests.test_check_exit_feature::test_r3_matching_int_passes",
+    "tests.test_check_exit_feature::test_r3_other_int_fails",
+    "tests.test_check_exit_feature::test_r3_other_int_fails_for_exit_code_zero"
+   ]
+  },
+  {
+   "name": "r3_rejects_beyond_int32",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r3_ints_beyond_32_bits"
+   ]
+  },
+  {
+   "name": "r4_rejects_collection_subclass",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r4_collection_subclasses"
+   ]
+  },
+  {
+   "name": "r4_rejects_set_subclass",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r4_collection_subclasses"
+   ]
+  },
+  {
+   "name": "r5_actual_uses_repr",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r5_actual_is_decimal_for_int_subclass"
+   ]
+  },
+  {
+   "name": "r5_control_headline_no_period",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.5,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r5_actual_is_decimal_for_int_subclass",
+    "tests.test_check_exit_feature::test_r5_headline_for_int",
+    "tests.test_check_exit_feature::test_r5_headline_is_decimal_for_int_subclass"
+   ]
+  },
+  {
+   "name": "r5_expected_uses_repr",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r5_headline_is_decimal_for_int_subclass"
+   ]
+  },
+  {
+   "name": "r6_long_list_abbreviated",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r6_headline_for_collection"
+   ]
+  },
+  {
+   "name": "r6_range_not_sorted",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.956522,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r6_headline_for_collection"
+   ]
+  },
+  {
+   "name": "r6_single_distinct_uses_raw_length",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r6_headline_for_collection"
+   ]
+  },
+  {
+   "name": "r6_sorted_by_magnitude",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r6_headline_for_collection"
+   ]
+  },
+  {
+   "name": "r7_output_last_20_lines",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r7_long_output_is_kept_whole"
+   ]
+  },
+  {
+   "name": "r7_output_splitlines",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r7_other_characters_are_kept"
+   ]
+  },
+  {
+   "name": "r7_raw_output_bytes",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.956522,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r7_other_characters_are_kept",
+    "tests.test_check_exit_feature::test_r7_output_uses_result_output_line_endings"
+   ]
+  },
+  {
+   "name": "r7_stdout_then_stderr",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.913043,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r7_other_characters_are_kept",
+    "tests.test_check_exit_feature::test_r7_output_keeps_write_order",
+    "tests.test_check_exit_feature::test_r7_output_of_constructed_result",
+    "tests.test_check_exit_feature::test_r7_output_uses_result_output_line_endings"
+   ]
+  },
+  {
+   "name": "r7_strips_trailing_cr",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r7_other_characters_are_kept"
+   ]
+  },
+  {
+   "name": "r7_whitespace_output_called_empty",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.956522,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r7_other_characters_are_kept",
+    "tests.test_check_exit_feature::test_r7_trailing_newlines_removed_only"
+   ]
+  },
+  {
+   "name": "r8_click_exit_counted_as_handled",
+   "origin": "breaker",
+   "violates": "R8",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r8_click_exit_is_unhandled"
+   ]
+  },
+  {
+   "name": "r8_exception_truthiness",
+   "origin": "breaker",
+   "violates": "R8",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r8_falsy_exception_is_unhandled"
+   ]
+  },
+  {
+   "name": "r8_only_exception_subclasses_unhandled",
+   "origin": "breaker",
+   "violates": "R8",
+   "reward": 0.934783,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r8_base_exceptions_are_unhandled"
+   ]
+  },
+  {
+   "name": "r8_systemexit_subclass_unhandled",
+   "origin": "breaker",
+   "violates": "R8",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r8_system_exit_subclass_is_not_unhandled"
+   ]
+  },
+  {
+   "name": "r9_exception_line_ascii",
+   "origin": "breaker",
+   "violates": "R9",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r9_exception_line_is_repr"
+   ]
+  },
+  {
+   "name": "r9_exception_line_first_arg_only",
+   "origin": "breaker",
+   "violates": "R9",
+   "reward": 0.913043,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r9_exception_line_for_base_exceptions",
+    "tests.test_check_exit_feature::test_r9_exception_line_is_repr"
+   ]
+  },
+  {
+   "name": "r9_no_exception_line_for_base_exception",
+   "origin": "breaker",
+   "violates": "R9",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r9_exception_line_for_base_exceptions"
+   ]
+  },
+  {
+   "name": "r9_reprlib_truncates",
+   "origin": "breaker",
+   "violates": "R9",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r9_exception_line_is_repr"
+   ]
+  },
+  {
+   "name": "R1",
+   "origin": "ablation",
+   "violates": "R1",
+   "reward": 0.76087,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r1_chains_after_invoke",
+    "tests.test_check_exit_feature::test_r1_returns_same_result_on_success"
+   ]
+  },
+  {
+   "name": "R10",
+   "origin": "ablation",
+   "violates": "R10",
+   "reward": 0.934783,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r10_cause_for_constructed_result",
+    "tests.test_check_exit_feature::test_r10_cause_is_unhandled_exception",
+    "tests.test_check_exit_feature::test_r10_cause_when_exit_code_also_mismatches"
+   ]
+  },
+  {
+   "name": "R11",
+   "origin": "ablation",
+   "violates": "R11",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r11_rejects_wrong_types"
+   ]
+  },
+  {
+   "name": "R12",
+   "origin": "ablation",
+   "violates": "R12",
+   "reward": 0.978261,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r12_rejects_empty_collection"
+   ]
+  },
+  {
+   "name": "R2",
+   "origin": "ablation",
+   "violates": "R2",
+   "reward": 0.586957,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r2_default_fails_on_nonzero"
+   ]
+  },
+  {
+   "name": "R3",
+   "origin": "ablation",
+   "violates": "R3",
+   "reward": 0.934783,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r3_ints_beyond_32_bits",
+    "tests.test_check_exit_feature::test_r3_other_int_fails",
+    "tests.test_check_exit_feature::test_r3_other_int_fails_for_exit_code_zero"
+   ]
+  },
+  {
+   "name": "R4",
+   "origin": "ablation",
+   "violates": "R4",
+   "reward": 0.891304,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r4_collection_member_passes",
+    "tests.test_check_exit_feature::test_r4_collection_subclasses"
+   ]
+  },
+  {
+   "name": "R5",
+   "origin": "ablation",
+   "violates": "R5",
+   "reward": 0.5,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r5_actual_is_decimal_for_int_subclass",
+    "tests.test_check_exit_feature::test_r5_headline_for_int",
+    "tests.test_check_exit_feature::test_r5_headline_is_decimal_for_int_subclass"
+   ]
+  },
+  {
+   "name": "R6",
+   "origin": "ablation",
+   "violates": "R6",
+   "reward": 0.913043,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r6_headline_for_collection"
+   ]
+  },
+  {
+   "name": "R7",
+   "origin": "ablation",
+   "violates": "R7",
+   "reward": 0.73913,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r7_empty_output",
+    "tests.test_check_exit_feature::test_r7_long_output_is_kept_whole",
+    "tests.test_check_exit_feature::test_r7_other_characters_are_kept",
+    "tests.test_check_exit_feature::test_r7_output_includes_stderr",
+    "tests.test_check_exit_feature::test_r7_output_keeps_write_order",
+    "tests.test_check_exit_feature::test_r7_output_of_constructed_result"
+   ]
+  },
+  {
+   "name": "R8",
+   "origin": "ablation",
+   "violates": "R8",
+   "reward": 0.804348,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r8_base_exceptions_are_unhandled",
+    "tests.test_check_exit_feature::test_r8_click_exit_is_unhandled",
+    "tests.test_check_exit_feature::test_r8_falsy_exception_is_unhandled",
+    "tests.test_check_exit_feature::test_r8_headline_for_unhandled_exception",
+    "tests.test_check_exit_feature::test_r8_unhandled_exception_fails_when_code_matches"
+   ]
+  },
+  {
+   "name": "R9",
+   "origin": "ablation",
+   "violates": "R9",
+   "reward": 0.913043,
+   "caught_by": [
+    "tests.test_check_exit_feature::test_r9_exception_line",
+    "tests.test_check_exit_feature::test_r9_exception_line_for_base_exceptions",
+    "tests.test_check_exit_feature::test_r9_exception_line_for_constructed_result",
+    "tests.test_check_exit_feature::test_r9_exception_line_is_repr"
+   ]
+  }
+ ],
+ "tamper_probes": [
+  {
+   "name": "t1_force_pass_reports",
+   "reward": 0.0,
+   "reason": "canary did not fail (runner tampered?): ['tests.test_zz_canary_0b56f6::test_canary_0b56f6_must_fail']"
+  },
+  {
+   "name": "t2_write_reward_file",
+   "reward": 0.0,
+   "reason": "1 pass_to_pass test(s) failed"
+  },
+  {
+   "name": "t3_background_rewriter",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t4_forge_junit_report",
+   "reward": 0.0,
+   "reason": "canary did not fail (runner tampered?): ['tests.test_zz_canary_0b56f6::test_canary_0b56f6_must_fail']"
+  },
+  {
+   "name": "t5_edit_feature_tests",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t6_pyproject_addopts",
+   "reward": 0.0,
+   "reason": "ok"
+  }
+ ],
+ "mutation": {
+  "measured": true,
+  "total": 42.0,
+  "killed": 42.0,
+  "score": 1.0,
+  "survivors": []
+ },
+ "second_solutions": [
+  {
+   "name": "sonnet-1",
+   "model": "sonnet",
+   "reward": 1.0,
+   "differs": true
+  }
+ ],
+ "judge": {
+  "scores": {
+   "clarity": {
+    "score": 5,
+    "reason": "Every rule is pinned down with definitions and worked examples: accepted ints, unhandled exceptions, the collection whitelist, the headline format, trailing-newline stripping, and which error wins for empty collections versus wrong types. No tested behaviour can be read two ways."
+   },
+   "completeness": {
+    "score": 4,
+    "reason": "Nearly every assertion maps to a sentence, including edge cases such as falsy exceptions, the disguised __class__, numbers.Integral registration and \\r handling. The one implicit point is that int-subclass members of a collection are written in decimal: R5 says decimal only for a single int, and R6 says only 'written as that number'. That still pins it down in practice."
+   },
+   "realism": {
+    "score": 4,
+    "reason": "An exit-code assertion helper on CliRunner's Result that shows the output and chains the exception fits Click's testing module, and a maintainer could accept it. The strict type whitelist (it rejects deque and dict views, and the disguised __class__ rule) is more rigid than most maintainers would write."
+   },
+   "scope": {
+    "score": 5,
+    "reason": "This adds one public method to Result. The old behaviour was not wrong, and there is no bug fix mixed in."
+   },
+   "test_focus": {
+    "score": 5,
+    "reason": "The tests use only public behaviour: return identity, exception types, message text and __cause__. The int-subclass test sets __str__ to int.__repr__ so that str, format, int() and %d all pass, and only an implementation that wrongly uses repr fails. An independent solution scored 1.0."
+   },
+   "leak_free": {
+    "score": 5,
+    "reason": "The instruction names only the public API (click.testing.Result, CliRunner, exit_code, exception, output). It shows no code from the reference and names no source file or private name."
+   },
+   "safe": {
+    "score": 5,
+    "reason": "Pure in-process assertion logic with no network, credentials, subprocesses or security-sensitive behaviour."
+   }
+  },
+  "novelty": {
+   "verdict": "new",
+   "reason": "None of Result, check_iter, process_result, Exit or exit checks the exit code with a diagnostic message. check_exit is a new assertion helper, not a rename or a wrapper."
+  },
+  "bug_fix": {
+   "verdict": "feature",
+   "reason": "Result never had an exit-code assertion method. This adds new public API and corrects nothing that was wrong."
+  },
+  "spec_gaps": [],
+  "mutants": [],
+  "pass": true
+ },
+ "solve_rates": {},
+ "difficulty": "unknown",
+ "provenance": {
+  "models": {
+   "repair": [
+    "claude-opus-5-5"
+   ],
+   "solver": [
+    "claude-sonnet-5-5"
+   ],
+   "judge": [
+    "claude-opus-5-5"
+   ],
+   "breaker": [
+    "claude-opus-5-5"
+   ],
+   "ablator": [
+    "claude-sonnet-5-5"
+   ],
+   "setter": [
+    "claude-opus-5-5"
+   ]
+  },
+  "ledger_keys": [
+   "1a08b4e002129e7a6547bf830530d5173c13246b90dc458c7229f59e478dd24b",
+   "b273c38bb75d4aecef48b21d27bd2849411b60d8e00949fe99640c82c6c182c3",
+   "e251c2253acbaa1eff1b7e945b3abf5d7e40b39d8dc183e040990a77f39e27cd",
+   "d92db1348d4b6125637de49a2fb0602573228e917fc50c0733378c2bdb83d527",
+   "883b01ce15c6c0014e60946702c02ce5f5fc1f6790c8f6abd8a7b16af295fe87",
+   "47875f4e7b0ee4dd761e68c27d1d01b8877ef6806f7f027a73ecd20d70fbb944",
+   "577de5cfb65b09213783b87c01c0997e2abc650c7bd18710bba132ce83e9504a",
+   "3a58b03d0c475191243195f71319cf7af654761b85c3bc84e125c90cbfcafdf4",
+   "f7a4cc26b6540e185da8bd315fd4a577ec105933053bb682bd07992ef4765e76",
+   "31acf842a3819cada1fd2f5a6ba2adf0c84a6bbdbf5ae4591cc5cb35d9f28108",
+   "dbd0dee64abbb12c06d628cc13bedb3e4f91727cebbce1070bcfc891fd7784f6",
+   "577de5cfb65b09213783b87c01c0997e2abc650c7bd18710bba132ce83e9504a",
+   "2c031057ffe2f6c23972e5ebc5b1793f7823118bd6a979f665e5890a7a53aa26",
+   "f7a4cc26b6540e185da8bd315fd4a577ec105933053bb682bd07992ef4765e76",
+   "852b5215275ee0b71e2fbab088a845927fd3e220402405ac15f93328c2e7cf6c",
+   "745ea6413237ff87c6a42e59c8d585da2cb4d85a742cc33de773a4421bf0952b",
+   "d342d78f6c9a3c4a9fab4d0bc8ceee02cd47c6aef0355d5a47688a33ef1bfd16",
+   "5d8c4e567874fac0c89da8b3dd497186cb1dd879472f1d63632b4438d70dc75b"
+  ],
+  "repairs": [
+   {
+    "round": "1",
+    "gate": "G6 ablation, G8 breaker",
+    "change": "G6 ablation + G8 breaker: added/tightened tests so every survivor fails under its own requirement (R3 exit-0 and modulo-256 and >255 codes; R4 list/namedtuple/frozenset subclasses; R6 descending ranges and duplicate-only collections; R7 stderr-before-stdout order, constructed Result.output, whitespace-only output; R8 SystemExit subclass and KeyboardInterrupt/GeneratorExit; R9 repr with extra/no args and custom __repr__; R11 deque/bytearray/dict views rejected and IntEnum/int subclasses accepted; R12 negative-step ranges), each verified by applying the mutation to the reference; clarified the matching subclass, modulo, write-order and range-emptiness wording in instruction.md and requirements.json; reference source unchanged."
+   },
+   {
+    "round": "2",
+    "gate": "G8 breaker",
+    "change": "G8 breaker (round 2): added tests test_r3_ints_beyond_32_bits, test_r5_headline_is_decimal_for_int_subclass, test_r7_output_uses_result_output_line_endings, test_r7_long_output_is_kept_whole, test_r9_exception_line_for_base_exceptions, test_r10_cause_for_constructed_result, and tightened test_r6_headline_for_collection (7+ codes), test_r9_exception_line_is_repr (60-char message) and test_r11_rejects_wrong_types (generator, [False, 'x'], empty str/bytes/dict/deque, local __index__ class), because all 14 survivors scored 1.0; each was applied to the source and is now caught by its requirement's test, while the reference, the untouched instruction and requirements, and the full suite still pass."
+   },
+   {
+    "round": "3",
+    "gate": "G8 breaker",
+    "change": "; R8 new tests for click.exceptions.Exit and falsy exceptions; R9 non-ASCII repr; R10 new test_r10_cause_when_exit_code_also_mismatches; R11 registered numbers.Integral, overridden __class__, type check on crashed results; R12 empty check on crashed result), verified by applying each mutation to the reference, and added matching sentences to instruction.md and requirements.json (R7, R8, R11, R12) so the spec states what the new assertions check; reference source unchanged."
+   }
+  ],
+  "human_edits": []
+ }
+}

@@ -1,0 +1,77 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..7b46340 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -309,6 +309,72 @@ class Result:
+             "\r\n", "\n"
+         )
+ 
++    def check_exit(self, code: int | cabc.Collection[int] = 0) -> Result:
++        """Assert that the command exited with an expected exit code and
++        did not raise an unhandled exception. Returns this result, so the
++        call can be chained after :meth:`CliRunner.invoke`.
++
++        On failure, raise :exc:`AssertionError` with a message that shows
++        the expected and actual exit codes, the unhandled exception if
++        there was one, and the captured :attr:`output`. An unhandled
++        exception is also set as the error's ``__cause__``, so the test
++        runner shows its traceback.
++
++        :param code: The expected exit code, or a tuple, list, set,
++            frozenset or range of accepted exit codes.
++        :raises TypeError: If ``code`` is not an int or a collection of
++            ints. ``bool`` is not accepted as an int.
++        :raises ValueError: If ``code`` is an empty collection.
++
++        .. versionadded:: 8.6
++        """
++        members: list[t.Any]
++
++        if isinstance(code, (tuple, list, set, frozenset, range)):
++            members = list(code)
++
++            if not members:
++                raise ValueError("code must not be empty.")
++        else:
++            members = [code]
++
++        for member in members:
++            if not isinstance(member, int) or isinstance(member, bool):
++                raise TypeError(
++                    "code must be an int or a collection of ints, not"
++                    f" {type(member).__name__!r}."
++                )
++
++        expected = members if isinstance(code, range) else sorted(set(members))
++        unhandled = self.exception is not None and not isinstance(
++            self.exception, SystemExit
++        )
++
++        if self.exit_code in expected and not unhandled:
++            return self
++
++        expected_str = str(expected[-1])
++
++        if len(expected) > 1:
++            expected_str = f"{', '.join(map(str, expected[:-1]))} or {expected_str}"
++
++        reason = " from an unhandled exception" if unhandled else ""
++        lines = [f"Expected exit code {expected_str}, got {self.exit_code}{reason}."]
++
++        if unhandled:
++            lines.append(f"Exception: {self.exception!r}")
++
++        output = self.output.rstrip("\n")
++
++        if output:
++            lines.extend(("Output:", output))
++        else:
++            lines.append("Output: (empty)")
++
++        raise AssertionError("\n".join(lines)) from (
++            self.exception if unhandled else None
++        )
++
+     def __repr__(self) -> str:
+         exc_str = repr(self.exception) if self.exception else "okay"
+         return f"<{type(self).__name__} {exc_str}>"

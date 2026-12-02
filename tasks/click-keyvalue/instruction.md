@@ -42,8 +42,9 @@ name" means `name.upper()` of the type instance (`KEY=VALUE` by default).
 is a subclass of `click.ParamType`. Its constructor is
 `KeyValue(value_type=None, separator="=")`; both arguments can be given
 positionally or by keyword. An instance's `name` attribute is `"key"`, then
-the separator, then `"value"`: `"key=value"` by default, `"key:value"` for
-`separator=":"`, `"key=>value"` for `separator="=>"`.
+the separator exactly as given, then `"value"`: `"key=value"` by default,
+`"key:value"` for `separator=":"`, `"key=>value"` for `separator="=>"`,
+`"keyASvalue"` for `separator="AS"`.
 
 **R2. Split at the first separator.** A `str` item that contains the separator
 is split at the separator's first occurrence. convert returns a `tuple`
@@ -55,13 +56,17 @@ may be empty (`"key="` gives `("key", "")`).
 **R3. Key whitespace stripped, value kept.** Leading and trailing whitespace
 (every character for which `str.isspace()` is true, such as spaces, tabs,
 newlines and carriage returns) is removed from the key; whitespace inside the
-key is kept. The value text is not stripped or otherwise changed before value
-conversion, whatever the value type: `" name = alice "` gives
-`("name", " alice ")`, `"key=  "` gives `("key", "  ")`, and
-`KeyValue(click.Choice(["eu", "us"]))` rejects `"region= eu"`.
+key is kept, and no other character is removed (`"﻿k=v"` and
+`"​k=v"` keep the U+FEFF and U+200B in the key). The value text is not
+stripped or otherwise changed before value conversion, whatever the value
+type and also for a pair (R9): `" name = alice "` gives
+`("name", " alice ")`, `"key=  "` gives `("key", "  ")`, `("k", " v ")` gives
+`("k", " v ")`, and `KeyValue(click.Choice(["eu", "us"]))` rejects
+`"region= eu"`.
 
 **R4. Missing separator rejected.** A `str` item that does not contain the
-separator (including the empty string) raises `click.BadParameter`. Its
+separator (including the empty string and a string of only whitespace, such
+as `"   "`) raises `click.BadParameter`. Its
 `message` is `{value!r} is not in {NAME} format.`, where `NAME` is the
 upper-cased name. Examples:
 
@@ -93,9 +98,10 @@ converts `"debug=yes"` to `("debug", True)`. With the default `None` the value
 is converted as by `click.STRING`, so it is always a `str`, also for a pair
 whose value is not a `str` (R9): `("a", 1)` gives `("a", "1")`. The key is
 always a `str` and is never converted. The value type is given the `param`
-and `ctx` that convert received, so it behaves as it would as the option's
-own type: with a command whose `token_normalize_func` is `str.lower`,
-`KeyValue(click.Choice(["eu", "us"]))` accepts `--set region=EU` as
+and `ctx` that convert received, also for a pair (R9) such as a default, so
+it behaves as it would as the option's own type: with a command whose
+`token_normalize_func` is `str.lower`, `KeyValue(click.Choice(["eu", "us"]))`
+accepts `--set region=EU` and a default `("region", "EU")` as
 `("region", "eu")`.
 
 **R7. Value errors name the key.** If the value type rejects the value with
@@ -109,31 +115,40 @@ Invalid value for key 'level': 9 is not in the range 0<=x<=5.
 ```
 
 (`KeyValue(int)` with `"n=x"` or `" n =x"`, and `KeyValue(click.IntRange(0, 5))`
-with `"level=9"`). This applies to pairs (R9) as well.
+with `"level=9"`). This applies to pairs (R9) as well, and on the command
+line, where the value type's error already names the option: `--set n=x`
+with `KeyValue(int)` prints
+`Invalid value for '--set': Invalid value for key 'n': 'x' is not a valid integer.`
 
 **R8. Configurable separator.** `separator` is any non-empty `str`, including
-multi-character strings and whitespace such as `" "`. It is matched as plain
-text, never as a pattern, so `"."` and `"+"` mean those characters. Items are
-split at its first occurrence:
+multi-character strings and whitespace such as `" "`. It is matched as plain,
+case-sensitive text, never as a pattern, so `"."` and `"+"` mean those
+characters, `"as"` does not match `"AS"`, and `" "` matches only a single
+space, not a tab or a run of spaces. Items are split at its first occurrence:
 `KeyValue(separator=":")` converts `"host:example.com:8080"` to
 `("host", "example.com:8080")`; `KeyValue(separator="=>")` converts
-`"a=>b=>c"` to `("a", "b=>c")` and `"x=y=>z"` to `("x=y", "z")`. An empty
+`"a=>b=>c"` to `("a", "b=>c")` and `"x=y=>z"` to `("x=y", "z")`;
+`KeyValue(separator=" ")` converts `"a  b"` to `("a", " b")` and rejects
+`"a\tb"` as in R4. An empty
 separator makes the constructor raise `ValueError` whose text is:
 
 ```
 'separator' must not be empty.
 ```
 
-**R9. Already split pairs.** A `tuple` or `list` of exactly two items whose
-first item is a `str` is accepted as an already split `(key, value)` pair. Its
+**R9. Already split pairs.** A `tuple` or `list` (an instance of either,
+subclasses such as a namedtuple included) of exactly two items whose first
+item is a `str` is accepted as an already split `(key, value)` pair. Its
 key is stripped and checked as in R3 and R5 (the R5 message uses the repr of
 the whole pair, for example `('', '1') has an empty key.`), its value is
 converted with `value_type` without any splitting, also when the value is not
 a `str` (`(" a ", "b=c")` gives `("a", "b=c")`, and
 `KeyValue(click.IntRange(0, 5))` rejects `("l", 9)` as in R7), and the result
-is always a `tuple`, also for a `list` input. Any other non-`str` value, such
-as `None`, an `int`, a `bytes` object, a `dict`, a pair whose first item
-is not a `str`, or a `tuple` or `list` of another length, raises
+is always a plain `tuple`, also for a `list` or subclass input. Any other
+non-`str` value, such as `None`, an `int`, a `bytes` object, a `dict`, a pair
+whose first item is not a `str` (a `bytes` key such as `(b"a", "1")`
+included), a `tuple` or `list` of another length, or another sequence such as
+a `collections.deque` or `collections.UserList`, raises
 `click.BadParameter` with the R4 message built from the value's repr, for
 example:
 
@@ -165,8 +180,10 @@ gives `('n', 5)`.
 
 **R12. Help metavar.** In `--help` output, an option using the type shows the
 upper-cased name as its metavar, with nothing appended, also with
-`multiple=True`: for example `--set KEY=VALUE`, `--set KEY:VALUE` with
-`separator=":"`, and `--set KEYASVALUE` with `separator="as"`.
+`multiple=True` and also when the value type has a metavar of its own: for
+example `--set KEY=VALUE`, `--set KEY:VALUE` with `separator=":"`,
+`--set KEYASVALUE` with `separator="as"`, and `--set KEY=VALUE` for
+`KeyValue(click.Choice(["eu", "us"]))`.
 
 ## Constraints
 

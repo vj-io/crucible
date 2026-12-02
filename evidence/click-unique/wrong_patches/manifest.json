@@ -1,0 +1,629 @@
+{
+ "r1_default_none.patch": {
+  "name": "r1_default_none",
+  "origin": "breaker",
+  "violates": "R1",
+  "description": "Defaults unique to None instead of False, so Option.unique is None for options that do not pass it (control)",
+  "reward": 0.953488,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r1_attribute_defaults_to_false",
+   "tests.test_unique_feature::test_r1_existing_positional_parameters_unchanged"
+  ],
+  "caught_by_tagged": true
+ },
+ "r1_unique_before_deprecated.patch": {
+  "name": "r1_unique_before_deprecated",
+  "origin": "breaker",
+  "violates": "R1",
+  "description": "Inserts unique before deprecated in Option's signature, so the 17th positional argument now sets unique instead of deprecated",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r1_existing_positional_parameters_unchanged"
+  ],
+  "caught_by_tagged": true
+ },
+ "r1_unique_positional_shift.patch": {
+  "name": "r1_unique_positional_shift",
+  "origin": "breaker",
+  "violates": "R1",
+  "description": "Inserts unique as the second positional parameter of Option, so Option(['--x'], True) now sets unique instead of show_default and existing positional callers break",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r1_existing_positional_parameters_unchanged"
+  ],
+  "caught_by_tagged": true
+ },
+ "r2_count_option_skips_check.patch": {
+  "name": "r2_count_option_skips_check",
+  "origin": "breaker",
+  "violates": "R2",
+  "description": "Puts the unique check in an elif after the count checks, so count=True with unique=True and no multiple is accepted",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r2_requires_multiple"
+  ],
+  "caught_by_tagged": true
+ },
+ "r2_flag_without_multiple_allowed.patch": {
+  "name": "r2_flag_without_multiple_allowed",
+  "origin": "breaker",
+  "violates": "R2",
+  "description": "Skips the TypeError for flag options, so is_flag=True with unique=True but no multiple is accepted",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r2_requires_multiple"
+  ],
+  "caught_by_tagged": true
+ },
+ "r2_nargs_without_multiple_allowed.patch": {
+  "name": "r2_nargs_without_multiple_allowed",
+  "origin": "breaker",
+  "violates": "R2",
+  "description": "Only raises the TypeError for nargs == 1, so unique=True with nargs=2 and no multiple is accepted (control)",
+  "reward": 0.953488,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r2_requires_multiple"
+  ],
+  "caught_by_tagged": true
+ },
+ "r2_rejects_multiple_flag.patch": {
+  "name": "r2_rejects_multiple_flag",
+  "origin": "breaker",
+  "violates": "R2",
+  "description": "Raises the TypeError for unique=True on a multiple=True flag option, which has multiple and must be accepted",
+  "reward": 0.930233,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r2_multiple_flag_is_allowed",
+   "tests.test_unique_feature::test_r2_multiple_non_bool_flag_is_allowed"
+  ],
+  "caught_by_tagged": true
+ },
+ "r2_rejects_non_bool_multiple_flag.patch": {
+  "name": "r2_rejects_non_bool_multiple_flag",
+  "origin": "breaker",
+  "violates": "R2",
+  "description": "Raises TypeError for unique=True on a multiple=True non-boolean flag (is_flag=True, flag_value='x'), which has multiple and must be accepted",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r2_multiple_non_bool_flag_is_allowed"
+  ],
+  "caught_by_tagged": true
+ },
+ "r2_rejects_prompt_option.patch": {
+  "name": "r2_rejects_prompt_option",
+  "origin": "breaker",
+  "violates": "R2",
+  "description": "Also raises TypeError for unique=True on a multiple=True option that has a prompt, which must be accepted",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r2_multiple_prompt_option_is_allowed"
+  ],
+  "caught_by_tagged": true
+ },
+ "r3_ascii_not_repr.patch": {
+  "name": "r3_ascii_not_repr",
+  "origin": "breaker",
+  "violates": "R3",
+  "description": "Formats the value with ascii() instead of repr(), so a non-ASCII value such as 'caf\u00e9' is shown as 'caf\\xe9'",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r3_message_uses_repr"
+  ],
+  "caught_by_tagged": true
+ },
+ "r3_first_duplicated_not_first_repeat.patch": {
+  "name": "r3_first_duplicated_not_first_repeat",
+  "origin": "breaker",
+  "violates": "R3",
+  "description": "Reports the first value that occurs again later instead of the first value equal to an earlier one, so a b c b a reports 'a' (control)",
+  "reward": 0.860465,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r3_reports_first_repeat",
+   "tests.test_unique_feature::test_r3_reports_the_repeating_value"
+  ],
+  "caught_by_tagged": true
+ },
+ "r3_long_repr_truncated.patch": {
+  "name": "r3_long_repr_truncated",
+  "origin": "breaker",
+  "violates": "R3",
+  "description": "Truncates a repr longer than 60 characters to 57 characters plus '...', so a long repeated value is not shown as its full repr()",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r3_message_uses_repr"
+  ],
+  "caught_by_tagged": true
+ },
+ "r3_manual_quotes_not_repr.patch": {
+  "name": "r3_manual_quotes_not_repr",
+  "origin": "breaker",
+  "violates": "R3",
+  "description": "Wraps a string value in single quotes by hand instead of repr(), so a value containing a quote or backslash (it's, a\\b) is shown wrongly",
+  "reward": 0.953488,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r3_message_uses_repr"
+  ],
+  "caught_by_tagged": true
+ },
+ "r3_reports_earlier_occurrence.patch": {
+  "name": "r3_reports_earlier_occurrence",
+  "origin": "breaker",
+  "violates": "R3",
+  "description": "Reports repr() of the earlier equal value instead of the repeating one, so --x 0 --x -0 with type=float says 0.0 instead of -0.0",
+  "reward": 0.883721,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r3_reports_the_repeating_value"
+  ],
+  "caught_by_tagged": true
+ },
+ "r3_scan_capped_at_32.patch": {
+  "name": "r3_scan_capped_at_32",
+  "origin": "breaker",
+  "violates": "R3",
+  "description": "Only scans the first 32 values to bound the quadratic scan, so a value repeated after the 32nd position is accepted",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r3_reports_first_repeat"
+  ],
+  "caught_by_tagged": true
+ },
+ "r3_scan_right_to_left.patch": {
+  "name": "r3_scan_right_to_left",
+  "origin": "breaker",
+  "violates": "R3",
+  "description": "Scans the values from right to left, so with two different repeats (a b a b) it reports 'b' instead of the first repeat 'a'; every tested sequence is a palindrome or has one repeat",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r3_reports_first_repeat"
+  ],
+  "caught_by_tagged": true
+ },
+ "r3_str_for_non_string_values.patch": {
+  "name": "r3_str_for_non_string_values",
+  "origin": "breaker",
+  "violates": "R3",
+  "description": "Uses repr() only for str values and str() otherwise, so a datetime, pathlib.Path or UUID value is shown without its repr",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r3_message_uses_repr_of_non_string_values"
+  ],
+  "caught_by_tagged": true
+ },
+ "r3_usage_error_not_bad_parameter.patch": {
+  "name": "r3_usage_error_not_bad_parameter",
+  "origin": "breaker",
+  "violates": "R3",
+  "description": "Raises a plain UsageError instead of BadParameter for the option, so the error lacks the 'Invalid value for <hint>:' prefix (control)",
+  "reward": 0.372093,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r3_hint_names_every_spelling",
+   "tests.test_unique_feature::test_r3_message_uses_repr",
+   "tests.test_unique_feature::test_r3_message_uses_repr_of_non_string_values",
+   "tests.test_unique_feature::test_r3_raises_bad_parameter",
+   "tests.test_unique_feature::test_r3_rejects_repeated_value",
+   "tests.test_unique_feature::test_r3_reports_first_repeat"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_choice_always_case_insensitive.patch": {
+  "name": "r4_choice_always_case_insensitive",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "Lowercases Choice values before comparing even for a case-sensitive Choice, so distinct choices 'red' and 'RED' are rejected as a repeat",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r4_case_sensitive_choice_values_distinct"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_compare_by_hash.patch": {
+  "name": "r4_compare_by_hash",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "Compares hash() of hashable converted values instead of ==, so values whose hashes collide (int -1 and -2) are rejected as a repeat",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r4_compares_converted_int_values"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_compare_by_repr.patch": {
+  "name": "r4_compare_by_repr",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "Compares repr() of converted values instead of ==, so equal floats 0 and -0 pass as distinct and two NaN values are rejected as a repeat",
+  "reward": 0.883721,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r4_float_values_compared_with_eq",
+   "tests.test_unique_feature::test_r4_unhashable_values_compared_with_eq",
+   "tests.test_unique_feature::test_r4_values_compared_with_eq_across_types"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_compare_raw_values.patch": {
+  "name": "r4_compare_raw_values",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "Compares the raw values before type conversion, so 1 and 01 for an int option or RED and red for a case-insensitive Choice pass as distinct (control)",
+  "reward": 0.72093,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r4_compares_converted_choice_values",
+   "tests.test_unique_feature::test_r4_compares_converted_int_values",
+   "tests.test_unique_feature::test_r4_default_map_values_compared_after_conversion",
+   "tests.test_unique_feature::test_r4_envvar_values_compared_after_conversion",
+   "tests.test_unique_feature::test_r4_float_values_compared_with_eq",
+   "tests.test_unique_feature::test_r4_tuple_type_compared_after_conversion"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_envvar_compared_before_conversion.patch": {
+  "name": "r4_envvar_compared_before_conversion",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "Compares envvar values as the raw split strings instead of after conversion, so TAGS='1 01' for an int option passes as distinct",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r4_envvar_values_compared_after_conversion"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_float_isclose.patch": {
+  "name": "r4_float_isclose",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "Compares float values with math.isclose instead of ==, so distinct floats 1.0 and 1.0000000001 are rejected as a repeat",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r4_float_values_compared_with_eq"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_nan_treated_as_equal.patch": {
+  "name": "r4_nan_treated_as_equal",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "Treats two NaN values as equal although NaN != NaN, so --x nan --x nan with type=float is rejected instead of giving (nan, nan)",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r4_float_values_compared_with_eq"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_set_membership.patch": {
+  "name": "r4_set_membership",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "Tracks seen values in a set, so unhashable converted values (e.g. a custom type returning lists) crash with TypeError instead of being compared with ==",
+  "reward": 0.930233,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r4_unhashable_values_compared",
+   "tests.test_unique_feature::test_r4_unhashable_values_compared_with_eq"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_tuple_type_compares_first_item.patch": {
+  "name": "r4_tuple_type_compares_first_item",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "For a tuple type such as (str, int), compares only the first element of each converted tuple, so distinct values ('x', 1) and ('x', 2) are rejected as a repeat",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r4_tuple_type_compared_after_conversion"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_type_strict_equality.patch": {
+  "name": "r4_type_strict_equality",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "Treats values as equal only when they have the same type and compare ==, so a custom type converting to 1 and 1.0 (or True and 1) lets equal values through",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r4_values_compared_with_eq_across_types"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_unhashable_compared_by_repr.patch": {
+  "name": "r4_unhashable_compared_by_repr",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "Compares unhashable converted values by repr() instead of ==, so equal lists [1] and [1.0] from a custom type pass as distinct",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r4_unhashable_values_compared_with_eq"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_unicode_normalized.patch": {
+  "name": "r4_unicode_normalized",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "NFC-normalizes string values before comparing, so 'caf\u00e9' and 'cafe\u0301' (different strings) are rejected as a repeat although strings must compare exactly",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r4_strings_compared_exactly"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_ctx_invoke_default_not_checked.patch": {
+  "name": "r5_ctx_invoke_default_not_checked",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "Runs the check in process_value instead of type_cast_value, so ctx.invoke(other_cmd) fills a repeating default (default=['d','e','d']) without the unique check",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r5_ctx_invoke_default_checked"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_default_not_checked.patch": {
+  "name": "r5_default_not_checked",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "Skips the check when the value comes from the option's default, so default=['d', 'e', 'd'] is accepted (control)",
+  "reward": 0.930233,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r5_default_value_checked",
+   "tests.test_unique_feature::test_r5_tuple_default_and_default_map_checked"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_tuple_default_not_checked.patch": {
+  "name": "r5_tuple_default_not_checked",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "Only checks values that arrive as a list, so a default or default_map given as a tuple (default=('d','e','d')) is never checked",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r5_tuple_default_and_default_map_checked"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_unused_default_checked.patch": {
+  "name": "r5_unused_default_checked",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "Also checks the option's declared default when an envvar or default_map supplies the value, so default=['d','e','d'] with TAGS='b c' fails instead of giving ('b', 'c')",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r5_unused_default_not_checked"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_unused_default_map_checked.patch": {
+  "name": "r5_unused_default_map_checked",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "Also checks the default_map value when the command line or an envvar supplied the value, so --tag a fails if default_map repeats a value",
+  "reward": 0.953488,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r5_unused_default_map_not_checked"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_callback_list_result_tupled.patch": {
+  "name": "r6_callback_list_result_tupled",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "Converts a list returned by a unique option's callback to a tuple, so the callback's return value does not become the option's value unchanged",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r6_callback_list_result_becomes_value"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_check_after_callback.patch": {
+  "name": "r6_check_after_callback",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "Runs the unique check after the callback, so the callback is called with a repeated value before the error (control)",
+  "reward": 0.860465,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r6_callback_list_result_becomes_value",
+   "tests.test_unique_feature::test_r6_callback_none_result_becomes_value",
+   "tests.test_unique_feature::test_r6_callback_not_called_on_repeat",
+   "tests.test_unique_feature::test_r6_callback_result_not_checked"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_none_callback_result_replaced.patch": {
+  "name": "r6_none_callback_result_replaced",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "When the callback of a unique option returns None, keeps the checked tuple as the value instead of using the callback's None",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r6_callback_none_result_becomes_value"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_recheck_callback_result.patch": {
+  "name": "r6_recheck_callback_result",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "Also runs the unique check on the callback's return value, so a callback returning None, a non-iterable or values that map to duplicates fails instead of its result being used",
+  "reward": 0.906977,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r6_callback_list_result_becomes_value",
+   "tests.test_unique_feature::test_r6_callback_none_result_becomes_value",
+   "tests.test_unique_feature::test_r6_callback_result_not_checked"
+  ],
+  "caught_by_tagged": true
+ },
+ "R1.patch": {
+  "name": "R1",
+  "origin": "ablation",
+  "violates": "R1",
+  "description": "unique stored privately as _unique; no public Option.unique attribute",
+  "reward": 0.837209,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r1_attribute_defaults_to_false",
+   "tests.test_unique_feature::test_r1_attribute_true",
+   "tests.test_unique_feature::test_r1_existing_positional_parameters_unchanged"
+  ],
+  "caught_by_tagged": true
+ },
+ "R2.patch": {
+  "name": "R2",
+  "origin": "ablation",
+  "violates": "R2",
+  "description": "removed TypeError for unique without multiple; unique silently ignored then",
+  "reward": 0.976744,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r2_requires_multiple"
+  ],
+  "caught_by_tagged": true
+ },
+ "R3.patch": {
+  "name": "R3",
+  "origin": "ablation",
+  "violates": "R3",
+  "description": "repeated values no longer rejected; unique is a no-op",
+  "reward": 0.348837,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r3_hint_names_every_spelling",
+   "tests.test_unique_feature::test_r3_message_uses_repr",
+   "tests.test_unique_feature::test_r3_message_uses_repr_of_non_string_values",
+   "tests.test_unique_feature::test_r3_raises_bad_parameter",
+   "tests.test_unique_feature::test_r3_rejects_repeated_value",
+   "tests.test_unique_feature::test_r3_reports_first_repeat"
+  ],
+  "caught_by_tagged": true
+ },
+ "R4.patch": {
+  "name": "R4",
+  "origin": "ablation",
+  "violates": "R4",
+  "description": "repeats compared on raw pre-conversion values (and raw repr), not converted values",
+  "reward": 0.744186,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r4_compares_converted_choice_values",
+   "tests.test_unique_feature::test_r4_compares_converted_int_values",
+   "tests.test_unique_feature::test_r4_default_map_values_compared_after_conversion",
+   "tests.test_unique_feature::test_r4_envvar_values_compared_after_conversion",
+   "tests.test_unique_feature::test_r4_float_values_compared_with_eq",
+   "tests.test_unique_feature::test_r4_tuple_type_compared_after_conversion"
+  ],
+  "caught_by_tagged": true
+ },
+ "R5.patch": {
+  "name": "R5",
+  "origin": "ablation",
+  "violates": "R5",
+  "description": "check applied only to command-line values; env, default_map, default and invoke defaults unchecked",
+  "reward": 0.813953,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r5_auto_envvar_value_checked",
+   "tests.test_unique_feature::test_r5_ctx_invoke_default_checked",
+   "tests.test_unique_feature::test_r5_default_map_value_checked",
+   "tests.test_unique_feature::test_r5_default_value_checked",
+   "tests.test_unique_feature::test_r5_envvar_value_checked",
+   "tests.test_unique_feature::test_r5_tuple_default_and_default_map_checked"
+  ],
+  "caught_by_tagged": true
+ },
+ "R6.patch": {
+  "name": "R6",
+  "origin": "ablation",
+  "violates": "R6",
+  "description": "uniqueness checked after the callback on its return value instead of before it on the converted tuple",
+  "reward": 0.906977,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "tests.test_unique_feature::test_r6_callback_list_result_becomes_value",
+   "tests.test_unique_feature::test_r6_callback_none_result_becomes_value",
+   "tests.test_unique_feature::test_r6_callback_not_called_on_repeat",
+   "tests.test_unique_feature::test_r6_callback_result_not_checked"
+  ],
+  "caught_by_tagged": true
+ }
+}

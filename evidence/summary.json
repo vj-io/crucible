@@ -1,0 +1,101 @@
+{
+ "generated_at": "2026-12-01T23:18:02+00:00",
+ "tasks_without_candidate_record": [],
+ "headline": {
+  "tasks_shipped": {
+   "value": 6,
+   "display": "6 of 8 planned",
+   "source": [
+    "evidence/set/funnel.json",
+    "tasks/*/task.toml"
+   ]
+  },
+  "candidates_rejected": {
+   "value": 2,
+   "display": "2",
+   "source": [
+    "evidence/set/funnel.json",
+    "rejected/*/reason.json"
+   ]
+  },
+  "wrong_patches_tried": {
+   "value": 350,
+   "display": "350",
+   "source": [
+    "evidence/<task>/wrong_patches/manifest.json"
+   ]
+  },
+  "highest_wrong_patch_reward": {
+   "value": 0.986111,
+   "display": "0.99",
+   "source": [
+    "evidence/<task>/wrong_patches/manifest.json"
+   ]
+  },
+  "tamper_probes_blocked": {
+   "value": [
+    36,
+    36
+   ],
+   "display": "36 of 36",
+   "source": [
+    "evidence/<task>/tamper_probes/manifest.json"
+   ]
+  },
+  "mutation_score_range": {
+   "value": [
+    1.0,
+    1.0
+   ],
+   "display": "1.00",
+   "source": [
+    "evidence/<task>/mutation.json"
+   ]
+  },
+  "second_solutions_at_1_0": {
+   "value": 5,
+   "display": "5 (in 5 of 6 tasks)",
+   "source": [
+    "evidence/<task>/second_solutions/manifest.json"
+   ]
+  },
+  "harbor_as_expected": {
+   "value": [
+    6,
+    6
+   ],
+   "display": "6 of 6 tasks",
+   "source": [
+    "evidence/<task>/harbor/summary.json"
+   ]
+  },
+  "agent_solve_rate": {
+   "value": null,
+   "display": "not measured",
+   "source": [
+    "tasks/*/certificate.json"
+   ]
+  },
+  "wall_clock_seconds_per_shipped_task": {
+   "value": 6784.495,
+   "display": "6784 s",
+   "source": [
+    "evidence/ledger_index.json"
+   ]
+  },
+  "cost_usd_per_shipped_task": {
+   "value": null,
+   "display": "not measured",
+   "source": [
+    "evidence/ledger_index.json"
+   ]
+  },
+  "model_calls": {
+   "value": 144,
+   "display": "144",
+   "source": [
+    "evidence/ledger_index.json"
+   ]
+  }
+ }
+}

@@ -62,9 +62,10 @@ def test_r1_existing_positional_parameters_unchanged():
         True,  # hidden
         False,  # show_choices
         True,  # show_envvar
-        False,  # deprecated
+        "Use --other.",  # deprecated
     )
     assert opt.unique is False
+    assert opt.deprecated == "Use --other."
     assert opt.show_default == "yes"
     assert opt.prompt is None
     assert opt.confirmation_prompt is False
@@ -76,11 +77,10 @@ def test_r1_existing_positional_parameters_unchanged():
     assert opt.count is False
     assert opt.allow_from_autoenv is False
     assert isinstance(opt.type, click.types.IntParamType)
-    assert opt.help == "Some help."
+    assert opt.help.startswith("Some help.")
     assert opt.hidden is True
     assert opt.show_choices is False
     assert opt.show_envvar is True
-    assert opt.deprecated is False
 
 
 def test_r2_requires_multiple():
@@ -134,6 +134,24 @@ def test_r2_multiple_flag_is_allowed():
     assert error_line("True", hint="'--v'") in bad.output
 
 
+def test_r2_multiple_non_bool_flag_is_allowed():
+    opt = click.Option(
+        ["--v"], is_flag=True, flag_value="x", multiple=True, unique=True
+    )
+    assert opt.unique is True
+
+    cli = make_cli("--v", is_flag=True, flag_value="x", unique=True)
+    runner = CliRunner()
+
+    ok = runner.invoke(cli, ["--v"])
+    assert ok.exit_code == 0, ok.output
+    assert ok.output == "('x',)\n"
+
+    bad = runner.invoke(cli, ["--v", "--v"])
+    assert bad.exit_code == 2, bad.output
+    assert error_line("'x'", hint="'--v'") in bad.output
+
+
 def test_r2_multiple_prompt_option_is_allowed():
     opt = click.Option(["--tag"], multiple=True, prompt=True, unique=True)
     assert opt.unique is True
@@ -180,6 +198,7 @@ def test_r3_reports_first_repeat():
         (["", "z", ""], "''"),
         (["a", "b", "a", "b"], "'a'"),
         (["c", "d", "e", "d", "c", "e"], "'d'"),
+        ([f"v{i}" for i in range(40)] + ["v3"], "'v3'"),
     ]
     failures = []
 
@@ -231,7 +250,7 @@ def test_r3_message_uses_repr():
     runner = CliRunner()
     failures = []
 
-    for value in ("it's", "a\\b", 'say "hi"'):
+    for value in ("it's", "a\\b", 'say "hi"', "café", "x" * 80):
         result = runner.invoke(cli, ["--tag", value, "--tag", value])
         line = error_line(repr(value))
         if result.exit_code != 2 or line not in result.output:
@@ -386,9 +405,15 @@ def test_r4_nargs_tuples_are_single_values():
 
 def test_r4_tuple_type_compared_after_conversion():
     cli = make_cli("--item", type=(str, int), unique=True)
-    result = CliRunner().invoke(cli, ["--item", "x", "1", "--item", "x", "01"])
+    runner = CliRunner()
+
+    result = runner.invoke(cli, ["--item", "x", "1", "--item", "x", "01"])
     assert result.exit_code == 2, result.output
     assert error_line("('x', 1)", hint="'--item'") in result.output
+
+    ok = runner.invoke(cli, ["--item", "x", "1", "--item", "x", "2"])
+    assert ok.exit_code == 0, ok.output
+    assert ok.output == "(('x', 1), ('x', 2))\n"
 
 
 def test_r4_float_values_compared_with_eq():
@@ -402,6 +427,29 @@ def test_r4_float_values_compared_with_eq():
     ok = runner.invoke(cli, ["--x", "0", "--x", "0.5"])
     assert ok.exit_code == 0, ok.output
     assert ok.output == "(0.0, 0.5)\n"
+
+    close = runner.invoke(cli, ["--x", "1.0", "--x", "1.0000000001"])
+    assert close.exit_code == 0, close.output
+    assert close.output == "(1.0, 1.0000000001)\n"
+
+    nan = runner.invoke(cli, ["--x", "nan", "--x", "nan"])
+    assert nan.exit_code == 0, nan.output
+    assert nan.output == "(nan, nan)\n"
+
+
+def test_r4_strings_compared_exactly():
+    cli = make_cli(unique=True)
+    runner = CliRunner()
+    nfc = "café"
+    nfd = "café"
+
+    result = runner.invoke(cli, ["--tag", nfc, "--tag", nfd])
+    assert result.exit_code == 0, result.output
+    assert result.output == f"{(nfc, nfd)!r}\n"
+
+    result = runner.invoke(cli, ["--tag", "a", "--tag", "A", "--tag", "a "])
+    assert result.exit_code == 0, result.output
+    assert result.output == "('a', 'A', 'a ')\n"
 
 
 def test_r4_unhashable_values_compared():
@@ -421,6 +469,25 @@ def test_r4_unhashable_values_compared():
     bad = runner.invoke(cli, ["--x", "a,b", "--x", "c", "--x", "a,b"])
     assert bad.exit_code == 2, bad.output
     assert error_line("['a', 'b']", hint="'--x'") in bad.output
+
+
+def test_r4_unhashable_values_compared_with_eq():
+    class Numbers(click.ParamType):
+        name = "numbers"
+
+        def convert(self, value, param, ctx):
+            return [float(p) if "." in p else int(p) for p in value.split(",")]
+
+    cli = make_cli("--x", type=Numbers(), unique=True)
+    runner = CliRunner()
+
+    bad = runner.invoke(cli, ["--x", "1", "--x", "1.0"])
+    assert bad.exit_code == 2, bad.output
+    assert error_line("[1.0]", hint="'--x'") in bad.output
+
+    ok = runner.invoke(cli, ["--x", "1,2", "--x", "2,1"])
+    assert ok.exit_code == 0, ok.output
+    assert ok.output == "([1, 2], [2, 1])\n"
 
 
 def test_r5_envvar_value_checked():
@@ -486,6 +553,31 @@ def test_r5_tuple_default_and_default_map_checked():
     assert error_line("'q'") in bad.output
 
 
+def test_r5_ctx_invoke_default_checked():
+    def make_outer(default):
+        @click.command()
+        @click.option("--tag", multiple=True, unique=True, default=default)
+        def other(tag):
+            click.echo(repr(tag))
+
+        @click.command()
+        @click.pass_context
+        def outer(ctx):
+            ctx.invoke(other)
+
+        return outer
+
+    runner = CliRunner()
+
+    bad = runner.invoke(make_outer(["d", "e", "d"]), [])
+    assert bad.exit_code == 2, bad.output
+    assert error_line("'d'") in bad.output
+
+    ok = runner.invoke(make_outer(["d", "e"]), [])
+    assert ok.exit_code == 0, ok.output
+    assert ok.output == "('d', 'e')\n"
+
+
 def test_r5_unused_default_not_checked():
     cli = make_cli(unique=True, envvar="TAGS", default=["d", "e", "d"])
     runner = CliRunner()
@@ -544,6 +636,13 @@ def test_r6_callback_result_not_checked():
     result = CliRunner().invoke(cli, ["--tag", "a", "--tag", "b"])
     assert result.exit_code == 0, result.output
     assert result.output == "('a', 'b', 'a', 'b')\n"
+
+
+def test_r6_callback_list_result_becomes_value():
+    cli = make_cli(unique=True, callback=lambda ctx, param, value: [*value, *value])
+    result = CliRunner().invoke(cli, ["--tag", "a", "--tag", "b"])
+    assert result.exit_code == 0, result.output
+    assert result.output == "['a', 'b', 'a', 'b']\n"
 
 
 def test_r6_callback_none_result_becomes_value():

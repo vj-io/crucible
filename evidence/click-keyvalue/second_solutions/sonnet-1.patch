@@ -1,0 +1,78 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..702da98 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -61,6 +61,7 @@ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+ from .types import INT as INT
+ from .types import IntRange as IntRange
++from .types import KeyValue as KeyValue
+ from .types import ParamType as ParamType
+ from .types import Path as Path
+ from .types import STRING as STRING
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..eb72ed9 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1308,6 +1308,61 @@ class Tuple(CompositeParamType[tuple[t.Any, ...]]):
+         )
+ 
+ 
++class KeyValue(ParamType[tuple[str, t.Any]]):
++    """Converts a ``KEY=VALUE`` item into a ``(key, value)`` tuple. The value
++    is converted with ``value_type``. Already split two item pairs are
++    accepted too.
++
++    :param value_type: Anything accepted as a parameter ``type``. ``None``
++        converts the value as a string.
++    :param separator: Non-empty text that separates key and value.
++    """
++
++    def __init__(self, value_type: t.Any = None, separator: str = "=") -> None:
++        if not separator:
++            raise ValueError("'separator' must not be empty.")
++
++        self.value_type: ParamType[t.Any] = convert_type(value_type)
++        self.separator = separator
++        self.name = f"key{separator}value"
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> tuple[str, t.Any]:
++        if isinstance(value, str):
++            key, sep, val = value.partition(self.separator)
++            if not sep:
++                self._fail_format(value, param, ctx)
++        elif (
++            isinstance(value, (tuple, list))
++            and len(value) == 2
++            and isinstance(value[0], str)
++        ):
++            key, val = value
++        else:
++            self._fail_format(value, param, ctx)
++
++        key = key.strip()
++
++        if not key:
++            self.fail(f"{value!r} has an empty key.", param, ctx)
++
++        try:
++            val = self.value_type.convert(val, param, ctx)
++        except BadParameter as exc:
++            self.fail(f"Invalid value for key {key!r}: {exc.message}", param, ctx)
++
++        return (key, val)
++
++    def _fail_format(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> t.NoReturn:
++        self.fail(f"{value!r} is not in {self.name.upper()} format.", param, ctx)
++
++    def __repr__(self) -> str:
++        return f"KeyValue({self.value_type!r}, {self.separator!r})"
++
++
+ def _guess_type(
+     ty: type[t.Any] | ParamType[t.Any] | None,
+     default: t.Any | None,

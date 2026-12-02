@@ -1,0 +1,170 @@
+{
+ "slot_coverage": {
+  "subsystems": [
+   "command-routing",
+   "context-sources",
+   "option-parsing",
+   "param-types",
+   "terminal-io",
+   "testing-utils"
+  ],
+  "change_kinds": [
+   "behaviour-change",
+   "extension",
+   "new-public-api"
+  ],
+  "depths": [
+   "isolated",
+   "paired"
+  ]
+ },
+ "pairs": [
+  {
+   "a": "click-keyvalue",
+   "b": "click-unique",
+   "files": 0.0,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.2878
+  },
+  {
+   "a": "click-keyvalue",
+   "b": "click-registration-order",
+   "files": 0.0,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.2613
+  },
+  {
+   "a": "click-keyvalue",
+   "b": "click-table",
+   "files": 0.3333,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.2315
+  },
+  {
+   "a": "click-keyvalue",
+   "b": "click-default-from",
+   "files": 0.0,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.355
+  },
+  {
+   "a": "click-keyvalue",
+   "b": "click-check-exit",
+   "files": 0.0,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.3275
+  },
+  {
+   "a": "click-unique",
+   "b": "click-registration-order",
+   "files": 1.0,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.2639
+  },
+  {
+   "a": "click-unique",
+   "b": "click-table",
+   "files": 0.0,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.2242
+  },
+  {
+   "a": "click-unique",
+   "b": "click-default-from",
+   "files": 1.0,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.3539
+  },
+  {
+   "a": "click-unique",
+   "b": "click-check-exit",
+   "files": 0.0,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.2434
+  },
+  {
+   "a": "click-registration-order",
+   "b": "click-table",
+   "files": 0.0,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.1719
+  },
+  {
+   "a": "click-registration-order",
+   "b": "click-default-from",
+   "files": 1.0,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.2781
+  },
+  {
+   "a": "click-registration-order",
+   "b": "click-check-exit",
+   "files": 0.0,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.2654
+  },
+  {
+   "a": "click-table",
+   "b": "click-default-from",
+   "files": 0.0,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.2018
+  },
+  {
+   "a": "click-table",
+   "b": "click-check-exit",
+   "files": 0.0,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.2356
+  },
+  {
+   "a": "click-default-from",
+   "b": "click-check-exit",
+   "files": 0.0,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.2765
+  }
+ ],
+ "max": {
+  "files": 1.0,
+  "symbols": 0.0,
+  "instruction": 0.355
+ },
+ "constraints": {
+  "distinct_subsystems": {
+   "passed": true,
+   "detail": "tasks per subsystem: {'param-types': 1, 'option-parsing': 1, 'command-routing': 1, 'terminal-io': 1, 'context-sources': 1, 'testing-utils': 1}"
+  },
+  "all_change_kinds": {
+   "passed": true,
+   "detail": "kinds present: ['behaviour-change', 'extension', 'new-public-api']"
+  },
+  "interacting_tasks": {
+   "passed": true,
+   "detail": "4 paired or cross-cutting, need 2"
+  },
+  "no_shared_symbol": {
+   "passed": true,
+   "detail": "shared: []"
+  },
+  "requirement_counts": {
+   "passed": true,
+   "detail": "requirement counts: [12, 6, 12, 6, 12, 12]"
+  }
+ }
+}

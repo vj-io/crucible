@@ -1,0 +1,129 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..16bb66c 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -42,6 +42,7 @@ from .formatting import wrap_text as wrap_text
+ from .globals import get_current_context as get_current_context
+ from .termui import clear as clear
+ from .termui import confirm as confirm
++from .termui import echo_table as echo_table
+ from .termui import echo_via_pager as echo_via_pager
+ from .termui import edit as edit
+ from .termui import get_pager_file as get_pager_file
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..7d4568e 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -15,6 +15,7 @@ from gettext import gettext as _
+ from . import _compat
+ from ._compat import isatty
+ from ._compat import strip_ansi
++from ._compat import term_len
+ from .exceptions import Abort
+ from .exceptions import UsageError
+ from .globals import resolve_color_default
+@@ -811,6 +812,104 @@ def secho(
+     return echo(message, file=file, nl=nl, err=err, color=color)
+ 
+ 
++def echo_table(
++    rows: cabc.Iterable[cabc.Sequence[t.Any]],
++    headers: cabc.Sequence[t.Any] | None = None,
++    max_width: int | None = None,
++    file: t.IO[t.Any] | None = None,
++    err: bool = False,
++    color: bool | None = None,
++) -> None:
++    """Print rows of cells as a table with left-aligned columns.
++
++    Each column is as wide as its widest cell, measured without ANSI
++    style codes, and columns are separated by two spaces. If ``headers``
++    is given, it is printed first, followed by a rule of ``-`` under each
++    column. Every line is written with :func:`echo`.
++
++    Example::
++
++        click.echo_table(
++            [("alice", 3), ("bob", 12)],
++            headers=("name", "count"),
++        )
++
++    :param rows: an iterable of rows, each a sequence of cells. Cells
++        are converted to strings, and ``None`` is shown as an empty cell.
++    :param headers: the cells of an optional header row. When given,
++        every row must have the same number of cells as the headers.
++        Otherwise every row must have as many cells as the first row.
++    :param max_width: the widest a line may be. Wider tables are fitted
++        by narrowing the widest column one character at a time, the
++        rightmost one on a tie, down to a minimum of 3 characters. Cells
++        that no longer fit lose their styling and end in ``...``.
++    :param file: the file to write to. Defaults to ``stdout``.
++    :param err: write to ``stderr`` instead of ``stdout``.
++    :param color: force showing or hiding colors and other styles, the
++        same as with :func:`echo`.
++
++    :raises ValueError: if a row has the wrong number of cells.
++
++    .. versionadded:: 8.6
++    """
++    def to_cells(row: cabc.Iterable[t.Any]) -> list[str]:
++        return ["" if cell is None else str(cell) for cell in row]
++
++    body = [to_cells(row) for row in rows]
++    head = None if headers is None else [str(cell) for cell in headers]
++
++    if head is not None:
++        expected = len(head)
++    elif body:
++        expected = len(body[0])
++    else:
++        return
++
++    for index, row in enumerate(body):
++        if len(row) != expected:
++            raise ValueError(
++                _(
++                    "Row {index} has the wrong number of cells:"
++                    " expected {expected}, got {count}."
++                ).format(index=index, expected=expected, count=len(row))
++            )
++
++    table = body if head is None else [head, *body]
++    widths = [max(term_len(row[i]) for row in table) for i in range(expected)]
++
++    if max_width is not None:
++        gaps = 2 * max(expected - 1, 0)
++
++        while widths and sum(widths) + gaps > max_width:
++            widest = max(widths)
++
++            if widest <= 3:
++                break
++
++            # Narrow the rightmost of the widest columns.
++            widths[len(widths) - 1 - widths[::-1].index(widest)] -= 1
++
++    def render(cells: list[str]) -> str:
++        parts = []
++
++        for cell, width in zip(cells, widths):
++            if term_len(cell) > width:
++                cell = f"{strip_ansi(cell)[: width - 3]}..."
++
++            parts.append(cell + " " * (width - term_len(cell)))
++
++        return "  ".join(parts).rstrip(" ")
++
++    lines = [render(row) for row in body]
++
++    if head is not None:
++        rule = "  ".join("-" * width for width in widths).rstrip(" ")
++        lines[:0] = [render(head), rule]
++
++    for line in lines:
++        echo(line, file=file, err=err, color=color)
++
++
+ @t.overload
+ def edit(
+     text: bytes | bytearray,

@@ -1,0 +1,94 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..256a371 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2925,6 +2925,9 @@ class Option(Parameter):
+                      multiple times and recorded.  This is similar to ``nargs``
+                      in how it works but supports arbitrary number of
+                      arguments.
++    :param unique: if this is set to `True`, a :attr:`multiple` option
++        rejects a value that was given more than once with a usage error.
++        Values are compared after type conversion, whatever their source.
+     :param count: this flag makes an option increment an integer.
+     :param allow_from_autoenv: if this is enabled then the value of this
+                                parameter will be pulled from an environment
+@@ -2934,6 +2937,9 @@ class Option(Parameter):
+     :param hidden: hide this option from help outputs.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionchanged:: 8.6.0
++        Added the ``unique`` parameter.
++
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+         ``bool``) are passed through unchanged instead of being stringified.
+@@ -2975,6 +2981,7 @@ class Option(Parameter):
+     default: t.Any | t.Callable[[], t.Any] | None
+ 
+     count: bool
++    unique: bool
+     allow_from_autoenv: bool
+     show_default: bool | str | None
+     show_choices: bool
+@@ -2992,6 +2999,7 @@ class Option(Parameter):
+         flag_value: t.Any = UNSET,
+         multiple: bool = False,
+         count: bool = False,
++        unique: bool = False,
+         allow_from_autoenv: bool = True,
+         type: types.ParamType[t.Any] | t.Any | None = None,
+         help: str | None = None,
+@@ -3049,6 +3057,7 @@ class Option(Parameter):
+         if count and self.default is UNSET:
+             self.default = 0
+ 
++        self.unique = unique
+         self.allow_from_autoenv = allow_from_autoenv
+         self.show_default = show_default
+         self.show_choices = show_choices
+@@ -3196,6 +3205,8 @@ class Option(Parameter):
+                 raise TypeError("'count' is not valid with 'multiple'.")
+             if self.is_flag:
+                 raise TypeError("'count' is not valid with 'is_flag'.")
++        if self.unique and not self.multiple:
++            raise TypeError("'unique' is only valid with 'multiple'.")
+ 
+     def to_info_dict(self) -> dict[str, t.Any]:
+         """
+@@ -3680,6 +3691,36 @@ class Option(Parameter):
+ 
+         return value, source
+ 
++    def type_cast_value(self, ctx: Context, value: t.Any) -> t.Any:
++        """For :class:`Option`, also reject a value that repeats an earlier one
++        if :attr:`unique` is set. Values are compared after conversion, so
++        ``1`` and ``01`` are the same value for an ``int`` option.
++
++        .. versionchanged:: 8.6.0
++            Checks :attr:`unique`.
++        """
++        value = super().type_cast_value(ctx, value)
++
++        if self.unique:
++            # ponytail: list scan is O(n**2), but it works for unhashable
++            # converted values and command lines are short.
++            seen: list[t.Any] = []
++
++            for item in value:
++                if item in seen:
++                    shown = f"'{item}'" if isinstance(item, str) else repr(item)
++                    raise BadParameter(
++                        _("Value {value} was given more than once.").format(
++                            value=shown
++                        ),
++                        ctx=ctx,
++                        param=self,
++                    )
++
++                seen.append(item)
++
++        return value
++
+     def process_value(self, ctx: Context, value: t.Any) -> t.Any:
+         # process_value has to be overridden on Options in order to capture
+         # `value == UNSET` cases before `type_cast_value()` gets called.

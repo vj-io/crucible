@@ -18,11 +18,11 @@
    "regression_ok": true,
    "exit": 0,
    "seconds": {
-    "total": 166.21,
-    "environment_setup": 13.8,
+    "total": 34.26,
+    "environment_setup": 4.58,
     "agent_setup": 0.0,
     "agent_execution": 0.0,
-    "verifier": 143.41
+    "verifier": 24.7
    }
   },
   {
@@ -30,11 +30,11 @@
    "regression_ok": true,
    "exit": 0,
    "seconds": {
-    "total": 105.33,
-    "environment_setup": 14.17,
+    "total": 34.16,
+    "environment_setup": 4.56,
     "agent_setup": 0.0,
     "agent_execution": 0.0,
-    "verifier": 79.97
+    "verifier": 24.82
    }
   },
   {
@@ -42,11 +42,11 @@
    "regression_ok": true,
    "exit": 0,
    "seconds": {
-    "total": 76.71,
-    "environment_setup": 13.77,
+    "total": 33.7,
+    "environment_setup": 4.47,
     "agent_setup": 0.0,
     "agent_execution": 0.0,
-    "verifier": 56.87
+    "verifier": 24.46
    }
   }
  ],
@@ -56,11 +56,11 @@
    "regression_ok": true,
    "exit": 0,
    "seconds": {
-    "total": 70.65,
-    "environment_setup": 8.64,
+    "total": 33.4,
+    "environment_setup": 4.58,
     "agent_setup": 0.0,
-    "agent_execution": 1.76,
-    "verifier": 53.96
+    "agent_execution": 1.01,
+    "verifier": 23.04
    }
   },
   {
@@ -68,11 +68,11 @@
    "regression_ok": true,
    "exit": 0,
    "seconds": {
-    "total": 51.83,
-    "environment_setup": 6.5,
+    "total": 33.5,
+    "environment_setup": 4.55,
     "agent_setup": 0.0,
-    "agent_execution": 1.32,
-    "verifier": 37.74
+    "agent_execution": 0.99,
+    "verifier": 23.15
    }
   },
   {
@@ -80,11 +80,11 @@
    "regression_ok": true,
    "exit": 0,
    "seconds": {
-    "total": 87.38,
-    "environment_setup": 13.28,
+    "total": 32.75,
+    "environment_setup": 4.28,
     "agent_setup": 0.0,
-    "agent_execution": 2.13,
-    "verifier": 64.07
+    "agent_execution": 0.93,
+    "verifier": 22.66
    }
   }
  ],
@@ -101,7 +101,7 @@
     "exit_default": 0,
     "exit_all": 0
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/evidence/click-registration-order/harbor/summary.json",
+   "details_path": "evidence/click-registration-order/harbor/summary.json",
    "seconds": 0.0,
    "skipped": null
   },
@@ -118,7 +118,7 @@
     "oracle_at_1": 3,
     "null_rewards": 0
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/evidence/click-registration-order/harbor/summary.json",
+   "details_path": "evidence/click-registration-order/harbor/summary.json",
    "seconds": 0.0,
    "skipped": null
   }

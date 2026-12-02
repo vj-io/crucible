@@ -1,3 +1,5 @@
+from collections import abc
+from collections import deque
 from collections import UserList
 
 import click
@@ -90,6 +92,16 @@ def test_r1_listing_reflects_commands_dict():
     assert _names(grp) == ["zeta", "mid", "beta"]
 
 
+def test_r1_listing_reflects_changes_with_same_context():
+    grp = _group("zeta", "alpha")
+    ctx = Context(grp)
+    assert grp.list_commands(ctx) == ["zeta", "alpha"]
+    grp.add_command(Command("mid"))
+    grp.commands["beta"] = Command("beta")
+    del grp.commands["zeta"]
+    assert grp.list_commands(ctx) == ["alpha", "mid", "beta"]
+
+
 def test_r2_reregistration_keeps_position():
     grp = _group("push", "init", "clone")
     replacement = Command("init", help="new")
@@ -136,6 +148,22 @@ def test_r3_other_sequence_order():
     assert _names(grp) == ["zeta", "alpha", "mid"]
 
 
+def test_r3_any_abc_sequence_order():
+    class Commands(abc.Sequence):
+        def __init__(self, items):
+            self._items = items
+
+        def __getitem__(self, index):
+            return self._items[index]
+
+        def __len__(self):
+            return len(self._items)
+
+    items = [Command("zeta"), Command("alpha"), Command("mid")]
+    assert _names(Group("cli", commands=Commands(items))) == ["zeta", "alpha", "mid"]
+    assert _names(Group("cli", commands=deque(items))) == ["zeta", "alpha", "mid"]
+
+
 def test_r3_mapping_order():
     grp = Group(
         "cli",
@@ -178,6 +206,19 @@ def test_r4_sorted_collection_help_lists_sources():
     coll = CommandCollection("cli", sources=[a, b], sort_commands=True)
     coll.add_command(Command("own"))
     assert _help_commands(coll) == ["alpha", "mid", "own", "zeta"]
+
+
+def test_r4_collection_help_omits_hidden_source_commands():
+    for sort, expected in [
+        (False, ["own", "zeta", "alpha"]),
+        (True, ["alpha", "own", "zeta"]),
+    ]:
+        a = _group("zeta")
+        a.add_command(Command("hid", hidden=True))
+        a.add_command(Command("alpha"))
+        coll = CommandCollection("cli", sources=[a], sort_commands=sort)
+        coll.add_command(Command("own"))
+        assert _help_commands(coll) == expected, sort
 
 
 def test_r5_completion_order():
@@ -232,6 +273,19 @@ def test_r5_collection_completion_order():
     assert _complete(coll, [], "pu") == ["push", "pull"]
 
 
+def test_r5_collection_completion_omits_hidden_source_commands():
+    a = _group("push")
+    a.add_command(Command("purge", hidden=True))
+    a.add_command(Command("pull"))
+    coll = CommandCollection("cli", sources=[a])
+    assert _complete(coll, [], "p") == ["push", "pull"]
+
+
+def test_r5_chain_sibling_completion_order():
+    grp = _group("zeta", "mid", "alpha", "beta", chain=True)
+    assert _complete(grp, ["mid"], "") == ["zeta", "alpha", "beta"]
+
+
 def test_r6_default_false():
     assert Group("cli").sort_commands is False
     assert CommandCollection("cli").sort_commands is False
@@ -280,6 +334,37 @@ def test_r6_same_class_subgroup_default_not_inherited():
     assert sub.sort_commands is False
 
 
+def test_r6_custom_group_class_default_not_inherited():
+    class Custom(Group):
+        pass
+
+    cli = Group("cli", sort_commands=True)
+    cli.group_class = Custom
+
+    @cli.group()
+    def sub():
+        pass
+
+    assert type(sub) is Custom
+    assert sub.sort_commands is False
+
+
+def test_r6_group_class_passes_explicit_value():
+    class Custom(Group):
+        pass
+
+    for group_class, cls in [(type, Group), (Custom, Custom)]:
+        cli = Group("cli")
+        cli.group_class = group_class
+
+        @cli.group(sort_commands=True)
+        def sub():
+            pass
+
+        assert type(sub) is cls
+        assert sub.sort_commands is True, group_class
+
+
 def test_r7_sorted_listing():
     grp = _group("beta", "alpha", "Zulu", "_x", "alpha2", "Alpha", sort_commands=True)
     assert _names(grp) == ["Alpha", "Zulu", "_x", "alpha", "alpha2", "beta"]
@@ -293,6 +378,17 @@ def test_r7_sorted_listing_digits_by_code_point():
 def test_r7_sorted_listing_dash_by_code_point():
     grp = _group("a_b", "ab", "aB", "a-b", sort_commands=True)
     assert _names(grp) == ["a-b", "aB", "a_b", "ab"]
+
+
+def test_r7_sorted_listing_accented_by_code_point():
+    grp = _group("é", "f", "e", sort_commands=True)
+    assert _names(grp) == ["e", "f", "é"]
+
+
+def test_r7_sorted_listing_includes_hidden():
+    grp = _group("zeta", "alpha", sort_commands=True)
+    grp.add_command(Command("beta", hidden=True))
+    assert _names(grp) == ["alpha", "beta", "zeta"]
 
 
 def test_r7_sorted_by_registered_name():
@@ -348,6 +444,16 @@ def test_r8_collection_attribute_change():
     assert _names(coll) == ["zeta", "alpha", "mid"]
 
 
+def test_r8_collection_attribute_change_same_context():
+    coll = CommandCollection("cli", sources=[_group("zeta", "alpha"), _group("mid")])
+    ctx = Context(coll)
+    assert coll.list_commands(ctx) == ["zeta", "alpha", "mid"]
+    coll.sort_commands = True
+    assert coll.list_commands(ctx) == ["alpha", "mid", "zeta"]
+    coll.sort_commands = False
+    assert coll.list_commands(ctx) == ["zeta", "alpha", "mid"]
+
+
 _NON_BOOLS = [
     (1, "int"),
     (0, "int"),
@@ -355,6 +461,8 @@ _NON_BOOLS = [
     ("yes", "str"),
     ("true", "str"),
     ("False", "str"),
+    ("1", "str"),
+    ("0", "str"),
     (1.0, "float"),
     ([], "list"),
 ]
@@ -388,6 +496,16 @@ def test_r9_message_uses_type_name():
 
     _check_rejects(Group, [(Flag(), "Flag")])
     _check_rejects(CommandCollection, [(Flag(), "Flag")])
+
+
+def test_r9_message_uses_actual_type_not_reported_class():
+    class Proxy:
+        @property
+        def __class__(self):
+            return int
+
+    _check_rejects(Group, [(Proxy(), "Proxy")])
+    _check_rejects(CommandCollection, [(Proxy(), "Proxy")])
 
 
 def test_r10_collection_order():
@@ -461,6 +579,15 @@ def test_r11_collection_dedup_dash_underscore_distinct():
     assert _names(coll) == ["foo-bar", "x", "foo_bar"]
 
 
+def test_r11_collection_dedup_unicode_forms_distinct():
+    composed = "café"
+    decomposed = "café"
+    a = _group(composed, "x")
+    b = _group(decomposed, "x")
+    coll = CommandCollection("cli", sources=[a, b])
+    assert _names(coll) == [composed, "x", decomposed]
+
+
 def test_r11_collection_dedup_by_name_not_command():
     shared = Command("x")
     a = _group("zeta")
@@ -485,6 +612,15 @@ def test_r12_collection_sorted_by_code_point():
     b = _group("_x", "Zulu", "alpha")
     coll = CommandCollection("cli", sources=[a, b], sort_commands=True)
     assert _names(coll) == ["Alpha", "Zulu", "_x", "alpha", "beta"]
+
+
+def test_r12_collection_sorted_includes_hidden():
+    a = _group("zeta")
+    a.add_command(Command("hid", hidden=True))
+    coll = CommandCollection("cli", sources=[a], sort_commands=True)
+    coll.add_command(Command("secret", hidden=True))
+    coll.add_command(Command("alpha"))
+    assert _names(coll) == ["alpha", "hid", "secret", "zeta"]
 
 
 def test_r12_collection_without_sources_sorted():

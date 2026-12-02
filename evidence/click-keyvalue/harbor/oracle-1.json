@@ -4,8 +4,8 @@
  "grade": {
   "reward": 1.0,
   "reason": "ok",
-  "f2p_total": 27,
-  "f2p_passed": 27,
+  "f2p_total": 32,
+  "f2p_passed": 32,
   "f2p_failed": [],
   "p2p_total": 2434,
   "p2p_failed": [],
@@ -25,21 +25,21 @@
     "tests/test_zz_canary_ca1f18.py:13: AssertionError",
     "=========================== short test summary info ============================",
     "FAILED tests/test_zz_canary_ca1f18.py::test_canary_ca1f18_must_fail - Asserti...",
-    "1 failed, 2461 passed, 24 skipped, 31000 deselected, 1 xfailed in 24.95s",
+    "1 failed, 2466 passed, 24 skipped, 31000 deselected, 1 xfailed in 9.10s",
     "pytest exit code: 1"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 67.06,
-  "environment_setup": 7.6,
+  "total": 34.61,
+  "environment_setup": 4.14,
   "agent_setup": 0.0,
-  "agent_execution": 1.48,
-  "verifier": 51.38
+  "agent_execution": 0.57,
+  "verifier": 25.47
  },
- "trial": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/jobs/click-keyvalue/oracle-1/2026-12-01__22-14-59/click-keyvalue__aU2bq5Z",
+ "trial": "jobs/click-keyvalue/oracle-1/2026-12-02__04-41-42/click-keyvalue__G6fLYxA",
  "agent": "oracle",
  "exit": 0,
- "wall_seconds": 85.42
+ "wall_seconds": 41.05
 }

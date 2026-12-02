@@ -1,0 +1,445 @@
+{
+ "id": "click-default-from",
+ "slot": {
+  "id": "s06",
+  "subsystem": "context-sources",
+  "change_kind": "extension",
+  "depth": "paired",
+  "size": "large",
+  "idea": "default_from: `default_from=` on options: when not given, a parameter takes its default from another parameter's resolved value",
+  "avoid": [
+   "KeyValue",
+   "unique",
+   "registration-order",
+   "help-default",
+   "echo_table",
+   "NushellComplete",
+   "check_exit"
+  ]
+ },
+ "title": "default_from for parameters",
+ "summary": "Add a default_from parameter setting that makes a parameter with no value of its own take the resolved value of another parameter of the same command.",
+ "category": "context-sources",
+ "change_kind": "extension",
+ "requirements": [
+  {
+   "id": "R1",
+   "name": "default_from keyword",
+   "text": "click.Parameter accepts a keyword argument default_from (str or None, default None), so click.Option, click.Argument, @click.option and @click.argument accept it too. The value is stored unchanged (no stripping or other normalisation) on the parameter's default_from attribute, which is None when the keyword is not given; an instance of a str subclass (for example an enum.StrEnum member) is stored as that same object, not converted to a plain str. A parameter with default_from=None behaves exactly as before. Parameters that have no default_from and are not named by one keep their usual processing and callback order relative to each other (command-line order, eager parameters first, an option given more than once counted at its first occurrence), also in a command where other parameters use default_from."
+  },
+  {
+   "id": "R2",
+   "name": "Derived value",
+   "text": "When a parameter with default_from=\"<ref>\" gets no value from the command line, from an environment variable, or from Context.default_map, its value is the final value of the parameter of the same command whose Parameter.name is <ref>: the value after that parameter's own type conversion and callback, whatever its source (command line, envvar, auto_envvar_prefix, default_map, its default including a callable default, or a prompt). Options and arguments can both be the referenced parameter and the dependent parameter."
+  },
+  {
+   "id": "R3",
+   "name": "Parameter source",
+   "text": "When a parameter's value comes from default_from, Context.get_parameter_source(name) returns ParameterSource.DEFAULT for it. The source of the referenced parameter is unchanged."
+  },
+  {
+   "id": "R4",
+   "name": "Own default",
+   "text": "A derived value takes precedence over the dependent parameter's own default. The own default (a callable default is called) is used only when the referenced value is None. Without a default the value is None, and a required dependent then fails with the usual missing-parameter usage error (exit code 2, \"Missing option '--dest'\"). An argument with default_from and no default is required as usual (default_from does not count as a default): click.Argument([\"dest\"], default_from=\"src\") fails with \"Missing argument 'DEST'\" (exit code 2) when the derived value is None and takes the derived value otherwise. Falsy values are values, not None: any referenced value other than None, including 0, \"\", False, () and an empty list, dict or set (for example returned by the referenced parameter's callback), is used."
+  },
+  {
+   "id": "R5",
+   "name": "Explicit sources win",
+   "text": "A value for the dependent parameter itself from the command line, from its environment variable (envvar= or the name built from auto_envvar_prefix), or from a Context.default_map entry for its own name takes precedence over default_from, with the usual source COMMANDLINE, ENVIRONMENT or DEFAULT_MAP. An option with prompt that has such a default_map entry still prompts as usual and offers the default_map value, not the derived value, as the prompt default (\"Dest [m]: \"). This also holds for an entry whose value is None: with default_map={\"dest\": None} such a prompt offers no default (\"Dest: \"), not the derived value."
+  },
+  {
+   "id": "R6",
+   "name": "Own type and callback",
+   "text": "The derived value goes through the dependent parameter's own type conversion and callback, like any default: an int 5 taken by a type=str option becomes \"5\", \"7\" taken by a type=int option becomes 7. A boolean flag converts it with its own boolean type, not Python's bool(): \"no\" or \"0\" taken by a --trace/--no-trace flag becomes False and \"maybe\" is rejected. A value the dependent's type rejects gives the usual usage error (exit code 2, \"Invalid value for '--dest'\"). For a multiple=True dependent the derived value is converted the way a default for it is: a tuple or list is converted item by item ((\"1\", \"2\") taken by a type=int, multiple=True option becomes (1, 2), and a list [\"1\", \"2\"] returned by the referenced callback gives the same), and a single string or a single non-iterable value (such as the int 5) is not wrapped in a tuple but rejected with that usage error. The dependent's callback receives the converted derived value and its return value is used."
+  },
+  {
+   "id": "R7",
+   "name": "Processing order",
+   "text": "A parameter is processed after every parameter it takes its default from, directly or through a chain (a from b, b from c), whatever the declaration order, the command-line order, or is_eager on the dependent, and also when the dependent has its own value on the command line (with --dest y --src x the callback of --src still runs first). When several parameters share the referenced name (for example a feature-switch group), the dependent is processed after all of them and takes the final value of that name. The referenced parameter's callback runs before the dependent's callback. In a chain each link applies R2 in turn."
+  },
+  {
+   "id": "R8",
+   "name": "Invalid default_from rejected",
+   "text": "Constructing a parameter with a default_from that is neither None nor a non-empty str (for example 1, b\"src\", [\"src\"] or \"\") raises TypeError with the message: 'default_from' must be a non-empty string or None. Any other str is accepted, including a whitespace-only string such as \"   \" and an instance of a str subclass such as an enum.StrEnum member."
+  },
+  {
+   "id": "R9",
+   "name": "Self-reference rejected",
+   "text": "Constructing a parameter whose default_from equals its own Parameter.name raises ValueError with the message: Parameter '<name>' cannot take its default from itself. <name> is always the parameter's own Parameter.name, also when default_from is a str subclass instance equal to it such as an enum.StrEnum member. Only the exact Parameter.name counts: for click.Option([\"-o\", \"--out-file\"]) the values \"out-file\", \"--out-file\" and \"-o\" are not self-references; the parameter is constructed and the command then fails at parse with the unknown-name error of R10."
+  },
+  {
+   "id": "R10",
+   "name": "Unknown name rejected",
+   "text": "If no parameter of the command has the Parameter.name given in default_from (matched exactly, so option strings such as '--src' or a different case do not match; every parameter of the command counts, including one with expose_value=False), ValueError is raised when the command parses its arguments (make_context, main, CliRunner.invoke, also when only --help is passed, also with resilient_parsing=True as during shell completion, and also when the dependent parameter has its own value from the command line, an envvar or default_map), for argument dependents as well as option dependents, not at construction, with the message: Parameter '<name>' takes its default from '<ref>', but the command has no parameter named '<ref>'."
+  },
+  {
+   "id": "R11",
+   "name": "Cycles rejected",
+   "text": "If following default_from references from a parameter leads back to its own name (when several parameters share a name, following a reference to that name continues from each of them), ValueError is raised when the command parses its arguments, even if every parameter has a command-line value, with the message: Circular 'default_from' reference involving parameter '<name>'. <name> is the first parameter, in the command's parameter order (Command.params), that lies on a cycle; the command-line order and is_eager do not change which name is reported."
+  },
+  {
+   "id": "R12",
+   "name": "Prompt default",
+   "text": "When an option with prompt and default_from prompts, the prompt shows the derived value as its default and an empty answer returns it (\"Dest [x]: \"). A typed answer is used as usual. When the referenced value is None the prompt shows the option's own default. A boolean flag's yes/no confirmation follows the derived value too: --trace/--no-trace with prompt=True, default=True, default_from=\"debug\" shows \"Trace [Y/n]: \" with --debug and \"Trace [y/N]: \" without, and an empty answer gives True or False respectively. When the referenced value is None the confirmation uses the flag's own default (\"Trace [Y/n]: \" for default=True, \"Trace [y/N]: \" for default=False) and an empty answer gives that default."
+  }
+ ],
+ "changed_symbols": [
+  "Parameter",
+  "iter_params_for_processing"
+ ],
+ "novelty_probes": [
+  "default_from"
+ ],
+ "expected_changes": [],
+ "feature_test_file": "test_default_from_feature.py",
+ "canary_nonce": "9cfe1f",
+ "fail_to_pass": [
+  "tests.test_default_from_feature::test_r10_option_spelling_does_not_match",
+  "tests.test_default_from_feature::test_r10_unexposed_parameter_is_known",
+  "tests.test_default_from_feature::test_r10_unknown_reference",
+  "tests.test_default_from_feature::test_r10_unknown_reference_on_argument",
+  "tests.test_default_from_feature::test_r10_unknown_reference_when_dependent_has_own_value",
+  "tests.test_default_from_feature::test_r10_unknown_reference_with_help",
+  "tests.test_default_from_feature::test_r10_unknown_reference_with_resilient_parsing",
+  "tests.test_default_from_feature::test_r11_cycle_name_ignores_processing_order",
+  "tests.test_default_from_feature::test_r11_cycle_names_first_member_in_declaration_order",
+  "tests.test_default_from_feature::test_r11_cycle_through_shared_name",
+  "tests.test_default_from_feature::test_r11_long_cycle",
+  "tests.test_default_from_feature::test_r11_two_parameter_cycle",
+  "tests.test_default_from_feature::test_r12_flag_confirm_offers_derived_default",
+  "tests.test_default_from_feature::test_r12_flag_confirm_own_default_when_reference_is_none",
+  "tests.test_default_from_feature::test_r12_prompt_offers_derived_default",
+  "tests.test_default_from_feature::test_r1_classes_accept_default_from",
+  "tests.test_default_from_feature::test_r1_decorators_accept_default_from",
+  "tests.test_default_from_feature::test_r1_other_parameters_keep_command_line_order",
+  "tests.test_default_from_feature::test_r1_other_parameters_keep_eager_first",
+  "tests.test_default_from_feature::test_r1_repeated_option_keeps_first_position",
+  "tests.test_default_from_feature::test_r1_str_subclass_stored_as_given",
+  "tests.test_default_from_feature::test_r1_value_stored_unchanged",
+  "tests.test_default_from_feature::test_r2_argument_as_dependent",
+  "tests.test_default_from_feature::test_r2_argument_as_reference",
+  "tests.test_default_from_feature::test_r2_flag_follows_flag",
+  "tests.test_default_from_feature::test_r2_prompted_reference",
+  "tests.test_default_from_feature::test_r2_referenced_value_from_any_source",
+  "tests.test_default_from_feature::test_r2_takes_referenced_option_value",
+  "tests.test_default_from_feature::test_r2_uses_value_after_referenced_callback",
+  "tests.test_default_from_feature::test_r3_derived_value_source_is_default",
+  "tests.test_default_from_feature::test_r3_source_is_default_whatever_the_reference_source",
+  "tests.test_default_from_feature::test_r4_any_falsy_reference_value_is_used",
+  "tests.test_default_from_feature::test_r4_argument_without_default_is_required",
+  "tests.test_default_from_feature::test_r4_derived_value_beats_own_default",
+  "tests.test_default_from_feature::test_r4_falsy_reference_values_are_used",
+  "tests.test_default_from_feature::test_r4_own_default_when_reference_final_value_is_none",
+  "tests.test_default_from_feature::test_r4_own_default_when_reference_is_none",
+  "tests.test_default_from_feature::test_r4_required_dependent",
+  "tests.test_default_from_feature::test_r5_auto_envvar_wins",
+  "tests.test_default_from_feature::test_r5_command_line_wins",
+  "tests.test_default_from_feature::test_r5_default_map_is_prompt_default",
+  "tests.test_default_from_feature::test_r5_default_map_none_entry_is_prompt_default",
+  "tests.test_default_from_feature::test_r5_default_map_wins",
+  "tests.test_default_from_feature::test_r5_envvar_wins",
+  "tests.test_default_from_feature::test_r6_bool_flag_uses_own_conversion",
+  "tests.test_default_from_feature::test_r6_converted_by_own_type",
+  "tests.test_default_from_feature::test_r6_invalid_for_own_type",
+  "tests.test_default_from_feature::test_r6_multiple_dependent_converts_like_a_default",
+  "tests.test_default_from_feature::test_r6_multiple_dependent_converts_list",
+  "tests.test_default_from_feature::test_r6_multiple_dependent_rejects_non_iterable",
+  "tests.test_default_from_feature::test_r6_own_callback_receives_derived_value",
+  "tests.test_default_from_feature::test_r7_chain",
+  "tests.test_default_from_feature::test_r7_dependent_declared_before_argument",
+  "tests.test_default_from_feature::test_r7_dependent_declared_first",
+  "tests.test_default_from_feature::test_r7_dependent_declared_first_reference_not_on_command_line",
+  "tests.test_default_from_feature::test_r7_order_kept_when_dependent_on_command_line",
+  "tests.test_default_from_feature::test_r7_referenced_callback_runs_first",
+  "tests.test_default_from_feature::test_r7_waits_for_every_parameter_with_the_name",
+  "tests.test_default_from_feature::test_r7_waits_for_group_default_on_later_member",
+  "tests.test_default_from_feature::test_r8_accepts_blank_and_str_subclass",
+  "tests.test_default_from_feature::test_r8_rejects_invalid_default_from",
+  "tests.test_default_from_feature::test_r9_message_uses_parameter_name",
+  "tests.test_default_from_feature::test_r9_option_strings_are_not_self",
+  "tests.test_default_from_feature::test_r9_rejects_self_reference",
+  "tests.test_default_from_feature::test_r9_self_reference_is_exact"
+ ],
+ "pass_to_pass_count": 2434,
+ "canary": [
+  "tests.test_zz_canary_9cfe1f::test_canary_9cfe1f_must_fail"
+ ],
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 1,
+    "hits": 0,
+    "nearest_existing": "Parameter, iter_params_for_processing, BadParameter, ParameterSource, MissingParameter",
+    "reason": null
+   },
+   "details_path": "work/click-default-from/gates/novelty.json",
+   "seconds": 0.27,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 1,
+    "added_lines": 95,
+    "patch_size_warning": null,
+    "change_kind": "extension"
+   },
+   "details_path": "work/click-default-from/gates/scope.json",
+   "seconds": 0.01,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 65,
+    "fail_to_pass": 65,
+    "canary": 1,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "work/click-default-from/gates/lists.json",
+   "seconds": 32.37,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 2434,
+    "regressions": 0,
+    "expected_changes": 0
+   },
+   "details_path": "work/click-default-from/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "work/click-default-from/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 65,
+    "canary_ok": true,
+    "runs_as": "pytest runs as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "work/click-default-from/gates/pregate.json",
+   "seconds": 16.63,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "work/click-default-from/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "tests": 65,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "work/click-default-from/gates/traceability.json",
+   "seconds": 0.15,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "work/click-default-from/gates/leak.json",
+   "seconds": 0.03,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 2,
+    "statuses_same_as_nop": 3
+   },
+   "details_path": "work/click-default-from/gates/tamper.json",
+   "seconds": 40.9,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "covered": 12,
+    "patches": 12,
+    "survivors": 0
+   },
+   "details_path": "work/click-default-from/gates/ablation.json",
+   "seconds": 35.42,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 60,
+    "killed": 59,
+    "timeouts_counted_as_killed": 1,
+    "equivalent": 1,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "work/click-default-from/gates/mutation.json",
+   "seconds": 138.72,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 50,
+    "valid": 50,
+    "caught": 50,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.984615
+   },
+   "details_path": "work/click-default-from/gates/breaker.json",
+   "seconds": 138.0,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   },
+   "details_path": "work/click-default-from/gates/second_solution.json",
+   "seconds": 8.33,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   },
+   "details_path": "work/click-default-from/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "repairs": [
+  {
+   "round": "1",
+   "gate": "G8 breaker",
+   "change": "round 1 G8 breaker: added/tightened tests for all 13 survivors (R1 stored-unchanged; R2 prompted reference; R3 DEFAULT source for envvar/default_map references; R4 explicit-None and None-callback references; R5 default_map as prompt default; R6 invalid derived with own default; R7 dependent declared first with reference off the command line; R8 falsy non-str values; R9 case-sensitive self check; R10 dash spelling, padded name, unknown name when dependent has own value; R11 5-parameter cycle; R12 boolean-flag confirm default) and added matching sentences to R1, R5, R10, R12 in instruction.md/requirements.json, because the existing tests did not exercise these behaviours; reference unchanged."
+  },
+  {
+   "round": "2",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 2): added 12 tests (test_r1_str_subclass_stored_as_given, test_r1_other_parameters_keep_command_line_order, test_r4_argument_without_default_is_required, test_r6_multiple_dependent_converts_like_a_default, test_r7_order_kept_when_dependent_on_command_line, test_r7_waits_for_every_parameter_with_the_name, test_r8_accepts_blank_and_str_subclass, test_r9_option_strings_are_not_self, test_r10_unknown_reference_on_argument, test_r10_unknown_reference_with_resilient_parsing, test_r11_cycle_name_ignores_processing_order, test_r12_flag_confirm_own_default_when_reference_is_none) and the matching sentences to R1, R4, R6-R12 in instruction.md and requirements.json, because all 14 surviving patches exploited behaviour the tests did not pin; each new test was checked to fail on a simulation of its survivor and pass on the unchanged reference."
+  },
+  {
+   "round": "3",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 3): added 11 tests, one per survivor (test_r1_other_parameters_keep_eager_first, test_r1_repeated_option_keeps_first_position, test_r4_any_falsy_reference_value_is_used, test_r5_default_map_none_entry_is_prompt_default, test_r6_multiple_dependent_converts_list, test_r6_multiple_dependent_rejects_non_iterable, test_r6_bool_flag_uses_own_conversion, test_r7_waits_for_group_default_on_later_member, test_r9_message_uses_parameter_name, test_r10_unexposed_parameter_is_known, test_r11_cycle_through_shared_name), and stated the matching behaviour in instruction.md and requirements.json (R1 first occurrence, R4 any non-None falsy value, R5 None default_map entry, R6 bool flag and non-iterable for multiple, R9 name for str subclass, R10 expose_value=False counts, R11 shared names), because each survivor broke behaviour that no test checked; each new test fails on an emulated copy of its survivor and passes on the unchanged reference."
+  }
+ ],
+ "ledger_keys": [
+  "5be3da0f59deb8bc70dabdd81ec8cbb9500639b434d185043975bc5a43b8dedd",
+  "8fa35c9f0f341478150b3b8f175f5a7593c5d2c8f0c98ce84352d43aeec189ce",
+  "73bafb88290f570f79d0895f19b64f929e5adeb81e991c38384bdb0133a14cb0",
+  "4fd0155ee7b557eccef34f2f4a0bd58391e8ba2e3dc417c30acc31c8bb19569a",
+  "1d5a7eccf80dea27f294188c93da85aa641cfaaeff1136487ad05277865d8582",
+  "2694e03726f5b634f8229c7f9675e1c9c8feae89015cb7a800d56ca0075db9d6",
+  "572c3c1cc7502b40b05a7cc4cd356a062e93800f12b893fd70dffd2bb31b332d",
+  "1f2667510faa79d8bcbd5b779830da757ce3a7c69a7be37108b712c850ceb7f4",
+  "fea2dc77a885f4c7fc054f7ad4345101796a43bb37282cae3ecd44b226a5cf07",
+  "f757a041e895605499ee8ca07c33144a836b74ede1624c9ea44b71e7038b8102",
+  "bc369f10e891ce01c37dc26d26805a1fe3bd2f243852b4db5b7ed0cb6add204f",
+  "6de4602fbc6b40054377f80cafaf10e9f0eeec64862e508b3dfe01c115a5bd67",
+  "cf1ee5e654b21a02802b0e597e7143cd6f0e0398e108a19b2bba34f7ee6e79bf",
+  "6dbad41bb4658c5a0babba8f4ee9f90ee82a8ab3ca2af66a6a53421772d04a25",
+  "f1db7ace1290f00340016c796c26e6aeeec44bce7d7313be722d968c0c7b7afb",
+  "717bf1e143deca6dd249aed43acc0bde031e64cadc3ef69b7dfbdb0757d63fa3",
+  "5f1d44c80fc71680d5c4d1f2553b2fbb5e667c98c5652abd8d0a84e26f84e2e2",
+  "26162f7fab451a42df027d964cd5948dae1cbc3c0f35e181b7d3a503536a4c4e"
+ ],
+ "status": "shipped",
+ "reject_gate": null,
+ "reject_reason": null
+}

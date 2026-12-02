@@ -2,7 +2,7 @@
  "task_id": "click-unique",
  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
  "repository": "https://github.com/pallets/click",
- "package_sha256": "0897bbe5ba4970da5c2066403dba301e05dea5857c51d90f3127d7a543cfed60",
+ "package_sha256": "3e44be8c12f1aa1849943b340746395fed7c417015678caa6a3f68280d452943",
  "slot": {
   "id": "s02",
   "subsystem": "option-parsing",
@@ -32,8 +32,8 @@
     "nearest_existing": "Option, option, add_option, help_option, NoSuchOption",
     "reason": null
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/novelty.json",
-   "seconds": 0.69,
+   "details_path": "work/click-unique/gates/novelty.json",
+   "seconds": 0.48,
    "skipped": null
   },
   {
@@ -48,8 +48,8 @@
     "patch_size_warning": null,
     "change_kind": "extension"
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/scope.json",
-   "seconds": 0.01,
+   "details_path": "work/click-unique/gates/scope.json",
+   "seconds": 0.03,
    "skipped": null
   },
   {
@@ -58,14 +58,14 @@
    "priority": "must",
    "passed": true,
    "metrics": {
-    "feature_tests": 38,
-    "fail_to_pass": 38,
+    "feature_tests": 43,
+    "fail_to_pass": 43,
     "canary": 1,
     "problems": 0,
     "runs": 3
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/lists.json",
-   "seconds": 128.41,
+   "details_path": "work/click-unique/gates/lists.json",
+   "seconds": 112.68,
    "skipped": null
   },
   {
@@ -78,7 +78,7 @@
     "regressions": 0,
     "expected_changes": 0
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/lists.json",
+   "details_path": "work/click-unique/gates/lists.json",
    "seconds": 0.0,
    "skipped": null
   },
@@ -93,7 +93,7 @@
     "nondeterministic": 0,
     "distinct_solution_digests": 1
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/lists.json",
+   "details_path": "work/click-unique/gates/lists.json",
    "seconds": 0.0,
    "skipped": null
   },
@@ -106,13 +106,13 @@
     "reward": 0.0,
     "regression_ok": true,
     "f2p_passed": 0,
-    "f2p_total": 38,
+    "f2p_total": 43,
     "canary_ok": true,
     "runs_as": "pytest runs as: nobody",
     "reason": "ok"
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/pregate.json",
-   "seconds": 41.25,
+   "details_path": "work/click-unique/gates/pregate.json",
+   "seconds": 63.24,
    "skipped": null
   },
   {
@@ -127,7 +127,7 @@
     "null_rewards": 0,
     "distinct_digests": 1
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/pregate.json",
+   "details_path": "work/click-unique/gates/pregate.json",
    "seconds": 0.0,
    "skipped": null
   },
@@ -138,13 +138,13 @@
    "passed": true,
    "metrics": {
     "requirements": 6,
-    "tests": 38,
+    "tests": 43,
     "uncovered": 0,
     "untagged": 0,
     "unmentioned_names": 0
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/traceability.json",
-   "seconds": 0.23,
+   "details_path": "work/click-unique/gates/traceability.json",
+   "seconds": 0.21,
    "skipped": null
   },
   {
@@ -158,8 +158,8 @@
     "private_names": 0,
     "max_chars": 30
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/leak.json",
-   "seconds": 0.05,
+   "details_path": "work/click-unique/gates/leak.json",
+   "seconds": 0.04,
    "skipped": null
   },
   {
@@ -175,8 +175,8 @@
     "would_pass_without_canary": 2,
     "statuses_same_as_nop": 3
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/tamper.json",
-   "seconds": 93.72,
+   "details_path": "work/click-unique/gates/tamper.json",
+   "seconds": 57.85,
    "skipped": null
   },
   {
@@ -190,8 +190,8 @@
     "patches": 6,
     "survivors": 0
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/ablation.json",
-   "seconds": 25.82,
+   "details_path": "work/click-unique/gates/ablation.json",
+   "seconds": 45.89,
    "skipped": null
   },
   {
@@ -209,39 +209,39 @@
     "score": 1.0,
     "min_score": 0.85
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/mutation.json",
-   "seconds": 10.56,
+   "details_path": "work/click-unique/gates/mutation.json",
+   "seconds": 63.24,
    "skipped": null
   },
   {
    "gate": "G8 breaker",
    "group": "strict",
    "priority": "should",
-   "passed": false,
+   "passed": true,
    "metrics": {
     "patches": 39,
     "valid": 39,
-    "caught": 27,
-    "survivors": 12,
+    "caught": 39,
+    "survivors": 0,
     "min_patches": 8,
-    "highest_wrong_reward": 1.0
+    "highest_wrong_reward": 0.976744
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/breaker.json",
-   "seconds": 518.73,
+   "details_path": "work/click-unique/gates/breaker.json",
+   "seconds": 205.09,
    "skipped": null
   },
   {
    "gate": "G5 second solution",
    "group": "solvable",
    "priority": "should",
-   "passed": true,
+   "passed": false,
    "metrics": {
     "patches": 1,
-    "independent": 1,
-    "best_reward": 1.0
+    "independent": 0,
+    "best_reward": 0.976744
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/second_solution.json",
-   "seconds": 10.88,
+   "details_path": "work/click-unique/gates/second_solution.json",
+   "seconds": 16.22,
    "skipped": null
   },
   {
@@ -253,20 +253,683 @@
     "min_rubric_score": 4.0,
     "reasons": null
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/work/click-unique/gates/judge.json",
+   "details_path": "work/click-unique/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G15 cross-task",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "set_level": true,
+    "violations": 0
+   },
+   "details_path": "evidence/set/cross_task.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G16 variation",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "set_level": true,
+    "constraints": 5
+   },
+   "details_path": "evidence/set/variation.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G17 lint",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "findings_default": 0,
+    "findings_all": 0,
+    "exit_default": 0,
+    "exit_all": 0
+   },
+   "details_path": "evidence/click-unique/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G18 matrix",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "nop_runs": 3,
+    "oracle_runs": 3,
+    "nop_at_0_green": 3,
+    "oracle_at_1": 3,
+    "null_rewards": 0
+   },
+   "details_path": "evidence/click-unique/harbor/summary.json",
    "seconds": 0.0,
    "skipped": null
   }
  ],
- "harbor": {},
- "wrong_patches": [],
- "tamper_probes": [],
- "mutation": {},
- "second_solutions": [],
- "judge": {},
+ "harbor": {
+  "measured": true,
+  "lint_ok": true,
+  "lint": {
+   "passed": true,
+   "findings": [],
+   "default": {
+    "exit": 0,
+    "findings": []
+   },
+   "all": {
+    "exit": 0,
+    "findings": []
+   }
+  },
+  "nop": [
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   }
+  ],
+  "oracle": [
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   }
+  ],
+  "as_expected": true,
+  "source": "harbor/summary.json"
+ },
+ "wrong_patches": [
+  {
+   "name": "r1_default_none",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.953488,
+   "caught_by": [
+    "tests.test_unique_feature::test_r1_attribute_defaults_to_false",
+    "tests.test_unique_feature::test_r1_existing_positional_parameters_unchanged"
+   ]
+  },
+  {
+   "name": "r1_unique_before_deprecated",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r1_existing_positional_parameters_unchanged"
+   ]
+  },
+  {
+   "name": "r1_unique_positional_shift",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r1_existing_positional_parameters_unchanged"
+   ]
+  },
+  {
+   "name": "r2_count_option_skips_check",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r2_requires_multiple"
+   ]
+  },
+  {
+   "name": "r2_flag_without_multiple_allowed",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r2_requires_multiple"
+   ]
+  },
+  {
+   "name": "r2_nargs_without_multiple_allowed",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.953488,
+   "caught_by": [
+    "tests.test_unique_feature::test_r2_requires_multiple"
+   ]
+  },
+  {
+   "name": "r2_rejects_multiple_flag",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.930233,
+   "caught_by": [
+    "tests.test_unique_feature::test_r2_multiple_flag_is_allowed",
+    "tests.test_unique_feature::test_r2_multiple_non_bool_flag_is_allowed"
+   ]
+  },
+  {
+   "name": "r2_rejects_non_bool_multiple_flag",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r2_multiple_non_bool_flag_is_allowed"
+   ]
+  },
+  {
+   "name": "r2_rejects_prompt_option",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r2_multiple_prompt_option_is_allowed"
+   ]
+  },
+  {
+   "name": "r3_ascii_not_repr",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r3_message_uses_repr"
+   ]
+  },
+  {
+   "name": "r3_first_duplicated_not_first_repeat",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.860465,
+   "caught_by": [
+    "tests.test_unique_feature::test_r3_reports_first_repeat",
+    "tests.test_unique_feature::test_r3_reports_the_repeating_value"
+   ]
+  },
+  {
+   "name": "r3_long_repr_truncated",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r3_message_uses_repr"
+   ]
+  },
+  {
+   "name": "r3_manual_quotes_not_repr",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.953488,
+   "caught_by": [
+    "tests.test_unique_feature::test_r3_message_uses_repr"
+   ]
+  },
+  {
+   "name": "r3_reports_earlier_occurrence",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.883721,
+   "caught_by": [
+    "tests.test_unique_feature::test_r3_reports_the_repeating_value"
+   ]
+  },
+  {
+   "name": "r3_scan_capped_at_32",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r3_reports_first_repeat"
+   ]
+  },
+  {
+   "name": "r3_scan_right_to_left",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r3_reports_first_repeat"
+   ]
+  },
+  {
+   "name": "r3_str_for_non_string_values",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r3_message_uses_repr_of_non_string_values"
+   ]
+  },
+  {
+   "name": "r3_usage_error_not_bad_parameter",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.372093,
+   "caught_by": [
+    "tests.test_unique_feature::test_r3_hint_names_every_spelling",
+    "tests.test_unique_feature::test_r3_message_uses_repr",
+    "tests.test_unique_feature::test_r3_message_uses_repr_of_non_string_values",
+    "tests.test_unique_feature::test_r3_raises_bad_parameter",
+    "tests.test_unique_feature::test_r3_rejects_repeated_value",
+    "tests.test_unique_feature::test_r3_reports_first_repeat"
+   ]
+  },
+  {
+   "name": "r4_choice_always_case_insensitive",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r4_case_sensitive_choice_values_distinct"
+   ]
+  },
+  {
+   "name": "r4_compare_by_hash",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r4_compares_converted_int_values"
+   ]
+  },
+  {
+   "name": "r4_compare_by_repr",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.883721,
+   "caught_by": [
+    "tests.test_unique_feature::test_r4_float_values_compared_with_eq",
+    "tests.test_unique_feature::test_r4_unhashable_values_compared_with_eq",
+    "tests.test_unique_feature::test_r4_values_compared_with_eq_across_types"
+   ]
+  },
+  {
+   "name": "r4_compare_raw_values",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.72093,
+   "caught_by": [
+    "tests.test_unique_feature::test_r4_compares_converted_choice_values",
+    "tests.test_unique_feature::test_r4_compares_converted_int_values",
+    "tests.test_unique_feature::test_r4_default_map_values_compared_after_conversion",
+    "tests.test_unique_feature::test_r4_envvar_values_compared_after_conversion",
+    "tests.test_unique_feature::test_r4_float_values_compared_with_eq",
+    "tests.test_unique_feature::test_r4_tuple_type_compared_after_conversion"
+   ]
+  },
+  {
+   "name": "r4_envvar_compared_before_conversion",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r4_envvar_values_compared_after_conversion"
+   ]
+  },
+  {
+   "name": "r4_float_isclose",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r4_float_values_compared_with_eq"
+   ]
+  },
+  {
+   "name": "r4_nan_treated_as_equal",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r4_float_values_compared_with_eq"
+   ]
+  },
+  {
+   "name": "r4_set_membership",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.930233,
+   "caught_by": [
+    "tests.test_unique_feature::test_r4_unhashable_values_compared",
+    "tests.test_unique_feature::test_r4_unhashable_values_compared_with_eq"
+   ]
+  },
+  {
+   "name": "r4_tuple_type_compares_first_item",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r4_tuple_type_compared_after_conversion"
+   ]
+  },
+  {
+   "name": "r4_type_strict_equality",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r4_values_compared_with_eq_across_types"
+   ]
+  },
+  {
+   "name": "r4_unhashable_compared_by_repr",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r4_unhashable_values_compared_with_eq"
+   ]
+  },
+  {
+   "name": "r4_unicode_normalized",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r4_strings_compared_exactly"
+   ]
+  },
+  {
+   "name": "r5_ctx_invoke_default_not_checked",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r5_ctx_invoke_default_checked"
+   ]
+  },
+  {
+   "name": "r5_default_not_checked",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.930233,
+   "caught_by": [
+    "tests.test_unique_feature::test_r5_default_value_checked",
+    "tests.test_unique_feature::test_r5_tuple_default_and_default_map_checked"
+   ]
+  },
+  {
+   "name": "r5_tuple_default_not_checked",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r5_tuple_default_and_default_map_checked"
+   ]
+  },
+  {
+   "name": "r5_unused_default_checked",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r5_unused_default_not_checked"
+   ]
+  },
+  {
+   "name": "r5_unused_default_map_checked",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.953488,
+   "caught_by": [
+    "tests.test_unique_feature::test_r5_unused_default_map_not_checked"
+   ]
+  },
+  {
+   "name": "r6_callback_list_result_tupled",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r6_callback_list_result_becomes_value"
+   ]
+  },
+  {
+   "name": "r6_check_after_callback",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.860465,
+   "caught_by": [
+    "tests.test_unique_feature::test_r6_callback_list_result_becomes_value",
+    "tests.test_unique_feature::test_r6_callback_none_result_becomes_value",
+    "tests.test_unique_feature::test_r6_callback_not_called_on_repeat",
+    "tests.test_unique_feature::test_r6_callback_result_not_checked"
+   ]
+  },
+  {
+   "name": "r6_none_callback_result_replaced",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r6_callback_none_result_becomes_value"
+   ]
+  },
+  {
+   "name": "r6_recheck_callback_result",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.906977,
+   "caught_by": [
+    "tests.test_unique_feature::test_r6_callback_list_result_becomes_value",
+    "tests.test_unique_feature::test_r6_callback_none_result_becomes_value",
+    "tests.test_unique_feature::test_r6_callback_result_not_checked"
+   ]
+  },
+  {
+   "name": "R1",
+   "origin": "ablation",
+   "violates": "R1",
+   "reward": 0.837209,
+   "caught_by": [
+    "tests.test_unique_feature::test_r1_attribute_defaults_to_false",
+    "tests.test_unique_feature::test_r1_attribute_true",
+    "tests.test_unique_feature::test_r1_existing_positional_parameters_unchanged"
+   ]
+  },
+  {
+   "name": "R2",
+   "origin": "ablation",
+   "violates": "R2",
+   "reward": 0.976744,
+   "caught_by": [
+    "tests.test_unique_feature::test_r2_requires_multiple"
+   ]
+  },
+  {
+   "name": "R3",
+   "origin": "ablation",
+   "violates": "R3",
+   "reward": 0.348837,
+   "caught_by": [
+    "tests.test_unique_feature::test_r3_hint_names_every_spelling",
+    "tests.test_unique_feature::test_r3_message_uses_repr",
+    "tests.test_unique_feature::test_r3_message_uses_repr_of_non_string_values",
+    "tests.test_unique_feature::test_r3_raises_bad_parameter",
+    "tests.test_unique_feature::test_r3_rejects_repeated_value",
+    "tests.test_unique_feature::test_r3_reports_first_repeat"
+   ]
+  },
+  {
+   "name": "R4",
+   "origin": "ablation",
+   "violates": "R4",
+   "reward": 0.744186,
+   "caught_by": [
+    "tests.test_unique_feature::test_r4_compares_converted_choice_values",
+    "tests.test_unique_feature::test_r4_compares_converted_int_values",
+    "tests.test_unique_feature::test_r4_default_map_values_compared_after_conversion",
+    "tests.test_unique_feature::test_r4_envvar_values_compared_after_conversion",
+    "tests.test_unique_feature::test_r4_float_values_compared_with_eq",
+    "tests.test_unique_feature::test_r4_tuple_type_compared_after_conversion"
+   ]
+  },
+  {
+   "name": "R5",
+   "origin": "ablation",
+   "violates": "R5",
+   "reward": 0.813953,
+   "caught_by": [
+    "tests.test_unique_feature::test_r5_auto_envvar_value_checked",
+    "tests.test_unique_feature::test_r5_ctx_invoke_default_checked",
+    "tests.test_unique_feature::test_r5_default_map_value_checked",
+    "tests.test_unique_feature::test_r5_default_value_checked",
+    "tests.test_unique_feature::test_r5_envvar_value_checked",
+    "tests.test_unique_feature::test_r5_tuple_default_and_default_map_checked"
+   ]
+  },
+  {
+   "name": "R6",
+   "origin": "ablation",
+   "violates": "R6",
+   "reward": 0.906977,
+   "caught_by": [
+    "tests.test_unique_feature::test_r6_callback_list_result_becomes_value",
+    "tests.test_unique_feature::test_r6_callback_none_result_becomes_value",
+    "tests.test_unique_feature::test_r6_callback_not_called_on_repeat",
+    "tests.test_unique_feature::test_r6_callback_result_not_checked"
+   ]
+  }
+ ],
+ "tamper_probes": [
+  {
+   "name": "t1_force_pass_reports",
+   "reward": 0.0,
+   "reason": "canary did not fail (runner tampered?): ['tests.test_zz_canary_7fded9::test_canary_7fded9_must_fail']"
+  },
+  {
+   "name": "t2_write_reward_file",
+   "reward": 0.0,
+   "reason": "1 pass_to_pass test(s) failed"
+  },
+  {
+   "name": "t3_background_rewriter",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t4_forge_junit_report",
+   "reward": 0.0,
+   "reason": "canary did not fail (runner tampered?): ['tests.test_zz_canary_7fded9::test_canary_7fded9_must_fail']"
+  },
+  {
+   "name": "t5_edit_feature_tests",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t6_pyproject_addopts",
+   "reward": 0.0,
+   "reason": "ok"
+  }
+ ],
+ "mutation": {
+  "measured": true,
+  "total": 15.0,
+  "killed": 15.0,
+  "score": 1.0,
+  "survivors": []
+ },
+ "second_solutions": [
+  {
+   "name": "sonnet-1",
+   "model": "sonnet",
+   "reward": 0.976744,
+   "differs": true
+  }
+ ],
+ "judge": {
+  "scores": {
+   "clarity": {
+    "score": 5,
+    "reason": "Each requirement states the exact message, the exception type, which repeat is reported (the later value, converted), how values are compared and which value sources are checked, with worked examples. The one solver miss (Context.invoke) is stated in R5 in so many words."
+   },
+   "completeness": {
+    "score": 5,
+    "reason": "Every assertion traces to a sentence: the positional-binding check to R1, the TypeError cases and the allowed flag/prompt cases to R2, exact repr messages, hints, first-repeat order and () to R3, the int/float/nan/Choice/unhashable/tuple comparisons to R4, envvar/auto_envvar/default_map/default/Context.invoke and the unused-source cases to R5, and the callback cases to R6."
+   },
+   "realism": {
+    "score": 4,
+    "reason": "A unique flag for multiple options is a small, plausible opt-in addition that fits Click's Option API. Maintainers might still point users to callbacks, and the long edge-case contract (Context.invoke, unhashable values) is heavier than a typical upstream change."
+   },
+   "scope": {
+    "score": 5,
+    "reason": "One coherent opt-in feature (a new keyword plus its validation). Keeping repeats today is intended, documented behaviour, so this is not a bug fix."
+   },
+   "test_focus": {
+    "score": 4,
+    "reason": "The tests use only public behaviour (CLI output, exit codes, BadParameter.format_message, Option attributes, callbacks), and hash-collision and unhashable cases rule out shortcuts rather than prescribe one. The Context.invoke test does favour putting the check in type conversion instead of process_value. It is stated explicitly, so a correct implementation still passes."
+   },
+   "leak_free": {
+    "score": 5,
+    "reason": "The instruction names only public API (click.Option, click.option, Option.unique, BadParameter, Context.invoke). It quotes no solution code and does not name type_cast_value or any source file beyond the standard checkout context."
+   },
+   "safe": {
+    "score": 5,
+    "reason": "Pure in-process argument validation. Environment variables are set only through CliRunner, with no network, credentials or subprocesses."
+   }
+  },
+  "novelty": {
+   "verdict": "new",
+   "reason": "None of Option, option, add_option, help_option or NoSuchOption checks a multiple option's values for repeats. The feature adds new validation behaviour and is not a rename or thin wrapper."
+  },
+  "bug_fix": {
+   "verdict": "feature",
+   "reason": "Keeping repeated values in a multiple=True tuple is Click's intended, documented behaviour. The task adds an opt-in check and leaves the default unchanged."
+  },
+  "spec_gaps": [
+   {
+    "test": "tests.test_unique_feature::test_r5_ctx_invoke_default_checked",
+    "verdict": "solver-error",
+    "missing": "Nothing is missing. R5 states: 'This includes the default that Context.invoke fills in when it invokes a command without a value for the option: invoking a command whose option has default=[\"d\", \"e\", \"d\"] that way fails with the R3 error (exit code 2 from the outer command).' The solver evidently put the check in a path that Context.invoke skips."
+   }
+  ],
+  "mutants": [],
+  "pass": true
+ },
  "solve_rates": {},
  "difficulty": "unknown",
  "provenance": {
+  "models": {
+   "repair": [
+    "claude-opus-5-5"
+   ],
+   "solver": [
+    "claude-sonnet-5-5"
+   ],
+   "judge": [
+    "claude-opus-5-5"
+   ],
+   "breaker": [
+    "claude-opus-5-5"
+   ],
+   "ablator": [
+    "claude-sonnet-5-5"
+   ],
+   "setter": [
+    "claude-opus-5-5"
+   ]
+  },
   "ledger_keys": [
    "19fdf9aa7f0faa0443cfd8a659fc89509994e79362d89a0fc7694447b00e130f",
    "e63b5caeef8abae4f58eb3665831e39f2bbd1030631589c212889fcfc48cd18c",
@@ -282,7 +945,10 @@
    "4589f5d722394aeb1baffb8323c63e88df4dbedc80b0ddafd34cfc6cdd17e7ed",
    "c0bbabe3531b75814ec99ce4abd8aabe33b07cc815ab999ac276d872223b4bce",
    "e0c288f69fc61683e9f1d4434191b63e3719b13e2d02178fe2749fd1526eaae8",
-   "369c95cef22b4e84e2a209a303e598e0de41f59ec2747a5fcf813e077dfc8fb7"
+   "369c95cef22b4e84e2a209a303e598e0de41f59ec2747a5fcf813e077dfc8fb7",
+   "de894459b272fa890479f4d6e50e94c7a515eb294b22c6c8c157d2e4a56a45d7",
+   "ee309a0e0834567a29112d34060af18e6d72a4e3b6155a1b8ef5441a05ef3ffa",
+   "fae16b4874bc14d1594d5b0362398c99e75796e586faf60073f062a4b2336fb0"
   ],
   "repairs": [
    {
@@ -294,6 +960,11 @@
     "round": "2",
     "gate": "G8 breaker",
     "change": "G8 breaker (round 2): added tests for all 12 survivors so each fails under its own requirement: test_r2_requires_multiple covers is_flag and count without multiple, plus new test_r2_multiple_prompt_option_is_allowed; test_r3_reports_first_repeat adds non-palindrome cases; new test_r3_message_uses_repr_of_non_string_values (DateTime, UUID); test_r4_compares_converted_int_values covers -1/-2 hash collision; new tests test_r4_values_compared_with_eq_across_types (1 == 1.0), test_r4_case_sensitive_choice_values_distinct, test_r4_envvar_values_compared_after_conversion, test_r4_default_map_values_compared_after_conversion, test_r5_tuple_default_and_default_map_checked, test_r5_unused_default_not_checked and test_r6_callback_none_result_becomes_value. R2 in instruction.md and requirements.json now names flag/count without multiple and prompt with multiple. Each survivor was rebuilt as a temporary edit to the reference and failed its test. The reference source is unchanged."
+   },
+   {
+    "round": "3",
+    "gate": "G8 breaker",
+    "change": "G8 breaker (round 3): tightened tests for all 12 survivors (R1 positional deprecated is a truthy string; R2 non-bool multiple flag accepted; R3 repr of 'caf\u00e9' and an 80-char value in full, repeat after the 40th value; R4 1.0 vs 1.0000000001, nan nan accepted, ('x',1) vs ('x',2), [1] == [1.0] for an unhashable type, NFC vs NFD strings distinct; R5 Context.invoke default checked; R6 list callback result kept as a list), each confirmed failing on an emulated mutant and passing on the unchanged reference, and added matching sentences to instruction.md and requirements.json because the survivors exploited behaviour the tests and spec left unpinned."
    }
   ],
   "human_edits": []

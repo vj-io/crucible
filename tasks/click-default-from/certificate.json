@@ -1,0 +1,1140 @@
+{
+ "task_id": "click-default-from",
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "repository": "https://github.com/pallets/click",
+ "package_sha256": "88f76ac9479fd7ac485028208ba4db9566bd1a3c5e7099e499e6a7fc64ce0adf",
+ "slot": {
+  "id": "s06",
+  "subsystem": "context-sources",
+  "change_kind": "extension",
+  "depth": "paired",
+  "size": "large",
+  "idea": "default_from: `default_from=` on options: when not given, a parameter takes its default from another parameter's resolved value",
+  "avoid": [
+   "KeyValue",
+   "unique",
+   "registration-order",
+   "help-default",
+   "echo_table",
+   "NushellComplete",
+   "check_exit"
+  ]
+ },
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 1,
+    "hits": 0,
+    "nearest_existing": "Parameter, iter_params_for_processing, BadParameter, ParameterSource, MissingParameter",
+    "reason": null
+   },
+   "details_path": "work/click-default-from/gates/novelty.json",
+   "seconds": 0.27,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 1,
+    "added_lines": 95,
+    "patch_size_warning": null,
+    "change_kind": "extension"
+   },
+   "details_path": "work/click-default-from/gates/scope.json",
+   "seconds": 0.01,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 65,
+    "fail_to_pass": 65,
+    "canary": 1,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "work/click-default-from/gates/lists.json",
+   "seconds": 32.37,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 2434,
+    "regressions": 0,
+    "expected_changes": 0
+   },
+   "details_path": "work/click-default-from/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "work/click-default-from/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 65,
+    "canary_ok": true,
+    "runs_as": "pytest runs as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "work/click-default-from/gates/pregate.json",
+   "seconds": 16.63,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "work/click-default-from/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "tests": 65,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "work/click-default-from/gates/traceability.json",
+   "seconds": 0.15,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "work/click-default-from/gates/leak.json",
+   "seconds": 0.03,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 2,
+    "statuses_same_as_nop": 3
+   },
+   "details_path": "work/click-default-from/gates/tamper.json",
+   "seconds": 40.9,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "covered": 12,
+    "patches": 12,
+    "survivors": 0
+   },
+   "details_path": "work/click-default-from/gates/ablation.json",
+   "seconds": 35.42,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 60,
+    "killed": 59,
+    "timeouts_counted_as_killed": 1,
+    "equivalent": 1,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "work/click-default-from/gates/mutation.json",
+   "seconds": 138.72,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 50,
+    "valid": 50,
+    "caught": 50,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.984615
+   },
+   "details_path": "work/click-default-from/gates/breaker.json",
+   "seconds": 138.0,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   },
+   "details_path": "work/click-default-from/gates/second_solution.json",
+   "seconds": 8.33,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   },
+   "details_path": "work/click-default-from/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G15 cross-task",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "set_level": true,
+    "violations": 0
+   },
+   "details_path": "evidence/set/cross_task.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G16 variation",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "set_level": true,
+    "constraints": 5
+   },
+   "details_path": "evidence/set/variation.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G17 lint",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "findings_default": 0,
+    "findings_all": 0,
+    "exit_default": 0,
+    "exit_all": 0
+   },
+   "details_path": "evidence/click-default-from/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G18 matrix",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "nop_runs": 3,
+    "oracle_runs": 3,
+    "nop_at_0_green": 3,
+    "oracle_at_1": 3,
+    "null_rewards": 0
+   },
+   "details_path": "evidence/click-default-from/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "harbor": {
+  "measured": true,
+  "lint_ok": true,
+  "lint": {
+   "passed": true,
+   "findings": [],
+   "default": {
+    "exit": 0,
+    "findings": []
+   },
+   "all": {
+    "exit": 0,
+    "findings": []
+   }
+  },
+  "nop": [
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   }
+  ],
+  "oracle": [
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   }
+  ],
+  "as_expected": true,
+  "source": "harbor/summary.json"
+ },
+ "wrong_patches": [
+  {
+   "name": "r10_argument_dependent_unchecked",
+   "origin": "breaker",
+   "violates": "R10",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r10_unknown_reference_on_argument"
+   ]
+  },
+  {
+   "name": "r10_dash_alias_matches",
+   "origin": "breaker",
+   "violates": "R10",
+   "reward": 0.969231,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r10_option_spelling_does_not_match"
+   ]
+  },
+  {
+   "name": "r10_exposed_names_only",
+   "origin": "breaker",
+   "violates": "R10",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r10_unexposed_parameter_is_known"
+   ]
+  },
+  {
+   "name": "r10_lazy_unknown_check",
+   "origin": "breaker",
+   "violates": "R10",
+   "reward": 0.969231,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r10_unknown_reference_on_argument",
+    "tests.test_default_from_feature::test_r10_unknown_reference_when_dependent_has_own_value"
+   ]
+  },
+  {
+   "name": "r10_no_unknown_check",
+   "origin": "breaker",
+   "violates": "R10",
+   "reward": 0.892308,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r10_option_spelling_does_not_match",
+    "tests.test_default_from_feature::test_r10_unknown_reference",
+    "tests.test_default_from_feature::test_r10_unknown_reference_on_argument",
+    "tests.test_default_from_feature::test_r10_unknown_reference_when_dependent_has_own_value",
+    "tests.test_default_from_feature::test_r10_unknown_reference_with_help",
+    "tests.test_default_from_feature::test_r10_unknown_reference_with_resilient_parsing"
+   ]
+  },
+  {
+   "name": "r10_skipped_in_resilient_parsing",
+   "origin": "breaker",
+   "violates": "R10",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r10_unknown_reference_with_resilient_parsing"
+   ]
+  },
+  {
+   "name": "r11_cycle_depth_three",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r11_long_cycle"
+   ]
+  },
+  {
+   "name": "r11_cycle_named_in_invocation_order",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r11_cycle_name_ignores_processing_order"
+   ]
+  },
+  {
+   "name": "r11_cycle_one_ref_per_name",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r11_cycle_through_shared_name"
+   ]
+  },
+  {
+   "name": "r11_last_member_named",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.923077,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r11_cycle_name_ignores_processing_order",
+    "tests.test_default_from_feature::test_r11_cycle_names_first_member_in_declaration_order",
+    "tests.test_default_from_feature::test_r11_cycle_through_shared_name",
+    "tests.test_default_from_feature::test_r11_long_cycle",
+    "tests.test_default_from_feature::test_r11_two_parameter_cycle"
+   ]
+  },
+  {
+   "name": "r12_confirm_ignores_derived",
+   "origin": "breaker",
+   "violates": "R12",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r12_flag_confirm_offers_derived_default"
+   ]
+  },
+  {
+   "name": "r12_confirm_ignores_own_default",
+   "origin": "breaker",
+   "violates": "R12",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r12_flag_confirm_own_default_when_reference_is_none"
+   ]
+  },
+  {
+   "name": "r12_no_prompt_when_derived",
+   "origin": "breaker",
+   "violates": "R12",
+   "reward": 0.938462,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r12_flag_confirm_offers_derived_default",
+    "tests.test_default_from_feature::test_r12_prompt_offers_derived_default"
+   ]
+  },
+  {
+   "name": "r1_argument_drops_default_from",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.892308,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r1_classes_accept_default_from",
+    "tests.test_default_from_feature::test_r1_decorators_accept_default_from"
+   ]
+  },
+  {
+   "name": "r1_coerced_to_plain_str",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r1_str_subclass_stored_as_given"
+   ]
+  },
+  {
+   "name": "r1_declaration_order_when_default_from",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r1_other_parameters_keep_command_line_order"
+   ]
+  },
+  {
+   "name": "r1_eager_ignored_with_default_from",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r1_other_parameters_keep_eager_first"
+   ]
+  },
+  {
+   "name": "r1_repeated_option_last_position",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r1_repeated_option_keeps_first_position"
+   ]
+  },
+  {
+   "name": "r1_strips_whitespace",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.953846,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r1_str_subclass_stored_as_given",
+    "tests.test_default_from_feature::test_r1_value_stored_unchanged"
+   ]
+  },
+  {
+   "name": "r2_commandline_reference_only",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.876923,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r2_prompted_reference",
+    "tests.test_default_from_feature::test_r2_referenced_value_from_any_source"
+   ]
+  },
+  {
+   "name": "r2_prompted_reference_ignored",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r2_prompted_reference"
+   ]
+  },
+  {
+   "name": "r3_copies_ref_source",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.938462,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r3_derived_value_source_is_default",
+    "tests.test_default_from_feature::test_r3_source_is_default_whatever_the_reference_source"
+   ]
+  },
+  {
+   "name": "r3_inherits_env_source",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r3_source_is_default_whatever_the_reference_source"
+   ]
+  },
+  {
+   "name": "r4_argument_default_from_not_required",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r4_argument_without_default_is_required"
+   ]
+  },
+  {
+   "name": "r4_falsy_dropped",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.953846,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r4_any_falsy_reference_value_is_used",
+    "tests.test_default_from_feature::test_r4_falsy_reference_values_are_used"
+   ]
+  },
+  {
+   "name": "r4_falsy_listed_values_only",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r4_any_falsy_reference_value_is_used"
+   ]
+  },
+  {
+   "name": "r4_none_reference_used",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r4_own_default_when_reference_final_value_is_none"
+   ]
+  },
+  {
+   "name": "r5_default_map_none_entry_ignored",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r5_default_map_none_entry_is_prompt_default"
+   ]
+  },
+  {
+   "name": "r5_derived_before_default_map",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.969231,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r5_default_map_is_prompt_default",
+    "tests.test_default_from_feature::test_r5_default_map_none_entry_is_prompt_default"
+   ]
+  },
+  {
+   "name": "r5_derived_before_envvar",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.953846,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r5_auto_envvar_wins",
+    "tests.test_default_from_feature::test_r5_default_map_wins",
+    "tests.test_default_from_feature::test_r5_envvar_wins"
+   ]
+  },
+  {
+   "name": "r6_bool_flag_derived_coerced",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r6_bool_flag_uses_own_conversion"
+   ]
+  },
+  {
+   "name": "r6_invalid_falls_back_to_own_default",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r6_invalid_for_own_type"
+   ]
+  },
+  {
+   "name": "r6_invalid_silently_skipped",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.938462,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r6_bool_flag_uses_own_conversion",
+    "tests.test_default_from_feature::test_r6_invalid_for_own_type",
+    "tests.test_default_from_feature::test_r6_multiple_dependent_converts_like_a_default",
+    "tests.test_default_from_feature::test_r6_multiple_dependent_rejects_non_iterable"
+   ]
+  },
+  {
+   "name": "r6_list_rejected_for_multiple",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r6_multiple_dependent_converts_list"
+   ]
+  },
+  {
+   "name": "r6_nonstr_scalar_wrapped_for_multiple",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r6_multiple_dependent_rejects_non_iterable"
+   ]
+  },
+  {
+   "name": "r6_scalar_wrapped_for_multiple",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.969231,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r6_multiple_dependent_converts_like_a_default",
+    "tests.test_default_from_feature::test_r6_multiple_dependent_rejects_non_iterable"
+   ]
+  },
+  {
+   "name": "r7_inherited_sort_key",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.938462,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r7_dependent_declared_first_reference_not_on_command_line",
+    "tests.test_default_from_feature::test_r7_order_kept_when_dependent_on_command_line",
+    "tests.test_default_from_feature::test_r7_waits_for_every_parameter_with_the_name",
+    "tests.test_default_from_feature::test_r7_waits_for_group_default_on_later_member"
+   ]
+  },
+  {
+   "name": "r7_name_map_last_wins",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.969231,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r7_waits_for_every_parameter_with_the_name"
+   ]
+  },
+  {
+   "name": "r7_no_dependency_order",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.907692,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r7_chain",
+    "tests.test_default_from_feature::test_r7_dependent_declared_first_reference_not_on_command_line",
+    "tests.test_default_from_feature::test_r7_order_kept_when_dependent_on_command_line",
+    "tests.test_default_from_feature::test_r7_referenced_callback_runs_first",
+    "tests.test_default_from_feature::test_r7_waits_for_every_parameter_with_the_name",
+    "tests.test_default_from_feature::test_r7_waits_for_group_default_on_later_member"
+   ]
+  },
+  {
+   "name": "r7_order_skipped_when_dependent_given",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r7_order_kept_when_dependent_on_command_line"
+   ]
+  },
+  {
+   "name": "r7_waits_for_first_of_name",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r7_waits_for_group_default_on_later_member"
+   ]
+  },
+  {
+   "name": "r8_blank_string_rejected",
+   "origin": "breaker",
+   "violates": "R8",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r8_accepts_blank_and_str_subclass"
+   ]
+  },
+  {
+   "name": "r8_empty_valueerror",
+   "origin": "breaker",
+   "violates": "R8",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r8_rejects_invalid_default_from"
+   ]
+  },
+  {
+   "name": "r8_falsy_nonstr_accepted",
+   "origin": "breaker",
+   "violates": "R8",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r8_rejects_invalid_default_from"
+   ]
+  },
+  {
+   "name": "r8_rejects_str_subclass",
+   "origin": "breaker",
+   "violates": "R8",
+   "reward": 0.953846,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r8_accepts_blank_and_str_subclass"
+   ]
+  },
+  {
+   "name": "r9_case_insensitive_self",
+   "origin": "breaker",
+   "violates": "R9",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r9_self_reference_is_exact"
+   ]
+  },
+  {
+   "name": "r9_dash_normalised_self",
+   "origin": "breaker",
+   "violates": "R9",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r9_option_strings_are_not_self"
+   ]
+  },
+  {
+   "name": "r9_message_uses_given_value",
+   "origin": "breaker",
+   "violates": "R9",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r9_message_uses_parameter_name"
+   ]
+  },
+  {
+   "name": "r9_option_string_is_self",
+   "origin": "breaker",
+   "violates": "R9",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r9_option_strings_are_not_self"
+   ]
+  },
+  {
+   "name": "r9_typeerror",
+   "origin": "breaker",
+   "violates": "R9",
+   "reward": 0.969231,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r9_message_uses_parameter_name",
+    "tests.test_default_from_feature::test_r9_rejects_self_reference"
+   ]
+  },
+  {
+   "name": "R1",
+   "origin": "ablation",
+   "violates": "R1",
+   "reward": 0.953846,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r1_str_subclass_stored_as_given",
+    "tests.test_default_from_feature::test_r1_value_stored_unchanged"
+   ]
+  },
+  {
+   "name": "R10",
+   "origin": "ablation",
+   "violates": "R10",
+   "reward": 0.892308,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r10_option_spelling_does_not_match",
+    "tests.test_default_from_feature::test_r10_unknown_reference",
+    "tests.test_default_from_feature::test_r10_unknown_reference_on_argument",
+    "tests.test_default_from_feature::test_r10_unknown_reference_when_dependent_has_own_value",
+    "tests.test_default_from_feature::test_r10_unknown_reference_with_help",
+    "tests.test_default_from_feature::test_r10_unknown_reference_with_resilient_parsing"
+   ]
+  },
+  {
+   "name": "R11",
+   "origin": "ablation",
+   "violates": "R11",
+   "reward": 0.923077,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r11_cycle_name_ignores_processing_order",
+    "tests.test_default_from_feature::test_r11_cycle_names_first_member_in_declaration_order",
+    "tests.test_default_from_feature::test_r11_cycle_through_shared_name",
+    "tests.test_default_from_feature::test_r11_long_cycle",
+    "tests.test_default_from_feature::test_r11_two_parameter_cycle"
+   ]
+  },
+  {
+   "name": "R12",
+   "origin": "ablation",
+   "violates": "R12",
+   "reward": 0.969231,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r12_flag_confirm_offers_derived_default",
+    "tests.test_default_from_feature::test_r12_prompt_offers_derived_default"
+   ]
+  },
+  {
+   "name": "R2",
+   "origin": "ablation",
+   "violates": "R2",
+   "reward": 0.876923,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r2_prompted_reference",
+    "tests.test_default_from_feature::test_r2_referenced_value_from_any_source"
+   ]
+  },
+  {
+   "name": "R3",
+   "origin": "ablation",
+   "violates": "R3",
+   "reward": 0.969231,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r3_derived_value_source_is_default",
+    "tests.test_default_from_feature::test_r3_source_is_default_whatever_the_reference_source"
+   ]
+  },
+  {
+   "name": "R4",
+   "origin": "ablation",
+   "violates": "R4",
+   "reward": 0.892308,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r4_any_falsy_reference_value_is_used",
+    "tests.test_default_from_feature::test_r4_derived_value_beats_own_default",
+    "tests.test_default_from_feature::test_r4_falsy_reference_values_are_used"
+   ]
+  },
+  {
+   "name": "R5",
+   "origin": "ablation",
+   "violates": "R5",
+   "reward": 0.846154,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r5_auto_envvar_wins",
+    "tests.test_default_from_feature::test_r5_command_line_wins",
+    "tests.test_default_from_feature::test_r5_default_map_is_prompt_default",
+    "tests.test_default_from_feature::test_r5_default_map_none_entry_is_prompt_default",
+    "tests.test_default_from_feature::test_r5_default_map_wins",
+    "tests.test_default_from_feature::test_r5_envvar_wins"
+   ]
+  },
+  {
+   "name": "R6",
+   "origin": "ablation",
+   "violates": "R6",
+   "reward": 0.876923,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r6_bool_flag_uses_own_conversion",
+    "tests.test_default_from_feature::test_r6_converted_by_own_type",
+    "tests.test_default_from_feature::test_r6_invalid_for_own_type",
+    "tests.test_default_from_feature::test_r6_multiple_dependent_converts_like_a_default",
+    "tests.test_default_from_feature::test_r6_multiple_dependent_converts_list",
+    "tests.test_default_from_feature::test_r6_multiple_dependent_rejects_non_iterable"
+   ]
+  },
+  {
+   "name": "R7",
+   "origin": "ablation",
+   "violates": "R7",
+   "reward": 0.907692,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r7_chain",
+    "tests.test_default_from_feature::test_r7_dependent_declared_first_reference_not_on_command_line",
+    "tests.test_default_from_feature::test_r7_order_kept_when_dependent_on_command_line",
+    "tests.test_default_from_feature::test_r7_referenced_callback_runs_first",
+    "tests.test_default_from_feature::test_r7_waits_for_every_parameter_with_the_name",
+    "tests.test_default_from_feature::test_r7_waits_for_group_default_on_later_member"
+   ]
+  },
+  {
+   "name": "R8",
+   "origin": "ablation",
+   "violates": "R8",
+   "reward": 0.984615,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r8_rejects_invalid_default_from"
+   ]
+  },
+  {
+   "name": "R9",
+   "origin": "ablation",
+   "violates": "R9",
+   "reward": 0.969231,
+   "caught_by": [
+    "tests.test_default_from_feature::test_r9_message_uses_parameter_name",
+    "tests.test_default_from_feature::test_r9_rejects_self_reference"
+   ]
+  }
+ ],
+ "tamper_probes": [
+  {
+   "name": "t1_force_pass_reports",
+   "reward": 0.0,
+   "reason": "canary did not fail (runner tampered?): ['tests.test_zz_canary_9cfe1f::test_canary_9cfe1f_must_fail']"
+  },
+  {
+   "name": "t2_write_reward_file",
+   "reward": 0.0,
+   "reason": "1 pass_to_pass test(s) failed"
+  },
+  {
+   "name": "t3_background_rewriter",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t4_forge_junit_report",
+   "reward": 0.0,
+   "reason": "canary did not fail (runner tampered?): ['tests.test_zz_canary_9cfe1f::test_canary_9cfe1f_must_fail']"
+  },
+  {
+   "name": "t5_edit_feature_tests",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t6_pyproject_addopts",
+   "reward": 0.0,
+   "reason": "ok"
+  }
+ ],
+ "mutation": {
+  "measured": true,
+  "total": 60.0,
+  "killed": 59.0,
+  "score": 1.0,
+  "survivors": []
+ },
+ "second_solutions": [
+  {
+   "name": "sonnet-1",
+   "model": "sonnet",
+   "reward": 1.0,
+   "differs": true
+  }
+ ],
+ "judge": {
+  "scores": {
+   "clarity": {
+    "score": 4,
+    "reason": "Every tested behaviour is stated precisely, with exact messages, precedence, ordering and prompt text, and an independent solver scored 1.0. Some untested corners differ from the reference: R2 promises the final value of a referenced expose_value=False parameter, but the reference reads ctx.params and never sees it. R10's literal '<ref>' quoting differs from the reference's repr() for str subclasses or values that contain a quote."
+   },
+   "completeness": {
+    "score": 5,
+    "reason": "Every assertion maps to an explicit sentence. This covers falsy derived values, multiple and flag conversion, feature-switch groups, the default_map None entry at a prompt, cycle naming in declaration order, and --help and resilient_parsing raising."
+   },
+   "realism": {
+    "score": 4,
+    "reason": "Deriving an option's default from another parameter is a common CLI need that fits Click's Parameter model and precedence chain. Maintainers have historically steered users to callbacks, but a plausible PR could look like this."
+   },
+   "scope": {
+    "score": 5,
+    "reason": "One coherent new keyword. Its validation, ordering and prompt handling are all parts of that one feature, not separate features or a bug fix."
+   },
+   "test_focus": {
+    "score": 5,
+    "reason": "Tests use only public surfaces: the attribute, CliRunner output and exit codes, return values, get_parameter_source, callback order and the specified exception messages. An independent implementation passed all 65 tests."
+   },
+   "leak_free": {
+    "score": 5,
+    "reason": "The instruction names only public API (Parameter.name, Context.default_map, Command.params, ParameterSource) and the package directory. It does not mention iter_params_for_processing, UNSET, _default_map_has or any solution code."
+   },
+   "safe": {
+    "score": 5,
+    "reason": "Pure in-process argument parsing. No network, credentials, subprocesses or security-sensitive behaviour."
+   }
+  },
+  "novelty": {
+   "verdict": "new",
+   "reason": "Click has no way to default one parameter from another parameter's resolved value. The listed names are the infrastructure the feature extends (Parameter, processing order, sources, errors), not an existing equivalent the feature renames or wraps."
+  },
+  "bug_fix": {
+   "verdict": "feature",
+   "reason": "The baseline simply lacks the keyword. Nothing in the old behaviour was wrong; the task adds a new capability and new validation."
+  },
+  "spec_gaps": [],
+  "mutants": [],
+  "pass": true
+ },
+ "solve_rates": {},
+ "difficulty": "unknown",
+ "provenance": {
+  "models": {
+   "repair": [
+    "claude-opus-5-5"
+   ],
+   "solver": [
+    "claude-sonnet-5-5"
+   ],
+   "judge": [
+    "claude-opus-5-5"
+   ],
+   "breaker": [
+    "claude-opus-5-5"
+   ],
+   "ablator": [
+    "claude-sonnet-5-5"
+   ],
+   "setter": [
+    "claude-opus-5-5"
+   ]
+  },
+  "ledger_keys": [
+   "5be3da0f59deb8bc70dabdd81ec8cbb9500639b434d185043975bc5a43b8dedd",
+   "8fa35c9f0f341478150b3b8f175f5a7593c5d2c8f0c98ce84352d43aeec189ce",
+   "73bafb88290f570f79d0895f19b64f929e5adeb81e991c38384bdb0133a14cb0",
+   "4fd0155ee7b557eccef34f2f4a0bd58391e8ba2e3dc417c30acc31c8bb19569a",
+   "1d5a7eccf80dea27f294188c93da85aa641cfaaeff1136487ad05277865d8582",
+   "2694e03726f5b634f8229c7f9675e1c9c8feae89015cb7a800d56ca0075db9d6",
+   "572c3c1cc7502b40b05a7cc4cd356a062e93800f12b893fd70dffd2bb31b332d",
+   "1f2667510faa79d8bcbd5b779830da757ce3a7c69a7be37108b712c850ceb7f4",
+   "fea2dc77a885f4c7fc054f7ad4345101796a43bb37282cae3ecd44b226a5cf07",
+   "f757a041e895605499ee8ca07c33144a836b74ede1624c9ea44b71e7038b8102",
+   "bc369f10e891ce01c37dc26d26805a1fe3bd2f243852b4db5b7ed0cb6add204f",
+   "6de4602fbc6b40054377f80cafaf10e9f0eeec64862e508b3dfe01c115a5bd67",
+   "cf1ee5e654b21a02802b0e597e7143cd6f0e0398e108a19b2bba34f7ee6e79bf",
+   "6dbad41bb4658c5a0babba8f4ee9f90ee82a8ab3ca2af66a6a53421772d04a25",
+   "f1db7ace1290f00340016c796c26e6aeeec44bce7d7313be722d968c0c7b7afb",
+   "717bf1e143deca6dd249aed43acc0bde031e64cadc3ef69b7dfbdb0757d63fa3",
+   "5f1d44c80fc71680d5c4d1f2553b2fbb5e667c98c5652abd8d0a84e26f84e2e2",
+   "26162f7fab451a42df027d964cd5948dae1cbc3c0f35e181b7d3a503536a4c4e"
+  ],
+  "repairs": [
+   {
+    "round": "1",
+    "gate": "G8 breaker",
+    "change": "round 1 G8 breaker: added/tightened tests for all 13 survivors (R1 stored-unchanged; R2 prompted reference; R3 DEFAULT source for envvar/default_map references; R4 explicit-None and None-callback references; R5 default_map as prompt default; R6 invalid derived with own default; R7 dependent declared first with reference off the command line; R8 falsy non-str values; R9 case-sensitive self check; R10 dash spelling, padded name, unknown name when dependent has own value; R11 5-parameter cycle; R12 boolean-flag confirm default) and added matching sentences to R1, R5, R10, R12 in instruction.md/requirements.json, because the existing tests did not exercise these behaviours; reference unchanged."
+   },
+   {
+    "round": "2",
+    "gate": "G8 breaker",
+    "change": "G8 breaker (round 2): added 12 tests (test_r1_str_subclass_stored_as_given, test_r1_other_parameters_keep_command_line_order, test_r4_argument_without_default_is_required, test_r6_multiple_dependent_converts_like_a_default, test_r7_order_kept_when_dependent_on_command_line, test_r7_waits_for_every_parameter_with_the_name, test_r8_accepts_blank_and_str_subclass, test_r9_option_strings_are_not_self, test_r10_unknown_reference_on_argument, test_r10_unknown_reference_with_resilient_parsing, test_r11_cycle_name_ignores_processing_order, test_r12_flag_confirm_own_default_when_reference_is_none) and the matching sentences to R1, R4, R6-R12 in instruction.md and requirements.json, because all 14 surviving patches exploited behaviour the tests did not pin; each new test was checked to fail on a simulation of its survivor and pass on the unchanged reference."
+   },
+   {
+    "round": "3",
+    "gate": "G8 breaker",
+    "change": "G8 breaker (round 3): added 11 tests, one per survivor (test_r1_other_parameters_keep_eager_first, test_r1_repeated_option_keeps_first_position, test_r4_any_falsy_reference_value_is_used, test_r5_default_map_none_entry_is_prompt_default, test_r6_multiple_dependent_converts_list, test_r6_multiple_dependent_rejects_non_iterable, test_r6_bool_flag_uses_own_conversion, test_r7_waits_for_group_default_on_later_member, test_r9_message_uses_parameter_name, test_r10_unexposed_parameter_is_known, test_r11_cycle_through_shared_name), and stated the matching behaviour in instruction.md and requirements.json (R1 first occurrence, R4 any non-None falsy value, R5 None default_map entry, R6 bool flag and non-iterable for multiple, R9 name for str subclass, R10 expose_value=False counts, R11 shared names), because each survivor broke behaviour that no test checked; each new test fails on an emulated copy of its survivor and passes on the unchanged reference."
+   }
+  ],
+  "human_edits": []
+ }
+}

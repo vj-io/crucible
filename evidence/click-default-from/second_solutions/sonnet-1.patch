@@ -1,0 +1,145 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..dc76d14 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -168,7 +168,33 @@ def iter_params_for_processing(
+ 
+         return not item.is_eager, idx
+ 
+-    return sorted(declaration_order, key=sort_key)
++    ordered = sorted(declaration_order, key=sort_key)
++
++    if not any(p.default_from is not None for p in ordered):
++        return ordered
++
++    # Move each dependent parameter after every parameter it takes its default
++    # from, leaving the relative order of everything else untouched.
++    result: list[Parameter] = []
++    done: set[int] = set()
++    visiting: set[int] = set()
++
++    def emit(param: Parameter) -> None:
++        if id(param) in done or id(param) in visiting:
++            return
++        visiting.add(id(param))
++        if param.default_from is not None:
++            for dep in ordered:
++                if dep.name == param.default_from:
++                    emit(dep)
++        visiting.discard(id(param))
++        done.add(id(param))
++        result.append(param)
++
++    for param in ordered:
++        emit(param)
++
++    return result
+ 
+ 
+ class ParameterSource(enum.IntEnum):
+@@ -1364,7 +1390,44 @@ class Command:
+             self.parse_args(ctx, args)
+         return ctx
+ 
++    def _check_default_from(self, ctx: Context) -> None:
++        """Reject unknown names and cycles in ``default_from`` references."""
++        params = self.get_params(ctx)
++        names = {p.name for p in params}
++
++        for param in params:
++            ref = param.default_from
++            if ref is not None and ref not in names:
++                raise ValueError(
++                    f"Parameter '{param.name}' takes its default from '{ref}', "
++                    f"but the command has no parameter named '{ref}'."
++                )
++
++        refs: dict[str | None, set[str]] = {}
++        for param in params:
++            if param.default_from is not None:
++                refs.setdefault(param.name, set()).add(param.default_from)
++
++        for param in params:
++            if param.default_from is None:
++                continue
++            seen: set[str] = set()
++            stack = [param.default_from]
++            while stack:
++                name = stack.pop()
++                if name == param.name:
++                    raise ValueError(
++                        "Circular 'default_from' reference involving parameter "
++                        f"'{param.name}'."
++                    )
++                if name in seen:
++                    continue
++                seen.add(name)
++                stack.extend(refs.get(name, ()))
++
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
++        self._check_default_from(ctx)
++
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+ 
+@@ -2352,10 +2415,23 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        default_from: str | None = None,
+     ) -> None:
++        if default_from is not None and (
++            not isinstance(default_from, str) or default_from == ""
++        ):
++            raise TypeError("'default_from' must be a non-empty string or None.")
++
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+         )
++
++        if default_from is not None and default_from == self.name:
++            raise ValueError(
++                f"Parameter '{self.name}' cannot take its default from itself."
++            )
++
++        self.default_from = default_from
+         self.type: types.ParamType[t.Any] = types.convert_type(type, default)
+ 
+         # Default nargs to what the type tells us if we have that
+@@ -2502,6 +2578,10 @@ class Parameter(ABC):
+         .. versionchanged:: 8.0
+             Added the ``call`` parameter.
+         """
++        derived = self._derived_default(ctx)
++        if derived is not None:
++            return derived
++
+         value = ctx.lookup_default(self.name, call=False)
+ 
+         if value is None and not ctx._default_map_has(self.name):
+@@ -2512,6 +2592,14 @@ class Parameter(ABC):
+ 
+         return value
+ 
++    def _derived_default(self, ctx: Context) -> t.Any:
++        """Final value of the ``default_from`` parameter, or ``None`` if there is
++        none (not applicable, not processed yet, or the value is ``None``).
++        """
++        if self.default_from is None or ctx._default_map_has(self.name):
++            return None
++        return self._hide_unset(ctx.params.get(self.default_from, UNSET))
++
+     @abstractmethod
+     def add_to_parser(self, parser: _OptionParser, ctx: Context) -> None: ...
+ 
+@@ -3241,6 +3329,10 @@ class Option(Parameter):
+             flags, fixing negative boolean flags like
+             ``flag_value=False, default=True``.
+         """
++        derived = self._derived_default(ctx)
++        if derived is not None:
++            return derived
++
+         raw = super().get_default(ctx, call=False)
+         value = self._resolve_lazy_default(raw)
+         # Only invoke the value as a callable when the lazy resolver passed it through

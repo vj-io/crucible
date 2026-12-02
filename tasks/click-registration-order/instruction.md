@@ -57,7 +57,8 @@ registered, whether through `Group.add_command` or through the
 hidden subcommands are included. A command added under an additional name (for example
 `grp.add_command(grp.commands["status"], name="st")`) is listed at the
 position where that additional name was registered. The listing always
-reflects the current contents of `Group.commands`: a new name assigned
+reflects the current contents of `Group.commands` at the time of the call,
+even when the same `Context` is passed again: a new name assigned
 directly into that dict is listed after the names already there, and a name
 deleted from it is no longer listed.
 
@@ -90,7 +91,8 @@ yields the non-hidden names that start with `incomplete` (compared
 case-sensitively) in `list_commands` order. A name that only contains
 `incomplete` somewhere else is not yielded. A visible command registered
 under several names is yielded under each matching name. This applies to
-the top-level group, to nested groups and to a `CommandCollection`.
+the top-level group, to nested groups, to the sibling subcommands offered
+after a subcommand of a chained group, and to a `CommandCollection`.
 
 **R6. The `sort_commands` parameter.** `Group` and `CommandCollection`
 accept a `sort_commands` keyword argument. Its default is `False`. The value
@@ -101,8 +103,9 @@ without `sort_commands` gets `False`, whatever the parent's setting, also
 when the parent's `group_class` is `type`.
 
 **R7. Sorted listing when enabled.** When `sort_commands` is `True`,
-`list_commands` returns the registered names sorted in ascending order using
-Python's default string ordering, which compares by code point. For example
+`list_commands` returns all the registered names, hidden ones included,
+sorted in ascending order using Python's default string ordering, which
+compares by code point (no Unicode normalization). For example
 the names `beta`, `alpha`, `Zulu`, `_x`, `alpha2`, `Alpha` are listed as
 `Alpha`, `Zulu`, `_x`, `alpha`, `alpha2`, `beta`, `cmd2`, `cmd10`, `cmd1`
 are listed as `cmd1`, `cmd10`, `cmd2`, and `a_b`, `ab`, `aB`, `a-b` are
@@ -153,14 +156,16 @@ by the collection itself and by sources or by several sources, appears
 exactly once in `CommandCollection.list_commands`, at the position of its
 first occurrence in the order described in R10. Names are compared exactly,
 so `Build` and `build` are different names, and so are `foo-bar` and
-`foo_bar`. Only names are de-duplicated: the same command object provided
+`foo_bar`, and so are a precomposed `é` and an `e` followed by a combining
+accent. Only names are de-duplicated: the same command object provided
 under two different names is listed under both. For example, with sources
 `[a, b]` where `a` lists `s`, `q` and `b` lists `q`, `c`, `s`, `d`, the
 collection lists `s`, `q`, `c`, `d`.
 
 **R12. `CommandCollection` sorting.** When a `CommandCollection`'s
-`sort_commands` is `True`, its `list_commands` returns the de-duplicated
-names from R11 sorted as described in R7, also when it has no sources.
+`sort_commands` is `True`, its `list_commands` returns all the de-duplicated
+names from R11, hidden ones included, sorted as described in R7, also when
+it has no sources.
 
 ## Constraints
 

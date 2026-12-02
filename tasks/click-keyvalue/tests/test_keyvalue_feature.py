@@ -1,3 +1,4 @@
+import collections
 import decimal
 import pathlib
 import re
@@ -59,6 +60,7 @@ def test_r1_name_includes_separator():
         (click.KeyValue(), "key=value"),
         (click.KeyValue(separator=":"), "key:value"),
         (click.KeyValue(int, "=>"), "key=>value"),
+        (click.KeyValue(separator="AS"), "keyASvalue"),
     ]
     failures = [
         f"{ty.separator!r}: name {ty.name!r}, expected {expected!r}"
@@ -117,8 +119,18 @@ def test_r3_key_stripped_value_kept():
             ("　k\x1f=v", ("k", "v")),
             ("k=v\n", ("k", "v\n")),
             ("k=v\r\n", ("k", "v\r\n")),
+            ("﻿k=v", ("﻿k", "v")),
+            ("​k​=v", ("​k​", "v")),
             ("k= v ", ("k", " v ")),
         ],
+    )
+    assert not failures, failures
+
+
+def test_r3_pair_value_kept():
+    failures = _converted(
+        click.KeyValue(),
+        [(("k", " v "), ("k", " v ")), (["k", "\tv\n"], ("k", "\tv\n"))],
     )
     assert not failures, failures
 
@@ -144,6 +156,8 @@ def test_r4_missing_separator_rejected():
             ("ab", "'ab' is not in KEY=VALUE format."),
             ("it's", "\"it's\" is not in KEY=VALUE format."),
             ("a\tb", "'a\\tb' is not in KEY=VALUE format."),
+            ("   ", "'   ' is not in KEY=VALUE format."),
+            ("\t", "'\\t' is not in KEY=VALUE format."),
         ],
     )
     assert not failures, failures
@@ -230,6 +244,22 @@ def test_r6_value_type_uses_context():
     assert result.output == "('region', 'eu')\n"
 
 
+def test_r6_pair_value_uses_context():
+    @click.command(context_settings={"token_normalize_func": str.lower})
+    @click.option(
+        "--set",
+        "setting",
+        type=click.KeyValue(click.Choice(["eu", "us"])),
+        default=("region", "EU"),
+    )
+    def cli(setting):
+        click.echo(repr(setting))
+
+    result = CliRunner().invoke(cli, [])
+    assert result.exception is None, result.output
+    assert result.output == "('region', 'eu')\n"
+
+
 def test_r7_value_error_names_key():
     failures = _messages(
         click.KeyValue(int),
@@ -249,6 +279,16 @@ def test_r7_value_error_names_key():
     assert not failures, failures
 
 
+def test_r7_command_line_error_names_key():
+    cli = _settings_cli(type=click.KeyValue(int), multiple=True)
+    result = CliRunner().invoke(cli, ["--set", "n=x"])
+    assert result.exit_code == 2
+    assert (
+        "Invalid value for '--set': Invalid value for key 'n': 'x' is not a valid"
+        " integer." in result.output
+    )
+
+
 def test_r8_custom_separator():
     failures = _converted(
         click.KeyValue(separator=":"),
@@ -260,7 +300,21 @@ def test_r8_custom_separator():
     )
     failures += _converted(click.KeyValue(separator="."), [("a.b.c", ("a", "b.c"))])
     failures += _converted(click.KeyValue(separator="+"), [("x+y+z", ("x", "y+z"))])
-    failures += _converted(click.KeyValue(separator=" "), [("a b c", ("a", "b c"))])
+    failures += _converted(
+        click.KeyValue(separator=" "), [("a b c", ("a", "b c")), ("a  b", ("a", " b"))]
+    )
+    assert not failures, failures
+
+
+def test_r8_separator_matched_exactly():
+    failures = _messages(
+        click.KeyValue(separator="as"),
+        [("aASb", "'aASb' is not in KEYASVALUE format.")],
+    )
+    failures += _messages(
+        click.KeyValue(separator=" "),
+        [("a\tb", "'a\\tb' is not in KEY VALUE format.")],
+    )
     assert not failures, failures
 
 
@@ -285,6 +339,19 @@ def test_r9_accepts_pairs():
     failures += _converted(click.KeyValue(separator=":"), [(("h:p", "v"), ("h:p", "v"))])
     failures += _converted(
         click.KeyValue(int), [(("n", "3"), ("n", 3)), (["n", 4], ("n", 4))]
+    )
+    assert not failures, failures
+
+
+def test_r9_accepts_tuple_and_list_subclasses():
+    Pair = collections.namedtuple("Pair", "key value")
+
+    class PairList(list):
+        pass
+
+    failures = _converted(
+        click.KeyValue(),
+        [(Pair("a", "1"), ("a", "1")), (PairList(["b", "2"]), ("b", "2"))],
     )
     assert not failures, failures
 
@@ -314,6 +381,12 @@ def test_r9_rejects_other_values():
                 pathlib.PurePosixPath("a=b"),
                 "PurePosixPath('a=b') is not in KEY=VALUE format.",
             ),
+            ((b"a", "1"), "(b'a', '1') is not in KEY=VALUE format."),
+            (
+                collections.deque(["a", "1"]),
+                "deque(['a', '1']) is not in KEY=VALUE format.",
+            ),
+            (collections.UserList(["a", "1"]), "['a', '1'] is not in KEY=VALUE format."),
         ],
     )
     assert not failures, failures
@@ -387,6 +460,7 @@ def test_r12_help_metavar():
         (click.KeyValue(), "KEY=VALUE"),
         (click.KeyValue(int, separator=":"), "KEY:VALUE"),
         (click.KeyValue(separator="as"), "KEYASVALUE"),
+        (click.KeyValue(click.Choice(["eu", "us"])), "KEY=VALUE"),
     ]:
         for multiple in (True, False):
             cli = _settings_cli(type=ty, multiple=multiple, help="A setting.")

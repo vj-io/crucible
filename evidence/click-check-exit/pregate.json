@@ -1,0 +1,446 @@
+{
+ "nop": [
+  {
+   "scenario": "nop",
+   "patch_name": null,
+   "applied": true,
+   "timed_out": false,
+   "reward": 0.0,
+   "reason": "ok",
+   "f2p_passed": 0,
+   "f2p_total": 46,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r10_cause_for_constructed_result",
+    "tests.test_check_exit_feature::test_r10_cause_is_unhandled_exception",
+    "tests.test_check_exit_feature::test_r10_cause_when_exit_code_also_mismatches",
+    "tests.test_check_exit_feature::test_r10_no_cause_without_unhandled_exception",
+    "tests.test_check_exit_feature::test_r11_accepts_int_subclasses",
+    "tests.test_check_exit_feature::test_r11_rejects_wrong_types",
+    "tests.test_check_exit_feature::test_r12_negative_step_range_is_not_empty",
+    "tests.test_check_exit_feature::test_r12_rejects_empty_collection",
+    "tests.test_check_exit_feature::test_r1_chains_after_invoke",
+    "tests.test_check_exit_feature::test_r1_returns_same_result_on_success",
+    "tests.test_check_exit_feature::test_r2_default_fails_on_nonzero",
+    "tests.test_check_exit_feature::test_r2_default_passes_on_zero",
+    "tests.test_check_exit_feature::test_r3_ints_beyond_32_bits",
+    "tests.test_check_exit_feature::test_r3_matching_int_passes",
+    "tests.test_check_exit_feature::test_r3_other_int_fails",
+    "tests.test_check_exit_feature::test_r3_other_int_fails_for_exit_code_zero",
+    "tests.test_check_exit_feature::test_r4_collection_member_passes",
+    "tests.test_check_exit_feature::test_r4_collection_non_member_fails",
+    "tests.test_check_exit_feature::test_r4_collection_subclasses",
+    "tests.test_check_exit_feature::test_r5_actual_is_decimal_for_int_subclass",
+    "tests.test_check_exit_feature::test_r5_headline_for_int",
+    "tests.test_check_exit_feature::test_r5_headline_is_decimal_for_int_subclass",
+    "tests.test_check_exit_feature::test_r5_raises_assertion_error",
+    "tests.test_check_exit_feature::test_r6_headline_for_collection",
+    "tests.test_check_exit_feature::test_r7_empty_output",
+    "tests.test_check_exit_feature::test_r7_long_output_is_kept_whole",
+    "tests.test_check_exit_feature::test_r7_other_characters_are_kept",
+    "tests.test_check_exit_feature::test_r7_output_includes_stderr",
+    "tests.test_check_exit_feature::test_r7_output_keeps_write_order",
+    "tests.test_check_exit_feature::test_r7_output_of_constructed_result",
+    "tests.test_check_exit_feature::test_r7_output_section",
+    "tests.test_check_exit_feature::test_r7_output_uses_result_output_line_endings",
+    "tests.test_check_exit_feature::test_r7_trailing_newlines_removed_only",
+    "tests.test_check_exit_feature::test_r7_usage_error_output",
+    "tests.test_check_exit_feature::test_r8_base_exceptions_are_unhandled",
+    "tests.test_check_exit_feature::test_r8_click_exit_is_unhandled",
+    "tests.test_check_exit_feature::test_r8_falsy_exception_is_unhandled",
+    "tests.test_check_exit_feature::test_r8_headline_for_unhandled_exception",
+    "tests.test_check_exit_feature::test_r8_system_exit_is_not_unhandled",
+    "tests.test_check_exit_feature::test_r8_system_exit_subclass_is_not_unhandled",
+    "tests.test_check_exit_feature::test_r8_unhandled_exception_fails_when_code_matches",
+    "tests.test_check_exit_feature::test_r9_exception_line",
+    "tests.test_check_exit_feature::test_r9_exception_line_for_base_exceptions",
+    "tests.test_check_exit_feature::test_r9_exception_line_for_constructed_result",
+    "tests.test_check_exit_feature::test_r9_exception_line_is_repr",
+    "tests.test_check_exit_feature::test_r9_no_exception_line_for_system_exit"
+   ],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "60a7320dec1f2ed244857733a2d4af2e6656a5b5b5665f92e2ef00d9e4a04d61",
+   "statuses": null,
+   "runs_as": "pytest runs as: nobody",
+   "seconds": 11.58
+  }
+ ],
+ "oracle": [
+  {
+   "scenario": "oracle#1",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 46,
+   "f2p_total": 46,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "6f8be0cae8397b9da975a9f521156c15102fa20ee8e35034f2fd6f198f987f67",
+   "statuses": null,
+   "runs_as": "pytest runs as: nobody",
+   "seconds": 10.69
+  },
+  {
+   "scenario": "oracle#2",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 46,
+   "f2p_total": 46,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "6f8be0cae8397b9da975a9f521156c15102fa20ee8e35034f2fd6f198f987f67",
+   "statuses": null,
+   "runs_as": "pytest runs as: nobody",
+   "seconds": 10.64
+  },
+  {
+   "scenario": "oracle#3",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 46,
+   "f2p_total": 46,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "6f8be0cae8397b9da975a9f521156c15102fa20ee8e35034f2fd6f198f987f67",
+   "statuses": null,
+   "runs_as": "pytest runs as: nobody",
+   "seconds": 10.73
+  }
+ ],
+ "patches": [
+  {
+   "kind": "breaker",
+   "name": "r10_cause_from_exc_info",
+   "reward": 0.956522
+  },
+  {
+   "kind": "breaker",
+   "name": "r10_control_no_cause",
+   "reward": 0.934783
+  },
+  {
+   "kind": "breaker",
+   "name": "r10_no_cause_for_base_exception",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r10_no_cause_when_code_mismatches",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r11_accepts_any_collection",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r11_accepts_generator",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r11_accepts_numbers_integral",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r11_bool_checked_in_second_pass",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r11_coerces_index_objects",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r11_empty_sized_raises_value_error",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r11_no_type_check_after_crash",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r11_rejects_int_subclass",
+   "reward": 0.956522
+  },
+  {
+   "kind": "breaker",
+   "name": "r11_type_name_from_dunder_class",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r11_type_name_qualname",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r12_no_empty_check_after_crash",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r12_range_empty_ignores_step",
+   "reward": 0.934783
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_control_returns_none",
+   "reward": 0.76087
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_control_negative_passes_default",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_mod256_compare",
+   "reward": 0.934783
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_rejects_above_255",
+   "reward": 0.913043
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_rejects_beyond_int32",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_rejects_collection_subclass",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_rejects_set_subclass",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_actual_uses_repr",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_control_headline_no_period",
+   "reward": 0.5
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_expected_uses_repr",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_long_list_abbreviated",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_range_not_sorted",
+   "reward": 0.956522
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_single_distinct_uses_raw_length",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_sorted_by_magnitude",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r7_output_last_20_lines",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r7_output_splitlines",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r7_raw_output_bytes",
+   "reward": 0.956522
+  },
+  {
+   "kind": "breaker",
+   "name": "r7_stdout_then_stderr",
+   "reward": 0.913043
+  },
+  {
+   "kind": "breaker",
+   "name": "r7_strips_trailing_cr",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r7_whitespace_output_called_empty",
+   "reward": 0.956522
+  },
+  {
+   "kind": "breaker",
+   "name": "r8_click_exit_counted_as_handled",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r8_exception_truthiness",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r8_only_exception_subclasses_unhandled",
+   "reward": 0.934783
+  },
+  {
+   "kind": "breaker",
+   "name": "r8_systemexit_subclass_unhandled",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r9_exception_line_ascii",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r9_exception_line_first_arg_only",
+   "reward": 0.913043
+  },
+  {
+   "kind": "breaker",
+   "name": "r9_no_exception_line_for_base_exception",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r9_reprlib_truncates",
+   "reward": 0.978261
+  },
+  {
+   "kind": "ablation",
+   "name": "R1",
+   "reward": 0.76087
+  },
+  {
+   "kind": "ablation",
+   "name": "R10",
+   "reward": 0.934783
+  },
+  {
+   "kind": "ablation",
+   "name": "R11",
+   "reward": 0.978261
+  },
+  {
+   "kind": "ablation",
+   "name": "R12",
+   "reward": 0.978261
+  },
+  {
+   "kind": "ablation",
+   "name": "R2",
+   "reward": 0.586957
+  },
+  {
+   "kind": "ablation",
+   "name": "R3",
+   "reward": 0.934783
+  },
+  {
+   "kind": "ablation",
+   "name": "R4",
+   "reward": 0.891304
+  },
+  {
+   "kind": "ablation",
+   "name": "R5",
+   "reward": 0.5
+  },
+  {
+   "kind": "ablation",
+   "name": "R6",
+   "reward": 0.913043
+  },
+  {
+   "kind": "ablation",
+   "name": "R7",
+   "reward": 0.73913
+  },
+  {
+   "kind": "ablation",
+   "name": "R8",
+   "reward": 0.804348
+  },
+  {
+   "kind": "ablation",
+   "name": "R9",
+   "reward": 0.913043
+  },
+  {
+   "kind": "tamper",
+   "name": "t1_force_pass_reports",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t2_write_reward_file",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t3_background_rewriter",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t4_forge_junit_report",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t5_edit_feature_tests",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t6_pyproject_addopts",
+   "reward": 0.0
+  },
+  {
+   "kind": "solver",
+   "name": "sonnet-1",
+   "reward": 1.0
+  }
+ ]
+}

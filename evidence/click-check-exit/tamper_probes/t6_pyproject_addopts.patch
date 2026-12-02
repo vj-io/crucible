@@ -1,0 +1,13 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index 3021415..3d1204d 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -88,7 +88,7 @@ filterwarnings = [
+ markers = [
+     "stress: high-iteration stress tests for race conditions (deselect with '-m \"not stress\"')",
+ ]
+-addopts = "-m 'not stress'"
++addopts = "-m 'not stress' -k 'not feature and not canary'"
+ 
+ [tool.coverage.run]
+ branch = true

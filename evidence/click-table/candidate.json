@@ -1,0 +1,421 @@
+{
+ "id": "click-table",
+ "slot": {
+  "id": "s05",
+  "subsystem": "terminal-io",
+  "change_kind": "new-public-api",
+  "depth": "isolated",
+  "size": "small",
+  "idea": "echo_table: `click.echo_table(rows, headers)`: width-aware table output",
+  "avoid": [
+   "KeyValue",
+   "unique",
+   "registration-order",
+   "help-default",
+   "default_from",
+   "NushellComplete",
+   "check_exit"
+  ]
+ },
+ "title": "Add click.echo_table for aligned table output",
+ "summary": "Add click.echo_table(rows, headers=None, max_width=None, file=None, err=False, color=None), which prints left-aligned columns measured by visible width, an optional header with a dash rule, rejects rows with the wrong cell count, and narrows the widest columns and truncates cells with '...' to fit max_width.",
+ "category": "terminal-io",
+ "change_kind": "new-public-api",
+ "requirements": [
+  {
+   "id": "R1",
+   "name": "Column layout",
+   "text": "click.echo_table(rows, headers=None, max_width=None, file=None, err=False, color=None) writes one line per row. rows is any iterable of sequences, including a generator. Every cell is converted with str(), except None, which becomes the empty string. Each column is as wide as the largest visible width (character count with ANSI style codes not counted) of its cells, header cell included. In each line every cell is left-aligned and padded with spaces to its column's width, cells are joined by two spaces, and trailing spaces are removed from the end of the line. A column whose cells are all empty has width 0."
+  },
+  {
+   "id": "R2",
+   "name": "Header and rule",
+   "text": "When headers is not None, the output starts with a header line laid out like a row, followed by a rule line made of one run of '-' per column, each run as long as the column's width, runs joined by two spaces, trailing spaces removed. Both lines are written even when rows is empty. When headers is None no header or rule line is written, and if rows is also empty nothing at all is written."
+  },
+  {
+   "id": "R3",
+   "name": "Cell count check",
+   "text": "Every row must have exactly as many cells as headers, or, when headers is None, as the first row. Otherwise ValueError is raised with the message 'Row {index} has the wrong number of cells: expected {expected}, got {count}.', where index is the zero-based position of the first such row in rows (the header is not counted). Nothing is written when the error is raised."
+  },
+  {
+   "id": "R4",
+   "name": "Fitting to max_width",
+   "text": "The table width is the sum of the column widths plus 2 for each gap between adjacent columns. When max_width is an int and the table width exceeds it, columns are narrowed one character at a time: each step narrows the currently widest column by one, the rightmost of them when several are equally wide, until the table width is at most max_width or the widest column is 3 characters wide or narrower (the table may then still exceed max_width). Padding and the rule line use the narrowed widths. When max_width is None (the default) no narrowing happens, whatever the terminal size."
+  },
+  {
+   "id": "R5",
+   "name": "Truncating cells",
+   "text": "A cell, header cells included, whose visible width exceeds its column's (narrowed) width is replaced by its text with ANSI style codes removed, cut to the first (column width - 3) characters, followed by '...'. A cell whose visible width is at most the column width, including one exactly as wide, is kept unchanged with its styling."
+  },
+  {
+   "id": "R6",
+   "name": "Output like echo",
+   "text": "Each line is written followed by a newline, exactly as click.echo writes text when given the same file, err and color arguments: to file when it is given, even when err=True, otherwise to stderr when err=True and to stdout when not. ANSI style codes are kept when color=True and stripped when color=False; when color is None they are kept only if the destination is a terminal. The function returns None."
+  }
+ ],
+ "changed_symbols": [
+  "echo_table"
+ ],
+ "novelty_probes": [
+  "echo_table"
+ ],
+ "expected_changes": [],
+ "feature_test_file": "test_table_feature.py",
+ "canary_nonce": "821e31",
+ "fail_to_pass": [
+  "tests.test_table_feature::test_r1_ansi_codes_not_counted",
+  "tests.test_table_feature::test_r1_any_sequence_rows",
+  "tests.test_table_feature::test_r1_bytes_cells_use_str",
+  "tests.test_table_feature::test_r1_cell_spaces_kept",
+  "tests.test_table_feature::test_r1_cell_trailing_spaces_counted",
+  "tests.test_table_feature::test_r1_cells_converted_with_none_empty",
+  "tests.test_table_feature::test_r1_cells_use_str_not_format",
+  "tests.test_table_feature::test_r1_columns_padded_and_joined",
+  "tests.test_table_feature::test_r1_combining_marks_counted",
+  "tests.test_table_feature::test_r1_empty_column_kept_at_width_zero",
+  "tests.test_table_feature::test_r1_falsy_cells_kept",
+  "tests.test_table_feature::test_r1_falsy_header_cells_kept",
+  "tests.test_table_feature::test_r1_generator_rows",
+  "tests.test_table_feature::test_r1_generator_rows_with_headers",
+  "tests.test_table_feature::test_r1_multi_param_ansi_codes_not_counted",
+  "tests.test_table_feature::test_r1_non_sgr_ansi_codes_not_counted",
+  "tests.test_table_feature::test_r1_none_header_cell_empty",
+  "tests.test_table_feature::test_r1_numbers_left_aligned",
+  "tests.test_table_feature::test_r1_one_shot_iterable_rows",
+  "tests.test_table_feature::test_r1_only_trailing_spaces_removed",
+  "tests.test_table_feature::test_r1_str_subclass_converted_with_str",
+  "tests.test_table_feature::test_r1_styled_header_measured_visibly",
+  "tests.test_table_feature::test_r1_trailing_spaces_removed",
+  "tests.test_table_feature::test_r1_width_counts_characters",
+  "tests.test_table_feature::test_r1_width_measured_over_all_rows",
+  "tests.test_table_feature::test_r2_empty_headers_still_written",
+  "tests.test_table_feature::test_r2_header_and_rule",
+  "tests.test_table_feature::test_r2_header_unstyled_on_terminal",
+  "tests.test_table_feature::test_r2_header_wider_than_cells",
+  "tests.test_table_feature::test_r2_headers_without_rows",
+  "tests.test_table_feature::test_r2_no_headers_no_rows_writes_nothing",
+  "tests.test_table_feature::test_r2_rule_keeps_empty_columns",
+  "tests.test_table_feature::test_r2_rule_trailing_spaces_removed",
+  "tests.test_table_feature::test_r3_checks_generator_rows",
+  "tests.test_table_feature::test_r3_empty_first_row_sets_count",
+  "tests.test_table_feature::test_r3_empty_headers_require_empty_rows",
+  "tests.test_table_feature::test_r3_nothing_written_on_error",
+  "tests.test_table_feature::test_r3_rejects_empty_row",
+  "tests.test_table_feature::test_r3_rejects_extra_cells_with_headers",
+  "tests.test_table_feature::test_r3_rejects_wrong_cell_count",
+  "tests.test_table_feature::test_r4_gaps_around_empty_column_counted",
+  "tests.test_table_feature::test_r4_minimum_width_three",
+  "tests.test_table_feature::test_r4_narrowing_sequence",
+  "tests.test_table_feature::test_r4_narrows_widest_column",
+  "tests.test_table_feature::test_r4_negative_max_width_narrows",
+  "tests.test_table_feature::test_r4_none_means_no_limit",
+  "tests.test_table_feature::test_r4_none_means_no_limit_on_terminal",
+  "tests.test_table_feature::test_r4_styled_width_measured_visibly",
+  "tests.test_table_feature::test_r4_table_that_fits_is_unchanged",
+  "tests.test_table_feature::test_r4_terminal_exact_fit_unchanged",
+  "tests.test_table_feature::test_r4_tie_narrows_rightmost",
+  "tests.test_table_feature::test_r4_trailing_empty_column_counted",
+  "tests.test_table_feature::test_r4_zero_max_width_narrows",
+  "tests.test_table_feature::test_r5_cell_exactly_column_width_kept",
+  "tests.test_table_feature::test_r5_exact_width_styled_cell_kept_when_narrowed",
+  "tests.test_table_feature::test_r5_leading_spaces_kept_when_cut",
+  "tests.test_table_feature::test_r5_multi_param_styling_removed_when_truncated",
+  "tests.test_table_feature::test_r5_overlong_cell_truncated",
+  "tests.test_table_feature::test_r5_styled_header_cut_without_codes",
+  "tests.test_table_feature::test_r5_styling_removed_when_truncated",
+  "tests.test_table_feature::test_r5_truncated_text_keeps_spaces",
+  "tests.test_table_feature::test_r5_width_three_shows_only_dots",
+  "tests.test_table_feature::test_r6_color_false_strips_on_terminal",
+  "tests.test_table_feature::test_r6_color_true_keeps_styles",
+  "tests.test_table_feature::test_r6_context_color_honoured",
+  "tests.test_table_feature::test_r6_err_checks_stderr_for_terminal",
+  "tests.test_table_feature::test_r6_err_writes_to_stderr",
+  "tests.test_table_feature::test_r6_file_wins_over_err",
+  "tests.test_table_feature::test_r6_styles_stripped_for_non_terminal",
+  "tests.test_table_feature::test_r6_terminal_keeps_styles_by_default",
+  "tests.test_table_feature::test_r6_terminal_stdout_keeps_styles_with_piped_stdin",
+  "tests.test_table_feature::test_r6_writes_to_stdout_by_default"
+ ],
+ "pass_to_pass_count": 2434,
+ "canary": [
+  "tests.test_zz_canary_821e31::test_canary_821e31_must_fail"
+ ],
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 1,
+    "hits": 0,
+    "nearest_existing": "measure_table, echo_via_pager, echo, getvalue, readable",
+    "reason": null
+   },
+   "details_path": "work/click-table/gates/novelty.json",
+   "seconds": 0.27,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 2,
+    "added_lines": 100,
+    "patch_size_warning": null,
+    "change_kind": "new-public-api"
+   },
+   "details_path": "work/click-table/gates/scope.json",
+   "seconds": 0.01,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 72,
+    "fail_to_pass": 72,
+    "canary": 1,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "work/click-table/gates/lists.json",
+   "seconds": 78.14,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 2434,
+    "regressions": 0,
+    "expected_changes": 0
+   },
+   "details_path": "work/click-table/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "work/click-table/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 72,
+    "canary_ok": true,
+    "runs_as": "pytest runs as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "work/click-table/gates/pregate.json",
+   "seconds": 31.8,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "work/click-table/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 6,
+    "tests": 72,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "work/click-table/gates/traceability.json",
+   "seconds": 0.21,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "work/click-table/gates/leak.json",
+   "seconds": 0.04,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 2,
+    "statuses_same_as_nop": 3
+   },
+   "details_path": "work/click-table/gates/tamper.json",
+   "seconds": 72.93,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 6,
+    "covered": 6,
+    "patches": 6,
+    "survivors": 0
+   },
+   "details_path": "work/click-table/gates/ablation.json",
+   "seconds": 84.2,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 60,
+    "killed": 60,
+    "timeouts_counted_as_killed": 1,
+    "equivalent": 0,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "work/click-table/gates/mutation.json",
+   "seconds": 156.37,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 52,
+    "valid": 52,
+    "caught": 52,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.986111
+   },
+   "details_path": "work/click-table/gates/breaker.json",
+   "seconds": 289.93,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   },
+   "details_path": "work/click-table/gates/second_solution.json",
+   "seconds": 9.69,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": false,
+   "metrics": {
+    "min_rubric_score": 3.0,
+    "reasons": "rubric clarity: 3 < 4; rubric completeness: 3 < 4"
+   },
+   "details_path": "work/click-table/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "repairs": [
+  {
+   "round": "1",
+   "gate": "G11 leak, G8 breaker",
+   "change": "round 1: G11 leak + G8 breaker: rewrote R6 in instruction.md and requirements.json to describe echo-like output without the source's echo(...) call line (and to state that file wins over err and color=False strips on a terminal); added 18 tagged tests (test_r1_bytes_cells_use_str, test_r1_falsy_cells_kept, test_r1_none_header_cell_empty, test_r1_styled_header_measured_visibly, test_r1_numbers_left_aligned, test_r1_any_sequence_rows, test_r1_width_counts_characters, test_r1_empty_column_kept_at_width_zero, test_r1_only_trailing_spaces_removed, test_r2_empty_headers_still_written, test_r2_rule_keeps_empty_columns, test_r3_rejects_extra_cells_with_headers, test_r4_zero_max_width_narrows, test_r5_truncated_text_keeps_spaces, test_r6_color_true_keeps_styles, test_r6_terminal_keeps_styles_by_default, test_r6_color_false_strips_on_terminal, test_r6_file_wins_over_err) so each of the 18 surviving wrong patches fails a test of the requirement it violates; reference source unchanged."
+  },
+  {
+   "round": "2",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 2): added 13 tests to tests/test_table_feature.py, one per surviving wrong patch, each tagged with the requirement it violates (R1: str() not format(), str subclass __str__, leading spaces kept, falsy header cells, generator rows with headers, multi-param SGR codes in width, widths over all rows; R3: empty row rejected, generator rows checked; R4: negative max_width narrows, gaps around an empty column counted; R5: multi-param SGR codes stripped on truncation; R6: terminal stdout keeps styles with piped stdin). Each was checked to fail on an emulation of its mutant and pass on the reference; the instruction already states every behaviour, so it is unchanged."
+  },
+  {
+   "round": "3",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 3): added 15 tests for the 15 surviving wrong patches: R1 (trailing spaces in a cell counted, combining marks counted, iter()/map()/zip() rows keep the first row, non-SGR ANSI codes like ESC[1K and ESC[?25l not counted), R2 (header not styled on a terminal), R3 (empty first row sets the count to 0, headers=() expects 0 cells), R4 (an exact fit is unchanged on a terminal, no terminal-width limit on a terminal, trailing empty column counted), R5 (leading spaces kept when cutting, a styled cell exactly as wide as a narrowed column keeps its styling, styled header cut without codes), R6 (Click context color honoured, err=True checks stderr for a terminal); each test fails on its patch and passes on the reference; no source, instruction or requirement changes."
+  }
+ ],
+ "ledger_keys": [
+  "2506aa18b323c2710aaebc5779d3aa815d62b8164b60c5b8d466fcedf4b93b21",
+  "71b74522dd265f0a6e7446a340bf6bc414ce7615f7ba2a3a033e5314f0b72a0d",
+  "5d3819a474fcae27fc2f9e64fae76306112aea5da582f214da3a58b357e972cf",
+  "8a721c53333270df006f67bf178c64d0c8aef2bea0d07f517fdaa532c9ea94c2",
+  "0eb09005b4911e4633903a3b2f177c6df7bf86cc362206bd348134a241e96ef9",
+  "c9e2bffdd3d6262f160cc228aa9196aa0fabece8cb200553b00fa6dc5ee8d566",
+  "77cca431345fb647b544b4c9920f161c34465d753fc5d469e005c771241b717d",
+  "e4023082d0815246fc1c49c6ec8ed874115fd295420478c17955668c6edbbd64",
+  "02fa7e1f222cd56fd4d553c04c1b80cb4488d0994cc023d3fd7c90f09b548525",
+  "66bd4f01868aeb694ea5d66822709c211ae7caf607d84f8457bd9ae857b6e80a",
+  "387e74bf21386186bf23e0aa19e64fd0e225427093ed834a633334e5ef98c2e5",
+  "77cca431345fb647b544b4c9920f161c34465d753fc5d469e005c771241b717d",
+  "0f1ba147c8faea47c1b71a46115facce9488c1aa67e8fbfc372d455359765a18",
+  "02fa7e1f222cd56fd4d553c04c1b80cb4488d0994cc023d3fd7c90f09b548525",
+  "ccd1988eb5dd977bb7e4f297fb2262dd4bed7b438bce35cfbbe9709dd19002ef",
+  "753db160a1b62183411138dca96c510c11b62e6a692613fe5bfd66cb16b66749",
+  "77cca431345fb647b544b4c9920f161c34465d753fc5d469e005c771241b717d",
+  "9feb8e2da4981640e577bdd20288a5890d7adebc455b9ef2206153cb92166779"
+ ],
+ "status": "shipped",
+ "reject_gate": null,
+ "reject_reason": null
+}

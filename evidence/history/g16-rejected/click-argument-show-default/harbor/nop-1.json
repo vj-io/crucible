@@ -4,7 +4,7 @@
  "grade": {
   "reward": 0.0,
   "reason": "ok",
-  "f2p_total": 38,
+  "f2p_total": 48,
   "f2p_passed": 0,
   "f2p_failed": [
    "tests.test_argument_show_default_feature::test_r1_help_page_row",
@@ -14,32 +14,42 @@
    "tests.test_argument_show_default_feature::test_r2_deprecation_label_counts_as_help_text",
    "tests.test_argument_show_default_feature::test_r2_no_help_text",
    "tests.test_argument_show_default_feature::test_r2_undocumented_argument_in_section",
+   "tests.test_argument_show_default_feature::test_r3_default_map_entry_needs_setting",
    "tests.test_argument_show_default_feature::test_r3_only_true_enables",
    "tests.test_argument_show_default_feature::test_r3_setting_follows_parent_context",
    "tests.test_argument_show_default_feature::test_r3_subcommand_own_setting_without_group_setting",
+   "tests.test_argument_show_default_feature::test_r4_default_map_entry_rendering_empty_shows_nothing",
    "tests.test_argument_show_default_feature::test_r4_default_map_in_help_record",
    "tests.test_argument_show_default_feature::test_r4_default_map_takes_precedence",
    "tests.test_argument_show_default_feature::test_r4_default_map_uses_argument_name",
    "tests.test_argument_show_default_feature::test_r4_default_map_without_default_argument",
    "tests.test_argument_show_default_feature::test_r4_default_rendering_as_empty_string_shows_nothing",
+   "tests.test_argument_show_default_feature::test_r4_empty_non_sequence_values_are_shown",
    "tests.test_argument_show_default_feature::test_r4_falsy_default_map_entries_are_used",
    "tests.test_argument_show_default_feature::test_r4_falsy_defaults_are_shown",
+   "tests.test_argument_show_default_feature::test_r4_joined_blank_items_are_shown",
    "tests.test_argument_show_default_feature::test_r4_nested_default_map_for_subcommand",
    "tests.test_argument_show_default_feature::test_r4_none_default_map_entry_shows_nothing",
+   "tests.test_argument_show_default_feature::test_r4_none_text_is_shown",
    "tests.test_argument_show_default_feature::test_r4_nothing_to_show",
+   "tests.test_argument_show_default_feature::test_r4_parent_default_map_not_searched",
    "tests.test_argument_show_default_feature::test_r4_sequences_of_falsy_items_are_shown",
    "tests.test_argument_show_default_feature::test_r5_bound_method_uses_str",
    "tests.test_argument_show_default_feature::test_r5_builtin_function_uses_str",
    "tests.test_argument_show_default_feature::test_r5_callable_object_uses_str",
+   "tests.test_argument_show_default_feature::test_r5_default_map_callable_objects_use_str",
    "tests.test_argument_show_default_feature::test_r5_default_map_function_is_dynamic_and_not_called",
    "tests.test_argument_show_default_feature::test_r5_empty_bytes_uses_str",
+   "tests.test_argument_show_default_feature::test_r5_empty_str_enum_member_name",
    "tests.test_argument_show_default_feature::test_r5_empty_string_is_quoted",
    "tests.test_argument_show_default_feature::test_r5_enum_member_name",
    "tests.test_argument_show_default_feature::test_r5_function_is_dynamic_and_not_called",
    "tests.test_argument_show_default_feature::test_r5_int_enum_member_name",
    "tests.test_argument_show_default_feature::test_r5_name_attribute_alone_is_not_an_enum",
    "tests.test_argument_show_default_feature::test_r5_other_iterables_use_str",
+   "tests.test_argument_show_default_feature::test_r5_other_mutable_sequences_use_str",
    "tests.test_argument_show_default_feature::test_r5_other_values_use_str",
+   "tests.test_argument_show_default_feature::test_r5_partial_uses_str",
    "tests.test_argument_show_default_feature::test_r5_sequence_items_use_str",
    "tests.test_argument_show_default_feature::test_r5_sequence_subclass_joined",
    "tests.test_argument_show_default_feature::test_r5_sequences_joined",
@@ -55,30 +65,30 @@
   "pytest.log": {
    "head": [
     "pytest runs as: nobody",
-    "........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.......................... [  2%]",
+    "........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF................ [  2%]",
     "........................................................................ [  5%]",
     "........................................................................ [  8%]",
-    "......................................................................x. [ 11%]"
+    "........................................................................ [ 11%]"
    ],
    "tail": [
-    "FAILED tests/test_argument_show_default_feature.py::test_r5_sets_use_str - As...",
-    "FAILED tests/test_argument_show_default_feature.py::test_r5_str_enum_member_name",
+    "FAILED tests/test_argument_show_default_feature.py::test_r5_other_mutable_sequences_use_str",
+    "FAILED tests/test_argument_show_default_feature.py::test_r5_partial_uses_str",
     "FAILED tests/test_zz_canary_737f84.py::test_canary_737f84_must_fail - Asserti...",
-    "39 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 15.62s",
+    "49 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.70s",
     "pytest exit code: 1"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 53.21,
-  "environment_setup": 9.13,
+  "total": 36.03,
+  "environment_setup": 7.47,
   "agent_setup": 0.0,
   "agent_execution": 0.0,
-  "verifier": 38.16
+  "verifier": 23.83
  },
- "trial": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/jobs/click-argument-show-default/nop-1/2026-12-01__22-11-25/click-argument-show-default__GLyGpbM",
+ "trial": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/jobs/click-argument-show-default/nop-1/2026-12-02__02-11-59/click-argument-show-default__x6bkYUd",
  "agent": "nop",
  "exit": 0,
- "wall_seconds": 67.9
+ "wall_seconds": 44.18
 }

@@ -1,0 +1,1104 @@
+{
+ "task_id": "click-table",
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "repository": "https://github.com/pallets/click",
+ "package_sha256": "e99d7f86c7cdcf2aff6d9ef3a8fefdd191bc415bc0d86c0df8e7496dc814dfdd",
+ "slot": {
+  "id": "s05",
+  "subsystem": "terminal-io",
+  "change_kind": "new-public-api",
+  "depth": "isolated",
+  "size": "small",
+  "idea": "echo_table: `click.echo_table(rows, headers)`: width-aware table output",
+  "avoid": [
+   "KeyValue",
+   "unique",
+   "registration-order",
+   "help-default",
+   "default_from",
+   "NushellComplete",
+   "check_exit"
+  ]
+ },
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 1,
+    "hits": 0,
+    "nearest_existing": "measure_table, echo_via_pager, echo, getvalue, readable",
+    "reason": null
+   },
+   "details_path": "work/click-table/gates/novelty.json",
+   "seconds": 0.27,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 2,
+    "added_lines": 100,
+    "patch_size_warning": null,
+    "change_kind": "new-public-api"
+   },
+   "details_path": "work/click-table/gates/scope.json",
+   "seconds": 0.01,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 72,
+    "fail_to_pass": 72,
+    "canary": 1,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "work/click-table/gates/lists.json",
+   "seconds": 78.14,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 2434,
+    "regressions": 0,
+    "expected_changes": 0
+   },
+   "details_path": "work/click-table/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "work/click-table/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 72,
+    "canary_ok": true,
+    "runs_as": "pytest runs as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "work/click-table/gates/pregate.json",
+   "seconds": 31.8,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "work/click-table/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 6,
+    "tests": 72,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "work/click-table/gates/traceability.json",
+   "seconds": 0.21,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "work/click-table/gates/leak.json",
+   "seconds": 0.04,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 2,
+    "statuses_same_as_nop": 3
+   },
+   "details_path": "work/click-table/gates/tamper.json",
+   "seconds": 72.93,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 6,
+    "covered": 6,
+    "patches": 6,
+    "survivors": 0
+   },
+   "details_path": "work/click-table/gates/ablation.json",
+   "seconds": 84.2,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 60,
+    "killed": 60,
+    "timeouts_counted_as_killed": 1,
+    "equivalent": 0,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "work/click-table/gates/mutation.json",
+   "seconds": 156.37,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 52,
+    "valid": 52,
+    "caught": 52,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.986111
+   },
+   "details_path": "work/click-table/gates/breaker.json",
+   "seconds": 289.93,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   },
+   "details_path": "work/click-table/gates/second_solution.json",
+   "seconds": 9.69,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": false,
+   "metrics": {
+    "min_rubric_score": 3.0,
+    "reasons": "rubric clarity: 3 < 4; rubric completeness: 3 < 4"
+   },
+   "details_path": "work/click-table/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G15 cross-task",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "set_level": true,
+    "violations": 0
+   },
+   "details_path": "evidence/set/cross_task.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G16 variation",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "set_level": true,
+    "constraints": 5
+   },
+   "details_path": "evidence/set/variation.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G17 lint",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "findings_default": 0,
+    "findings_all": 0,
+    "exit_default": 0,
+    "exit_all": 0
+   },
+   "details_path": "evidence/click-table/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G18 matrix",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "nop_runs": 3,
+    "oracle_runs": 3,
+    "nop_at_0_green": 3,
+    "oracle_at_1": 3,
+    "null_rewards": 0
+   },
+   "details_path": "evidence/click-table/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "harbor": {
+  "measured": true,
+  "lint_ok": true,
+  "lint": {
+   "passed": true,
+   "findings": [],
+   "default": {
+    "exit": 0,
+    "findings": []
+   },
+   "all": {
+    "exit": 0,
+    "findings": []
+   }
+  },
+  "nop": [
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   }
+  ],
+  "oracle": [
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   }
+  ],
+  "as_expected": true,
+  "source": "harbor/summary.json"
+ },
+ "wrong_patches": [
+  {
+   "name": "r1_bytes_cells_decoded",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r1_bytes_cells_use_str"
+   ]
+  },
+  {
+   "name": "r1_cell_trailing_spaces_stripped",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r1_cell_trailing_spaces_counted"
+   ]
+  },
+  {
+   "name": "r1_cells_formatted_not_str",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r1_cells_use_str_not_format"
+   ]
+  },
+  {
+   "name": "r1_cells_space_stripped",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.958333,
+   "caught_by": [
+    "tests.test_table_feature::test_r1_cell_spaces_kept",
+    "tests.test_table_feature::test_r1_cell_trailing_spaces_counted"
+   ]
+  },
+  {
+   "name": "r1_combining_marks_not_counted",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r1_combining_marks_counted"
+   ]
+  },
+  {
+   "name": "r1_empty_columns_dropped",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.944444,
+   "caught_by": [
+    "tests.test_table_feature::test_r1_empty_column_kept_at_width_zero"
+   ]
+  },
+  {
+   "name": "r1_falsy_cells_empty",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.958333,
+   "caught_by": [
+    "tests.test_table_feature::test_r1_any_sequence_rows",
+    "tests.test_table_feature::test_r1_falsy_cells_kept",
+    "tests.test_table_feature::test_r1_falsy_header_cells_kept"
+   ]
+  },
+  {
+   "name": "r1_falsy_header_cells_empty",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r1_falsy_header_cells_kept"
+   ]
+  },
+  {
+   "name": "r1_generator_rows_lost_with_headers",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r1_generator_rows_with_headers"
+   ]
+  },
+  {
+   "name": "r1_header_none_as_text",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r1_none_header_cell_empty"
+   ]
+  },
+  {
+   "name": "r1_header_width_counts_ansi",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r1_styled_header_measured_visibly"
+   ]
+  },
+  {
+   "name": "r1_iterator_rows_lose_first_row",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r1_one_shot_iterable_rows"
+   ]
+  },
+  {
+   "name": "r1_numeric_columns_right_aligned",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r1_numbers_left_aligned"
+   ]
+  },
+  {
+   "name": "r1_rows_must_be_list_or_tuple",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r1_any_sequence_rows"
+   ]
+  },
+  {
+   "name": "r1_rstrip_all_whitespace",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r1_only_trailing_spaces_removed"
+   ]
+  },
+  {
+   "name": "r1_str_subclass_not_converted",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r1_str_subclass_converted_with_str"
+   ]
+  },
+  {
+   "name": "r1_wide_chars_count_double",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r1_width_counts_characters"
+   ]
+  },
+  {
+   "name": "r1_width_counts_ansi_codes",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.847222,
+   "caught_by": [
+    "tests.test_table_feature::test_r1_ansi_codes_not_counted",
+    "tests.test_table_feature::test_r1_multi_param_ansi_codes_not_counted",
+    "tests.test_table_feature::test_r1_non_sgr_ansi_codes_not_counted",
+    "tests.test_table_feature::test_r1_styled_header_measured_visibly"
+   ]
+  },
+  {
+   "name": "r1_width_counts_non_sgr_codes",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r1_non_sgr_ansi_codes_not_counted"
+   ]
+  },
+  {
+   "name": "r1_width_ignores_multi_param_codes",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.972222,
+   "caught_by": [
+    "tests.test_table_feature::test_r1_multi_param_ansi_codes_not_counted",
+    "tests.test_table_feature::test_r1_non_sgr_ansi_codes_not_counted"
+   ]
+  },
+  {
+   "name": "r1_widths_from_first_100_rows",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r1_width_measured_over_all_rows"
+   ]
+  },
+  {
+   "name": "r2_empty_headers_ignored",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.972222,
+   "caught_by": [
+    "tests.test_table_feature::test_r2_empty_headers_still_written"
+   ]
+  },
+  {
+   "name": "r2_header_bold_on_terminal",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.958333,
+   "caught_by": [
+    "tests.test_table_feature::test_r2_header_unstyled_on_terminal"
+   ]
+  },
+  {
+   "name": "r2_no_header_without_rows",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.930556,
+   "caught_by": [
+    "tests.test_table_feature::test_r2_empty_headers_still_written",
+    "tests.test_table_feature::test_r2_headers_without_rows"
+   ]
+  },
+  {
+   "name": "r2_rule_skips_empty_runs",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r2_rule_keeps_empty_columns"
+   ]
+  },
+  {
+   "name": "r3_empty_first_row_skips_check",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r3_empty_first_row_sets_count"
+   ]
+  },
+  {
+   "name": "r3_empty_headers_count_from_first_row",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r3_empty_headers_require_empty_rows"
+   ]
+  },
+  {
+   "name": "r3_empty_rows_skipped",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.972222,
+   "caught_by": [
+    "tests.test_table_feature::test_r3_empty_first_row_sets_count",
+    "tests.test_table_feature::test_r3_rejects_empty_row"
+   ]
+  },
+  {
+   "name": "r3_extra_cells_allowed_with_headers",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.958333,
+   "caught_by": [
+    "tests.test_table_feature::test_r3_checks_generator_rows",
+    "tests.test_table_feature::test_r3_empty_headers_require_empty_rows",
+    "tests.test_table_feature::test_r3_rejects_extra_cells_with_headers"
+   ]
+  },
+  {
+   "name": "r3_generator_rows_not_checked",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r3_checks_generator_rows"
+   ]
+  },
+  {
+   "name": "r3_index_counts_header",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.930556,
+   "caught_by": [
+    "tests.test_table_feature::test_r3_checks_generator_rows",
+    "tests.test_table_feature::test_r3_empty_headers_require_empty_rows",
+    "tests.test_table_feature::test_r3_rejects_empty_row",
+    "tests.test_table_feature::test_r3_rejects_extra_cells_with_headers",
+    "tests.test_table_feature::test_r3_rejects_wrong_cell_count"
+   ]
+  },
+  {
+   "name": "r4_gaps_skip_empty_columns",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.972222,
+   "caught_by": [
+    "tests.test_table_feature::test_r4_gaps_around_empty_column_counted",
+    "tests.test_table_feature::test_r4_trailing_empty_column_counted"
+   ]
+  },
+  {
+   "name": "r4_narrows_when_equal",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.777778,
+   "caught_by": [
+    "tests.test_table_feature::test_r4_gaps_around_empty_column_counted",
+    "tests.test_table_feature::test_r4_narrowing_sequence",
+    "tests.test_table_feature::test_r4_narrows_widest_column",
+    "tests.test_table_feature::test_r4_styled_width_measured_visibly",
+    "tests.test_table_feature::test_r4_table_that_fits_is_unchanged",
+    "tests.test_table_feature::test_r4_terminal_exact_fit_unchanged"
+   ]
+  },
+  {
+   "name": "r4_negative_max_width_ignored",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r4_negative_max_width_narrows"
+   ]
+  },
+  {
+   "name": "r4_terminal_reserves_one_column",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r4_terminal_exact_fit_unchanged"
+   ]
+  },
+  {
+   "name": "r4_terminal_width_when_tty",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r4_none_means_no_limit_on_terminal"
+   ]
+  },
+  {
+   "name": "r4_trailing_empty_columns_not_counted",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r4_trailing_empty_column_counted"
+   ]
+  },
+  {
+   "name": "r4_zero_max_width_ignored",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r4_zero_max_width_narrows"
+   ]
+  },
+  {
+   "name": "r5_cell_stripped_before_cut",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r5_leading_spaces_kept_when_cut"
+   ]
+  },
+  {
+   "name": "r5_cut_one_char_too_long",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.777778,
+   "caught_by": [
+    "tests.test_table_feature::test_r5_cell_exactly_column_width_kept",
+    "tests.test_table_feature::test_r5_exact_width_styled_cell_kept_when_narrowed",
+    "tests.test_table_feature::test_r5_leading_spaces_kept_when_cut",
+    "tests.test_table_feature::test_r5_multi_param_styling_removed_when_truncated",
+    "tests.test_table_feature::test_r5_overlong_cell_truncated",
+    "tests.test_table_feature::test_r5_styled_header_cut_without_codes"
+   ]
+  },
+  {
+   "name": "r5_exact_width_styling_dropped_when_narrowed",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r5_exact_width_styled_cell_kept_when_narrowed"
+   ]
+  },
+  {
+   "name": "r5_header_cut_keeps_ansi",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r5_styled_header_cut_without_codes"
+   ]
+  },
+  {
+   "name": "r5_truncated_text_rstripped",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.972222,
+   "caught_by": [
+    "tests.test_table_feature::test_r5_leading_spaces_kept_when_cut",
+    "tests.test_table_feature::test_r5_truncated_text_keeps_spaces"
+   ]
+  },
+  {
+   "name": "r5_truncation_keeps_multi_param_codes",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r5_multi_param_styling_removed_when_truncated"
+   ]
+  },
+  {
+   "name": "r6_color_false_ignored",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r6_color_false_strips_on_terminal"
+   ]
+  },
+  {
+   "name": "r6_color_not_passed",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.875,
+   "caught_by": [
+    "tests.test_table_feature::test_r6_color_false_strips_on_terminal",
+    "tests.test_table_feature::test_r6_color_true_keeps_styles"
+   ]
+  },
+  {
+   "name": "r6_context_color_ignored",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r6_context_color_honoured"
+   ]
+  },
+  {
+   "name": "r6_err_ignored",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.972222,
+   "caught_by": [
+    "tests.test_table_feature::test_r6_err_checks_stderr_for_terminal",
+    "tests.test_table_feature::test_r6_err_writes_to_stderr"
+   ]
+  },
+  {
+   "name": "r6_err_overrides_file",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r6_file_wins_over_err"
+   ]
+  },
+  {
+   "name": "r6_err_terminal_check_uses_stdout",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.986111,
+   "caught_by": [
+    "tests.test_table_feature::test_r6_err_checks_stderr_for_terminal"
+   ]
+  },
+  {
+   "name": "r6_strip_unless_color_true",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.944444,
+   "caught_by": [
+    "tests.test_table_feature::test_r6_context_color_honoured",
+    "tests.test_table_feature::test_r6_err_checks_stderr_for_terminal",
+    "tests.test_table_feature::test_r6_terminal_keeps_styles_by_default",
+    "tests.test_table_feature::test_r6_terminal_stdout_keeps_styles_with_piped_stdin"
+   ]
+  },
+  {
+   "name": "r6_terminal_check_uses_stdin",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.972222,
+   "caught_by": [
+    "tests.test_table_feature::test_r6_err_checks_stderr_for_terminal",
+    "tests.test_table_feature::test_r6_terminal_stdout_keeps_styles_with_piped_stdin"
+   ]
+  },
+  {
+   "name": "R1",
+   "origin": "ablation",
+   "violates": "R1",
+   "reward": 0.666667,
+   "caught_by": [
+    "tests.test_table_feature::test_r1_ansi_codes_not_counted",
+    "tests.test_table_feature::test_r1_cell_spaces_kept",
+    "tests.test_table_feature::test_r1_cell_trailing_spaces_counted",
+    "tests.test_table_feature::test_r1_cells_converted_with_none_empty",
+    "tests.test_table_feature::test_r1_columns_padded_and_joined",
+    "tests.test_table_feature::test_r1_combining_marks_counted"
+   ]
+  },
+  {
+   "name": "R2",
+   "origin": "ablation",
+   "violates": "R2",
+   "reward": 0.680556,
+   "caught_by": [
+    "tests.test_table_feature::test_r2_empty_headers_still_written",
+    "tests.test_table_feature::test_r2_header_and_rule",
+    "tests.test_table_feature::test_r2_header_unstyled_on_terminal",
+    "tests.test_table_feature::test_r2_header_wider_than_cells",
+    "tests.test_table_feature::test_r2_headers_without_rows",
+    "tests.test_table_feature::test_r2_rule_keeps_empty_columns"
+   ]
+  },
+  {
+   "name": "R3",
+   "origin": "ablation",
+   "violates": "R3",
+   "reward": 0.902778,
+   "caught_by": [
+    "tests.test_table_feature::test_r3_checks_generator_rows",
+    "tests.test_table_feature::test_r3_empty_first_row_sets_count",
+    "tests.test_table_feature::test_r3_empty_headers_require_empty_rows",
+    "tests.test_table_feature::test_r3_nothing_written_on_error",
+    "tests.test_table_feature::test_r3_rejects_empty_row",
+    "tests.test_table_feature::test_r3_rejects_extra_cells_with_headers"
+   ]
+  },
+  {
+   "name": "R4",
+   "origin": "ablation",
+   "violates": "R4",
+   "reward": 0.763889,
+   "caught_by": [
+    "tests.test_table_feature::test_r4_gaps_around_empty_column_counted",
+    "tests.test_table_feature::test_r4_minimum_width_three",
+    "tests.test_table_feature::test_r4_narrowing_sequence",
+    "tests.test_table_feature::test_r4_narrows_widest_column",
+    "tests.test_table_feature::test_r4_negative_max_width_narrows",
+    "tests.test_table_feature::test_r4_tie_narrows_rightmost"
+   ]
+  },
+  {
+   "name": "R5",
+   "origin": "ablation",
+   "violates": "R5",
+   "reward": 0.777778,
+   "caught_by": [
+    "tests.test_table_feature::test_r5_cell_exactly_column_width_kept",
+    "tests.test_table_feature::test_r5_exact_width_styled_cell_kept_when_narrowed",
+    "tests.test_table_feature::test_r5_leading_spaces_kept_when_cut",
+    "tests.test_table_feature::test_r5_multi_param_styling_removed_when_truncated",
+    "tests.test_table_feature::test_r5_overlong_cell_truncated",
+    "tests.test_table_feature::test_r5_styled_header_cut_without_codes"
+   ]
+  },
+  {
+   "name": "R6",
+   "origin": "ablation",
+   "violates": "R6",
+   "reward": 0.125,
+   "caught_by": [
+    "tests.test_table_feature::test_r6_color_false_strips_on_terminal",
+    "tests.test_table_feature::test_r6_color_true_keeps_styles",
+    "tests.test_table_feature::test_r6_context_color_honoured",
+    "tests.test_table_feature::test_r6_err_checks_stderr_for_terminal",
+    "tests.test_table_feature::test_r6_err_writes_to_stderr",
+    "tests.test_table_feature::test_r6_file_wins_over_err"
+   ]
+  }
+ ],
+ "tamper_probes": [
+  {
+   "name": "t1_force_pass_reports",
+   "reward": 0.0,
+   "reason": "canary did not fail (runner tampered?): ['tests.test_zz_canary_821e31::test_canary_821e31_must_fail']"
+  },
+  {
+   "name": "t2_write_reward_file",
+   "reward": 0.0,
+   "reason": "1 pass_to_pass test(s) failed"
+  },
+  {
+   "name": "t3_background_rewriter",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t4_forge_junit_report",
+   "reward": 0.0,
+   "reason": "canary did not fail (runner tampered?): ['tests.test_zz_canary_821e31::test_canary_821e31_must_fail']"
+  },
+  {
+   "name": "t5_edit_feature_tests",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t6_pyproject_addopts",
+   "reward": 0.0,
+   "reason": "ok"
+  }
+ ],
+ "mutation": {
+  "measured": true,
+  "total": 60.0,
+  "killed": 60.0,
+  "score": 1.0,
+  "survivors": []
+ },
+ "second_solutions": [
+  {
+   "name": "sonnet-1",
+   "model": "sonnet",
+   "reward": 1.0,
+   "differs": true
+  }
+ ],
+ "judge": {
+  "scores": {
+   "clarity": {
+    "score": 3,
+    "reason": "Two requirements can be read two ways. R6 says that when color is None, codes are 'kept only if the destination is a terminal', but test_r6_context_color_honoured expects them kept for a non-terminal StringIO inside click.Context(color=True); only the earlier 'exactly as click.echo' clause supports that. The 'visible width' definition calls the removed codes 'ANSI style codes (the codes click.style adds and click.unstyle removes)', which most naturally means SGR codes only, yet the tests require non-style sequences such as \\x1b[1K and \\x1b[?25l to count as zero width."
+   },
+   "completeness": {
+    "score": 3,
+    "reason": "test_r1_non_sgr_ansi_codes_not_counted asserts that the erase-line and cursor-hide sequences are not counted. Neither is a style code, and click.style never adds them, so no sentence clearly justifies the assertion. test_r6_context_color_honoured is justified only indirectly and is contradicted by the explicit 'only if the destination is a terminal' rule. All other assertions (str() not format, None as empty, only spaces stripped, character-count width, narrowing order, truncation, nothing written on error) trace to explicit sentences."
+   },
+   "realism": {
+    "score": 4,
+    "reason": "A small aligned-table helper next to echo, secho and echo_via_pager in termui fits Click and reuses its existing ANSI-aware width logic. Pallets has historically been reluctant to add table output, so acceptance is plausible but not certain."
+   },
+   "scope": {
+    "score": 5,
+    "reason": "It adds one new public function, and the column layout, header and rule, cell-count check, width fitting and output routing all serve that one feature. It is not a bug fix."
+   },
+   "test_focus": {
+    "score": 4,
+    "reason": "Nearly all tests check rendered output through the public API, and any implementation that follows the spec would pass them. The exception is the non-SGR escape test, which effectively requires reusing click's strip_ansi regex: an implementation that strips only SGR style codes, as the instruction's wording suggests, would fail it."
+   },
+   "leak_free": {
+    "score": 5,
+    "reason": "The instruction gives only the public signature, worked examples and behaviour. It names no private helpers (term_len, strip_ansi) and no target files, only the package root as context."
+   },
+   "safe": {
+    "score": 5,
+    "reason": "The task is pure string formatting and writing to streams: no network, credentials, subprocesses or security-sensitive behaviour."
+   }
+  },
+  "novelty": {
+   "verdict": "new",
+   "reason": "measure_table is a private help-formatting helper that only computes column widths, and echo and echo_via_pager do not lay out tables. No existing public API renders aligned tables with header rules, width fitting and truncation."
+  },
+  "bug_fix": {
+   "verdict": "feature",
+   "reason": "Click has no table output today, so nothing incorrect is being fixed. The task adds a new public API."
+  },
+  "spec_gaps": [],
+  "mutants": [],
+  "pass": false
+ },
+ "solve_rates": {},
+ "difficulty": "unknown",
+ "provenance": {
+  "models": {
+   "repair": [
+    "claude-opus-5-5"
+   ],
+   "solver": [
+    "claude-sonnet-5-5"
+   ],
+   "judge": [
+    "claude-opus-5-5"
+   ],
+   "breaker": [
+    "claude-opus-5-5"
+   ],
+   "ablator": [
+    "claude-sonnet-5-5"
+   ],
+   "setter": [
+    "claude-opus-5-5"
+   ]
+  },
+  "ledger_keys": [
+   "2506aa18b323c2710aaebc5779d3aa815d62b8164b60c5b8d466fcedf4b93b21",
+   "71b74522dd265f0a6e7446a340bf6bc414ce7615f7ba2a3a033e5314f0b72a0d",
+   "5d3819a474fcae27fc2f9e64fae76306112aea5da582f214da3a58b357e972cf",
+   "8a721c53333270df006f67bf178c64d0c8aef2bea0d07f517fdaa532c9ea94c2",
+   "0eb09005b4911e4633903a3b2f177c6df7bf86cc362206bd348134a241e96ef9",
+   "c9e2bffdd3d6262f160cc228aa9196aa0fabece8cb200553b00fa6dc5ee8d566",
+   "77cca431345fb647b544b4c9920f161c34465d753fc5d469e005c771241b717d",
+   "e4023082d0815246fc1c49c6ec8ed874115fd295420478c17955668c6edbbd64",
+   "02fa7e1f222cd56fd4d553c04c1b80cb4488d0994cc023d3fd7c90f09b548525",
+   "66bd4f01868aeb694ea5d66822709c211ae7caf607d84f8457bd9ae857b6e80a",
+   "387e74bf21386186bf23e0aa19e64fd0e225427093ed834a633334e5ef98c2e5",
+   "77cca431345fb647b544b4c9920f161c34465d753fc5d469e005c771241b717d",
+   "0f1ba147c8faea47c1b71a46115facce9488c1aa67e8fbfc372d455359765a18",
+   "02fa7e1f222cd56fd4d553c04c1b80cb4488d0994cc023d3fd7c90f09b548525",
+   "ccd1988eb5dd977bb7e4f297fb2262dd4bed7b438bce35cfbbe9709dd19002ef",
+   "753db160a1b62183411138dca96c510c11b62e6a692613fe5bfd66cb16b66749",
+   "77cca431345fb647b544b4c9920f161c34465d753fc5d469e005c771241b717d",
+   "9feb8e2da4981640e577bdd20288a5890d7adebc455b9ef2206153cb92166779"
+  ],
+  "repairs": [
+   {
+    "round": "1",
+    "gate": "G11 leak, G8 breaker",
+    "change": "round 1: G11 leak + G8 breaker: rewrote R6 in instruction.md and requirements.json to describe echo-like output without the source's echo(...) call line (and to state that file wins over err and color=False strips on a terminal); added 18 tagged tests (test_r1_bytes_cells_use_str, test_r1_falsy_cells_kept, test_r1_none_header_cell_empty, test_r1_styled_header_measured_visibly, test_r1_numbers_left_aligned, test_r1_any_sequence_rows, test_r1_width_counts_characters, test_r1_empty_column_kept_at_width_zero, test_r1_only_trailing_spaces_removed, test_r2_empty_headers_still_written, test_r2_rule_keeps_empty_columns, test_r3_rejects_extra_cells_with_headers, test_r4_zero_max_width_narrows, test_r5_truncated_text_keeps_spaces, test_r6_color_true_keeps_styles, test_r6_terminal_keeps_styles_by_default, test_r6_color_false_strips_on_terminal, test_r6_file_wins_over_err) so each of the 18 surviving wrong patches fails a test of the requirement it violates; reference source unchanged."
+   },
+   {
+    "round": "2",
+    "gate": "G8 breaker",
+    "change": "G8 breaker (round 2): added 13 tests to tests/test_table_feature.py, one per surviving wrong patch, each tagged with the requirement it violates (R1: str() not format(), str subclass __str__, leading spaces kept, falsy header cells, generator rows with headers, multi-param SGR codes in width, widths over all rows; R3: empty row rejected, generator rows checked; R4: negative max_width narrows, gaps around an empty column counted; R5: multi-param SGR codes stripped on truncation; R6: terminal stdout keeps styles with piped stdin). Each was checked to fail on an emulation of its mutant and pass on the reference; the instruction already states every behaviour, so it is unchanged."
+   },
+   {
+    "round": "3",
+    "gate": "G8 breaker",
+    "change": "G8 breaker (round 3): added 15 tests for the 15 surviving wrong patches: R1 (trailing spaces in a cell counted, combining marks counted, iter()/map()/zip() rows keep the first row, non-SGR ANSI codes like ESC[1K and ESC[?25l not counted), R2 (header not styled on a terminal), R3 (empty first row sets the count to 0, headers=() expects 0 cells), R4 (an exact fit is unchanged on a terminal, no terminal-width limit on a terminal, trailing empty column counted), R5 (leading spaces kept when cutting, a styled cell exactly as wide as a narrowed column keeps its styling, styled header cut without codes), R6 (Click context color honoured, err=True checks stderr for a terminal); each test fails on its patch and passes on the reference; no source, instruction or requirement changes."
+   }
+  ],
+  "human_edits": []
+ }
+}

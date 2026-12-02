@@ -1,0 +1,94 @@
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..864ce7c 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -267,6 +267,36 @@ Register-ArgumentCompleter -Native -CommandName %(prog_name)s -ScriptBlock {
+ }
+ """
+ 
++# Nushell has a single external completer, so keep any completer that was
++# already configured and hand it every other command. The spans are passed
++# as a JSON array so an empty incomplete word is not lost. Returning null
++# makes Nushell fall back to its own path completion for file and dir items.
++_SOURCE_NUSHELL = """\
++let %(complete_func)s_previous = $env.config.completions.external.completer?
++
++$env.config.completions.external.enable = true
++$env.config.completions.external.completer = {|spans: list<string>|
++    if ($spans | first) == "%(prog_name)s" {
++        let items = (
++            with-env {
++                "%(complete_var)s": "nu_complete"
++                COMP_WORDS: ($spans | to json --raw)
++            } { ^%(prog_name)s } | from json
++        )
++
++        if ($items | any {|item| $item.type != "plain" }) {
++            null
++        } else {
++            $items | each {|item| $item | reject type }
++        }
++    } else if $%(complete_func)s_previous != null {
++        do $%(complete_func)s_previous $spans
++    } else {
++        null
++    }
++}
++"""
++
+ 
+ class _SourceVarsDict(t.TypedDict):
+     complete_func: str
+@@ -547,9 +577,52 @@ class PowerShellComplete(ShellComplete):
+         return f"{item.type}\n{item.value}\n{help_}"
+ 
+ 
++class NushellComplete(ShellComplete):
++    """Shell completion for Nushell.
++
++    The completion script installs an external completer that passes
++    the command line spans as a JSON array in ``COMP_WORDS``. The
++    completions are sent back as a JSON array of records.
++
++    .. versionadded:: 8.6.0
++    """
++
++    name: t.ClassVar[str] = "nu"
++    source_template: t.ClassVar[str] = _SOURCE_NUSHELL
++
++    def get_completion_args(self) -> tuple[list[str], str]:
++        import json
++
++        words: list[str] = json.loads(os.environ["COMP_WORDS"])
++
++        # The first span is the program name, the last is the word being
++        # completed, which Nushell passes as "" when nothing is typed yet.
++        if len(words) < 2:
++            return [], ""
++
++        return words[1:-1], words[-1]
++
++    def format_completion(self, item: CompletionItem[t.Any]) -> str:
++        import json
++
++        record = {"value": str(item.value), "type": item.type}
++
++        if item.help:
++            record["description"] = item.help
++
++        return json.dumps(record)
++
++    def complete(self) -> str:
++        args, incomplete = self.get_completion_args()
++        completions = self.get_completions(args, incomplete)
++        out = [self.format_completion(item) for item in completions]
++        return f"[{','.join(out)}]"
++
++
+ _available_shells: t.Final[dict[str, type[ShellComplete]]] = {
+     "bash": BashComplete,
+     "fish": FishComplete,
++    "nu": NushellComplete,
+     "powershell": PowerShellComplete,
+     "zsh": ZshComplete,
+ }

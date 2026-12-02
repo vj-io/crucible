@@ -1,0 +1,167 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..5a86ddc 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -158,6 +158,13 @@ def iter_params_for_processing(
+ 
+     This behavior and its effect on callback evaluation is detailed at:
+     https://click.palletsprojects.com/en/stable/advanced/#callback-evaluation-order
++
++    A parameter with :attr:`~Parameter.default_from` is always processed after
++    the parameters it takes its default from, directly or through a chain.
++
++    .. versionchanged:: 8.6.0
++        Order parameters after the ones named by their ``default_from``.
++        Raise :exc:`ValueError` for an unknown or circular ``default_from``.
+     """
+ 
+     def sort_key(item: Parameter) -> tuple[bool, float]:
+@@ -168,7 +175,60 @@ def iter_params_for_processing(
+ 
+         return not item.is_eager, idx
+ 
+-    return sorted(declaration_order, key=sort_key)
++    by_name: dict[str, list[Parameter]] = {}
++
++    for param in declaration_order:
++        by_name.setdefault(param.name, []).append(param)
++
++    for param in declaration_order:
++        if param.default_from is not None and param.default_from not in by_name:
++            raise ValueError(
++                f"Parameter {param.name!r} takes its default from"
++                f" {param.default_from!r}, but the command has no parameter"
++                f" named {param.default_from!r}."
++            )
++
++    def reaches(start: str, target: str) -> bool:
++        seen: set[str] = set()
++        stack = [start]
++
++        while stack:
++            name = stack.pop()
++
++            if name == target:
++                return True
++
++            if name not in seen:
++                seen.add(name)
++                stack.extend(
++                    p.default_from for p in by_name[name] if p.default_from is not None
++                )
++
++        return False
++
++    for param in declaration_order:
++        if param.default_from is not None and reaches(param.default_from, param.name):
++            raise ValueError(
++                "Circular 'default_from' reference involving parameter"
++                f" {param.name!r}."
++            )
++
++    rv: list[Parameter] = []
++
++    def add(param: Parameter) -> None:
++        if param in rv:
++            return
++
++        if param.default_from is not None:
++            for source in by_name[param.default_from]:
++                add(source)
++
++        rv.append(param)
++
++    for param in sorted(declaration_order, key=sort_key):
++        add(param)
++
++    return rv
+ 
+ 
+ class ParameterSource(enum.IntEnum):
+@@ -2255,6 +2315,14 @@ class Parameter(ABC):
+                         cannot be required, a ValueError will be raised otherwise.
+     :param help: the help string. It is dedented and get a deprecated label if
+         appropriate.
++    :param default_from: The name of another parameter of the same command.
++        When this parameter gets no value from the command line, an
++        environment variable or :attr:`Context.default_map`, it takes the
++        value of that parameter instead of its own ``default``. The own
++        ``default`` is used only if that value is ``None``.
++
++    .. versionchanged:: 8.6.0
++        Added the ``default_from`` parameter.
+ 
+     .. versionchanged:: 8.5.1
+         New ``help`` parameter to replace the one from :class:`Option` and
+@@ -2324,6 +2392,7 @@ class Parameter(ABC):
+     )
+     deprecated: bool | str
+     help: str | None
++    default_from: str | None
+ 
+     def __init__(
+         self,
+@@ -2352,6 +2421,7 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        default_from: str | None = None,
+     ) -> None:
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+@@ -2391,8 +2461,19 @@ class Parameter(ABC):
+             help = f"{help} {label}" if help else label
+ 
+         self.help = help
++        self.default_from = default_from
+ 
+         if __debug__:
++            if default_from is not None and (
++                not isinstance(default_from, str) or not default_from
++            ):
++                raise TypeError("'default_from' must be a non-empty string or None.")
++
++            if default_from == self.name:
++                raise ValueError(
++                    f"Parameter {self.name!r} cannot take its default from itself."
++                )
++
+             if self.type.is_composite and nargs != self.type.arity:
+                 raise ValueError(
+                     f"'nargs' must be {self.type.arity} (or None) for"
+@@ -2483,12 +2564,17 @@ class Parameter(ABC):
+         self, ctx: Context, call: bool = True
+     ) -> t.Any | t.Callable[[], t.Any] | None:
+         """Get the default for the parameter. Tries
+-        :meth:`Context.lookup_default` first, then the local default.
++        :meth:`Context.lookup_default` first, then the value of the
++        parameter named by :attr:`default_from`, then the local default.
+ 
+         :param ctx: Current context.
+         :param call: If the default is a callable, call it. Disable to
+             return the callable instead.
+ 
++        .. versionchanged:: 8.6.0
++            Uses the value of the :attr:`default_from` parameter, unless it
++            is ``None``.
++
+         .. versionchanged:: 8.0.2
+             Type casting is no longer performed when getting a default.
+ 
+@@ -2505,6 +2591,16 @@ class Parameter(ABC):
+         value = ctx.lookup_default(self.name, call=False)
+ 
+         if value is None and not ctx._default_map_has(self.name):
++            if self.default_from is not None:
++                derived = ctx.params.get(self.default_from)
++
++                # During parsing a missing value is still the UNSET sentinel.
++                # Falsy values such as 0, "", False and () are still values.
++                if derived is not UNSET and (
++                    derived or derived in (0, "", False, ())
++                ):
++                    return derived
++
+             value = self.default
+ 
+         if call and callable(value):

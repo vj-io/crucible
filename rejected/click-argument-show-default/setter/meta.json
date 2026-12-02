@@ -1,0 +1,14 @@
+{
+  "title": "Show argument defaults in help",
+  "slug": "argument-show-default",
+  "summary": "When Context.show_default is True, rows in the Positional arguments help section end with the argument's default, rendered the same way as option defaults.",
+  "category": "help-formatting",
+  "change_kind": "behaviour-change",
+  "changed_symbols": ["Argument", "Context", "Option"],
+  "novelty_probes": [
+    "argument default in help with show_default",
+    "Argument.get_help_record show_default",
+    "Positional arguments [default:"
+  ],
+  "expected_changes": []
+}

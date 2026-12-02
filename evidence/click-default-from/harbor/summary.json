@@ -1,0 +1,126 @@
+{
+ "task": "click-default-from",
+ "lint": {
+  "passed": true,
+  "findings": [],
+  "default": {
+   "exit": 0,
+   "findings": []
+  },
+  "all": {
+   "exit": 0,
+   "findings": []
+  }
+ },
+ "nop": [
+  {
+   "reward": 0.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 38.85,
+    "environment_setup": 6.67,
+    "agent_setup": 0.0,
+    "agent_execution": 0.0,
+    "verifier": 27.31
+   }
+  },
+  {
+   "reward": 0.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 36.23,
+    "environment_setup": 4.27,
+    "agent_setup": 0.0,
+    "agent_execution": 0.0,
+    "verifier": 27.06
+   }
+  },
+  {
+   "reward": 0.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 35.9,
+    "environment_setup": 4.24,
+    "agent_setup": 0.0,
+    "agent_execution": 0.0,
+    "verifier": 26.56
+   }
+  }
+ ],
+ "oracle": [
+  {
+   "reward": 1.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 33.13,
+    "environment_setup": 4.56,
+    "agent_setup": 0.0,
+    "agent_execution": 0.94,
+    "verifier": 23.1
+   }
+  },
+  {
+   "reward": 1.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 33.34,
+    "environment_setup": 4.77,
+    "agent_setup": 0.0,
+    "agent_execution": 0.98,
+    "verifier": 22.9
+   }
+  },
+  {
+   "reward": 1.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 33.38,
+    "environment_setup": 4.5,
+    "agent_setup": 0.0,
+    "agent_execution": 1.03,
+    "verifier": 22.88
+   }
+  }
+ ],
+ "runs": 3,
+ "gates": [
+  {
+   "gate": "G17 lint",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "findings_default": 0,
+    "findings_all": 0,
+    "exit_default": 0,
+    "exit_all": 0
+   },
+   "details_path": "evidence/click-default-from/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G18 matrix",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "nop_runs": 3,
+    "oracle_runs": 3,
+    "nop_at_0_green": 3,
+    "oracle_at_1": 3,
+    "null_rewards": 0
+   },
+   "details_path": "evidence/click-default-from/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ]
+}

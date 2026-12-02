@@ -1,0 +1,45 @@
+{
+ "reward": 1.0,
+ "regression_ok": true,
+ "grade": {
+  "reward": 1.0,
+  "reason": "ok",
+  "f2p_total": 65,
+  "f2p_passed": 65,
+  "f2p_failed": [],
+  "p2p_total": 2434,
+  "p2p_failed": [],
+  "regression_ok": true,
+  "canary_ok": true
+ },
+ "logs": {
+  "pytest.log": {
+   "head": [
+    "pytest runs as: nobody",
+    "........................................................................ [  2%]",
+    "........................................................................ [  5%]",
+    "........................................................................ [  8%]",
+    "................................x....................................... [ 11%]"
+   ],
+   "tail": [
+    "tests/test_zz_canary_9cfe1f.py:13: AssertionError",
+    "=========================== short test summary info ============================",
+    "FAILED tests/test_zz_canary_9cfe1f.py::test_canary_9cfe1f_must_fail - Asserti...",
+    "1 failed, 2499 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.11s",
+    "pytest exit code: 1"
+   ]
+  }
+ },
+ "exception": null,
+ "seconds": {
+  "total": 33.13,
+  "environment_setup": 4.56,
+  "agent_setup": 0.0,
+  "agent_execution": 0.94,
+  "verifier": 23.1
+ },
+ "trial": "jobs/click-default-from/oracle-1/2026-12-02__04-37-43/click-default-from__NmRmMj5",
+ "agent": "oracle",
+ "exit": 0,
+ "wall_seconds": 40.49
+}

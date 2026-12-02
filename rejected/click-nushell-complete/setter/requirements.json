@@ -1,0 +1,32 @@
+[
+  {
+    "id": "R1",
+    "name": "NushellComplete class",
+    "text": "click.shell_completion.NushellComplete is a class that subclasses click.shell_completion.ShellComplete, and its name class attribute is the string \"nu\"."
+  },
+  {
+    "id": "R2",
+    "name": "Registered as nu",
+    "text": "Without any call to add_completion_class, get_completion_class(\"nu\") returns NushellComplete, so the completion instructions nu_source and nu_complete are handled by it."
+  },
+  {
+    "id": "R3",
+    "name": "Source script",
+    "text": "Running the program with its completion environment variable set to nu_source exits with status 0 and prints a Nushell script whose external completer, when the first span is the program name, runs the program with the completion variable set to nu_complete and COMP_WORDS set to the spans encoded by Nushell's to json command; the script contains the program name, the program name as a double-quoted string (\"foo-bar\") compared with the first span, the name of the completion environment variable, the text nu_complete, the text COMP_WORDS and the text to json; it also contains (whitespace may vary, the spans parameter may have any name) an assignment $env.config.completions.external.completer = ... registering the completer, the assignment $env.config.completions.external.enable = true (and never sets enable to false), the first span compared with the quoted program name written ($spans | first) == \"foo-bar\" or $spans.0 == \"foo-bar\", the program run as ^foo-bar or run-external \"foo-bar\" inside the block taken when that comparison is true (after the comparison in the text, with no else keyword between them), and COMP_WORDS set to all the spans, the closure's spans parameter itself (not a variable derived from it with drop, where or similar) piped straight into to json, written COMP_WORDS: ($spans | to json ...) or $env.COMP_WORDS = ($spans | to json ...); it contains no unformatted %( placeholder."
+  },
+  {
+    "id": "R4",
+    "name": "Completion arguments",
+    "text": "get_completion_args() reads COMP_WORDS as a JSON array of strings whose first element is the program name as typed (always left out, whatever its text, e.g. ./foo-bar or an alias fb) and whose last element is the word being completed; it returns a tuple (args, incomplete) where args is a list of every element between the first and the last, empty strings included, and incomplete is the last element, using every element exactly as given (not split on whitespace, not stripped of spaces, newlines or carriage returns, not unquoted even when an opening quote is not closed, backslashes kept, ~ and $VAR references not expanded, an option word such as --name=va not split at =); with fewer than two elements it returns the tuple ([], \"\"); COMP_CWORD is not read, even when set."
+  },
+  {
+    "id": "R5",
+    "name": "Completion record",
+    "text": "format_completion(item) returns a str holding one JSON object with no newline or carriage return characters (values and help containing them round-trip unchanged), whose keys are exactly \"value\" (str(item.value), never its repr, so None gives \"None\" and PurePosixPath(\"a/b\") gives \"a/b\", and bytes are not decoded, so b\"ab\" gives \"b'ab'\"; backslashes kept), \"type\" (item.type as it is, custom types included, case kept, an empty string kept as \"\") and, only when item.help is a non-empty string (a string of only spaces counts), \"description\" (item.help unchanged: not stripped, trailing newlines kept, not shortened whatever its length, tabs not expanded)."
+  },
+  {
+    "id": "R6",
+    "name": "Completion response",
+    "text": "complete() returns a str holding a JSON array of the R5 objects, one per completion in the order Click produces them, unsorted, unfiltered (custom shell_complete results that do not start with the incomplete word, empty values and values containing newlines are kept), with no limit on their number, and with duplicates kept, adjacent ones included, and exactly [] with no trailing newline when there are no completions; running the program with its completion environment variable set to nu_complete prints that array followed by exactly one newline whatever the number of completions (\"[]\\n\" when there are no completions) and exits with status 0."
+  }
+]

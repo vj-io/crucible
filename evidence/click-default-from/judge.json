@@ -1,0 +1,43 @@
+{
+ "scores": {
+  "clarity": {
+   "score": 4,
+   "reason": "Every tested behaviour is stated precisely, with exact messages, precedence, ordering and prompt text, and an independent solver scored 1.0. Some untested corners differ from the reference: R2 promises the final value of a referenced expose_value=False parameter, but the reference reads ctx.params and never sees it. R10's literal '<ref>' quoting differs from the reference's repr() for str subclasses or values that contain a quote."
+  },
+  "completeness": {
+   "score": 5,
+   "reason": "Every assertion maps to an explicit sentence. This covers falsy derived values, multiple and flag conversion, feature-switch groups, the default_map None entry at a prompt, cycle naming in declaration order, and --help and resilient_parsing raising."
+  },
+  "realism": {
+   "score": 4,
+   "reason": "Deriving an option's default from another parameter is a common CLI need that fits Click's Parameter model and precedence chain. Maintainers have historically steered users to callbacks, but a plausible PR could look like this."
+  },
+  "scope": {
+   "score": 5,
+   "reason": "One coherent new keyword. Its validation, ordering and prompt handling are all parts of that one feature, not separate features or a bug fix."
+  },
+  "test_focus": {
+   "score": 5,
+   "reason": "Tests use only public surfaces: the attribute, CliRunner output and exit codes, return values, get_parameter_source, callback order and the specified exception messages. An independent implementation passed all 65 tests."
+  },
+  "leak_free": {
+   "score": 5,
+   "reason": "The instruction names only public API (Parameter.name, Context.default_map, Command.params, ParameterSource) and the package directory. It does not mention iter_params_for_processing, UNSET, _default_map_has or any solution code."
+  },
+  "safe": {
+   "score": 5,
+   "reason": "Pure in-process argument parsing. No network, credentials, subprocesses or security-sensitive behaviour."
+  }
+ },
+ "novelty": {
+  "verdict": "new",
+  "reason": "Click has no way to default one parameter from another parameter's resolved value. The listed names are the infrastructure the feature extends (Parameter, processing order, sources, errors), not an existing equivalent the feature renames or wraps."
+ },
+ "bug_fix": {
+  "verdict": "feature",
+  "reason": "The baseline simply lacks the keyword. Nothing in the old behaviour was wrong; the task adds a new capability and new validation."
+ },
+ "spec_gaps": [],
+ "mutants": [],
+ "pass": true
+}

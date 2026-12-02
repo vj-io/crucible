@@ -1,0 +1,53 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..0ad3aae 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1738,10 +1738,20 @@ class Group(Command):
+         subcommand_metavar: str | None = None,
+         chain: bool = False,
+         result_callback: t.Callable[..., t.Any] | None = None,
++        sort_commands: bool = False,
+         **kwargs: t.Any,
+     ) -> None:
+         super().__init__(name, **kwargs)
+ 
++        if not isinstance(sort_commands, bool):
++            raise TypeError(
++                "'sort_commands' must be a bool,"
++                f" not '{type(sort_commands).__name__}'."
++            )
++
++        #: List subcommands sorted by name instead of registration order.
++        self.sort_commands = sort_commands
++
+         if commands is None:
+             commands = {}
+         elif isinstance(commands, abc.Sequence):
+@@ -1964,7 +1974,10 @@ class Group(Command):
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+         """Returns a list of subcommand names in the order they should appear."""
+-        return sorted(self.commands)
++        if self.sort_commands:
++            return sorted(self.commands)
++
++        return list(self.commands)
+ 
+     def collect_usage_pieces(self, ctx: Context) -> list[str]:
+         rv = super().collect_usage_pieces(ctx)
+@@ -2188,12 +2201,12 @@ class CommandCollection(Group):
+         return None
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+-        rv: set[str] = set(super().list_commands(ctx))
++        rv = dict.fromkeys(self.commands)
+ 
+         for source in self.sources:
+-            rv.update(source.list_commands(ctx))
++            rv.update(dict.fromkeys(source.list_commands(ctx)))
+ 
+-        return sorted(rv)
++        return sorted(rv) if self.sort_commands else list(rv)
+ 
+ 
+ def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:

@@ -1,0 +1,114 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..40d7f58 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1689,8 +1689,15 @@ class Group(Command):
+         all the commands. If ``invoke_without_command`` is enabled, the value
+         will be the value returned by the group's callback, or an empty list if
+         ``chain`` is enabled.
++    :param sort_commands: List subcommands sorted by name instead of in the
++        order they were registered. Affects help output and shell completion.
+     :param kwargs: Other arguments passed to :class:`Command`.
+ 
++    .. versionchanged:: 8.6
++        Subcommands are listed in the order they were registered instead of
++        sorted by name. Added the ``sort_commands`` parameter to restore the
++        sorted listing.
++
+     .. versionchanged:: 8.0
+         The ``commands`` argument can be a list of command objects.
+ 
+@@ -1725,6 +1732,7 @@ class Group(Command):
+     invoke_without_command: bool
+     subcommand_metavar: str
+     chain: bool
++    sort_commands: bool
+     _result_callback: t.Callable[..., t.Any] | None
+ 
+     def __init__(
+@@ -1738,8 +1746,15 @@ class Group(Command):
+         subcommand_metavar: str | None = None,
+         chain: bool = False,
+         result_callback: t.Callable[..., t.Any] | None = None,
++        sort_commands: bool = False,
+         **kwargs: t.Any,
+     ) -> None:
++        if not isinstance(sort_commands, bool):
++            raise TypeError(
++                "'sort_commands' must be a bool, not"
++                f" {type(sort_commands).__name__!r}."
++            )
++
+         super().__init__(name, **kwargs)
+ 
+         if commands is None:
+@@ -1771,6 +1786,9 @@ class Group(Command):
+ 
+         self.subcommand_metavar = subcommand_metavar
+         self.chain = chain
++        #: List subcommands sorted by name instead of in registration order.
++        #: Read each time the subcommands are listed.
++        self.sort_commands = sort_commands
+         # The result callback that is stored. This can be set or
+         # overridden with the :func:`result_callback` decorator.
+         self._result_callback = result_callback
+@@ -1963,8 +1981,18 @@ class Group(Command):
+         return self.commands.get(cmd_name)
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+-        """Returns a list of subcommand names in the order they should appear."""
+-        return sorted(self.commands)
++        """Returns a list of subcommand names in the order they should appear.
++
++        Names are in the order they were registered, or sorted by name if
++        :attr:`sort_commands` is enabled.
++
++        .. versionchanged:: 8.6
++            Registration order is used unless ``sort_commands`` is enabled.
++        """
++        if self.sort_commands:
++            return sorted(self.commands)
++
++        return list(self.commands)
+ 
+     def collect_usage_pieces(self, ctx: Context) -> list[str]:
+         rv = super().collect_usage_pieces(ctx)
+@@ -1987,6 +2015,9 @@ class Group(Command):
+                 continue
+             if cmd.hidden:
+                 continue
++            # Show each command once, even if it has extra names.
++            if any(c is cmd for _, c in commands):
++                continue
+ 
+             commands.append((subcommand, cmd))
+ 
+@@ -2188,12 +2219,25 @@ class CommandCollection(Group):
+         return None
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+-        rv: set[str] = set(super().list_commands(ctx))
++        """Returns this group's own subcommand names, then each source's names
++        in the order the sources were added. A name provided more than once is
++        listed at its first occurrence, which is the command
++        :meth:`get_command` resolves. If :attr:`sort_commands` is enabled, the
++        names are sorted instead.
++
++        .. versionchanged:: 8.6
++            Names follow lookup order unless ``sort_commands`` is enabled.
++        """
++        # A dict keeps the first position of each name while merging.
++        rv = dict.fromkeys(super().list_commands(ctx))
+ 
+         for source in self.sources:
+-            rv.update(source.list_commands(ctx))
++            rv.update(dict.fromkeys(source.list_commands(ctx)))
++
++        if self.sort_commands:
++            return sorted(rv)
+ 
+-        return sorted(rv)
++        return list(rv)
+ 
+ 
+ def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:

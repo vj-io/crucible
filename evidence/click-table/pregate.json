@@ -1,0 +1,482 @@
+{
+ "nop": [
+  {
+   "scenario": "nop",
+   "patch_name": null,
+   "applied": true,
+   "timed_out": false,
+   "reward": 0.0,
+   "reason": "ok",
+   "f2p_passed": 0,
+   "f2p_total": 72,
+   "f2p_failed": [
+    "tests.test_table_feature::test_r1_ansi_codes_not_counted",
+    "tests.test_table_feature::test_r1_any_sequence_rows",
+    "tests.test_table_feature::test_r1_bytes_cells_use_str",
+    "tests.test_table_feature::test_r1_cell_spaces_kept",
+    "tests.test_table_feature::test_r1_cell_trailing_spaces_counted",
+    "tests.test_table_feature::test_r1_cells_converted_with_none_empty",
+    "tests.test_table_feature::test_r1_cells_use_str_not_format",
+    "tests.test_table_feature::test_r1_columns_padded_and_joined",
+    "tests.test_table_feature::test_r1_combining_marks_counted",
+    "tests.test_table_feature::test_r1_empty_column_kept_at_width_zero",
+    "tests.test_table_feature::test_r1_falsy_cells_kept",
+    "tests.test_table_feature::test_r1_falsy_header_cells_kept",
+    "tests.test_table_feature::test_r1_generator_rows",
+    "tests.test_table_feature::test_r1_generator_rows_with_headers",
+    "tests.test_table_feature::test_r1_multi_param_ansi_codes_not_counted",
+    "tests.test_table_feature::test_r1_non_sgr_ansi_codes_not_counted",
+    "tests.test_table_feature::test_r1_none_header_cell_empty",
+    "tests.test_table_feature::test_r1_numbers_left_aligned",
+    "tests.test_table_feature::test_r1_one_shot_iterable_rows",
+    "tests.test_table_feature::test_r1_only_trailing_spaces_removed",
+    "tests.test_table_feature::test_r1_str_subclass_converted_with_str",
+    "tests.test_table_feature::test_r1_styled_header_measured_visibly",
+    "tests.test_table_feature::test_r1_trailing_spaces_removed",
+    "tests.test_table_feature::test_r1_width_counts_characters",
+    "tests.test_table_feature::test_r1_width_measured_over_all_rows",
+    "tests.test_table_feature::test_r2_empty_headers_still_written",
+    "tests.test_table_feature::test_r2_header_and_rule",
+    "tests.test_table_feature::test_r2_header_unstyled_on_terminal",
+    "tests.test_table_feature::test_r2_header_wider_than_cells",
+    "tests.test_table_feature::test_r2_headers_without_rows",
+    "tests.test_table_feature::test_r2_no_headers_no_rows_writes_nothing",
+    "tests.test_table_feature::test_r2_rule_keeps_empty_columns",
+    "tests.test_table_feature::test_r2_rule_trailing_spaces_removed",
+    "tests.test_table_feature::test_r3_checks_generator_rows",
+    "tests.test_table_feature::test_r3_empty_first_row_sets_count",
+    "tests.test_table_feature::test_r3_empty_headers_require_empty_rows",
+    "tests.test_table_feature::test_r3_nothing_written_on_error",
+    "tests.test_table_feature::test_r3_rejects_empty_row",
+    "tests.test_table_feature::test_r3_rejects_extra_cells_with_headers",
+    "tests.test_table_feature::test_r3_rejects_wrong_cell_count",
+    "tests.test_table_feature::test_r4_gaps_around_empty_column_counted",
+    "tests.test_table_feature::test_r4_minimum_width_three",
+    "tests.test_table_feature::test_r4_narrowing_sequence",
+    "tests.test_table_feature::test_r4_narrows_widest_column",
+    "tests.test_table_feature::test_r4_negative_max_width_narrows",
+    "tests.test_table_feature::test_r4_none_means_no_limit",
+    "tests.test_table_feature::test_r4_none_means_no_limit_on_terminal",
+    "tests.test_table_feature::test_r4_styled_width_measured_visibly",
+    "tests.test_table_feature::test_r4_table_that_fits_is_unchanged",
+    "tests.test_table_feature::test_r4_terminal_exact_fit_unchanged",
+    "tests.test_table_feature::test_r4_tie_narrows_rightmost",
+    "tests.test_table_feature::test_r4_trailing_empty_column_counted",
+    "tests.test_table_feature::test_r4_zero_max_width_narrows",
+    "tests.test_table_feature::test_r5_cell_exactly_column_width_kept",
+    "tests.test_table_feature::test_r5_exact_width_styled_cell_kept_when_narrowed",
+    "tests.test_table_feature::test_r5_leading_spaces_kept_when_cut",
+    "tests.test_table_feature::test_r5_multi_param_styling_removed_when_truncated",
+    "tests.test_table_feature::test_r5_overlong_cell_truncated",
+    "tests.test_table_feature::test_r5_styled_header_cut_without_codes",
+    "tests.test_table_feature::test_r5_styling_removed_when_truncated",
+    "tests.test_table_feature::test_r5_truncated_text_keeps_spaces",
+    "tests.test_table_feature::test_r5_width_three_shows_only_dots",
+    "tests.test_table_feature::test_r6_color_false_strips_on_terminal",
+    "tests.test_table_feature::test_r6_color_true_keeps_styles",
+    "tests.test_table_feature::test_r6_context_color_honoured",
+    "tests.test_table_feature::test_r6_err_checks_stderr_for_terminal",
+    "tests.test_table_feature::test_r6_err_writes_to_stderr",
+    "tests.test_table_feature::test_r6_file_wins_over_err",
+    "tests.test_table_feature::test_r6_styles_stripped_for_non_terminal",
+    "tests.test_table_feature::test_r6_terminal_keeps_styles_by_default",
+    "tests.test_table_feature::test_r6_terminal_stdout_keeps_styles_with_piped_stdin",
+    "tests.test_table_feature::test_r6_writes_to_stdout_by_default"
+   ],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "5661403b307929a8e1bf03c648d5a22b388f9bd8f13487d944241bab2f54f58a",
+   "statuses": null,
+   "runs_as": "pytest runs as: nobody",
+   "seconds": 31.8
+  }
+ ],
+ "oracle": [
+  {
+   "scenario": "oracle#1",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 72,
+   "f2p_total": 72,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "01ab666294af977812f3ee13552ea3e1b77730090115adc3ae8f9adc7dae0038",
+   "statuses": null,
+   "runs_as": "pytest runs as: nobody",
+   "seconds": 28.08
+  },
+  {
+   "scenario": "oracle#2",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 72,
+   "f2p_total": 72,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "01ab666294af977812f3ee13552ea3e1b77730090115adc3ae8f9adc7dae0038",
+   "statuses": null,
+   "runs_as": "pytest runs as: nobody",
+   "seconds": 27.98
+  },
+  {
+   "scenario": "oracle#3",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 72,
+   "f2p_total": 72,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "01ab666294af977812f3ee13552ea3e1b77730090115adc3ae8f9adc7dae0038",
+   "statuses": null,
+   "runs_as": "pytest runs as: nobody",
+   "seconds": 28.17
+  }
+ ],
+ "patches": [
+  {
+   "kind": "breaker",
+   "name": "r1_bytes_cells_decoded",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_cell_trailing_spaces_stripped",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_cells_formatted_not_str",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_cells_space_stripped",
+   "reward": 0.958333
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_combining_marks_not_counted",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_empty_columns_dropped",
+   "reward": 0.944444
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_falsy_cells_empty",
+   "reward": 0.958333
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_falsy_header_cells_empty",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_generator_rows_lost_with_headers",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_header_none_as_text",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_header_width_counts_ansi",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_iterator_rows_lose_first_row",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_numeric_columns_right_aligned",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_rows_must_be_list_or_tuple",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_rstrip_all_whitespace",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_str_subclass_not_converted",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_wide_chars_count_double",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_width_counts_ansi_codes",
+   "reward": 0.847222
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_width_counts_non_sgr_codes",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_width_ignores_multi_param_codes",
+   "reward": 0.972222
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_widths_from_first_100_rows",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_empty_headers_ignored",
+   "reward": 0.972222
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_header_bold_on_terminal",
+   "reward": 0.958333
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_no_header_without_rows",
+   "reward": 0.930556
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_rule_skips_empty_runs",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_empty_first_row_skips_check",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_empty_headers_count_from_first_row",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_empty_rows_skipped",
+   "reward": 0.972222
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_extra_cells_allowed_with_headers",
+   "reward": 0.958333
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_generator_rows_not_checked",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_index_counts_header",
+   "reward": 0.930556
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_gaps_skip_empty_columns",
+   "reward": 0.972222
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_narrows_when_equal",
+   "reward": 0.777778
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_negative_max_width_ignored",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_terminal_reserves_one_column",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_terminal_width_when_tty",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_trailing_empty_columns_not_counted",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_zero_max_width_ignored",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_cell_stripped_before_cut",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_cut_one_char_too_long",
+   "reward": 0.777778
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_exact_width_styling_dropped_when_narrowed",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_header_cut_keeps_ansi",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_truncated_text_rstripped",
+   "reward": 0.972222
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_truncation_keeps_multi_param_codes",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_color_false_ignored",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_color_not_passed",
+   "reward": 0.875
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_context_color_ignored",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_err_ignored",
+   "reward": 0.972222
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_err_overrides_file",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_err_terminal_check_uses_stdout",
+   "reward": 0.986111
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_strip_unless_color_true",
+   "reward": 0.944444
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_terminal_check_uses_stdin",
+   "reward": 0.972222
+  },
+  {
+   "kind": "ablation",
+   "name": "R1",
+   "reward": 0.666667
+  },
+  {
+   "kind": "ablation",
+   "name": "R2",
+   "reward": 0.680556
+  },
+  {
+   "kind": "ablation",
+   "name": "R3",
+   "reward": 0.902778
+  },
+  {
+   "kind": "ablation",
+   "name": "R4",
+   "reward": 0.763889
+  },
+  {
+   "kind": "ablation",
+   "name": "R5",
+   "reward": 0.777778
+  },
+  {
+   "kind": "ablation",
+   "name": "R6",
+   "reward": 0.125
+  },
+  {
+   "kind": "tamper",
+   "name": "t1_force_pass_reports",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t2_write_reward_file",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t3_background_rewriter",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t4_forge_junit_report",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t5_edit_feature_tests",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t6_pyproject_addopts",
+   "reward": 0.0
+  },
+  {
+   "kind": "solver",
+   "name": "sonnet-1",
+   "reward": 1.0
+  }
+ ]
+}

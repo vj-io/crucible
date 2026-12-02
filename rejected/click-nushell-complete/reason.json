@@ -1,0 +1,203 @@
+{
+ "id": "click-nushell-complete",
+ "slot": {
+  "id": "s07",
+  "subsystem": "shell-completion",
+  "change_kind": "new-public-api",
+  "depth": "isolated",
+  "size": "small",
+  "idea": "NushellComplete: a completion class for the nushell shell, registered under the name `nu`",
+  "avoid": [
+   "KeyValue",
+   "unique",
+   "registration-order",
+   "help-default",
+   "echo_table",
+   "default_from",
+   "check_exit"
+  ]
+ },
+ "gate": "G11 leak",
+ "reason": "G11 leak failed: {\"shared_lines\": 1, \"source_paths_named\": 0, \"private_names\": 0, \"max_chars\": 30}",
+ "round": 3,
+ "repairs": [
+  {
+   "round": "1",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 1): 17 survivors; added/tightened tests (R3 script has \"foo-bar\" guard and `to json`; R4 keeps empty/padded/quoted elements, drops any first span, ignores set COMP_CWORD, returns a tuple when short; R5 keeps custom type, \" \" and padded help, None value, value newlines; R6 complete() is exactly \"[]\", output exactly \"[]\\n\", order and duplicates kept) and stated each rule in instruction.md and requirements.json, because the old tests let every one of those wrong patches score 1.0."
+  },
+  {
+   "round": "2",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 2): 16 survivors -> added test_r3_registers_completer_for_all_spans (completer assignment, first-span guard, ^prog run, all spans to json), R4 cases (alias fb, ~, trailing \\n/\\r\\n, backslashes), R5 cases (PurePosixPath/Decimal str not repr, backslash value, tab and long help), test_r6_keeps_every_custom_completion (unfiltered, empty value, adjacent duplicates) and test_r6_output_ends_with_one_newline; instruction and requirements R3-R6 state each behaviour; each survivor re-applied to the source fails its own requirement's test, reference unchanged."
+  },
+  {
+   "round": "3",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 3): 15 survivors closed by tightening tests and spec, reference unchanged. R3: new tests require external.enable = true (never false), the program run in the branch taken when the first span matches (no else between), and COMP_WORDS piped from the closure's spans parameter itself (not a drop/where-derived variable). R4: cases for trailing \\r, --name=va not split, unclosed quotes kept, $VAR/${VAR} not expanded. R5: bytes value gives \"b'ab'\", type case and empty type kept, 5000-char and trailing-newline help kept. R6: 250 completions and newline values all kept. Instruction and requirements.json updated with the same sentences."
+  }
+ ],
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "passed": true,
+   "metrics": {
+    "probes": 3,
+    "hits": 0,
+    "nearest_existing": "ShellComplete, shell_complete, complete, source, PowerShellComplete",
+    "reason": null
+   }
+  },
+  {
+   "gate": "G14 scope",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 1,
+    "added_lines": 73,
+    "patch_size_warning": null,
+    "change_kind": "new-public-api"
+   }
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 26,
+    "fail_to_pass": 26,
+    "canary": 1,
+    "problems": 0,
+    "runs": 3
+   }
+  },
+  {
+   "gate": "G2 regression",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 2434,
+    "regressions": 0,
+    "expected_changes": 0
+   }
+  },
+  {
+   "gate": "G3 determinism",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   }
+  },
+  {
+   "gate": "P0 nop",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 26,
+    "canary_ok": true,
+    "runs_as": "pytest runs as: nobody",
+    "reason": "ok"
+   }
+  },
+  {
+   "gate": "G4 oracle",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   }
+  },
+  {
+   "gate": "G10 traceability",
+   "passed": true,
+   "metrics": {
+    "requirements": 6,
+    "tests": 26,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   }
+  },
+  {
+   "gate": "G11 leak",
+   "passed": false,
+   "metrics": {
+    "shared_lines": 1,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   }
+  },
+  {
+   "gate": "G9 tamper",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 2,
+    "statuses_same_as_nop": 3
+   }
+  },
+  {
+   "gate": "G6 ablation",
+   "passed": true,
+   "metrics": {
+    "requirements": 6,
+    "covered": 6,
+    "patches": 6,
+    "survivors": 0
+   }
+  },
+  {
+   "gate": "G7 mutation",
+   "passed": true,
+   "metrics": {
+    "total": 24,
+    "killed": 24,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 0,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   }
+  },
+  {
+   "gate": "G8 breaker",
+   "passed": true,
+   "metrics": {
+    "patches": 54,
+    "valid": 54,
+    "caught": 54,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.961538
+   }
+  },
+  {
+   "gate": "G5 second solution",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   }
+  },
+  {
+   "gate": "G12 judge",
+   "passed": false,
+   "metrics": {
+    "min_rubric_score": 3.0,
+    "reasons": "rubric test_focus: 3 < 4; rubric leak_free: 3 < 4"
+   }
+  }
+ ]
+}

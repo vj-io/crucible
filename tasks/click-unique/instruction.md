@@ -67,8 +67,9 @@ This also applies to an option with `nargs` greater than 1, a flag
 (`is_flag=True`) or a `count=True` option, when it does not have
 `multiple=True`. `unique=False` is accepted on any option. Every option with
 `multiple=True` accepts `unique=True`, including a flag
-(`is_flag=True, multiple=True`, where `--v --v` reports `True`) and an option
-with a `prompt`.
+(`is_flag=True, multiple=True`, where `--v --v` reports `True`), a flag with a
+non-boolean `flag_value` (with `flag_value="x"`, `--v` gives `('x',)` and
+`--v --v` reports `'x'`) and an option with a `prompt`.
 
 **R3. Repeated value rejected.** When the value of a `unique=True` option
 contains the same value more than once, processing fails with a
@@ -78,9 +79,11 @@ contains the same value more than once, processing fails with a
 Value <value> was given more than once.
 ```
 
-`<value>` is Python's `repr()` of the offending value, so `it's` is shown
-as `"it's"` and `a\b` as `'a\\b'`. The offending value is the first value,
-scanning the values from left to right, that is equal to a value before it.
+`<value>` is Python's `repr()` of the offending value, in full however long
+it is, so `it's` is shown as `"it's"`, `a\b` as `'a\\b'` and `café` as
+`'café'`. Every value is checked, however many there are. The offending
+value is the first value, scanning the values from left to right, that is
+equal to a value before it.
 For example, `--tag a --tag b --tag c --tag b --tag a` reports `'b'`, and
 `--tag x --tag y --tag y --tag x` reports `'y'`. The message shows that later
 value itself, not the earlier value it equals; the two can differ (with
@@ -106,15 +109,20 @@ conversion, and `<value>` in the message is the converted value. For an
 `int` option, `1`, `01` and `+1` are the same value (reported as `1`), while
 `1` and `10` are different. For a case-insensitive `click.Choice`, `RED` and
 `red` are the same value (reported as the choice, `'red'`). For a `float`
-option, `0` and `-0` are the same value. Strings are
-compared exactly: `a`, `A` and `a ` are three different values. Converted
-values need not be hashable: a custom type that converts each value to a
-`list` works, and a repeated list is reported as, say, `['a', 'b']`. When the
+option, `0` and `-0` are the same value, `1.0` and `1.0000000001` are
+different, and `--x nan --x nan` succeeds with `(nan, nan)` because `nan` is
+not equal to `nan`. Strings are compared exactly, with no case folding,
+whitespace stripping or Unicode normalization: `a`, `A` and `a ` are three
+different values, and so are `café` spelled with a precomposed `é` and
+`café` spelled with `e` and a combining accent. Converted values need not be
+hashable: a custom type that converts each value to a `list` works, a
+repeated list is reported as, say, `['a', 'b']`, and lists are still
+compared with `==` (`[1]` and `[1.0]` are the same value). When the
 option takes several values per occurrence (`nargs` greater than 1, or a
-tuple `type` such as `(str, int)`), each converted tuple is one value: with
-`nargs=2`, `a b` and `b a` are different, and a repeated `a b` is reported
-as `('a', 'b')`; with `type=(str, int)`, `x 1` and `x 01` are both
-`('x', 1)`.
+tuple `type` such as `(str, int)`), each converted tuple is one value,
+compared as a whole: with `nargs=2`, `a b` and `b a` are different, and a
+repeated `a b` is reported as `('a', 'b')`; with `type=(str, int)`, `x 1`
+and `x 01` are both `('x', 1)`, while `x 1` and `x 2` are different.
 
 **R5. Every value source.** The check applies to the option's final value
 whatever its source: the command line, an environment variable (an explicit
@@ -122,7 +130,10 @@ whatever its source: the command line, an environment variable (an explicit
 `default_map`, or the option's `default`. For example, `TAGS="a b a"` with
 `envvar="TAGS"`, `default_map={"tag": ["q", "r", "q"]}`, or
 `default=["d", "e", "d"]` each fail with the R3 error when the command line
-gives no `--tag`. A source that Click does not use, because a
+gives no `--tag`. This includes the default that `Context.invoke` fills in
+when it invokes a command without a value for the option: invoking a
+command whose option has `default=["d", "e", "d"]` that way fails with the
+R3 error (exit code 2 from the outer command). A source that Click does not use, because a
 higher-priority source supplied the value, is not checked: `--tag a` on the
 command line with `TAGS="a a"` in the environment succeeds with `('a',)`,
 and with `default_map={"tag": ["q", "q"]}`, `--tag a` succeeds with `('a',)`
@@ -132,7 +143,8 @@ and `TAGS="b c"` succeeds with `('b', 'c')`.
 When the check fails, the callback is not called. When it passes, the
 callback receives the converted tuple (for example `(3, 1)` for
 `--n 3 --n 1` with `type=int`). The callback's return value is not checked:
-whatever it returns, even a tuple with repeats, becomes the option's value.
+whatever it returns, even a tuple with repeats, becomes the option's value
+unchanged (a returned `list` stays a `list`, and `None` stays `None`).
 
 ## Constraints
 

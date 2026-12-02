@@ -23,20 +23,20 @@ here is typed by hand.
 <!-- crucible:numbers:start headline -->
 | Measure | Value |
 | --- | --- |
-| Tasks shipped | not measured yet |
-| Candidates rejected | not measured yet |
-| Tasks with nop 0.0 and oracle 1.0 in all Harbor runs | not measured yet |
-| Wrong patches tried | not measured yet |
-| Highest reward of any wrong patch | not measured yet |
-| Mutation score | not measured yet |
-| Tamper probes blocked | not measured yet |
-| Independent second solutions at reward 1.0 | not measured yet |
+| Tasks shipped | 6 of 8 planned |
+| Candidates rejected | 2 |
+| Tasks with nop 0.0 and oracle 1.0 in all Harbor runs | 6 of 6 tasks |
+| Wrong patches tried | 350 |
+| Highest reward of any wrong patch | 0.99 |
+| Mutation score | 1.00 |
+| Tamper probes blocked | 36 of 36 |
+| Independent second solutions at reward 1.0 | 5 (in 5 of 6 tasks) |
 | Agent solve rate (calibration) | not measured yet |
-| Model calls | not measured yet |
-| Wall-clock time per shipped task | not measured yet |
+| Model calls | 144 |
+| Wall-clock time per shipped task | 6784 s |
 | Model cost per shipped task | not measured yet |
 
-Rejected candidates by gate: not measured yet.
+Rejected candidates by gate: G11 leak (1), G16 variation (1). Planned: 8.
 <!-- crucible:numbers:end -->
 
 ## Shipped tasks
@@ -44,7 +44,14 @@ Rejected candidates by gate: not measured yet.
 Generated from `tasks/*/certificate.json`.
 
 <!-- crucible:numbers:start tasks -->
-No tasks yet: not measured yet.
+| Task | Title | Subsystem | Change kind | Depth | Requirements | Fail-to-pass tests | Highest wrong-patch reward |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `click-check-exit` | Add Result.check_exit() to the test runner | testing-utils | new-public-api | isolated | 12 | 46 | 0.98 |
+| `click-default-from` | default_from for parameters | context-sources | extension | paired | 12 | 65 | 0.98 |
+| `click-keyvalue` | KeyValue parameter type | param-types | new-public-api | paired | 12 | 32 | 0.97 |
+| `click-registration-order` | List group subcommands in registration order | command-routing | behaviour-change | paired | 12 | 66 | 0.98 |
+| `click-table` | Add click.echo_table for aligned table output | terminal-io | new-public-api | isolated | 6 | 72 | 0.99 |
+| `click-unique` | unique=True for multiple options | option-parsing | extension | paired | 6 | 43 | 0.98 |
 <!-- crucible:numbers:end -->
 
 ## Run it

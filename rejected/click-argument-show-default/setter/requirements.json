@@ -1,0 +1,27 @@
+[
+  {
+    "id": "R1",
+    "name": "Default in the argument row",
+    "text": "When Context.show_default is True, the help row of an argument that has a default ends with `[default: <value>]`. When the argument has help text, the help text and the bracket are separated by exactly two spaces, for example `Source path  [default: .]`. This is the second item returned by Argument.get_help_record(ctx) and the description printed in the `Positional arguments` section of --help; the first item (the metavar) is unchanged. Required arguments that have a default are included."
+  },
+  {
+    "id": "R2",
+    "name": "Argument without help text",
+    "text": "When the argument has no help text (help is None or \"\"), its description is exactly `[default: <value>]`, with no leading spaces. A deprecation label counts as help text: a deprecated argument without help gets `(DEPRECATED)  [default: <value>]`. An undocumented argument listed in the Positional arguments section shows `[default: <value>]` as its description. A default does not make the Positional arguments section appear: it is still printed only when at least one argument has help text."
+  },
+  {
+    "id": "R3",
+    "name": "Controlled by Context.show_default",
+    "text": "The default is added only when the context's show_default is True. When it is None (the default) or False, the description is the help text alone (or \"\"), as before, even when the context's default_map has an entry for the argument. The setting is inherited from the parent context as it is for options, a subcommand whose own context_settings set show_default to False shows no argument defaults, and a subcommand whose own context_settings set it to True shows them even when its group does not set it."
+  },
+  {
+    "id": "R4",
+    "name": "Which default is shown",
+    "text": "The value is the argument's default for that context: an entry for the argument's name (its declaration lowercased with - replaced by _, so argument(\"SRC\") uses `src` and argument(\"src-path\") uses `src_path`) in the context's default_map takes precedence over the default= value. The entry is used as it is, even when falsy (0, \"\", False), and is shown even when the argument has no default=; a None entry also replaces default= and means there is no default. The default_map is the one of the context the help is built for, so a subcommand uses its entry in a nested default_map, and parent contexts' default_maps are not searched (a group's top-level {\"src\": ...} entry does not change what a subcommand's argument shows). Nothing is added when the argument has no default (not set, or None, or a None default_map entry) and no other default_map entry, or when the default (default= value or default_map entry) renders as an empty string as a whole, whatever the value (for example an empty list or tuple, a list or tuple whose only item is the empty string, or an object whose str() is \"\"). Every other default is shown, including falsy values such as 0, 0.0, False and Decimal(\"0\"), lists or tuples of falsy items such as (0,) and (False, False), (\"\", \"\") which renders as `, `, empty values that are not lists or tuples such as {}, set(), frozenset() and range(0), and the string \"None\" or an object whose str() is \"None\" (only the value None means no default)."
+  },
+  {
+    "id": "R5",
+    "name": "How the value is rendered",
+    "text": "The value is rendered the same way as an option default: a list or tuple, including subclasses such as a namedtuple, is the plain str() of each item joined with \", \" (items are not rendered by the other rules, so plain Enum members show as Color.RED); an enum member, including IntEnum and StrEnum members and members of an enum that also subclasses str (even one whose value is \"\"), is its name, and only enum members are named (an object with a name attribute such as pathlib.PurePosixPath(\"/srv/data\") uses str()); a Python function (defined with def or lambda), whether the default= value or the default_map entry, is `(dynamic)` and is not called; any other callable object, including built-in functions such as os.getcwd, bound methods and functools.partial objects, whether the default= value or the default_map entry, is rendered with str(); only the empty string is `\"\"` (two double-quote characters), so \" \" and b\"\" are rendered with str(); anything else, including other iterables such as range, dict, set, frozenset and other mutable sequences such as collections.deque, bytearray and array.array, is str(value)."
+  }
+]
