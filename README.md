@@ -14,6 +14,8 @@ Hackathon, Track 1.
   `make report`).
 - How it works, every gate, every model and tool used:
   [`TECHNICAL.md`](TECHNICAL.md).
+- Demo video: <https://vj-io.github.io/crucible/> (the dashboard is published
+  there too).
 
 ## Headline numbers
 
@@ -76,7 +78,11 @@ task  lint  nop  oracle(x3)  mutation  wrong  tamper  2nd-sol
 ```
 
 then the set-level cross-task check, and ends with `verify: PASS` or
-`verify: FAIL` (exit code 0 or 1). It writes `evidence/verify.json`.
+`verify: FAIL` (exit code 0 or 1). It writes `evidence/verify.json`. A
+required gate must pass. An optional (Should) gate such as the second
+solution may fail on a shipped task only if its certificate already declares
+that failure; the cell then reads `(declared)`. An undeclared failure fails
+verify.
 
 **`make replay`** runs the whole pipeline in replay mode
 (`CRUCIBLE_MODE=replay`): every model call is read from `ledger/`, a missing
@@ -155,7 +161,11 @@ interaction depth) and is seeded and deterministic. Constraints: no two tasks
 share a subsystem, all three change kinds appear, at least two tasks interact
 with existing features, requirement counts differ. Gate G16 measures patch
 overlap, requirement overlap and slot coverage; gate G15 runs each task's
-solution against every other task's tests. Evidence:
+solution against every other task's tests. The set step enforces the rule
+that no two tasks change the same top-level symbol: in this run it rejected
+`click-argument-show-default`, which passed every per-task gate but changes
+class `Option` like `click-unique`
+([`rejected/click-argument-show-default/reason.json`](rejected/click-argument-show-default/reason.json)). Evidence:
 `evidence/set/variation.json`, `evidence/set/cross_task.json`, and the
 variation matrix in the dashboard. Taxonomy:
 [`docs/TASK_TAXONOMY.md`](docs/TASK_TAXONOMY.md).
