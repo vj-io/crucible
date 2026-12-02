@@ -42,9 +42,9 @@ The official 11-slide template, filled by script, exported as PDF under 5 MB.
 
 - [ ] Form closes 6 December, 11:55 PM IST
 - [x] `make verify` passes from a clean clone (checked 2026-12-02)
-- [ ] Repository is public
+- [x] Repository is public (2026-12-02)
 - [x] `tasks/` has five or more packages, each with `certificate.json` (six)
 - [x] `TECHNICAL.md` declares every model and tool
 - [x] Every number in the brief, README and deck matches `evidence/`
-- [ ] Video link opens in a private window
+- [x] Video link opens signed out (2026-12-02: page, MP4, dashboard and repo all HTTP 200 without auth; video plays 1920x1080, 3:01)
 - [x] Deck uses the official template, is a PDF, and is under 5 MB
