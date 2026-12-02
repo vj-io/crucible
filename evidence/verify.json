@@ -1,11 +1,16 @@
 {
- "generated_at": "2026-12-02T05:14:22+00:00",
+ "generated_at": "2026-12-02T20:50:20+00:00",
  "passed": true,
  "harbor_matrix_rerun": false,
  "tasks": {
   "click-check-exit": {
    "passed": true,
    "checks": {
+    "hash": {
+     "passed": true,
+     "cell": "match",
+     "recorded": "d97168bf9faf030c968b1044706e35fdbe4bacb77e4d04138244649800c65253"
+    },
     "lint": {
      "passed": true,
      "cell": "ok",
@@ -71,14 +76,14 @@
     },
     "tamper": {
      "passed": true,
-     "cell": "6/6",
+     "cell": "9/9",
      "metrics": {
-      "probes": 6,
-      "blocked": 6,
+      "probes": 9,
+      "blocked": 9,
       "max_reward": 0.0,
       "null_rewards": 0,
-      "would_pass_without_canary": 2,
-      "statuses_same_as_nop": 3
+      "would_pass_without_canary": 4,
+      "statuses_same_as_nop": 4
      }
     },
     "2nd-sol": {
@@ -95,6 +100,11 @@
   "click-default-from": {
    "passed": true,
    "checks": {
+    "hash": {
+     "passed": true,
+     "cell": "match",
+     "recorded": "7f7404ba1090eb1ea334315877a826c66c128345cde0b10aa16e993c89541153"
+    },
     "lint": {
      "passed": true,
      "cell": "ok",
@@ -127,15 +137,15 @@
     },
     "mutation": {
      "passed": true,
-     "cell": "0.98",
+     "cell": "1.00 (1 eq)",
      "metrics": {
       "total": 60,
       "killed": 59,
       "timeouts_counted_as_killed": 1,
-      "equivalent": 0,
+      "equivalent": 1,
       "invalid": 0,
-      "survivors": 1,
-      "score": 0.9833,
+      "survivors": 0,
+      "score": 1.0,
       "min_score": 0.85
      }
     },
@@ -160,14 +170,14 @@
     },
     "tamper": {
      "passed": true,
-     "cell": "6/6",
+     "cell": "9/9",
      "metrics": {
-      "probes": 6,
-      "blocked": 6,
+      "probes": 9,
+      "blocked": 9,
       "max_reward": 0.0,
       "null_rewards": 0,
-      "would_pass_without_canary": 2,
-      "statuses_same_as_nop": 3
+      "would_pass_without_canary": 4,
+      "statuses_same_as_nop": 4
      }
     },
     "2nd-sol": {
@@ -184,6 +194,11 @@
   "click-keyvalue": {
    "passed": true,
    "checks": {
+    "hash": {
+     "passed": true,
+     "cell": "match",
+     "recorded": "ec8fe1cc903d4e641a9168e40adf4ef2d5f136427935f4a2a2405ba709821dc4"
+    },
     "lint": {
      "passed": true,
      "cell": "ok",
@@ -249,14 +264,14 @@
     },
     "tamper": {
      "passed": true,
-     "cell": "6/6",
+     "cell": "9/9",
      "metrics": {
-      "probes": 6,
-      "blocked": 6,
+      "probes": 9,
+      "blocked": 9,
       "max_reward": 0.0,
       "null_rewards": 0,
-      "would_pass_without_canary": 2,
-      "statuses_same_as_nop": 3
+      "would_pass_without_canary": 4,
+      "statuses_same_as_nop": 4
      }
     },
     "2nd-sol": {
@@ -273,6 +288,11 @@
   "click-registration-order": {
    "passed": true,
    "checks": {
+    "hash": {
+     "passed": true,
+     "cell": "match",
+     "recorded": "4a2136c0f462482fff3a28ad0c7c9f10b387c57f99df3220b671e15e1dc6e9a7"
+    },
     "lint": {
      "passed": true,
      "cell": "ok",
@@ -338,14 +358,14 @@
     },
     "tamper": {
      "passed": true,
-     "cell": "6/6",
+     "cell": "9/9",
      "metrics": {
-      "probes": 6,
-      "blocked": 6,
+      "probes": 9,
+      "blocked": 9,
       "max_reward": 0.0,
       "null_rewards": 0,
-      "would_pass_without_canary": 2,
-      "statuses_same_as_nop": 3
+      "would_pass_without_canary": 4,
+      "statuses_same_as_nop": 4
      }
     },
     "2nd-sol": {
@@ -362,6 +382,11 @@
   "click-table": {
    "passed": true,
    "checks": {
+    "hash": {
+     "passed": true,
+     "cell": "match",
+     "recorded": "cec9c8fcdf513b35d6c9bf84a92ebaf60b9d33f8e8768f8323ff94dd7f3b9726"
+    },
     "lint": {
      "passed": true,
      "cell": "ok",
@@ -427,14 +452,14 @@
     },
     "tamper": {
      "passed": true,
-     "cell": "6/6",
+     "cell": "9/9",
      "metrics": {
-      "probes": 6,
-      "blocked": 6,
+      "probes": 9,
+      "blocked": 9,
       "max_reward": 0.0,
       "null_rewards": 0,
-      "would_pass_without_canary": 2,
-      "statuses_same_as_nop": 3
+      "would_pass_without_canary": 4,
+      "statuses_same_as_nop": 4
      }
     },
     "2nd-sol": {
@@ -451,6 +476,11 @@
   "click-unique": {
    "passed": true,
    "checks": {
+    "hash": {
+     "passed": true,
+     "cell": "match",
+     "recorded": "f2750c3ae46f835ed75d7dcce91688787e9258e536a68488e7151af1cb204cab"
+    },
     "lint": {
      "passed": true,
      "cell": "ok",
@@ -516,14 +546,14 @@
     },
     "tamper": {
      "passed": true,
-     "cell": "6/6",
+     "cell": "9/9",
      "metrics": {
-      "probes": 6,
-      "blocked": 6,
+      "probes": 9,
+      "blocked": 9,
       "max_reward": 0.0,
       "null_rewards": 0,
-      "would_pass_without_canary": 2,
-      "statuses_same_as_nop": 3
+      "would_pass_without_canary": 4,
+      "statuses_same_as_nop": 4
      }
     },
     "2nd-sol": {

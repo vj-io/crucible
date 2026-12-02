@@ -106,16 +106,16 @@ reason are in `evidence/<task>/mutation.json`.
 The last run, from `evidence/verify.json` (a `!` marks a failed cell):
 
 <!-- crucible:numbers:start verify -->
-| Task | lint | nop | oracle(x3) | mutation | wrong | tamper | 2nd-sol |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `click-check-exit` | ok | 0.0 | 1.0 x3 | 1.00 | 56/56 | 6/6 | 1/1 |
-| `click-default-from` | ok | 0.0 | 1.0 x3 | 0.98 | 62/62 | 6/6 | 1/1 |
-| `click-keyvalue` | ok | 0.0 | 1.0 x3 | 1.00 | 56/56 | 6/6 | 1/1 |
-| `click-registration-order` | ok | 0.0 | 1.0 x3 | 1.00 | 73/73 | 6/6 | 1/1 |
-| `click-table` | ok | 0.0 | 1.0 x3 | 1.00 | 58/58 | 6/6 | 1/1 |
-| `click-unique` | ok | 0.0 | 1.0 x3 | 1.00 | 45/45 | 6/6 | 0/1 (declared) |
+| Task | hash | lint | nop | oracle(x3) | mutation | wrong | tamper | 2nd-sol |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `click-check-exit` | match | ok | 0.0 | 1.0 x3 | 1.00 | 56/56 | 9/9 | 1/1 |
+| `click-default-from` | match | ok | 0.0 | 1.0 x3 | 1.00 (1 eq) | 62/62 | 9/9 | 1/1 |
+| `click-keyvalue` | match | ok | 0.0 | 1.0 x3 | 1.00 | 56/56 | 9/9 | 1/1 |
+| `click-registration-order` | match | ok | 0.0 | 1.0 x3 | 1.00 | 73/73 | 9/9 | 1/1 |
+| `click-table` | match | ok | 0.0 | 1.0 x3 | 1.00 | 58/58 | 9/9 | 1/1 |
+| `click-unique` | match | ok | 0.0 | 1.0 x3 | 1.00 | 45/45 | 9/9 | 0/1 (declared) |
 
-Set: cross-task ok. Result: PASS (2026-12-02T05:14:22+00:00).
+Set: cross-task ok. Result: PASS (2026-12-02T20:50:20+00:00).
 <!-- crucible:numbers:end -->
 
 **`make replay`** runs the whole pipeline in replay mode
