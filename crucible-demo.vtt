@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.200
+A generated coding task is only useful if its reward can be trusted.
+
+00:00:05.280 --> 00:00:09.490
+Crucible is a factory that attacks its own tasks before it ships them.
+
+00:00:10.440 --> 00:00:15.080
+It starts from click, release 8.5.1, pinned at one commit.
+
+00:00:15.160 --> 00:00:20.670
+2,434 tests pass, 3 runs out of 3, with none flaky.
+
+00:00:21.170 --> 00:00:26.840
+A planner picks 8 features that differ on purpose: 8 subsystems, 3 kinds of change.
+
+00:00:26.920 --> 00:00:33.740
+The setter, Claude Opus, writes each one as a Harbor task: an instruction, a reference patch, and hidden tests.
+
+00:00:33.820 --> 00:00:40.470
+Each gate is a station, and each task is a train. A task ships only if it reaches the end of the line.
+
+00:00:40.970 --> 00:00:42.960
+Then the factory attacks each task.
+
+00:00:43.040 --> 00:00:47.830
+Ablation removes one requirement at a time, to see whether a test notices.
+
+00:00:47.910 --> 00:00:53.880
+Mutation alters the new code, and the tests must kill at least 85% of the mutants.
+
+00:00:53.960 --> 00:01:00.680
+A breaker agent writes wrong but plausible implementations, and each should fail a test for the rule it breaks.
+
+00:01:00.760 --> 00:01:05.520
+Tamper probes try to fake a pass without building anything. They should score zero.
+
+00:01:05.600 --> 00:01:14.390
+And a blind solver, Claude Sonnet, gets only the repository and the instruction. To pass, its own code must score 1.0.
+
+00:01:14.540 --> 00:01:18.980
+On every first draft, the breaker found wrong code that the tests let through.
+
+00:01:19.060 --> 00:01:25.190
+In this one, 17 of 24 wrong implementations still scored a full 1.0.
+
+00:01:25.270 --> 00:01:30.540
+So the repair loop adds tests and attacks again: two rounds, then one closing repair.
+
+00:01:30.620 --> 00:01:35.390
+Six tasks came out with every wrong implementation caught. Two were rejected.
+
+00:01:36.240 --> 00:01:38.290
+The factory caught its own bugs too.
+
+00:01:38.370 --> 00:01:46.900
+In run one, the novelty gate rejected four good features. It searched for names they modify: Argument, Result, Group and Option.
+
+00:01:46.980 --> 00:01:51.590
+Now it searches only for the names a feature introduces, and all four pass.
+
+00:01:52.040 --> 00:01:58.650
+A regression gate compared test ids in two formats, and flagged an intended change as two regressions.
+
+00:01:58.730 --> 00:02:03.440
+Both were fixed in the pipeline. Every certificate lists zero human edits.
+
+00:02:04.090 --> 00:02:12.250
+Here is the gate on the kit's worked example, in Docker: 25 wrong patches, all below one; 4 tamper probes, all zero.
+
+00:02:12.330 --> 00:02:16.770
+Every task that ships carries a certificate, with a result for every gate.
+
+00:02:17.220 --> 00:02:22.940
+In Harbor itself, the empty agent scores zero and the reference scores one, three runs each.
+
+00:02:23.020 --> 00:02:28.300
+Every tamper probe scores zero, and no task's solution passes another task's tests.
+
+00:02:28.380 --> 00:02:35.950
+A judge can re-run every gate with Docker alone and no keys, and rebuild the same tasks from the ledger without a model.
+
+00:02:36.030 --> 00:02:40.600
+The dashboard draws the whole run as one transit map, station by station.
+
+00:02:41.100 --> 00:02:49.590
+The same factory runs zod and jsoncpp baselines through one adapter each, and both are stable across three runs.
+
+00:02:50.090 --> 00:02:55.060
+Of eight planned features, six shipped, and two were rejected, each with its reason.
+
+00:02:55.140 --> 00:02:57.870
+It's not about the task. It's about the factory.

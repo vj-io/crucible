@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crucible demo</title>
+<meta name="description" content="Crucible: a coding-task factory that attacks its own Harbor tasks before shipping them. Walkthrough video.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #1c1c1c; --muted: #5a5a5a; --rule: #d9d9d9; --bg: #ffffff;
+          --red: #e32017; --blue: #0098d4; --green: #00782a; --yellow: #ffd300; --magenta: #9b0058; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 17px/1.55 "Albert Sans", system-ui, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 40px 16px 56px; }
+  .line { display: flex; height: 6px; margin-bottom: 28px; }
+  .line span { flex: 1; }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; margin: 0 0 10px; font-weight: 800; }
+  p.lede { margin: 0 0 24px; color: var(--muted); max-width: 720px; }
+  video { width: 100%; height: auto; display: block; background: #000; border-radius: 6px; }
+  nav { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 0; }
+  nav a { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px;
+          border: 2px solid var(--ink); border-radius: 999px; color: var(--ink);
+          text-decoration: none; font-weight: 600; }
+  nav a:hover, nav a:focus-visible { background: var(--ink); color: #fff; outline: none; }
+  nav a i { width: 12px; height: 12px; border-radius: 50%; border: 3px solid currentColor; }
+  footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--rule);
+           color: var(--muted); font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="line" aria-hidden="true">
+    <span style="background:var(--green)"></span><span style="background:var(--blue)"></span>
+    <span style="background:var(--red)"></span><span style="background:var(--yellow)"></span>
+    <span style="background:var(--magenta)"></span><span style="background:var(--ink)"></span>
+  </div>
+  <h1>Crucible</h1>
+  <p class="lede">A coding-task factory that attacks its own tasks before it ships them.
+    Walkthrough of the pipeline running end to end on pallets/click 8.5.1
+    (Innodata AI Hackathon, Track 1: Coding Task Factory).</p>
+  <video controls preload="metadata" poster="crucible-demo.jpg" playsinline>
+    <source src="crucible-demo.mp4" type="video/mp4">
+    <track src="crucible-demo.vtt" kind="captions" srclang="en" label="English">
+    Your browser cannot play this video. <a href="crucible-demo.mp4">Download the MP4</a>.
+  </video>
+  <nav aria-label="Project links">
+    <a href="https://github.com/vj-io/crucible"><i aria-hidden="true"></i>Repository</a>
+    <a href="dashboard.html"><i aria-hidden="true"></i>Dashboard</a>
+    <a href="crucible-demo.mp4"><i aria-hidden="true"></i>Download the video</a>
+  </nav>
+  <footer>Team Raju. Every number in the video and the dashboard is read from the repository's
+    <code>evidence/</code> folder.</footer>
+</main>
+</body>
+</html>
