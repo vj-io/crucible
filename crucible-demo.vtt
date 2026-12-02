@@ -6,89 +6,122 @@ A generated coding task is only useful if its reward can be trusted.
 00:00:05.280 --> 00:00:09.490
 Crucible is a factory that attacks its own tasks before it ships them.
 
-00:00:10.440 --> 00:00:15.080
-It starts from click, release 8.5.1, pinned at one commit.
+00:00:10.340 --> 00:00:13.140
+This is the whole pipeline, running end to end.
 
-00:00:15.160 --> 00:00:20.670
-2,434 tests pass, 3 runs out of 3, with none flaky.
+00:00:13.220 --> 00:00:21.070
+Make replay runs every stage again, from plan to report, and reads each model call from the ledger, so no model is called.
 
-00:00:21.170 --> 00:00:26.840
-A planner picks 8 features that differ on purpose: 8 subsystems, 3 kinds of change.
+00:00:21.150 --> 00:00:29.920
+It starts from click 8.5.1, pinned at one commit, where 2,434 tests pass in 3 runs out of 3.
 
-00:00:26.920 --> 00:00:33.740
-The setter, Claude Opus, writes each one as a Harbor task: an instruction, a reference patch, and hidden tests.
+00:00:30.000 --> 00:00:35.100
+The setter's answers come back from the ledger: one Harbor task for each planned feature.
 
-00:00:33.820 --> 00:00:40.470
-Each gate is a station, and each task is a train. A task ships only if it reaches the end of the line.
+00:00:35.180 --> 00:00:39.730
+Then every task meets the gates, and what they find goes to a repair agent.
 
-00:00:40.970 --> 00:00:42.960
+00:00:39.810 --> 00:00:43.600
+Six tasks ship, and two are rejected, each with its reason.
+
+00:00:46.521 --> 00:00:52.031
+Last, every package is hashed and compared with the one that shipped: all six are identical.
+
+00:00:52.531 --> 00:00:59.261
+The planner chose these 8 from 13 hand-written seed ideas: 8 subsystems and 3 kinds of change.
+
+00:00:59.341 --> 00:01:04.861
+The setter, Claude Opus, wrote each one: an instruction, a reference patch, and hidden tests.
+
+00:01:05.361 --> 00:01:13.401
+Each gate is a station, and each task is a train. A failed required gate sends the task back for repair, or off the line.
+
+00:01:13.481 --> 00:01:15.471
 Then the factory attacks each task.
 
-00:00:43.040 --> 00:00:47.830
+00:01:15.551 --> 00:01:20.471
 Ablation removes one requirement at a time, to see whether a test notices.
 
-00:00:47.910 --> 00:00:53.880
+00:01:20.551 --> 00:01:26.521
 Mutation alters the new code, and the tests must kill at least 85% of the mutants.
 
-00:00:53.960 --> 00:01:00.680
+00:01:26.601 --> 00:01:33.321
 A breaker agent writes wrong but plausible implementations, and each should fail a test for the rule it breaks.
 
-00:01:00.760 --> 00:01:05.520
+00:01:33.401 --> 00:01:38.161
 Tamper probes try to fake a pass without building anything. They should score zero.
 
-00:01:05.600 --> 00:01:14.390
-And a blind solver, Claude Sonnet, gets only the repository and the instruction. To pass, its own code must score 1.0.
+00:01:38.241 --> 00:01:47.021
+And a blind solver, Claude Sonnet, sees only the repository and the instruction. To pass, its own code must score 1.0.
 
-00:01:14.540 --> 00:01:18.980
-On every first draft, the breaker found wrong code that the tests let through.
+00:01:47.101 --> 00:01:54.061
+This gate is optional: click-unique failed it, and shipped with the failure declared. Its best scored just under 1.0.
 
-00:01:19.060 --> 00:01:25.190
-In this one, 17 of 24 wrong implementations still scored a full 1.0.
+00:01:54.561 --> 00:02:00.321
+When a gate fails, a repair agent tightens the tests or the instruction, and the gates run again.
 
-00:01:25.270 --> 00:01:30.540
-So the repair loop adds tests and attacks again: two rounds, then one closing repair.
+00:02:00.401 --> 00:02:07.351
+Two repair rounds, then a closing round, then one instruction-only repair if the closing judge still fails.
 
-00:01:30.620 --> 00:01:35.390
-Six tasks came out with every wrong implementation caught. Two were rejected.
+00:02:07.431 --> 00:02:12.661
+On every first draft, a wrong implementation got past the tests for the rule it breaks.
 
-00:01:36.240 --> 00:01:38.290
-The factory caught its own bugs too.
+00:02:12.741 --> 00:02:20.121
+So these wrong patches are not held out: the repairs saw them, and the final tests score every one below 1.0.
 
-00:01:38.370 --> 00:01:46.900
-In run one, the novelty gate rejected four good features. It searched for names they modify: Argument, Result, Group and Option.
+00:02:20.621 --> 00:02:27.271
+A reviewer found a hole: a patch that makes every failing test report a pass, except tests named canary.
 
-00:01:46.980 --> 00:01:51.590
-Now it searches only for the names a feature introduces, and all four pass.
+00:02:27.351 --> 00:02:30.801
+Under the official Harbor run, it scored 1.0.
 
-00:01:52.040 --> 00:01:58.650
-A regression gate compared test ids in two formats, and flagged an intended change as two regressions.
+00:02:30.881 --> 00:02:36.701
+The fix names the canary like a feature test, and closes the hidden test lists to the test process.
 
-00:01:58.730 --> 00:02:03.440
-Both were fixed in the pipeline. Every certificate lists zero human edits.
+00:02:36.781 --> 00:02:42.231
+Here is every probe, against the verifier from before the fix, and against the verifier now.
 
-00:02:04.090 --> 00:02:12.250
-Here is the gate on the kit's worked example, in Docker: 25 wrong patches, all below one; 4 tamper probes, all zero.
+00:02:42.311 --> 00:02:48.501
+The old one lets probes t7 to t9 through at 1.0. The new one scores all nine at zero.
 
-00:02:12.330 --> 00:02:16.770
-Every task that ships carries a certificate, with a result for every gate.
+00:02:49.001 --> 00:02:53.751
+Make verify is the check a judge can run, with Docker alone and no keys.
 
-00:02:17.220 --> 00:02:22.940
-In Harbor itself, the empty agent scores zero and the reference scores one, three runs each.
+00:02:53.831 --> 00:02:56.911
+It checks each package against the hash in its certificate.
 
-00:02:23.020 --> 00:02:28.300
-Every tamper probe scores zero, and no task's solution passes another task's tests.
+00:02:56.991 --> 00:03:05.311
+Then it re-runs the executable gates: lint, nop, oracle, mutants, wrong patches, tamper probes and second solutions.
 
-00:02:28.380 --> 00:02:35.950
-A judge can re-run every gate with Docker alone and no keys, and rebuild the same tasks from the ledger without a model.
+00:03:05.391 --> 00:03:12.621
+Gates it cannot re-run without a model or the network, such as the judge and novelty, keep their recorded results.
 
-00:02:36.030 --> 00:02:40.600
-The dashboard draws the whole run as one transit map, station by station.
+00:03:12.701 --> 00:03:18.221
+It also checks each declared failure of an optional gate: click-unique's second solution.
 
-00:02:41.100 --> 00:02:49.590
-The same factory runs zod and jsoncpp baselines through one adapter each, and both are stable across three runs.
+00:03:18.301 --> 00:03:21.251
+Every row passes, and so does the cross-task check.
 
-00:02:50.090 --> 00:02:55.060
+00:03:21.331 --> 00:03:27.881
+Across the set, no task's solution passes another task's tests, and every tamper probe scores zero.
+
+00:03:28.381 --> 00:03:32.281
+Then the two official Harbor commands, on one task, click-unique.
+
+00:03:32.361 --> 00:03:35.431
+With the empty agent, nop, the reward is zero.
+
+00:03:35.511 --> 00:03:38.771
+With the reference solution, oracle, the reward is one.
+
+00:03:40.206 --> 00:03:47.686
+Across all 6 tasks, three runs each, the empty agent scored zero and the reference one, and Harbor lint found nothing.
+
+00:03:48.186 --> 00:03:57.606
+Two more adapters, for zod and jsoncpp, reach the baseline stage only: they build the image and pass three runs, but make no tasks.
+
+00:03:58.106 --> 00:04:03.106
 Of eight planned features, six shipped, and two were rejected, each with its reason.
 
-00:02:55.140 --> 00:02:57.870
+00:04:05.356 --> 00:04:08.086
 It's not about the task. It's about the factory.
