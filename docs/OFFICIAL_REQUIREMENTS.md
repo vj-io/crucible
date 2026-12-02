@@ -168,4 +168,4 @@ Eleven slides. The headings are fixed:
 10. "Add as per the requirements of the hackathon"
 11. Closing slide
 
-`docs/PITCH.md` has content for each.
+`docs/spec/PITCH.md` has content for each.

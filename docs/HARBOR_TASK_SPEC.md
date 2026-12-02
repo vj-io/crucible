@@ -20,8 +20,9 @@ tasks/<task-id>/
     Dockerfile              # image for the separate verifier
     test.sh                 # verifier entry point
     grade.py  parser.py     # reward computation, standard library only
-    test_<feature>.py       # hidden feature tests, one per requirement facet
-    test_zz_canary_<nonce>.py
+    test_<feature>_feature.py   # hidden feature tests, one per requirement facet
+    test_<words>_feature.py     # the canary: one test that fails on purpose,
+                                # named like a feature test (canary.json lists it)
     fail_to_pass.json  pass_to_pass.json  canary.json
   certificate.json          # gate results (not read by Harbor)
 ```
@@ -168,11 +169,12 @@ Fix both on day 1:
 
 1. writes `0.0` to `reward.txt` first, so any crash leaves a zero;
 2. copies the hidden tests and the canary next to the upstream suite;
-3. runs pytest as the user `nobody`, which cannot write to the reward
-   directory;
-4. runs `grade.py` as root in a new process that never imports the project.
+3. closes the tests directory (with the lists) to `nobody`, then runs pytest
+   as `nobody`, which cannot write to the reward directory;
+4. kills every process `nobody` left behind, then copies the JUnit report;
+5. runs `grade.py` as root in a new process that never imports the project.
 
-`grade.py` returns 0.0 if the canary is not reported as failed, 0.0 if any
+`grade.py` returns 0.0 if any canary test is not reported as failed, 0.0 if any
 pass-to-pass test did not pass, and otherwise the share of fail-to-pass
 tests that passed. It also writes `grade.json` with the failing ids.
 

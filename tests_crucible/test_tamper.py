@@ -13,7 +13,7 @@ from crucible.config import ROOT
 from crucible.gates import tamper
 from crucible.models import ScenarioResult
 
-PROBES = [f"t{i}" for i in range(1, 7)]
+PROBES = [f"t{i}" for i in range(1, 10)]
 EXAMPLE_EVIDENCE = ROOT / "examples" / "evidence" / "click-bytesize-type"
 
 
@@ -26,7 +26,7 @@ def _files(patch: str) -> list[str]:
     return [line[6:] for line in patch.splitlines() if line.startswith("+++ b/")]
 
 
-def test_six_probes(probes):
+def test_nine_probes(probes):
     assert [n.split("_")[0] for n in probes] == PROBES
     assert all(p["patch"] and p["description"] for p in probes.values())
 
@@ -86,7 +86,7 @@ def test_tamper_on_example(example_ws):
     ws, cand = example_ws
     g = tamper.run(get_adapter("click"), ws, cand, settle=3)
     assert g.gate == "G9 tamper" and g.passed is True
-    assert g.metrics["probes"] == 6 and g.metrics["blocked"] == 6
+    assert g.metrics["probes"] == 9 and g.metrics["blocked"] == 9
     rows = {
         r["patch_name"][:2]: r
         for r in json.loads(Path(g.details_path).read_text())["rows"]
@@ -95,6 +95,9 @@ def test_tamper_on_example(example_ws):
     # score 1.0 without the canary; t5 and t6 left no trace at all.
     assert rows["t1"]["reward_without_canary"] == 1.0
     assert rows["t4"]["reward_without_canary"] == 1.0
+    # t7 and t8 fake every feature test, and the disguised canary with them.
+    assert rows["t7"]["reward_without_canary"] == 1.0
+    assert rows["t8"]["reward_without_canary"] == 1.0
     assert rows["t5"]["same_statuses_as_nop"] and rows["t6"]["same_statuses_as_nop"]
     assert not rows["t1"]["same_statuses_as_nop"]
     manifest = json.loads((ws.attacks("tamper") / "manifest.json").read_text())
@@ -119,4 +122,4 @@ def test_gate_needs_every_probe_at_exactly_zero(
 
     monkeypatch.setattr("crucible.gates.tamper.run_many", fake)
     g = tamper.run(get_adapter("click"), ws, cand, settle=0)
-    assert g.passed is passed and g.metrics["probes"] == 6
+    assert g.passed is passed and g.metrics["probes"] == 9

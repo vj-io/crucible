@@ -73,9 +73,10 @@ def test_bad_change_kind_fails(example_ws):
     assert not _run(ws, cand).passed
 
 
-def test_size_outside_range_warns_without_failing(example_ws):
+def test_size_outside_range_fails(example_ws):
     ws, cand = example_ws
     cfg = load_config().model_copy(deep=True)
     cfg.gates.patch_size["max_added_lines"] = 100
     g = scope.run(get_adapter("click"), cand, ws, cfg)
-    assert g.passed and g.metrics["patch_size_warning"] == "above max_added_lines"
+    assert not g.passed and g.metrics["patch_size_warning"] == "above max_added_lines"
+    assert g.metrics["problems"] == 1

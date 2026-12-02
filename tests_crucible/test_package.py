@@ -48,7 +48,7 @@ def test_layout_and_modes(packaged):
         "tests/grade.py",
         "tests/parser.py",
         "tests/test_bytesize_feature.py",
-        "tests/test_zz_canary_7f3a9c.py",
+        "tests/test_env_lookup_feature.py",
         "tests/fail_to_pass.json",
         "tests/pass_to_pass.json",
         "tests/canary.json",

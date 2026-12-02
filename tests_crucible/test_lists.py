@@ -203,3 +203,22 @@ def test_expected_changes_accept_pytest_node_ids(example_ws, monkeypatch):
     cand.expected_changes = [{"test": node_id, "why": "the default changed"}]
     gates = derive_lists(get_adapter("click"), ws, cand)
     assert _verdicts(gates) == {"G1": True, "G2": True, "G3": True}
+
+
+# ------------------------------------------------------------- canary naming
+
+
+def test_canary_looks_like_a_feature_test_and_avoids_taken_names():
+    from crucible.verifier import canary_file_name, canary_tests, render_canary
+
+    name = canary_file_name("abc123")
+    assert name.startswith("test_") and name.endswith("_feature.py")
+    assert canary_file_name("abc123", {name}) != name
+    tests = canary_tests("abc123")
+    assert len({n for n, _ in tests}) == 1
+    text = render_canary("abc123", "pkg")
+    assert "canary" not in name + text and text.startswith("import pkg\n")
+    for fn, attr in tests:
+        assert (
+            f"def {fn}():" in text and f'"{attr}"' in text and fn.startswith("test_r")
+        )

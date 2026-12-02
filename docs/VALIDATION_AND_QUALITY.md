@@ -134,9 +134,11 @@ Not fully defended:
 
 - Code under test that forges results selectively from inside the pytest
   process, leaving the canary failing. The tests and the code share an
-  interpreter, so this cannot be ruled out. The per-task random canary name
-  and the hidden tests make it harder, not impossible. State this limit in
-  the technical explanation.
+  interpreter, so this cannot be ruled out. The canary is named like the
+  feature tests and the lists are closed to the test process, so the code
+  would have to tell the canary apart by reading the hidden test bodies or
+  by file size. Probes t7 to t9 check the routes that names and lists used
+  to open (TECHNICAL.md section 3).
 
 The tamper probes are fixtures for testing the grader. They act only inside
 the throwaway verifier sandbox, and they are not tasks. The guide's rule

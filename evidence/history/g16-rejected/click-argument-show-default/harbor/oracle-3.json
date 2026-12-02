@@ -38,7 +38,7 @@
   "agent_execution": 0.66,
   "verifier": 23.31
  },
- "trial": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/jobs/click-argument-show-default/oracle-3/2026-12-02__02-15-22/click-argument-show-default__9mJVSnb",
+ "trial": "jobs/click-argument-show-default/oracle-3/2026-12-02__02-15-22/click-argument-show-default__9mJVSnb",
  "agent": "oracle",
  "exit": 0,
  "wall_seconds": 39.18

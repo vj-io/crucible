@@ -1,0 +1,6 @@
+import {{ module }}
+{% for name, attr in tests %}
+
+def {{ name }}():
+    assert getattr({{ module }}, "{{ attr }}", None) is not None
+{% endfor %}

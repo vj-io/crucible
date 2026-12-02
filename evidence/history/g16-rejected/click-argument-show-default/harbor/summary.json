@@ -101,7 +101,7 @@
     "exit_default": 0,
     "exit_all": 0
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/evidence/click-argument-show-default/harbor/summary.json",
+   "details_path": "evidence/click-argument-show-default/harbor/summary.json",
    "seconds": 0.0,
    "skipped": null
   },
@@ -118,7 +118,7 @@
     "oracle_at_1": 3,
     "null_rewards": 0
    },
-   "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/evidence/click-argument-show-default/harbor/summary.json",
+   "details_path": "evidence/click-argument-show-default/harbor/summary.json",
    "seconds": 0.0,
    "skipped": null
   }

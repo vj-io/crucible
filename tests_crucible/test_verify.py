@@ -43,6 +43,7 @@ class Fakes:
         self.tamper_reward = tamper_reward
         self.boom = boom
         self.cross_args = None
+        self.equivalent = []
 
     def module(self, key):
         return SimpleNamespace(run=getattr(self, f"_{key}"))
@@ -56,7 +57,8 @@ class Fakes:
         ws.write_gate_details("pregate", {"rows": rows})
         return [_g("P0 nop", "sound", True), _g("G4 oracle", "solvable", True)]
 
-    def _mutation(self, adapter, ws, cand, cfg):
+    def _mutation(self, adapter, ws, cand, cfg, equivalent=None):
+        self.equivalent.append(equivalent)
         if self.boom:
             raise RuntimeError("docker is gone")
         return _g("G7 mutation", "strict", True, score=0.9, total=40)
@@ -116,6 +118,29 @@ def test_all_checks_pass_and_table_is_computed_from_the_gate_results(
     rec = json.loads((tree.evidence / "verify.json").read_text())
     assert rec["passed"] is True and set(rec["tasks"]) == {REAL, SYNTH}
     assert rec["tasks"][REAL]["checks"]["wrong"]["highest"] == 0.96
+
+
+def test_a_hand_edit_after_packaging_fails_the_hash_check(tree, monkeypatch):
+    task = tree.tasks / REAL
+    (task / "instruction.md").write_text((task / "instruction.md").read_text() + "x\n")
+    assert _run(tree, monkeypatch, Fakes()) == 1
+    checks = {
+        t: r["checks"]["hash"]
+        for t, r in json.loads((tree.evidence / "verify.json").read_text())[
+            "tasks"
+        ].items()
+    }
+    assert checks[REAL]["passed"] is False and checks[REAL]["cell"] == "differs!"
+    assert checks[SYNTH]["passed"] is True
+
+
+def test_judged_equivalent_mutants_reach_the_mutation_gate(tree, monkeypatch):
+    rec = tree.evidence / REAL / "mutation.json"
+    data = json.loads(rec.read_text())
+    rec.write_text(json.dumps({**data, "equivalent": ["m009"]}))
+    f = Fakes()
+    _run(tree, monkeypatch, f)
+    assert {"m009"} in f.equivalent and set() in f.equivalent
 
 
 def test_a_tamper_probe_that_scores_fails_the_run(tree, monkeypatch, capsys):

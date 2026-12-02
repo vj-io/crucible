@@ -82,3 +82,58 @@ removed. In this run `click-argument-show-default` (slot s04) changed class
 `Option`, as did `click-unique` (slot s02), so s04 was rejected. Slot order
 is the planner's own priority order, which makes the choice deterministic
 and replayable.
+
+## An instruction-only repair when the closing judge fails
+
+The closing round can add tests to close a breaker survivor, and the judge
+then scores the instruction against tests it has not seen. In run 3 that
+left `click-table` with clarity 3 and completeness 3: two tests checked
+behaviour the instruction did not state. No later step could fix it. The
+stricter reading: a shipped task's instruction must state what its tests
+check. So when the closing round's G12 fails, one more repair runs with the
+tests and the reference frozen: only `instruction.md` and
+`requirements.json` are taken from it, and the judge scores the result.
+The attack set, the tests and the reference stay exactly as the closing
+round left them, so no gate result can move to suit the repair. If the
+judge still fails, the task ships with G12 failed and declared, as any
+Should gate.
+
+## The patch-size range is a pass condition
+
+TECHNICAL.md lists "patch size in range" as a G14 pass condition, while the
+gate only recorded a warning. The stricter reading wins: a reference patch
+outside 40 to 250 added lines now fails G14. No candidate in run 3 was ever
+outside the range, so no task's history changes.
+
+## A canary that code under test cannot pick out
+
+A technical review showed that a patch which forces every failed test to
+pass, except tests whose name contains "canary", scored reward 1.0 under the
+official `harbor run`. The canary's name was the only thing that set it
+apart. Now:
+
+- the canary file is named like a hidden feature test file
+  (`test_<words>_feature.py`) and holds one test named like a requirement
+  test (`test_r<k>_<word>_<word>`); it imports the package and asserts an
+  attribute no solution adds. The nonce picks the words.
+- while pytest runs as `nobody`, the tests directory is closed to it, so code
+  under test cannot read `fail_to_pass.json` or `canary.json` to choose
+  which tests to fake.
+- after pytest, every process `nobody` left behind is killed before the
+  report is copied.
+- three new tamper probes (t7 to t9) try each route: spare tests named
+  "canary", fake only feature-file tests, fake only the listed tests.
+
+Where the new probes run. The forge's G9 gate keeps the six probes it had
+when the tasks were generated. Its metrics are part of every judge prompt,
+so adding probes there would change the ledger key of every recorded judge
+call and turn `make replay` into a new run. The probes test the verifier,
+which every task ships byte for byte, so they run where the shipped
+packages are checked: `make verify` runs all nine on every task, and the
+Docker test suite runs them on the worked example. The canary has one test,
+as before, for the same reason: G1 reports the canary count.
+
+What remains: code that tells the canary apart by reading test bodies, or by
+file size, can still forge a pass. The tests and the code share one
+interpreter, so in-process forgery cannot be ruled out; the canary raises
+its cost from one string test to reading and judging the hidden tests.

@@ -83,6 +83,8 @@ def run(adapter, cand: Candidate, ws: Workspace, cfg: Config) -> GateResult:
         if size > lim["max_added_lines"]
         else None
     )
+    if warning:
+        problems.append({"check": "patch-size", "detail": f"{size} lines, {warning}"})
     details = ws.write_gate_details(
         "scope",
         {"problems": problems, "files": [f.path for f in files], "added_lines": size},

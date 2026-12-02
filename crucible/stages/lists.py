@@ -99,7 +99,9 @@ def derive_lists(adapter, ws: Workspace, cand, runs: int = 3) -> list[GateResult
     share one batch of containers, so the wall time is on the first."""
     start = time.monotonic()
     feature_tests = ws.feature_tests()
-    assemble_tests_dir(ws.tests, feature_tests, cand.canary_nonce)
+    # The canary imports the package under test, as a feature test does.
+    module = Path(adapter.package_init).parent.name
+    assemble_tests_dir(ws.tests, feature_tests, cand.canary_nonce, module=module)
     patch = ws.solution.read_text()
     scenarios = [
         Scenario(f"baseline#{i + 1}", want_statuses=True) for i in range(runs)
@@ -140,7 +142,7 @@ def derive_lists(adapter, ws: Workspace, cand, runs: int = 3) -> list[GateResult
             [r.statuses for r in results[:runs]],
             [r.statuses for r in results[runs:]],
             {Path(n).stem for n in feature_tests},
-            Path(canary_file_name(cand.canary_nonce)).stem,
+            Path(canary_file_name(cand.canary_nonce, feature_tests)).stem,
             excused,
         )
     if named and not excused:
@@ -158,6 +160,7 @@ def derive_lists(adapter, ws: Workspace, cand, runs: int = 3) -> list[GateResult
             d["fail_to_pass"],
             d["pass_to_pass"],
             d["canary"],
+            module=module,
         )
     cand.fail_to_pass = d["fail_to_pass"] if ok else []
     cand.pass_to_pass_count = len(d["pass_to_pass"]) if ok else 0

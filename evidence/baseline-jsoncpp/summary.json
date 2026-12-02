@@ -2,7 +2,7 @@
  "repository": "https://github.com/open-source-parsers/jsoncpp",
  "base_commit": "8519b8381f3c741ad1421f88237b1deda0b11412",
  "image": "crucible-jsoncpp-verifier:8519b8381f3c",
- "image_id": "sha256:3c3d064c9baeb85a1bef74cdf3bdb6601fed1e11da8396edbbe227ecf70246f1",
+ "image_id": "sha256:1883fb8fc0f1692842cca573ce346801254862a59d5c4d828be4777eeb6c88da",
  "dockerfile_sha256": "f9329b04f298fe672ec3830c45cea8146a5e7fa95d7576eb1bd195bd8d9e0d5c",
  "runs": [
   {
@@ -14,7 +14,7 @@
    "total": 3,
    "status_digest": "8bdc9733d2d396acb0dd5353fc132019750ba766d01be08f7dc8933a78091612",
    "runs_as": "ctest runs as: nobody",
-   "seconds": 3.65,
+   "seconds": 7.45,
    "reason": ""
   },
   {
@@ -26,7 +26,7 @@
    "total": 3,
    "status_digest": "8bdc9733d2d396acb0dd5353fc132019750ba766d01be08f7dc8933a78091612",
    "runs_as": "ctest runs as: nobody",
-   "seconds": 3.67,
+   "seconds": 7.59,
    "reason": ""
   },
   {
@@ -38,7 +38,7 @@
    "total": 3,
    "status_digest": "8bdc9733d2d396acb0dd5353fc132019750ba766d01be08f7dc8933a78091612",
    "runs_as": "ctest runs as: nobody",
-   "seconds": 3.45,
+   "seconds": 7.52,
    "reason": ""
   }
  ],
@@ -59,8 +59,8 @@
    "expected_passed": null,
    "matches_expected": null
   },
-  "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/evidence/baseline-jsoncpp/summary.json",
-  "seconds": 7.29,
+  "details_path": "evidence/baseline-jsoncpp/summary.json",
+  "seconds": 10.89,
   "skipped": null
  }
 }

@@ -20,8 +20,11 @@ def run(
     rnd: int,
     gates: list[str],
     failure: str,
+    spec_only: bool = False,
 ) -> dict:
-    """`failure` is the rendered gate output (paths and timings removed)."""
+    """`failure` is the rendered gate output (paths and timings removed).
+    `spec_only`: the tests and reference are final, so only the instruction
+    and requirements are taken from the agent's output."""
     task = {
         "requirements.json": ws.requirements_file.read_text(),
         "instruction.md": ws.instruction.read_text(),
@@ -71,7 +74,11 @@ def run(
     if rec["ok"]:
         lines = [ln for ln in files.get("repairs.log", "").splitlines() if ln.strip()]
         change = lines[-1].strip() if lines else "(no repairs.log line)"
-        install(ws, files)
+        if spec_only:
+            ws.instruction.write_text(files["instruction.md"])
+            ws.requirements_file.write_text(files["requirements.json"])
+        else:
+            install(ws, files)
     else:
         change = f"repair agent failed: {rec.get('error')}"
     with open(ws.repairs_log, "a", encoding="utf-8") as f:

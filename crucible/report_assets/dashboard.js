@@ -88,7 +88,7 @@
     tile("Harbor nop 0.0, oracle 1.0, x3", S.harbor_as_expected, "#1c1c1c");
     tile("Rejected candidates", S.candidates_rejected, "#ffd300");
     tile("Agent solve rate", S.agent_solve_rate, "#9b0058");
-    tile("Seconds per shipped task", S.wall_clock_seconds_per_shipped_task, "#00782a");
+    tile("Model-call seconds per task", S.model_call_seconds_per_shipped_task, "#00782a");
     tile("Cost per shipped task", S.cost_usd_per_shipped_task, "#00782a");
   })();
 

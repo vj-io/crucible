@@ -201,6 +201,11 @@ def _mutation(work: Path, gates: list[GateResult]) -> dict:
         "killed": killed,
         "score": score,
         "survivors": survivors,
+        # Judge verdicts verify cannot re-run without a model; it reads them here.
+        "equivalent": sorted(
+            str(r["id"]) for r in rows if r.get("state") == "equivalent" and "id" in r
+        ),
+        "equivalent_rulings": _json(work / "equivalent.json", {}) or {},
     }
 
 
@@ -278,9 +283,11 @@ def read_ledger(ledger_dir: Path, candidates: dict[str, Candidate]) -> list[dict
                 "key": key,
                 "agent": rec.get("agent", "unknown"),
                 "model": rec.get("model_resolved") or rec.get("model") or "unknown",
-                "candidate": rec.get("candidate")
-                or owner.get(key)
-                or owner.get(f.stem),
+                # The candidate's own key list first: a setter call is
+                # recorded under its slot, before the candidate has an id.
+                "candidate": owner.get(key)
+                or owner.get(f.stem)
+                or rec.get("candidate"),
                 "input_tokens": _num(usage.get("input_tokens")),
                 "output_tokens": _num(usage.get("output_tokens")),
                 "cost_usd": _num(usage.get("cost_usd", usage.get("total_cost_usd"))),
@@ -553,7 +560,19 @@ def task_record(dirs: Dirs, cid: str, cand: Candidate, cfg) -> dict:
     # verify rebuilds a workspace from the package and these two files only.
     _write(ev / "candidate.json", json.loads(cand.model_dump_json()))
 
-    gates = list(cand.gates)
+    # work/ is not published, so the gate details travel with the evidence
+    # and the certificate points there.
+    shutil.rmtree(ev / "gates", ignore_errors=True)
+    if (work / "gates").is_dir():
+        shutil.copytree(work / "gates", ev / "gates")
+    gates = [
+        g.model_copy(
+            update={"details_path": str(ev / "gates" / Path(g.details_path).name)}
+        )
+        if g.details_path and (ev / "gates" / Path(g.details_path).name).is_file()
+        else g
+        for g in cand.gates
+    ]
     gates += _set_and_harbor_gates(
         dirs, cid, harbor, {_gate_code(g.gate) or "" for g in gates}
     )
@@ -622,6 +641,8 @@ def build_summary(
     scores = [
         r["mutation"]["score"] for r in recs if r["mutation"].get("score") is not None
     ]
+    # Mutants the judge ruled equivalent are out of the score; say how many.
+    equivalent = sum(len(r["mutation"].get("equivalent") or []) for r in recs)
     second_ok = [e for r in recs for e in r["second"] if e["reward"] == 1.0]
     harbor_ok = [r for r in recs if r["harbor"].get("as_expected")]
     harbor_seen = [r for r in recs if r["harbor"].get("measured")]
@@ -665,9 +686,17 @@ def build_summary(
         "mutation_score_range": item(
             [min(scores), max(scores)] if scores else None,
             (
-                f"{min(scores):.2f}"
-                if min(scores) == max(scores)
-                else f"{min(scores):.2f} to {max(scores):.2f}"
+                (
+                    f"{min(scores):.2f}"
+                    if min(scores) == max(scores)
+                    else f"{min(scores):.2f} to {max(scores):.2f}"
+                )
+                + (
+                    f" ({equivalent} mutant{'s' if equivalent > 1 else ''} the judge"
+                    " ruled equivalent left out)"
+                    if equivalent
+                    else ""
+                )
             )
             if scores
             else nm,
@@ -693,7 +722,9 @@ def build_summary(
             nm if not calibrated else json.dumps(calibrated),
             "tasks/*/certificate.json",
         ),
-        "wall_clock_seconds_per_shipped_task": item(
+        # Summed seconds of every model call / shipped tasks: calls ran in
+        # parallel and Docker gate time is not included, so not wall-clock.
+        "model_call_seconds_per_shipped_task": item(
             allin["seconds"],
             f"{allin['seconds']:.0f} s" if allin["seconds"] is not None else nm,
             "evidence/ledger_index.json",
@@ -832,6 +863,9 @@ def report(dirs: Dirs, cfg=None, ledger_dir: Path | None = None) -> dict:
         certificate(dirs, r, cfg, models)
     summary = build_summary(dirs, recs, funnel, index, {})
     ev = dirs.evidence
+    if (dirs.work / "plan.json").is_file():
+        (ev / "set").mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(dirs.work / "plan.json", ev / "set" / "plan.json")
     _write(ev / "set" / "funnel.json", funnel)
     _write(ev / "ledger_index.json", index)
     _write(

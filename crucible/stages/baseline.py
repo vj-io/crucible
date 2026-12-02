@@ -11,7 +11,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from crucible.config import Dirs, load_config
+from crucible.config import Dirs, load_config, rel_to_root
 from crucible.models import GateResult, ScenarioResult
 from crucible.sandbox import Scenario, build_image, render_verifier_dockerfile, run_many
 from crucible.verifier import VERIFIER_FILES, verifier_file, write_lf
@@ -107,7 +107,7 @@ def run(adapter, dirs: Dirs, runs: int = 3) -> dict:
             "expected_passed": s["expected_passed"],
             "matches_expected": s["matches_expected"],
         },
-        details_path=str(out / "summary.json"),
+        details_path=rel_to_root(out / "summary.json"),
         seconds=round(time.monotonic() - start, 2),
     )
     summary = {

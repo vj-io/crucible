@@ -10,7 +10,7 @@ Hackathon, Track 1. The full specification is in this repository. The
 submission deadline is 6 December 2026, 11:55 PM IST, so prefer a complete,
 reliable pipeline over a clever, partial one.
 
-**Read first, in this order:** `GOAL.md`, `CLAUDE.md`,
+**Read first, in this order:** `docs/spec/GOAL.md`, `CLAUDE.md`,
 `docs/OFFICIAL_REQUIREMENTS.md`, `docs/IMPLEMENTATION_PLAN.md`,
 `docs/ARCHITECTURE.md`, `docs/VALIDATION_AND_QUALITY.md`,
 `docs/HARBOR_TASK_SPEC.md`, `docs/TASK_TAXONOMY.md`. Then look at the worked

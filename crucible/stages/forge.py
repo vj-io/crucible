@@ -62,6 +62,15 @@ NOT_REPAIRED = {"G5", "G9"}
 # The order a round reports its failures in; it is part of the repair prompt
 # and so of the repair call's ledger key.
 ROUND_ORDER = ("G10", "G11", "G9", "G6", "G8", "G7", "G5", "G12")
+SPEC_ONLY = (
+    "### Instruction-only repair\n\n"
+    "This repair runs after the closing round. The tests and the reference"
+    " implementation are final: only `crucible_out/instruction.md` and"
+    " `crucible_out/requirements.json` are kept from this round, and any other"
+    " change is discarded. Make the instruction state, as specifically as the"
+    " tests, every behaviour the judge's reasons below call unclear,"
+    " contradictory or unjustified. Do not remove behaviour the tests check."
+)
 STRICT_DETAILS = {"G6": "ablation", "G7": "mutation", "G8": "breaker"}
 SURVIVOR_DIRS = {"ablation": "ablation", "mutation": "mutants", "breaker": "breaker"}
 
@@ -293,6 +302,23 @@ class _Pipeline:
         self.round = rnd
         _say(self.cand.id, f"closing round {rnd}")
         self.attempt(rnd, closing=True)
+        judge = self.latest.get("G12 judge")
+        if judge is not None and not judge.passed:
+            self.spec_repair(rnd + 1, judge)
+
+    def spec_repair(self, rnd: int, judge: GateResult) -> None:
+        """The closing round's tests are final, and its judge runs after the
+        last repair. A gap it finds between the instruction and the tests is
+        closed in the instruction alone; then the gates that read the
+        instruction, and the judge, run again."""
+        _say(self.cand.id, f"instruction repair {rnd}")
+        self.repair(rnd, [judge], spec_only=True)
+        self.round = rnd
+        self.refresh()
+        cand, ws, cfg = self.cand, self.ws, self.cfg
+        self.record(_call("traceability")(cand, ws))
+        self.record(_call("leak")(cand, ws, cfg.gates.leak["max_shared_line_chars"]))
+        self._judge(rnd, self.latest["G5 second solution"], self.latest["G7 mutation"])
 
     def attempt(self, rnd: int, closing: bool = False) -> list[GateResult]:
         """One round. Returns the failures repair should see (empty: done).
@@ -318,8 +344,15 @@ class _Pipeline:
         round_gates += self.record(
             _call("leak")(cand, ws, cfg.gates.leak["max_shared_line_chars"])
         )
+        # The canary-evasion probes (t7-t9) came after this run's judge calls,
+        # whose prompts carry this gate's metrics; adding them here would
+        # void every recorded judge call. They test the verifier, which is the
+        # same file in every task: `make verify` runs them on every shipped
+        # package (docs/DECISIONS.md).
         round_gates += self.record(
-            _call("tamper")(a, ws, cand, cfg.gates.tamper["settle_seconds"])
+            _call("tamper")(
+                a, ws, cand, cfg.gates.tamper["settle_seconds"], evasion=False
+            )
         )
         self.agent("ablator", a, cfg, ws, cand, rnd)
         round_gates += self.record(_call("ablation")(a, ws, cand))
@@ -391,13 +424,21 @@ class _Pipeline:
                 raise Reject(
                     g.gate, f"judge {field} verdict: {bad}: {v.get('reason', '')}"
                 )
-        equivalent = {
-            str(m.get("id"))
+        rulings = {
+            str(m.get("id")): {"round": rnd, "reason": str(m.get("reason", ""))}
             for m in verdict.get("mutants") or []
             if isinstance(m, dict) and m.get("verdict") == "equivalent"
         }
+        equivalent = set(rulings)
         new = equivalent - self.equivalent
         self.equivalent |= equivalent
+        if new:
+            # A later judge round may not list it again, so the ruling that
+            # took a mutant out of the score is kept for the evidence.
+            f = ws.root / "equivalent.json"
+            kept = json.loads(f.read_text()) if f.exists() else {}
+            kept.update({k: rulings[k] for k in new})
+            f.write_text(json.dumps(kept, indent=1) + "\n")
         if not mutation.passed and new & {s.get("name") for s in survivors}:
             self.record(self._mutation())  # equivalent mutants leave the score
         return g
@@ -447,8 +488,10 @@ class _Pipeline:
                 out.append(f"\n```diff\n{text}\n```\n")
         return runner.scrub("\n".join(out))
 
-    def repair(self, rnd: int, failures: list[GateResult]) -> None:
-        parts = []
+    def repair(
+        self, rnd: int, failures: list[GateResult], spec_only: bool = False
+    ) -> None:
+        parts = [SPEC_ONLY] if spec_only else []
         for g in failures:
             parts.append(
                 f"### {g.gate} ({g.priority})\n\nMetrics: {runner.prompt_json(g.metrics, 1500)}"
@@ -474,6 +517,7 @@ class _Pipeline:
             rnd,
             [g.gate for g in failures],
             "\n\n".join(parts),
+            **({"spec_only": True} if spec_only else {}),
         )
         self.ws.save(self.cand)
 

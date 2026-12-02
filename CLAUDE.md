@@ -1,7 +1,7 @@
 # Instructions for the coding agent
 
 You are building Crucible, a coding-task factory, from the specification in
-this repository. Read `GOAL.md`, `docs/OFFICIAL_REQUIREMENTS.md` and
+this repository. Read `docs/spec/GOAL.md`, `docs/OFFICIAL_REQUIREMENTS.md` and
 `docs/IMPLEMENTATION_PLAN.md` before writing code. Build in the order the
 plan gives, and run each phase's acceptance test before starting the next.
 
@@ -62,7 +62,7 @@ make harbor       # harbor lint, then nop and oracle 3 times per task
 make calibrate    # agent solve rates per task and model (optional)
 make report       # certificates, funnel, variation matrix, dashboard
 make all          # everything above, in order
-make verify       # re-run every gate on tasks/ with Docker only, no API keys
+make verify       # re-run the executable gates on tasks/ with Docker only, no API keys
 make replay       # regenerate tasks/ from the ledger, no model calls
 ```
 

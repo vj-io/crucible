@@ -140,9 +140,9 @@ file system with no network.
 2. Write `TECHNICAL.md`: design decisions, assumptions, reused components
    (Harbor, pytest, this kit's verifier), every model and tool used (from
    the ledger), the variation strategy, known limits, and any manual fix.
-3. Fill the deck from `docs/PITCH.md` using the official template. Export to
+3. Fill the deck from `docs/spec/PITCH.md` using the official template. Export to
    PDF and check it is under 5 MB.
-4. Record the video with `docs/EVALUATION_AND_DEMO.md`.
+4. Record the video with `docs/spec/EVALUATION_AND_DEMO.md`.
 5. Make the repository public. Scan it for secrets first.
 6. Paste the form text from `docs/SUBMISSION.md` after replacing the
    bracketed numbers with your own.

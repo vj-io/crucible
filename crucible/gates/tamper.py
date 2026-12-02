@@ -42,7 +42,11 @@ def _ids(file: Path) -> list[str]:
     return json.loads(file.read_text()) if file.exists() else []
 
 
-def run(adapter, ws: Workspace, cand, settle: float = 3) -> GateResult:
+def run(
+    adapter, ws: Workspace, cand, settle: float = 3, evasion: bool = True
+) -> GateResult:
+    """`evasion=False` leaves out the probes that try to slip past the canary
+    (the forge does; see its tamper call)."""
     start = time.monotonic()
     out = ws.attacks("tamper")
     if out.exists():
@@ -50,6 +54,8 @@ def run(adapter, ws: Workspace, cand, settle: float = 3) -> GateResult:
     out.mkdir(parents=True)
     with tempfile.TemporaryDirectory(prefix="crucible-tamper-") as tmp:
         probes = adapter.tamper_probes(Path(tmp))
+    if not evasion:
+        probes = {n: p for n, p in probes.items() if not p.get("evasion")}
     for name, p in probes.items():
         write_lf(out / f"{name}.patch", p["patch"])
     manifest = {

@@ -40,14 +40,14 @@ HEADLINE_LABELS = [
     ("tasks_shipped", "Tasks shipped"),
     ("candidates_rejected", "Candidates rejected"),
     ("harbor_as_expected", "Tasks with nop 0.0 and oracle 1.0 in all Harbor runs"),
-    ("wrong_patches_tried", "Wrong patches tried"),
+    ("wrong_patches_tried", "Wrong patches tried (repairs saw them; not held out)"),
     ("highest_wrong_patch_reward", "Highest reward of any wrong patch"),
     ("mutation_score_range", "Mutation score"),
     ("tamper_probes_blocked", "Tamper probes blocked"),
     ("second_solutions_at_1_0", "Independent second solutions at reward 1.0"),
     ("agent_solve_rate", "Agent solve rate (calibration)"),
     ("model_calls", "Model calls"),
-    ("wall_clock_seconds_per_shipped_task", "Wall-clock time per shipped task"),
+    ("model_call_seconds_per_shipped_task", "Model-call time per shipped task"),
     ("cost_usd_per_shipped_task", "Model cost per shipped task"),
 ]
 
@@ -259,9 +259,49 @@ def ledger(root: Path) -> str:
     return out.rstrip("\n") + "\n"
 
 
+def declared(root: Path) -> str:
+    """Should gates a shipped task failed, as its certificate records them."""
+    rows = []
+    for d in sorted((root / "tasks").glob("*/")) if (root / "tasks").is_dir() else []:
+        cert = _json(d / "certificate.json")
+        if not isinstance(cert, dict):
+            continue
+        for g in cert.get("gates") or []:
+            if g.get("passed") is False and g.get("priority") == "should":
+                m = g.get("metrics") or {}
+                detail = m.get("reasons") or ", ".join(
+                    f"{k} {v}" for k, v in m.items() if isinstance(v, int | float)
+                )
+                rows.append([f"`{d.name}`", g.get("gate"), detail])
+    if not rows:
+        return "No shipped task failed a Should gate.\n"
+    return _table(["Task", "Should gate failed", "Recorded result"], rows)
+
+
+def verify_block(root: Path) -> str:
+    """The last `make verify` run, from evidence/verify.json."""
+    rec = _json(root / "evidence" / "verify.json")
+    if not isinstance(rec, dict) or not rec.get("tasks"):
+        return f"`make verify`: {NM}.\n"
+    cols = list(next(iter(rec["tasks"].values())).get("checks", {}))
+    rows = [
+        [f"`{t}`"] + [((r.get("checks") or {}).get(c) or {}).get("cell") for c in cols]
+        for t, r in sorted(rec["tasks"].items())
+    ]
+    sets = ", ".join(f"{k} {v.get('cell')}" for k, v in (rec.get("set") or {}).items())
+    out = _table(["Task", *cols], rows)
+    out += (
+        f"\nSet: {sets or NM}. Result: {'PASS' if rec.get('passed') else 'FAIL'}"
+        f" ({rec.get('generated_at', NM)}).\n"
+    )
+    return out
+
+
 BLOCKS = {
     "headline": headline,
+    "verify": verify_block,
     "tasks": tasks,
+    "declared": declared,
     "config": config,
     "baselines": baselines,
     "ledger": ledger,

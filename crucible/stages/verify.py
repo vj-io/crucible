@@ -20,9 +20,19 @@ from pathlib import Path
 
 from crucible.config import Dirs, load_config
 from crucible.models import Candidate, GateResult
+from crucible.stages.package import package_hash
 from crucible.workspace import Workspace
 
-COLUMNS = ["lint", "nop", "oracle(x3)", "mutation", "wrong", "tamper", "2nd-sol"]
+COLUMNS = [
+    "hash",
+    "lint",
+    "nop",
+    "oracle(x3)",
+    "mutation",
+    "wrong",
+    "tamper",
+    "2nd-sol",
+]
 
 
 # ------------------------------------------------------------------ plumbing
@@ -172,6 +182,16 @@ def verify_task(
     checks: dict[str, dict] = {}
     task = dirs.tasks / tid
 
+    # A hand edit after packaging changes the files but not the certificate.
+    cert_file = task / "certificate.json"
+    cert = json.loads(cert_file.read_text()) if cert_file.exists() else {}
+    recorded = cert.get("package_sha256")
+    checks["hash"] = _check(
+        recorded == package_hash(task),
+        "match" if recorded == package_hash(task) else "differs",
+        recorded=recorded,
+    )
+
     lint = {k: _lint(task, k == "all") for k in ("default", "all")}
     clean = all(r["exit"] == 0 and r["findings"] == [] for r in lint.values())
     checks["lint"] = _check(clean, "ok" if clean else "findings", detail=lint)
@@ -180,7 +200,7 @@ def verify_task(
         ws, cand = build_view(dirs, tid, view_root)
     except Exception as e:  # noqa: BLE001
         msg = f"cannot build workspace: {type(e).__name__}: {e}"[:200]
-        for c in COLUMNS[1:]:
+        for c in COLUMNS[2:]:  # hash and lint ran above
             checks[c] = {"passed": False, "cell": "n/a!", "error": msg}
         return {"passed": False, "checks": checks}
 
@@ -203,11 +223,19 @@ def verify_task(
         rewards=ora,
     )
 
-    mut = _call("G7 mutation", _gate("mutation").run, adapter, ws, cand, cfg)[0]
+    # Mutants the forge judge marked equivalent leave the score here too.
+    rec_file = dirs.evidence / tid / "mutation.json"
+    recorded = json.loads(rec_file.read_text()) if rec_file.exists() else {}
+    equivalent = set(recorded.get("equivalent") or [])
+    mut = _call(
+        "G7 mutation",
+        lambda: _gate("mutation").run(adapter, ws, cand, cfg, equivalent=equivalent),
+    )[0]
     score = mut.metrics.get("score")
-    checks["mutation"] = _check(
-        mut.passed, "n/a" if score is None else f"{score:.2f}", metrics=mut.metrics
-    )
+    cell = "n/a" if score is None else f"{score:.2f}"
+    if mut.metrics.get("equivalent"):
+        cell += f" ({mut.metrics['equivalent']} eq)"
+    checks["mutation"] = _check(mut.passed, cell, metrics=mut.metrics)
 
     abl = _call("G6 ablation", _gate("ablation").run, adapter, ws, cand)[0]
     brk = _call(
@@ -333,12 +361,13 @@ def verify(dirs: Dirs, harbor: bool = False, cfg=None, adapter=None) -> int:
         harbor_error = (
             _run_harbor(dirs, ids, cfg.harbor.runs) if harbor and ids else None
         )
-        results = {
-            t: verify_task(
+        results = {}
+        for i, t in enumerate(ids, 1):
+            # A full run takes about 35 minutes; say where it is.
+            print(f"verify: {t} ({i}/{len(ids)})", file=sys.stderr, flush=True)
+            results[t] = verify_task(
                 dirs, t, tmp / "ws", cfg, adapter, harbor and not harbor_error
             )
-            for t in ids
-        }
         workspaces = [r.pop("_ws") for r in results.values() if "_ws" in r]
         set_checks: dict[str, dict] = {}
         if len(ids) > 1 and len(workspaces) == len(ids):

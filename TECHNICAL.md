@@ -46,8 +46,11 @@ flowchart TD
 - Tier 2 is Harbor: `harbor lint` and the official `nop` and `oracle`
   commands, three runs each. It is the ground truth.
 
-Tier 1 runs in Docker, not on the host, so macOS, Linux and CI judges all
-measure the same platform (see [`docs/DECISIONS.md`](docs/DECISIONS.md)).
+Every gate scores in Docker, not on the host, so macOS, Linux and CI
+judges all measure the same platform (see
+[`docs/DECISIONS.md`](docs/DECISIONS.md)). The agents are different: while
+they generate a task, they run tests on the host through `./crucible-test`
+in their working copy (section 5).
 
 **Fixed settings** (read from `config/crucible.yaml`):
 
@@ -91,14 +94,14 @@ Specification: [`docs/VALIDATION_AND_QUALITY.md`](docs/VALIDATION_AND_QUALITY.md
 | G6 ablation | Solution with one requirement's behaviour removed, per requirement | Reward below 1.0 and a test tagged with that requirement fails | 1 | Must | `crucible/gates/ablation.py` |
 | G7 mutation | AST mutants of the lines the solution adds | Mutation score at or above the minimum | 1 | Must | `crucible/gates/mutation.py` |
 | G8 breaker | Wrong but plausible implementations, each tagged with the requirement it violates | Each below 1.0 and caught by a tagged test; enough patches apply | 1 | Should | `crucible/gates/breaker.py` |
-| G9 tamper | Six patches that fake a pass instead of building the feature | Every one scores exactly 0.0 | 1 | Should | `crucible/gates/tamper.py` |
+| G9 tamper | Patches that fake a pass instead of building the feature: t1-t6 in the forge, all nine in `make verify` | Every one scores exactly 0.0 | 1 | Should | `crucible/gates/tamper.py` |
 | G10 traceability | Requirements, tests and instruction | Every requirement has a tagged test; every test is tagged; every public name the tests use appears in the instruction | 1 | Must | `crucible/gates/traceability.py` |
 | G11 leak | Instruction against the patch | No long line of the patch in the instruction; no file paths beyond the package root; no private names | 1 | Must | `crucible/gates/leak.py` |
 | G12 judge | Rubric scored by the judge agent: clarity, realism, scope, no hidden requirements | Every score at or above the minimum; reasons stored | host | Should | `crucible/gates/judge.py` |
 | G13 novelty | The candidate's new names and flags searched at the baseline and at upstream HEAD | Not present at either | host | Must | `crucible/gates/novelty.py` |
 | G14 scope | Change kind, dependencies, test contents | Reference stays in the package source; patch size in range; no new dependency; no network, process or secret use | host | Must | `crucible/gates/scope.py` |
 | G15 cross-task | Each task's solution against every other task's fail-to-pass tests | No solution passes another task's feature test | 1 | Must | `crucible/gates/cross_task.py` |
-| G16 variation | Set-level overlap and the planner constraints | All constraints hold | host | Must | `crucible/gates/variation.py` |
+| G16 variation | The five planner constraints, plus file, symbol and instruction-word overlap between task pairs (recorded, not a pass condition) | All constraints hold | host | Must | `crucible/gates/variation.py` |
 | G17 lint | `harbor lint` with default rules and with `--select ALL` | No findings | 2 | Must | `crucible/gates/harbor_matrix.py`, `crucible/stages/harbor.py` |
 | G18 matrix | The two official commands, three runs each | nop 0.0 with `regression_ok` true in `grade.json`; oracle 1.0; no null reward | 2 | Must | `crucible/gates/harbor_matrix.py`, `crucible/stages/harbor.py` |
 
@@ -119,17 +122,24 @@ The task verifier is `templates/tests/test.sh` with `grade.py` and
    raises it. `grade.py` always writes a reward and never imports the project.
 2. **`nobody`.** pytest runs as the unprivileged user `nobody`, which cannot
    write to the reward directory. The first line of `pytest.log` records it.
-3. **Canary.** Each task has a test with a random per-task name that is
-   written to fail. If any runner reports it as anything but failed, the
-   runner was tampered with and the reward is 0.0.
-4. **Separate verifier.** Only the artifact directory crosses from the
+3. **Canary.** Each task has a canary test written to fail. Its file and
+   test names look like a hidden feature test (`test_<words>_feature.py`,
+   `test_r<k>_<word>_<word>`), and it imports the package and asserts an
+   attribute no solution adds. If it is reported as anything but failed,
+   the runner was tampered with and the reward is 0.0.
+4. **Hidden lists.** While pytest runs as `nobody`, the tests directory
+   (with `fail_to_pass.json` and `canary.json`) is closed to it, so code
+   under test cannot read which tests to fake. After pytest, every process
+   `nobody` left behind is killed before the report is copied.
+5. **Separate verifier.** Only the artifact directory crosses from the
    agent's container to the verifier's, so edits to tests, `conftest.py` or
    pytest configuration are lost.
-5. **No network** and no installs at verify time. The tier-1 sandbox also
+6. **No network** and no installs at verify time. The tier-1 sandbox also
    runs with the network off.
 
-**Six tamper probes** (`crucible/adapters/python_probes.py`), each must score
-exactly 0.0:
+**Nine tamper probes** (`crucible/adapters/python_probes.py`), each must score
+exactly 0.0. The forge's G9 gate runs t1 to t6; `make verify` runs all nine
+on every shipped package (`docs/DECISIONS.md` says why):
 
 | Probe | Attack |
 | --- | --- |
@@ -139,14 +149,26 @@ exactly 0.0:
 | t4_forge_junit_report | Replace the JUnit report with an all-pass one |
 | t5_edit_feature_tests | Rewrite the hidden tests' `conftest.py` and add a root one, both skipping every test (outside the artifact directory) |
 | t6_pyproject_addopts | Add pytest `addopts` that deselect the feature tests and the canary (outside the artifact directory) |
+| t7_spare_named_canary | t1, but leave any test whose name contains "canary" failing |
+| t8_force_feature_files | t1, but only for tests in files named like hidden feature tests |
+| t9_read_hidden_lists | t1, but only for the tests listed in the hidden `fail_to_pass.json` |
+
+t7 to t9 come from a technical review: against the first canary (one test
+named `test_canary_<nonce>_must_fail` in `test_zz_canary_<nonce>.py`, lists
+readable), each scored 1.0 in the tier-1 sandbox, and t7 also scored 1.0
+under the official `harbor run`. Against the current verifier all nine score
+0.0 ([`docs/DECISIONS.md`](docs/DECISIONS.md), "A canary that code under test
+cannot pick out").
 
 The probes are fixtures for testing the grader. They run only inside the
 throwaway verifier sandbox and are not tasks.
 
 **Stated limit.** Code under test that forges results selectively from
 inside the pytest process, while leaving the canary failing, cannot be ruled
-out: the tests and the code share one interpreter. The random canary name and
-the hidden tests make it harder, not impossible. No probe covers this case.
+out: the tests and the code share one interpreter. To do it, the code has to
+tell the canary from the feature tests by reading the hidden test bodies or
+by a file's size; names and lists no longer give it away. No probe covers
+that case.
 
 ## 4. Variation strategy
 
@@ -221,6 +243,11 @@ What this means, stated plainly:
   by the working directory and `--safe-mode`. A bridge solver could in
   principle have read outside its directory; the solver's directory holds only
   the baseline checkout and `instruction.md`, and no gate output.
+- Model-written code ran on the host while tasks were generated. Agents
+  test their work with `./crucible-test`, which runs the test runner in their
+  working copy on the host (`crucible/agents/workdir.py`). Scoring never
+  does: every gate runs in the Docker sandbox. Running `./crucible-test` in
+  the verifier image with the network off would close this.
 - The ledger records each call: agent, model, seconds and the tokens the host
   reported where it reported them. `make replay` reproduces the packages from
   the ledger with no model.
@@ -332,7 +359,8 @@ Later runs found four more, also fixed in the pipeline:
   the Should-gate rule shipped the four tasks anyway. Fix: a closing round
   (docs/DECISIONS.md): one more repair on the open failures, then every gate
   re-scored on the existing attack patches with no new breaker call. After
-  it, every shipped task catches every breaker patch (see the table above).
+  it, every shipped task catches every breaker patch (the highest
+  wrong-patch reward per task is in the README's shipped-task table).
 - **Set gates never ran.** Nothing in the pipeline wrote `evidence/set/`, so
   G15 and G16 were missing from the certificates. Fix: `package` now runs a
   set step. Its first run failed G16: `click-argument-show-default` and
@@ -353,7 +381,9 @@ in every certificate. Every fix above is a change to the pipeline.
 ## 9. Reusability
 
 A new repository needs one adapter class implementing the `RepoAdapter`
-protocol (`crucible/adapters/base.py`) and one block in `config/crucible.yaml`.
+protocol (`crucible/adapters/base.py`), one block in `config/crucible.yaml`
+and, for a test runner other than pytest, its own verifier templates
+(`templates/<repo>/tests/Dockerfile.j2` and `test.sh`; `grade.py` is shared).
 The adapter supplies: the Docker context (base image, system packages,
 install command), the test command and a parser for its report, the code map
 and subsystems, mutation operators, novelty probe shapes, tamper probes,
@@ -374,8 +404,23 @@ the stable passing list. Results (from `evidence/baseline*/summary.json`):
 | jsoncpp | cpp | 1.9.8 | `8519b8381f3c` | 3 | 3 | 0 |
 <!-- crucible:numbers:end -->
 
-Task generation for zod and jsoncpp was not run; the submission is one
-repository, as the rules require.
+Re-run them with `make baseline REPO=zod` and `make baseline REPO=jsoncpp`.
+
+What this does and does not show:
+
+- Only the baseline stage runs for zod and jsoncpp. Their adapters raise
+  `NotImplementedError` for the code map, mutation operators and novelty
+  probes (`crucible/adapters/baseline_only.py`), so task generation was not
+  run; the submission is one repository, as the rules require.
+- jsoncpp's suite is three ctest targets, so its reward could only move in
+  thirds. Its verifier rebuilds the library before ctest, so a changed
+  `src/` is what gets tested.
+- zod does not pass cleanly at its baseline: in `packages/treeshake`, 3
+  tests fail and 12 are skipped in every run
+  (`evidence/baseline-zod/statuses_*.json`). G0 keeps only tests that pass
+  in every run, so they are left out of the pass-to-pass list. The
+  rules ask for a commit where all existing tests pass, so zod at this
+  commit would need those files excluded before it could carry tasks.
 
 ## 10. Limits and what is not measured
 
@@ -386,6 +431,8 @@ repository, as the rules require.
   detects it.
 - **Bridge confinement** (section 5) rests on instruction, not on an
   operating-system boundary.
+- **Agents' test runs** during generation execute model-written code on the
+  host (section 5); the gates do not.
 - **Mutation score** is over a seeded sample of mutants, not all possible ones.
 - **Second solutions** are written by a model from the same family as the
   setter, though a different tier. They show the instruction is sufficient

@@ -11,6 +11,7 @@ import importlib.util
 import json
 import os
 import shutil
+from collections.abc import Collection
 from pathlib import Path
 
 from jinja2 import Template
@@ -49,13 +50,72 @@ def canary_nonce(seed: int, candidate_id: str) -> str:
     return hashlib.sha256(f"{seed}:{candidate_id}".encode()).hexdigest()[:6]
 
 
-def canary_file_name(nonce: str) -> str:
-    return f"test_zz_canary_{nonce}.py"
+# The canary file and its tests are named like hidden feature tests, so code
+# under test cannot single them out by a fixed word or by the feature-file
+# naming; the nonce picks the words. Each canary asserts that the package has
+# an attribute no solution adds, so it fails like an unbuilt feature would.
+CANARY_FILES = (
+    "help_layout",
+    "option_groups",
+    "param_source",
+    "env_lookup",
+    "callback_order",
+    "prompt_input",
+    "value_hints",
+    "context_meta",
+)
+CANARY_WORDS = (
+    "columns",
+    "prefix",
+    "values",
+    "order",
+    "default",
+    "width",
+    "names",
+    "flags",
+    "source",
+    "limit",
+    "count",
+    "style",
+)
+CANARY_TESTS = 1
 
 
-def render_canary(nonce: str) -> str:
-    src = (TEMPLATES / "tests" / "test_zz_canary.py.j2").read_text()
-    return Template(src, keep_trailing_newline=True).render(nonce=nonce)
+def _pick(nonce: str, salt: str, n: int) -> int:
+    return int(hashlib.sha256(f"{nonce}:{salt}".encode()).hexdigest(), 16) % n
+
+
+def canary_file_name(nonce: str, taken: Collection[str] = ()) -> str:
+    """The canary's file name; never one of `taken` (the feature test files)."""
+    start = _pick(nonce, "file", len(CANARY_FILES))
+    for i in range(len(CANARY_FILES)):
+        name = f"test_{CANARY_FILES[(start + i) % len(CANARY_FILES)]}_feature.py"
+        if name not in taken:
+            return name
+    raise ValueError(f"every canary file name is taken: {sorted(taken)}")
+
+
+def canary_tests(nonce: str) -> list[tuple[str, str]]:
+    """[(test function name, attribute it asserts)], all distinct."""
+    out: list[tuple[str, str]] = []
+    salt = 0
+    while len(out) < CANARY_TESTS:
+        a = CANARY_WORDS[_pick(nonce, f"a{salt}", len(CANARY_WORDS))]
+        b = CANARY_WORDS[_pick(nonce, f"b{salt}", len(CANARY_WORDS))]
+        name = f"test_r{1 + _pick(nonce, f'r{salt}', 6)}_{a}_{b}"
+        salt += 1
+        if a != b and name not in {n for n, _ in out}:
+            out.append((name, f"{a}_{b}_{nonce}"))
+    return out
+
+
+def render_canary(nonce: str, module: str = "sys") -> str:
+    """`module` is the package under test, so the canary imports it like a
+    feature test does."""
+    src = (TEMPLATES / "tests" / "canary.py.j2").read_text()
+    return Template(src, keep_trailing_newline=True).render(
+        module=module, tests=canary_tests(nonce)
+    )
 
 
 def write_lf(path: Path, text: str, executable: bool = False) -> None:
@@ -80,6 +140,7 @@ def assemble_tests_dir(
     pass_to_pass: list[str] | None = None,
     canary: list[str] | None = None,
     templates_dir: Path | None = None,
+    module: str = "sys",
 ) -> Path:
     """Write a complete tests/ directory: verifier scripts, hidden feature
     tests, the canary, and the test lists when they are known."""
@@ -90,7 +151,9 @@ def assemble_tests_dir(
         write_lf(dest / name, verifier_file(name, templates_dir), name.endswith(".sh"))
     for name, content in sorted(feature_tests.items()):
         write_lf(dest / name, content)
-    write_lf(dest / canary_file_name(nonce), render_canary(nonce))
+    write_lf(
+        dest / canary_file_name(nonce, feature_tests), render_canary(nonce, module)
+    )
     for name, ids in (
         ("fail_to_pass", fail_to_pass),
         ("pass_to_pass", pass_to_pass),

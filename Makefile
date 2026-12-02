@@ -12,8 +12,12 @@ EVIDENCE = examples/evidence/click-bytesize-type
 help:
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/'
 
-setup: ## venv, pinned tools, and a clone of the repository
-	python3 -m venv .venv
+PYTHON3 ?= python3
+
+setup: ## venv, pinned tools, and a clone of the repository (PYTHON3=python3.12 to choose)
+	@$(PYTHON3) -c 'import sys; sys.exit(sys.version_info < (3, 12))' || \
+	  { echo "Python 3.12 or newer is required (harbor needs it): make setup PYTHON3=python3.12"; exit 1; }
+	$(PYTHON3) -m venv .venv
 	.venv/bin/pip install -q "harbor==0.25.*" "pytest==9.2.0" jinja2 pyyaml pydantic ruff
 	test -d repos/click || git clone https://github.com/pallets/click.git repos/click
 	git -C repos/click cat-file -e cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
@@ -48,8 +52,8 @@ report: ## certificates, funnel, variation matrix, dashboard
 all: ## the whole pipeline: baseline, plan, forge, package, harbor, report
 	$(CRUCIBLE) all --repo $(REPO)
 
-verify: ## re-run every gate on tasks/ with Docker only; no model calls
-	CRUCIBLE_MODE=replay $(CRUCIBLE) verify
+verify: ## re-run the executable gates on tasks/ with Docker only; no model calls (ARGS=--harbor adds the Harbor matrix)
+	CRUCIBLE_MODE=replay $(CRUCIBLE) verify $(ARGS)
 
 replay: ## rebuild tasks/ from the ledger into dist/replay and compare hashes
 	CRUCIBLE_MODE=replay $(CRUCIBLE) all --repo $(REPO) --out dist/replay --no-harbor

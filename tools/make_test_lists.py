@@ -12,6 +12,9 @@ writes into <task>/tests/:
                      reported)
   canary.json        the tests in the canary file (they fail on purpose)
 
+The canary file is rewritten too, in the current canary scheme (the nonce
+stays), so the file and canary.json always agree.
+
 It refuses to write lists when the task is malformed (gates G1-G3 of
 crucible.stages.lists):
   * a feature test passes, errors or is skipped on the baseline
@@ -27,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -41,9 +45,31 @@ from local_gate import adapter_for  # noqa: E402
 from crucible.models import Candidate, Slot  # noqa: E402
 from crucible.stages.lists import derive_lists  # noqa: E402
 from crucible.verifier import canary_file_name  # noqa: E402
+
+LEGACY = "test_zz_canary_*.py"
 from crucible.workspace import Workspace  # noqa: E402
 
 LISTS = ("fail_to_pass", "pass_to_pass", "canary")
+
+
+def _find_canary(tests: Path) -> tuple[Path, str]:
+    """(canary file, nonce): the file canary.json names, else the one file
+    of the first scheme, whose name carried the nonce."""
+    listed = tests / "canary.json"
+    ids = json.loads(listed.read_text()) if listed.exists() else []
+    stems = {i.split("::", 1)[0].rsplit(".", 1)[-1] for i in ids}
+    files = [tests / f"{s}.py" for s in stems if (tests / f"{s}.py").exists()]
+    if not files:
+        files = sorted(tests.glob(LEGACY))
+    if len(files) != 1:
+        raise SystemExit(f"expected one canary file in {tests}, found {len(files)}")
+    f = files[0]
+    if f.match(LEGACY):
+        return f, f.stem.rsplit("_", 1)[-1]
+    m = re.search(r'_([0-9a-f]{6})"', f.read_text())
+    if not m:
+        raise SystemExit(f"no nonce in {f}")
+    return f, m.group(1)
 
 
 def main() -> int:
@@ -57,18 +83,13 @@ def main() -> int:
     metadata = tomllib.loads((args.task / "task.toml").read_text())["metadata"]
     adapter = adapter_for(metadata)
     tests = args.task / "tests"
-    canary_files = sorted(tests.glob(canary_file_name("*")))
-    if len(canary_files) != 1:
-        raise SystemExit(
-            f"expected one canary file in {tests}, found {len(canary_files)}"
-        )
-    nonce = canary_files[0].stem.rsplit("_", 1)[-1]
+    old_canary, nonce = _find_canary(tests)
 
     with tempfile.TemporaryDirectory(prefix="crucible-lists-") as tmp:
         ws = Workspace(Path(tmp) / args.task.name)
         ws.feature_dir.mkdir(parents=True)
         for p in sorted(tests.glob("test_*.py")):
-            if p != canary_files[0]:
+            if p != old_canary:
                 shutil.copy(p, ws.feature_dir / p.name)
         shutil.copy(args.task / "solution" / "solution.patch", ws.solution)
         kind = metadata.get("change_kind", "new-public-api")
@@ -104,6 +125,9 @@ def main() -> int:
 
         for name in LISTS:
             shutil.copy(ws.tests / f"{name}.json", tests / f"{name}.json")
+        new_canary = canary_file_name(nonce, ws.feature_tests())
+        old_canary.unlink()
+        shutil.copy(ws.tests / new_canary, tests / new_canary)
 
     return 0
 

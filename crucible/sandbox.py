@@ -18,6 +18,7 @@ files the verifier leaves in /logs/verifier.
 
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import os
@@ -114,20 +115,47 @@ def render_verifier_dockerfile(adapter) -> str:
     )
 
 
+DOCKERFILE_LABEL = "crucible.dockerfile.sha256"
+
+
 def build_image(adapter, force: bool = False) -> str:
-    """Build (once per process, cached by Docker) the verifier image."""
+    """Build (once per process, cached by Docker) the verifier image. An
+    image with this tag is reused only if it was built from the same
+    Dockerfile text, so a stale image is never used silently."""
     tag = image_tag(adapter)
     img = _images.setdefault(tag, _Image(tag))
     if img.built and not force:
         return tag
+    dockerfile = render_verifier_dockerfile(adapter)
+    digest = hashlib.sha256(dockerfile.encode()).hexdigest()
     if not force:
-        probe = subprocess.run(["docker", "image", "inspect", tag], capture_output=True)
-        if probe.returncode == 0:
+        probe = subprocess.run(
+            [
+                "docker",
+                "image",
+                "inspect",
+                "-f",
+                f'{{{{ index .Config.Labels "{DOCKERFILE_LABEL}" }}}}',
+                tag,
+            ],
+            capture_output=True,
+            text=True,
+        )
+        if probe.returncode == 0 and probe.stdout.strip() == digest:
             img.built = True
             return tag
     r = subprocess.run(
-        ["docker", "build", "-q", "-t", tag, "-"],
-        input=render_verifier_dockerfile(adapter),
+        [
+            "docker",
+            "build",
+            "-q",
+            "--label",
+            f"{DOCKERFILE_LABEL}={digest}",
+            "-t",
+            tag,
+            "-",
+        ],
+        input=dockerfile,
         text=True,
         capture_output=True,
     )

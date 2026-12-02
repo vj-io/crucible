@@ -215,8 +215,13 @@ class FakeGates:
                 "run": lambda cand, ws, max_chars: g(ws, "G11 leak", "specified")
             },
             "crucible.gates.tamper": {
-                "run": lambda adapter, ws, cand, settle: g(
-                    ws, "G9 tamper", "strict", "should"
+                # The forge runs the probes it had when the ledger was made.
+                "run": lambda adapter, ws, cand, settle, evasion: (
+                    g(ws, "G9 tamper", "strict", "should")
+                    if evasion is False
+                    else pytest.fail(
+                        "forge must run the tamper gate with evasion=False"
+                    )
                 )
             },
             "crucible.gates.ablation": {
@@ -409,6 +414,28 @@ def test_closing_round_kills_last_survivors_without_new_attacks(env):
     assert "breaker" not in closing and "solver" not in closing
     assert "judge" in closing
     assert all(g.passed for g in cand.gates if g.gate == "G8 breaker")
+
+
+def test_closing_judge_failure_gets_an_instruction_only_repair(env):
+    # The closing judge finds a spec gap: one more repair, which may change
+    # only the instruction and requirements, then the judge runs again.
+    env.gates.fail = {"G8 breaker": {0, 1, 2}, "G12 judge": {3}}
+    dirs, (cand,) = _forge(env)
+    assert cand.status == "shipped" and len(cand.repairs) == 4
+    assert env.agents.calls[-2:] == ["repair", "judge"]
+    assert "Instruction-only repair" in env.agents.prompts["repair"][-1]
+    assert all(g.passed for g in cand.gates if g.gate == "G12 judge")
+    # The fake repair appends a test each time; the instruction-only round's
+    # test change is discarded.
+    test = (dirs.work / cand.id / "setter" / "feature").glob("test_*.py")
+    assert next(test).read_text().count("def test_r2_repaired") == 3
+
+
+def test_closing_judge_still_failing_after_instruction_repair_ships(env):
+    env.gates.fail = {"G12 judge": {0, 1, 2, 3, 4}}
+    _, (cand,) = _forge(env)
+    assert cand.status == "shipped" and len(cand.repairs) == 4
+    assert any(not g.passed for g in cand.gates if g.gate == "G12 judge")
 
 
 def test_closing_round_can_be_switched_off(env):

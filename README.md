@@ -10,8 +10,8 @@ Hackathon, Track 1.
 
 - Repository: [pallets/click](https://github.com/pallets/click) at commit
   `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` (release 8.5.1).
-- Dashboard: [`report/index.html`](report/index.html) (one static file, written by
-  `make report`).
+- Dashboard: <https://vj-io.github.io/crucible/dashboard.html> (the same file
+  as [`report/index.html`](report/index.html), written by `make report`).
 - How it works, every gate, every model and tool used:
   [`TECHNICAL.md`](TECHNICAL.md).
 - Demo video: <https://vj-io.github.io/crucible/> (the dashboard is published
@@ -28,14 +28,14 @@ here is typed by hand.
 | Tasks shipped | 6 of 8 planned |
 | Candidates rejected | 2 |
 | Tasks with nop 0.0 and oracle 1.0 in all Harbor runs | 6 of 6 tasks |
-| Wrong patches tried | 350 |
+| Wrong patches tried (repairs saw them; not held out) | 350 |
 | Highest reward of any wrong patch | 0.99 |
 | Mutation score | 1.00 |
 | Tamper probes blocked | 36 of 36 |
 | Independent second solutions at reward 1.0 | 5 (in 5 of 6 tasks) |
 | Agent solve rate (calibration) | not measured yet |
 | Model calls | 144 |
-| Wall-clock time per shipped task | 6784 s |
+| Model-call time per shipped task | not measured yet |
 | Model cost per shipped task | not measured yet |
 
 Rejected candidates by gate: G11 leak (1), G16 variation (1). Planned: 8.
@@ -56,6 +56,16 @@ Generated from `tasks/*/certificate.json`.
 | `click-unique` | unique=True for multiple options | option-parsing | extension | paired | 6 | 43 | 0.98 |
 <!-- crucible:numbers:end -->
 
+Shipped tasks that fail an optional (Should) gate. Each certificate
+declares the failure, and `make verify` checks that the declaration matches:
+
+<!-- crucible:numbers:start declared -->
+| Task | Should gate failed | Recorded result |
+| --- | --- | --- |
+| `click-table` | G12 judge | rubric clarity: 3 < 4; rubric completeness: 3 < 4 |
+| `click-unique` | G5 second solution | patches 1, independent 0, best_reward 0.976744 |
+<!-- crucible:numbers:end -->
+
 ## Run it
 
 Prerequisites: Docker, Python 3.12, git, about 10 GB of disk. `make verify`
@@ -63,26 +73,51 @@ and `make replay` need no API key and no network beyond image builds.
 
 ```bash
 make setup     # venv, harbor==0.25.*, pytest 9.2.0, clone of click at the pinned commit
-make verify    # re-run every gate on tasks/ with Docker only
-make replay    # rebuild tasks/ from the ledger with no model call, compare hashes
+make verify    # re-run the executable gates on tasks/ with Docker only (about 35 minutes)
+make replay    # rebuild tasks/ from the ledger with no model call, compare hashes (about 2 hours)
 ```
 
-**`make verify`** builds each task's verifier image and re-runs, for every
-task in `tasks/`: `harbor lint`, the nop run, the oracle run three times, the
-mutants, the recorded wrong patches, the tamper probes and the recorded
-second solutions. It reads attack patches from `evidence/<task>/`. It prints
-one row per task:
+`make setup` needs Python 3.12 or newer (Harbor requires it); pass
+`PYTHON3=python3.12` if `python3` is older.
+
+**`make verify`** builds the verifier image and re-runs, for every task in
+`tasks/`: the package hash against the certificate (a hand edit after
+packaging shows here), `harbor lint`, the nop run, the oracle run three
+times, the mutants, the recorded wrong patches (breaker and ablation), the
+tamper probes and the recorded second solutions, then the set-level
+cross-task check. It reads attack patches from `evidence/<task>/`. It does
+not re-run what needs a model or the network: the judge (G12), novelty
+(G13), the baseline (G0) and list derivation (G1 to G3), traceability,
+leak, scope and variation keep their recorded results.
+`make verify ARGS=--harbor` also re-runs the Harbor matrix. It prints one
+progress line per task, then one row per task:
 
 ```
-task  lint  nop  oracle(x3)  mutation  wrong  tamper  2nd-sol
+task  hash  lint  nop  oracle(x3)  mutation  wrong  tamper  2nd-sol
 ```
 
-then the set-level cross-task check, and ends with `verify: PASS` or
-`verify: FAIL` (exit code 0 or 1). It writes `evidence/verify.json`. A
-required gate must pass. An optional (Should) gate such as the second
-solution may fail on a shipped task only if its certificate already declares
-that failure; the cell then reads `(declared)`. An undeclared failure fails
-verify.
+and ends with `verify: PASS` or `verify: FAIL` (exit code 0 or 1). It
+rewrites `evidence/verify.json` (timings change from run to run). A required
+gate must pass. An optional (Should) gate may fail on a shipped task only if
+its certificate already declares that failure; the cell then reads
+`(declared)`. An undeclared failure fails verify. The mutation cell counts
+mutants the forge judge ruled equivalent, as `(1 eq)`; the ruling and its
+reason are in `evidence/<task>/mutation.json`.
+
+The last run, from `evidence/verify.json` (a `!` marks a failed cell):
+
+<!-- crucible:numbers:start verify -->
+| Task | lint | nop | oracle(x3) | mutation | wrong | tamper | 2nd-sol |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `click-check-exit` | ok | 0.0 | 1.0 x3 | 1.00 | 56/56 | 6/6 | 1/1 |
+| `click-default-from` | ok | 0.0 | 1.0 x3 | 0.98 | 62/62 | 6/6 | 1/1 |
+| `click-keyvalue` | ok | 0.0 | 1.0 x3 | 1.00 | 56/56 | 6/6 | 1/1 |
+| `click-registration-order` | ok | 0.0 | 1.0 x3 | 1.00 | 73/73 | 6/6 | 1/1 |
+| `click-table` | ok | 0.0 | 1.0 x3 | 1.00 | 58/58 | 6/6 | 1/1 |
+| `click-unique` | ok | 0.0 | 1.0 x3 | 1.00 | 45/45 | 6/6 | 0/1 (declared) |
+
+Set: cross-task ok. Result: PASS (2026-12-02T05:14:22+00:00).
+<!-- crucible:numbers:end -->
 
 **`make replay`** runs the whole pipeline in replay mode
 (`CRUCIBLE_MODE=replay`): every model call is read from `ledger/`, a missing
@@ -98,6 +133,9 @@ the regression suite passing, oracle reward 1.0):
 .venv/bin/harbor run -p tasks/<task-id> -a nop    -k 1 -o jobs/out --no-delete -y
 .venv/bin/harbor run -p tasks/<task-id> -a oracle -k 1 -o jobs/out --no-delete -y
 ```
+
+With `--no-delete`, each run keeps its two Docker images (about 340 MB
+each); remove them with `docker image rm` when you are done.
 
 **`make all`** makes a new run from a clean clone: baseline, plan, forge
 (setter, gates, attacks, repair), package, Harbor, report. It needs a model
@@ -148,8 +186,16 @@ regression test fails. Crucible checks that the tests reject wrong code, not
 only that they accept right code. Per task, the certificate holds results for
 every gate (G0 to G18, plus P0, the nop check of the pre-gate): fail-to-pass, regression and
 determinism; ablation of each requirement; mutation score; breaker wrong
-patches with the highest wrong-patch reward; six tamper probes; an
+patches with the highest wrong-patch reward; fake-pass tamper probes; an
 independent second solution; a judge rubric; Harbor lint and matrix.
+
+What the numbers do and do not show. The wrong patches are not a held-out
+set: the repair loop saw the breaker's patches and hardened the tests
+against them (two repair rounds and a closing round, `docs/DECISIONS.md`),
+so "every wrong patch scores below 1.0" says the final tests reject the
+attacks they were repaired against. The blind solver's results (G5) are the
+closest thing to held-out evidence. Difficulty is not measured: no real
+agent was run against the tasks (`difficulty = "unknown"` in `task.toml`).
 Evidence: `evidence/<task>/mutation.json`, `wrong_patches/manifest.json`,
 `tamper_probes/manifest.json`, `second_solutions/manifest.json`,
 `judge.json`. Gate table with thresholds: [`TECHNICAL.md`](TECHNICAL.md#2-the-gates).
@@ -159,9 +205,13 @@ Evidence: `evidence/<task>/mutation.json`, `wrong_patches/manifest.json`,
 The planner fills a design space on three axes (subsystem, change kind,
 interaction depth) and is seeded and deterministic. Constraints: no two tasks
 share a subsystem, all three change kinds appear, at least two tasks interact
-with existing features, requirement counts differ. Gate G16 measures patch
-overlap, requirement overlap and slot coverage; gate G15 runs each task's
-solution against every other task's tests. The set step enforces the rule
+with existing features, requirement counts differ. The ideas the planner
+draws from are a hand-written list per subsystem (`SEED_IDEAS` in
+`crucible/adapters/click_codemap.py`); the setter agent writes each task
+from its idea, and the novelty gate checks what it builds. Gate G16 checks
+the planner constraints and records file, symbol and instruction-word
+overlap between task pairs; gate G15 runs each task's solution against
+every other task's tests. The set step enforces the rule
 that no two tasks change the same top-level symbol: in this run it rejected
 `click-argument-show-default`, which passed every per-task gate but changes
 class `Option` like `click-unique`
@@ -174,7 +224,8 @@ variation matrix in the dashboard. Taxonomy:
 
 The gates are the product: the factory attacks its own output. Other
 choices: tier-1 gates run in a Docker sandbox that mirrors Harbor's separate
-verifier; a per-task random canary test catches forged reports; every model
+verifier; canary tests named like the hidden feature tests catch a patched
+test runner (what they cannot catch is stated in TECHNICAL.md section 3); every model
 call goes through a ledger so a run replays with no model; all
 repository-specific code sits in one adapter (click, plus zod and jsoncpp
 adapters that pass their baselines). The first run's failures are kept as
@@ -183,12 +234,16 @@ Details and defences: [`TECHNICAL.md`](TECHNICAL.md#3-the-verifier-and-its-defen
 
 ### Practical Impact and Clarity (15%)
 
-A new repository needs one adapter file and one config block; the baseline
-stage tells you whether the adapter works
-(`evidence/baseline/summary.json`, `evidence/baseline-zod/summary.json`,
-`evidence/baseline-jsoncpp/summary.json`). Time and model cost per shipped
-task come from `evidence/ledger_index.json` (headline block). The dashboard
-shows the funnel, every gate per task, and every rejection with its reason.
+A new repository needs an adapter class, a config block and, for a test
+runner other than pytest, its own `test.sh` and verifier Dockerfile. The
+zod (TypeScript) and jsoncpp (C++) adapters prove this only up to the
+baseline stage: they build the image and pass their suites
+(`make baseline REPO=zod`, `make baseline REPO=jsoncpp`), but they do not
+generate tasks; TECHNICAL.md section 9 lists what they lack. Model-call time
+per shipped task comes from `evidence/ledger_index.json` (headline block);
+model cost was not measured, because the bridge reported no token counts.
+The dashboard shows the funnel, every gate per task, and every rejection
+with its reason.
 
 ## Tools and models declared
 

@@ -1,7 +1,8 @@
 #!/bin/bash
 # Verifier entry point for the jsoncpp baseline stage. Same defence in depth
-# as templates/tests/test.sh; the library is already built in /app/build, so
-# this only runs ctest (as "nobody") and grades its JUnit report.
+# as templates/tests/test.sh. The image holds a build of the baseline in
+# /app/build; this rebuilds it (as "nobody"), so a changed src/ is what gets
+# tested, then runs ctest and grades its JUnit report.
 
 set -u
 
@@ -30,6 +31,10 @@ if [ "$(id -u)" = "0" ] && command -v runuser > /dev/null && id nobody > /dev/nu
 else
   echo "ctest runs as: $(id -un) (no privilege drop available)" > "$LOG_DIR/ctest.log"
 fi
+
+"${RUN_AS[@]}" env HOME="$WORK_DIR" cmake --build "$APP_DIR/build" -j 2 \
+  >> "$LOG_DIR/ctest.log" 2>&1
+echo "build exit code: $?" >> "$LOG_DIR/ctest.log"
 
 "${RUN_AS[@]}" env \
   HOME="$WORK_DIR" \

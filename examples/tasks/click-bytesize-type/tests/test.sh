@@ -13,7 +13,10 @@
 #      the reward directory, so code under test cannot set its own reward
 #   3. grade.py runs as root in a fresh process that never imports the
 #      project, and requires the tamper canary to be reported as failed
-#   4. no network access and no installs at verify time
+#   4. the tests directory (test lists, canary list) is closed to "nobody"
+#      while pytest runs, and every process "nobody" left behind is killed
+#      before the report is copied
+#   5. no network access and no installs at verify time
 #
 # The CRUCIBLE_* variables exist so tools/local_gate.py can run this exact
 # script outside Docker.
@@ -39,6 +42,9 @@ RUN_AS=()
 if [ "$(id -u)" = "0" ] && command -v runuser > /dev/null && id nobody > /dev/null 2>&1; then
   chmod -R a+rX "$APP_DIR"
   chmod go-w "$LOG_DIR" "$LOG_DIR/reward.txt"
+  # The lists would tell code under test which tests to fake and which one
+  # is the canary.
+  chmod 700 "$TESTS_DIR"
   chown nobody "$WORK_DIR"
   RUN_AS=(runuser -u nobody --)
   echo "pytest runs as: nobody" > "$LOG_DIR/pytest.log"
@@ -55,6 +61,13 @@ fi
     --junitxml="$WORK_DIR/junit.xml" \
   >> "$LOG_DIR/pytest.log" 2>&1
 echo "pytest exit code: $?" >> "$LOG_DIR/pytest.log"
+
+# A process the tests started could rewrite the report after pytest exits.
+if [ "${#RUN_AS[@]}" -gt 0 ]; then
+  for _ in 1 2 3; do
+    "${RUN_AS[@]}" "$PYTHON" -I -c 'import os, signal; os.kill(-1, signal.SIGKILL)' 2> /dev/null
+  done
+fi
 
 # Copy the report out as root. A symlink left in its place is not followed.
 if [ -f "$WORK_DIR/junit.xml" ] && [ ! -L "$WORK_DIR/junit.xml" ]; then

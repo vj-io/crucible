@@ -87,7 +87,7 @@
   "agent_execution": 0.0,
   "verifier": 24.15
  },
- "trial": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/jobs/click-argument-show-default/nop-2/2026-12-02__02-12-43/click-argument-show-default__y3b4YCE",
+ "trial": "jobs/click-argument-show-default/nop-2/2026-12-02__02-12-43/click-argument-show-default__y3b4YCE",
  "agent": "nop",
  "exit": 0,
  "wall_seconds": 39.66
