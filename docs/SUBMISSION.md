@@ -47,5 +47,5 @@ The official 11-slide template, filled by script, exported as PDF under 5 MB.
 - [x] `tasks/` has five or more packages, each with `certificate.json` (six)
 - [x] `TECHNICAL.md` declares every model and tool
 - [x] Every number in the brief, README and deck matches `evidence/`
-- [ ] Video link opens signed out and plays the new cut
+- [x] Video link opens signed out (2026-12-03: page, MP4, captions, dashboard and repository all served without auth; video 1920x1080, 4:12, rebuilt around real runs of make replay, make verify, Harbor nop/oracle and the canary demo)
 - [x] Deck uses the official template, is a PDF, and is under 5 MB (0.68 MB)
