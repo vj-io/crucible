@@ -259,14 +259,14 @@ Ledger totals (from `evidence/ledger_index.json`):
 | --- | --- | --- | --- | --- |
 | ablator | 29 | not measured yet | not measured yet | 6226 |
 | breaker | 24 | not measured yet | not measured yet | 16396 |
-| judge | 33 | not measured yet | not measured yet | 4033 |
-| repair | 28 | not measured yet | not measured yet | 8802 |
+| judge | 34 | not measured yet | not measured yet | 4170 |
+| repair | 29 | not measured yet | not measured yet | 8892 |
 | setter | 8 | not measured yet | not measured yet | 2917 |
 | solver | 22 | not measured yet | not measured yet | 2334 |
 
 | Model | Calls | Input tokens | Output tokens | Seconds |
 | --- | --- | --- | --- | --- |
-| claude-opus-5-5 | 93 | not measured yet | not measured yet | 32147 |
+| claude-opus-5-5 | 95 | not measured yet | not measured yet | 32374 |
 | claude-sonnet-5-5 | 51 | not measured yet | not measured yet | 8560 |
 <!-- crucible:numbers:end -->
 

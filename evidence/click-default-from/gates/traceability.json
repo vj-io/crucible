@@ -1,0 +1,110 @@
+{
+ "tests_per_requirement": {
+  "R11": [
+   "test_r11_cycle_name_ignores_processing_order",
+   "test_r11_cycle_names_first_member_in_declaration_order",
+   "test_r11_cycle_through_shared_name",
+   "test_r11_long_cycle",
+   "test_r11_two_parameter_cycle"
+  ],
+  "R3": [
+   "test_r3_derived_value_source_is_default",
+   "test_r3_source_is_default_whatever_the_reference_source"
+  ],
+  "R5": [
+   "test_r5_auto_envvar_wins",
+   "test_r5_command_line_wins",
+   "test_r5_default_map_is_prompt_default",
+   "test_r5_default_map_none_entry_is_prompt_default",
+   "test_r5_default_map_wins",
+   "test_r5_envvar_wins"
+  ],
+  "R6": [
+   "test_r6_bool_flag_uses_own_conversion",
+   "test_r6_converted_by_own_type",
+   "test_r6_invalid_for_own_type",
+   "test_r6_multiple_dependent_converts_like_a_default",
+   "test_r6_multiple_dependent_converts_list",
+   "test_r6_multiple_dependent_rejects_non_iterable",
+   "test_r6_own_callback_receives_derived_value"
+  ],
+  "R1": [
+   "test_r1_classes_accept_default_from",
+   "test_r1_decorators_accept_default_from",
+   "test_r1_other_parameters_keep_command_line_order",
+   "test_r1_other_parameters_keep_eager_first",
+   "test_r1_repeated_option_keeps_first_position",
+   "test_r1_str_subclass_stored_as_given",
+   "test_r1_value_stored_unchanged"
+  ],
+  "R12": [
+   "test_r12_flag_confirm_offers_derived_default",
+   "test_r12_flag_confirm_own_default_when_reference_is_none",
+   "test_r12_prompt_offers_derived_default"
+  ],
+  "R4": [
+   "test_r4_any_falsy_reference_value_is_used",
+   "test_r4_argument_without_default_is_required",
+   "test_r4_derived_value_beats_own_default",
+   "test_r4_falsy_reference_values_are_used",
+   "test_r4_own_default_when_reference_final_value_is_none",
+   "test_r4_own_default_when_reference_is_none",
+   "test_r4_required_dependent"
+  ],
+  "R8": [
+   "test_r8_accepts_blank_and_str_subclass",
+   "test_r8_rejects_invalid_default_from"
+  ],
+  "R2": [
+   "test_r2_argument_as_dependent",
+   "test_r2_argument_as_reference",
+   "test_r2_flag_follows_flag",
+   "test_r2_prompted_reference",
+   "test_r2_referenced_value_from_any_source",
+   "test_r2_takes_referenced_option_value",
+   "test_r2_uses_value_after_referenced_callback"
+  ],
+  "R10": [
+   "test_r10_option_spelling_does_not_match",
+   "test_r10_unexposed_parameter_is_known",
+   "test_r10_unknown_reference",
+   "test_r10_unknown_reference_on_argument",
+   "test_r10_unknown_reference_when_dependent_has_own_value",
+   "test_r10_unknown_reference_with_help",
+   "test_r10_unknown_reference_with_resilient_parsing"
+  ],
+  "R9": [
+   "test_r9_message_uses_parameter_name",
+   "test_r9_option_strings_are_not_self",
+   "test_r9_rejects_self_reference",
+   "test_r9_self_reference_is_exact"
+  ],
+  "R7": [
+   "test_r7_chain",
+   "test_r7_dependent_declared_before_argument",
+   "test_r7_dependent_declared_first",
+   "test_r7_dependent_declared_first_reference_not_on_command_line",
+   "test_r7_order_kept_when_dependent_on_command_line",
+   "test_r7_referenced_callback_runs_first",
+   "test_r7_waits_for_every_parameter_with_the_name",
+   "test_r7_waits_for_group_default_on_later_member"
+  ]
+ },
+ "uncovered_requirements": [],
+ "untagged_tests": [],
+ "unknown_requirement_tests": [],
+ "names_used": [
+  "Argument",
+  "CliRunner",
+  "Command",
+  "IntRange",
+  "Option",
+  "ParameterSource",
+  "UNPROCESSED",
+  "argument",
+  "command",
+  "get_current_context",
+  "option"
+ ],
+ "names_not_in_instruction": []
+}

@@ -1,0 +1,172 @@
+{
+ "score": 1.0,
+ "note": "a timeout counts as killed; a mutant that survives the quick pass is re-scored with the full verifier",
+ "mutants": [
+  {
+   "id": "m001",
+   "operator": "delete-statement",
+   "file": "src/click/core.py",
+   "line": 3060,
+   "description": "line 3060 (delete-statement): delete `self.unique = unique` in `self.unique = unique`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m002",
+   "operator": "branch-never",
+   "file": "src/click/core.py",
+   "line": 3208,
+   "description": "line 3208 (branch-never): `self.unique and not self.multiple` -> `False` in `if self.unique and not self.multiple:`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m003",
+   "operator": "negate-if",
+   "file": "src/click/core.py",
+   "line": 3208,
+   "description": "line 3208 (negate-if): `self.unique and not self.multiple` -> `not (self.unique and not self.multiple)` in `if self.unique and not self.multiple:`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m004",
+   "operator": "and-or",
+   "file": "src/click/core.py",
+   "line": 3208,
+   "description": "line 3208 (and-or): `and` -> `or` in `if self.unique and not self.multiple:`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m005",
+   "operator": "delete-statement",
+   "file": "src/click/core.py",
+   "line": 3209,
+   "description": "line 3209 (delete-statement): delete `raise TypeError(\"'unique' is only valid with 'multiple'.\")` in `raise TypeError(\"'unique' is only valid with 'multiple'.\")`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m006",
+   "operator": "delete-statement",
+   "file": "src/click/core.py",
+   "line": 3702,
+   "description": "line 3702 (delete-statement): delete `value = super().type_cast_value(ctx, value)` in `value = super().type_cast_value(ctx, value)`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m007",
+   "operator": "branch-never",
+   "file": "src/click/core.py",
+   "line": 3704,
+   "description": "line 3704 (branch-never): `self.unique` -> `False` in `if self.unique:`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m008",
+   "operator": "negate-if",
+   "file": "src/click/core.py",
+   "line": 3704,
+   "description": "line 3704 (negate-if): `self.unique` -> `not (self.unique)` in `if self.unique:`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m009",
+   "operator": "delete-statement",
+   "file": "src/click/core.py",
+   "line": 3707,
+   "description": "line 3707 (delete-statement): delete `seen: list[t.Any] = []` in `seen: list[t.Any] = []`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m010",
+   "operator": "branch-never",
+   "file": "src/click/core.py",
+   "line": 3710,
+   "description": "line 3710 (branch-never): `item in seen` -> `False` in `if item in seen:`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m011",
+   "operator": "negate-if",
+   "file": "src/click/core.py",
+   "line": 3710,
+   "description": "line 3710 (negate-if): `item in seen` -> `not (item in seen)` in `if item in seen:`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m012",
+   "operator": "flip-compare",
+   "file": "src/click/core.py",
+   "line": 3710,
+   "description": "line 3710 (flip-compare): `in` -> `not in` in `if item in seen:`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m013",
+   "operator": "delete-statement",
+   "file": "src/click/core.py",
+   "line": 3711,
+   "description": "line 3711 (delete-statement): delete `raise BadParameter(\n                        _(\"Value {value!` in `raise BadParameter(`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m014",
+   "operator": "delete-statement",
+   "file": "src/click/core.py",
+   "line": 3719,
+   "description": "line 3719 (delete-statement): delete `seen.append(item)` in `seen.append(item)`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m015",
+   "operator": "return-none",
+   "file": "src/click/core.py",
+   "line": 3721,
+   "description": "line 3721 (return-none): `return value` -> `return None` in `return value`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  }
+ ],
+ "survivors": []
+}

@@ -1,0 +1,76 @@
+{
+ "tests_per_requirement": {
+  "R8": [
+   "test_r8_custom_separator",
+   "test_r8_empty_separator_rejected",
+   "test_r8_separator_matched_exactly"
+  ],
+  "R10": [
+   "test_r10_invalid_item_is_usage_error",
+   "test_r10_multiple_collects_pairs_in_order",
+   "test_r10_multiple_not_given_is_empty_tuple"
+  ],
+  "R11": [
+   "test_r11_command_line_replaces_default",
+   "test_r11_multiple_default_strings_and_pairs",
+   "test_r11_single_option_pair_default"
+  ],
+  "R6": [
+   "test_r6_default_value_type_is_string",
+   "test_r6_pair_value_uses_context",
+   "test_r6_value_type_converts_value",
+   "test_r6_value_type_uses_context"
+  ],
+  "R9": [
+   "test_r9_accepts_pairs",
+   "test_r9_accepts_tuple_and_list_subclasses",
+   "test_r9_non_str_pair_value_converted",
+   "test_r9_pair_with_empty_key_rejected",
+   "test_r9_rejects_other_values"
+  ],
+  "R12": [
+   "test_r12_help_metavar"
+  ],
+  "R3": [
+   "test_r3_key_stripped_value_kept",
+   "test_r3_pair_value_kept",
+   "test_r3_value_not_stripped_before_conversion"
+  ],
+  "R4": [
+   "test_r4_message_uses_separator",
+   "test_r4_missing_separator_rejected"
+  ],
+  "R5": [
+   "test_r5_empty_key_rejected"
+  ],
+  "R1": [
+   "test_r1_name_includes_separator",
+   "test_r1_public_paramtype_subclass"
+  ],
+  "R7": [
+   "test_r7_command_line_error_names_key",
+   "test_r7_value_error_names_key"
+  ],
+  "R2": [
+   "test_r2_empty_value_allowed",
+   "test_r2_returns_key_value_tuple",
+   "test_r2_splits_at_first_separator"
+  ]
+ },
+ "uncovered_requirements": [],
+ "untagged_tests": [],
+ "unknown_requirement_tests": [],
+ "names_used": [
+  "BadParameter",
+  "Choice",
+  "CliRunner",
+  "INT",
+  "IntRange",
+  "KeyValue",
+  "ParamType",
+  "command",
+  "echo",
+  "option"
+ ],
+ "names_not_in_instruction": []
+}

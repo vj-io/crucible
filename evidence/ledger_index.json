@@ -114,7 +114,7 @@
    "key": "19fdf9aa7f0faa0443cfd8a659fc89509994e79362d89a0fc7694447b00e130f",
    "agent": "setter",
    "model": "claude-opus-5-5",
-   "candidate": "click-s02",
+   "candidate": "click-unique",
    "input_tokens": null,
    "output_tokens": null,
    "cost_usd": null,
@@ -124,7 +124,7 @@
    "key": "1a08b4e002129e7a6547bf830530d5173c13246b90dc458c7229f59e478dd24b",
    "agent": "setter",
    "model": "claude-opus-5-5",
-   "candidate": "click-s08",
+   "candidate": "click-check-exit",
    "input_tokens": null,
    "output_tokens": null,
    "cost_usd": null,
@@ -151,6 +151,16 @@
    "seconds": 140.22
   },
   {
+   "key": "1f1db1cd2dd640a634118a0aaa48dc318210979e271e8a53365a8d249ac95acc",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "click-table",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 90.0
+  },
+  {
    "key": "1f2667510faa79d8bcbd5b779830da757ce3a7c69a7be37108b712c850ceb7f4",
    "agent": "breaker",
    "model": "claude-opus-5-5",
@@ -164,7 +174,7 @@
    "key": "22812ce8a540886507106819712b277c4a5209ec0280224a245d5bcbecbc6444",
    "agent": "setter",
    "model": "claude-opus-5-5",
-   "candidate": "click-s01",
+   "candidate": "click-keyvalue",
    "input_tokens": null,
    "output_tokens": null,
    "cost_usd": null,
@@ -194,7 +204,7 @@
    "key": "2506aa18b323c2710aaebc5779d3aa815d62b8164b60c5b8d466fcedf4b93b21",
    "agent": "setter",
    "model": "claude-opus-5-5",
-   "candidate": "click-s05",
+   "candidate": "click-table",
    "input_tokens": null,
    "output_tokens": null,
    "cost_usd": null,
@@ -309,6 +319,16 @@
    "output_tokens": null,
    "cost_usd": null,
    "seconds": 123.0
+  },
+  {
+   "key": "3182387a0838c281e86e5c24a6cf5ac1373541f643ef1cb9cb2da0233cf0bd1b",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "click-table",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 137.0
   },
   {
    "key": "31acf842a3819cada1fd2f5a6ba2adf0c84a6bbdbf5ae4591cc5cb35d9f28108",
@@ -454,7 +474,7 @@
    "key": "4e559aa2f590073267e5aaa404ac4bf754e653e1391a35cd52d5982588904fd5",
    "agent": "setter",
    "model": "claude-opus-5-5",
-   "candidate": "click-s04",
+   "candidate": "click-argument-show-default",
    "input_tokens": null,
    "output_tokens": null,
    "cost_usd": null,
@@ -584,7 +604,7 @@
    "key": "5be3da0f59deb8bc70dabdd81ec8cbb9500639b434d185043975bc5a43b8dedd",
    "agent": "setter",
    "model": "claude-opus-5-5",
-   "candidate": "click-s06",
+   "candidate": "click-default-from",
    "input_tokens": null,
    "output_tokens": null,
    "cost_usd": null,
@@ -974,7 +994,7 @@
    "key": "a3412d2438b9bfbbb8fcd5227b070b73a189e33f8b570011a80adfc8b9956b30",
    "agent": "setter",
    "model": "claude-opus-5-5",
-   "candidate": "click-s03",
+   "candidate": "click-registration-order",
    "input_tokens": null,
    "output_tokens": null,
    "cost_usd": null,
@@ -1364,7 +1384,7 @@
    "key": "ef1b6025e91dbca61c41d4c36b6658c50515eb48b90806c2839972f0c72e8629",
    "agent": "setter",
    "model": "claude-opus-5-5",
-   "candidate": "click-s07",
+   "candidate": "click-nushell-complete",
    "input_tokens": null,
    "output_tokens": null,
    "cost_usd": null,
@@ -1442,11 +1462,11 @@
   }
  ],
  "totals": {
-  "calls": 144,
+  "calls": 146,
   "input_tokens": null,
   "output_tokens": null,
   "cost_usd": null,
-  "seconds": 40706.97
+  "seconds": 40933.97
  },
  "per_agent": {
   "ablator": {
@@ -1464,18 +1484,18 @@
    "seconds": 16396.07
   },
   "judge": {
-   "calls": 33,
+   "calls": 34,
    "input_tokens": null,
    "output_tokens": null,
    "cost_usd": null,
-   "seconds": 4032.84
+   "seconds": 4169.84
   },
   "repair": {
-   "calls": 28,
+   "calls": 29,
    "input_tokens": null,
    "output_tokens": null,
    "cost_usd": null,
-   "seconds": 8801.51
+   "seconds": 8891.51
   },
   "setter": {
    "calls": 8,
@@ -1494,11 +1514,11 @@
  },
  "per_model": {
   "claude-opus-5-5": {
-   "calls": 93,
+   "calls": 95,
    "input_tokens": null,
    "output_tokens": null,
    "cost_usd": null,
-   "seconds": 32147.46
+   "seconds": 32374.46
   },
   "claude-sonnet-5-5": {
    "calls": 51,
@@ -1510,67 +1530,67 @@
  },
  "per_shipped_task": {
   "click-check-exit": {
-   "calls": 15,
+   "calls": 16,
    "input_tokens": null,
    "output_tokens": null,
    "cost_usd": null,
-   "seconds": 3516.3
+   "seconds": 3786.8
   },
   "click-default-from": {
-   "calls": 17,
-   "input_tokens": null,
-   "output_tokens": null,
-   "cost_usd": null,
-   "seconds": 6623.7
-  },
-  "click-keyvalue": {
    "calls": 18,
    "input_tokens": null,
    "output_tokens": null,
    "cost_usd": null,
-   "seconds": 4826.03
+   "seconds": 7164.59
   },
-  "click-registration-order": {
+  "click-keyvalue": {
    "calls": 19,
    "input_tokens": null,
    "output_tokens": null,
    "cost_usd": null,
-   "seconds": 6142.57
+   "seconds": 5190.63
+  },
+  "click-registration-order": {
+   "calls": 20,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 6452.07
   },
   "click-table": {
-   "calls": 14,
+   "calls": 17,
    "input_tokens": null,
    "output_tokens": null,
    "cost_usd": null,
-   "seconds": 3104.98
+   "seconds": 3631.18
   },
   "click-unique": {
-   "calls": 18,
+   "calls": 19,
    "input_tokens": null,
    "output_tokens": null,
    "cost_usd": null,
-   "seconds": 4882.74
+   "seconds": 5179.39
   }
  },
  "rejected_candidates": {
-  "calls": 35,
+  "calls": 37,
   "input_tokens": null,
   "output_tokens": null,
   "cost_usd": null,
-  "seconds": 8693.61
+  "seconds": 9529.31
  },
  "unattributed": {
-  "calls": 8,
+  "calls": 0,
   "input_tokens": null,
   "output_tokens": null,
   "cost_usd": null,
-  "seconds": 2917.04
+  "seconds": null
  },
  "all_in_per_shipped_task": {
-  "calls": 24.0,
+  "calls": 24.333333,
   "input_tokens": null,
   "output_tokens": null,
   "cost_usd": null,
-  "seconds": 6784.495
+  "seconds": 6822.328333
  }
 }

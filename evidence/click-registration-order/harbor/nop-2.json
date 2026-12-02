@@ -89,24 +89,24 @@
     "................................x....................................... [ 11%]"
    ],
    "tail": [
+    "FAILED tests/test_registration_order_feature.py::test_r12_collection_sorted_by_code_point",
     "FAILED tests/test_registration_order_feature.py::test_r12_collection_sorted_includes_hidden",
     "FAILED tests/test_registration_order_feature.py::test_r12_collection_without_sources_sorted",
-    "FAILED tests/test_zz_canary_b39429.py::test_canary_b39429_must_fail - Asserti...",
-    "67 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 8.87s",
+    "67 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 10.22s",
     "pytest exit code: 1"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 34.16,
-  "environment_setup": 4.56,
+  "total": 35.54,
+  "environment_setup": 3.73,
   "agent_setup": 0.0,
   "agent_execution": 0.0,
-  "verifier": 24.82
+  "verifier": 26.86
  },
- "trial": "jobs/click-registration-order/nop-2/2026-12-02__04-40-29/click-registration-order__exRTFe4",
+ "trial": "jobs/click-registration-order/nop-2/2026-12-03__00-41-18/click-registration-order__6bjeWAR",
  "agent": "nop",
  "exit": 0,
- "wall_seconds": 41.32
+ "wall_seconds": 42.78
 }

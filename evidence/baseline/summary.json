@@ -2,7 +2,7 @@
  "repository": "https://github.com/pallets/click",
  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
  "image": "crucible-click-verifier:cf19179e8e2f",
- "image_id": "sha256:b54b660a9fc4044230ff27f77bc51ad1da5dc7521266753edd16c06373d94c85",
+ "image_id": "sha256:590c1a7862e88a1a6e1a14b976bb892d60c98369b6676dd60b411365e865461f",
  "dockerfile_sha256": "b45feb48a27e4df6ac87e1f494a8aaadb24caeaa0dc4bb1872ffc3775d9e5e26",
  "runs": [
   {
@@ -14,7 +14,7 @@
    "total": 2459,
    "status_digest": "b2d5b1dbe4e6ca80f28396eab988aba6dd579adcae09a13827be745edeeab537",
    "runs_as": "pytest runs as: nobody",
-   "seconds": 17.38,
+   "seconds": 10.24,
    "reason": ""
   },
   {
@@ -26,7 +26,7 @@
    "total": 2459,
    "status_digest": "b2d5b1dbe4e6ca80f28396eab988aba6dd579adcae09a13827be745edeeab537",
    "runs_as": "pytest runs as: nobody",
-   "seconds": 17.35,
+   "seconds": 10.14,
    "reason": ""
   },
   {
@@ -38,7 +38,7 @@
    "total": 2459,
    "status_digest": "b2d5b1dbe4e6ca80f28396eab988aba6dd579adcae09a13827be745edeeab537",
    "runs_as": "pytest runs as: nobody",
-   "seconds": 17.39,
+   "seconds": 10.21,
    "reason": ""
   }
  ],
@@ -59,8 +59,8 @@
    "expected_passed": 2434,
    "matches_expected": true
   },
-  "details_path": "/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/evidence/baseline/summary.json",
-  "seconds": 17.85,
+  "details_path": "evidence/baseline/summary.json",
+  "seconds": 10.43,
   "skipped": null
  }
 }

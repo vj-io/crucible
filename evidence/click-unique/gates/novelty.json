@@ -1,0 +1,60 @@
+{
+ "probes": [
+  {
+   "probe": "\\bunique[[:space:]]*(=|:[[:space:]]*[A-Za-z])",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "\\.unique\\b",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "'unique' is only valid with 'multiple'\\.",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "was given more than once",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  }
+ ],
+ "nearest_existing": [
+  "Option",
+  "option",
+  "add_option",
+  "help_option",
+  "NoSuchOption"
+ ],
+ "refs": {
+  "baseline": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_head": "HEAD"
+ },
+ "error": ""
+}

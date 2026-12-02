@@ -1,0 +1,632 @@
+{
+ "patches": [
+  {
+   "name": "r10_cause_from_exc_info",
+   "violates": "R10",
+   "description": "takes __cause__ from exc_info instead of exception, so a Result built with an unhandled exception and exc_info=None raises with __cause__ None",
+   "reward": 0.956522,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r10_cause_for_constructed_result",
+    "tests.test_check_exit_feature::test_r10_cause_when_exit_code_also_mismatches"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r10_control_no_cause",
+   "violates": "R10",
+   "description": "control: never sets __cause__, even for an unhandled exception",
+   "reward": 0.934783,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r10_cause_for_constructed_result",
+    "tests.test_check_exit_feature::test_r10_cause_is_unhandled_exception",
+    "tests.test_check_exit_feature::test_r10_cause_when_exit_code_also_mismatches"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r10_no_cause_for_base_exception",
+   "violates": "R10",
+   "description": "chains only Exception subclasses, so an unhandled KeyboardInterrupt or GeneratorExit is not set as the AssertionError's __cause__",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r10_cause_for_constructed_result"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r10_no_cause_when_code_mismatches",
+   "violates": "R10",
+   "description": "sets __cause__ only when the exit code was accepted and the unhandled exception alone fails the check, so a crash whose exit code is also wrong (run --crash with check_exit() or check_exit(0)) raises with __cause__ None",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r10_cause_when_exit_code_also_mismatches"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_accepts_any_collection",
+   "violates": "R11",
+   "description": "accepts any non-str, non-bytes, non-mapping Collection (deque, bytearray, dict keys view) instead of raising TypeError for types other than tuple, list, set, frozenset and range",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r11_rejects_wrong_types"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_accepts_generator",
+   "violates": "R11",
+   "description": "also accepts a generator as a collection of codes, so check_exit(c for c in (0, 2)) is checked instead of raising TypeError naming 'generator'",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r11_rejects_wrong_types"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_accepts_numbers_integral",
+   "violates": "R11",
+   "description": "tests members with isinstance(value, numbers.Integral) instead of int, so a class registered as (or subclassing) numbers.Integral that is not an int instance is accepted as an exit code instead of raising TypeError",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r11_rejects_wrong_types"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_bool_checked_in_second_pass",
+   "violates": "R11",
+   "description": "rejects non-int members in one pass and bools in a later pass, so [False, 'x'] reports 'str' instead of the first offending member 'bool'",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r11_rejects_wrong_types"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_coerces_index_objects",
+   "violates": "R11",
+   "description": "accepts any non-bool object with __index__ and coerces it to int, so an object that is not an int instance is checked instead of raising TypeError",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r11_rejects_wrong_types"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_empty_sized_raises_value_error",
+   "violates": "R11",
+   "description": "checks emptiness on any sized value before the container-type check, so an empty str, bytes, dict or deque raises ValueError 'code must not be empty.' instead of TypeError",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r11_rejects_wrong_types"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_no_type_check_after_crash",
+   "violates": "R11",
+   "description": "skips the type validation of code when the result has an unhandled exception, so check_exit('0') or check_exit(1.0) on a crashed result raises AssertionError instead of TypeError",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r11_rejects_wrong_types"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_rejects_int_subclass",
+   "violates": "R11",
+   "description": "requires type(code) is int, so int subclasses that are not bool (IntEnum members) raise TypeError instead of being accepted ints",
+   "reward": 0.956522,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r11_accepts_int_subclasses",
+    "tests.test_check_exit_feature::test_r5_headline_is_decimal_for_int_subclass"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_type_name_from_dunder_class",
+   "violates": "R11",
+   "description": "names the offending type via value.__class__.__name__ instead of type(value).__name__, so a value whose __class__ attribute is overridden (a proxy or mock reporting __class__ = str) is reported as 'str' instead of its real type's name",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r11_rejects_wrong_types"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_type_name_qualname",
+   "violates": "R11",
+   "description": "names the offending type by __qualname__ instead of __name__, so a type defined inside a function or class is reported as 'outer.<locals>.Name'",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r11_rejects_wrong_types"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r12_no_empty_check_after_crash",
+   "violates": "R12",
+   "description": "skips the empty-collection check when the result has an unhandled exception, so check_exit([]) or check_exit(range(0)) on a crashed result raises IndexError instead of ValueError 'code must not be empty.'",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r12_rejects_empty_collection"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r12_range_empty_ignores_step",
+   "violates": "R12",
+   "description": "judges a range empty by start >= stop, so the non-empty range(5, 0, -1) raises ValueError and the empty range(0, 5, -1) is not rejected",
+   "reward": 0.934783,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r12_negative_step_range_is_not_empty",
+    "tests.test_check_exit_feature::test_r12_rejects_empty_collection",
+    "tests.test_check_exit_feature::test_r6_headline_for_collection"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_control_returns_none",
+   "violates": "R1",
+   "description": "control: returns None instead of the Result on success",
+   "reward": 0.76087,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r11_accepts_int_subclasses",
+    "tests.test_check_exit_feature::test_r12_negative_step_range_is_not_empty",
+    "tests.test_check_exit_feature::test_r1_chains_after_invoke",
+    "tests.test_check_exit_feature::test_r1_returns_same_result_on_success",
+    "tests.test_check_exit_feature::test_r2_default_passes_on_zero",
+    "tests.test_check_exit_feature::test_r3_ints_beyond_32_bits",
+    "tests.test_check_exit_feature::test_r3_matching_int_passes",
+    "tests.test_check_exit_feature::test_r4_collection_member_passes",
+    "tests.test_check_exit_feature::test_r4_collection_subclasses",
+    "tests.test_check_exit_feature::test_r8_system_exit_is_not_unhandled",
+    "tests.test_check_exit_feature::test_r8_system_exit_subclass_is_not_unhandled"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_control_negative_passes_default",
+   "violates": "R2",
+   "description": "control: the default check also passes for negative exit codes",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r2_default_fails_on_nonzero"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_mod256_compare",
+   "violates": "R3",
+   "description": "compares exit codes modulo 256, so check_exit(258) passes for exit code 2 and check_exit(256) for exit code 0",
+   "reward": 0.934783,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r3_ints_beyond_32_bits",
+    "tests.test_check_exit_feature::test_r3_other_int_fails",
+    "tests.test_check_exit_feature::test_r3_other_int_fails_for_exit_code_zero"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_rejects_above_255",
+   "violates": "R3",
+   "description": "raises ValueError for an expected code above 255 instead of accepting it",
+   "reward": 0.913043,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r3_ints_beyond_32_bits",
+    "tests.test_check_exit_feature::test_r3_matching_int_passes",
+    "tests.test_check_exit_feature::test_r3_other_int_fails",
+    "tests.test_check_exit_feature::test_r3_other_int_fails_for_exit_code_zero"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_rejects_beyond_int32",
+   "violates": "R3",
+   "description": "raises ValueError for an expected code outside the 32-bit signed range (for example 2**31 or -2**31 - 1) instead of accepting any int",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r3_ints_beyond_32_bits"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_rejects_collection_subclass",
+   "violates": "R4",
+   "description": "matches container types with type() instead of isinstance, so a namedtuple or list subclass of ints raises TypeError instead of being checked as a collection",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r4_collection_subclasses"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_rejects_set_subclass",
+   "violates": "R4",
+   "description": "matches set by exact type (type(code) is set) while the other container types use isinstance, so an instance of a set subclass holding ints raises TypeError instead of being checked as a collection",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r4_collection_subclasses"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_actual_uses_repr",
+   "violates": "R5",
+   "description": "writes the actual exit code with repr() instead of in decimal, so a command that calls sys.exit(Code.FAIL) with an IntEnum member (or a Result built with one) shows 'got <Code.FAIL: 3>' instead of 'got 3'",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r5_actual_is_decimal_for_int_subclass"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_control_headline_no_period",
+   "violates": "R5",
+   "description": "control: headline lacks the final period",
+   "reward": 0.5,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r11_accepts_int_subclasses",
+    "tests.test_check_exit_feature::test_r12_negative_step_range_is_not_empty",
+    "tests.test_check_exit_feature::test_r3_ints_beyond_32_bits",
+    "tests.test_check_exit_feature::test_r5_actual_is_decimal_for_int_subclass",
+    "tests.test_check_exit_feature::test_r5_headline_for_int",
+    "tests.test_check_exit_feature::test_r5_headline_is_decimal_for_int_subclass",
+    "tests.test_check_exit_feature::test_r6_headline_for_collection",
+    "tests.test_check_exit_feature::test_r7_empty_output",
+    "tests.test_check_exit_feature::test_r7_long_output_is_kept_whole",
+    "tests.test_check_exit_feature::test_r7_other_characters_are_kept",
+    "tests.test_check_exit_feature::test_r7_output_includes_stderr",
+    "tests.test_check_exit_feature::test_r7_output_keeps_write_order",
+    "tests.test_check_exit_feature::test_r7_output_of_constructed_result",
+    "tests.test_check_exit_feature::test_r7_output_section",
+    "tests.test_check_exit_feature::test_r7_output_uses_result_output_line_endings",
+    "tests.test_check_exit_feature::test_r7_trailing_newlines_removed_only",
+    "tests.test_check_exit_feature::test_r7_usage_error_output",
+    "tests.test_check_exit_feature::test_r8_base_exceptions_are_unhandled",
+    "tests.test_check_exit_feature::test_r8_click_exit_is_unhandled",
+    "tests.test_check_exit_feature::test_r8_falsy_exception_is_unhandled",
+    "tests.test_check_exit_feature::test_r8_headline_for_unhandled_exception",
+    "tests.test_check_exit_feature::test_r9_exception_line",
+    "tests.test_check_exit_feature::test_r9_exception_line_for_constructed_result"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_expected_uses_repr",
+   "violates": "R5",
+   "description": "writes expected codes with repr() instead of in decimal, so an IntEnum member shows as '<Code.FAIL: 3>' in the headline",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r5_headline_is_decimal_for_int_subclass"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_long_list_abbreviated",
+   "violates": "R6",
+   "description": "abbreviates collections of more than five distinct codes to the first five, '...' and the last (range(0, 10) gives '0, 1, 2, 3, 4, ... or 9') instead of listing every member",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r6_headline_for_collection"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_range_not_sorted",
+   "violates": "R6",
+   "description": "skips sorting for ranges, so range(3, 0, -1) is listed as '3, 2 or 1' instead of '1, 2 or 3'",
+   "reward": 0.956522,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r12_negative_step_range_is_not_empty",
+    "tests.test_check_exit_feature::test_r6_headline_for_collection"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_single_distinct_uses_raw_length",
+   "violates": "R6",
+   "description": "decides single-vs-several on the raw member count, so [3, 3] gives 'Expected exit code  or 3' instead of '3'",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r6_headline_for_collection"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_sorted_by_magnitude",
+   "violates": "R6",
+   "description": "sorts the listed codes by absolute value instead of numerically, so {-3, 1} is listed as '1 or -3' and (-2, 2, -5) as '-2, 2 or -5' instead of ascending order",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r6_headline_for_collection"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_output_last_20_lines",
+   "violates": "R7",
+   "description": "keeps only the last 20 lines of the output in the Output section instead of the whole output text",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r7_long_output_is_kept_whole"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_output_splitlines",
+   "violates": "R7",
+   "description": "rebuilds the output with splitlines() and '\\n'.join, so a lone '\\r', form feed, '\\x1c' or '\u2028' in Result.output is turned into a line break (and a trailing '\\r' dropped) instead of the output text being kept as is",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r7_other_characters_are_kept"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_raw_output_bytes",
+   "violates": "R7",
+   "description": "decodes output_bytes itself instead of using Result.output, so '\\r\\n' line endings are not turned into '\\n' (b'a\\r\\nb\\r\\n' shows 'a\\r\\nb\\r' instead of 'a\\nb')",
+   "reward": 0.956522,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r7_other_characters_are_kept",
+    "tests.test_check_exit_feature::test_r7_output_uses_result_output_line_endings"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_stdout_then_stderr",
+   "violates": "R7",
+   "description": "shows stdout followed by stderr instead of Result.output, so interleaved writes (stderr before stdout) come out in the wrong order and a constructed Result's output is ignored",
+   "reward": 0.913043,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r7_other_characters_are_kept",
+    "tests.test_check_exit_feature::test_r7_output_keeps_write_order",
+    "tests.test_check_exit_feature::test_r7_output_of_constructed_result",
+    "tests.test_check_exit_feature::test_r7_output_uses_result_output_line_endings"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_strips_trailing_cr",
+   "violates": "R7",
+   "description": "strips trailing '\\r' as well as '\\n' (rstrip('\\r\\n')), so output ending in a lone carriage return such as 'x\\r' or 'x\\r\\r\\n' loses its '\\r' characters instead of only the trailing newlines being removed",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r7_other_characters_are_kept"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_whitespace_output_called_empty",
+   "violates": "R7",
+   "description": "treats output of only spaces or tabs as empty and writes 'Output: (empty)' instead of keeping the spaces",
+   "reward": 0.956522,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r7_other_characters_are_kept",
+    "tests.test_check_exit_feature::test_r7_trailing_newlines_removed_only"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r8_click_exit_counted_as_handled",
+   "violates": "R8",
+   "description": "treats click.exceptions.Exit (a RuntimeError subclass, not a SystemExit) like SystemExit, so a Result whose exception is Exit(0) passes check_exit() instead of failing as an unhandled exception",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r8_click_exit_is_unhandled"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r8_exception_truthiness",
+   "violates": "R8",
+   "description": "decides unhandled by truthiness (bool(self.exception)) instead of 'is not None', so an exception whose __bool__ or __len__ makes it falsy is treated as handled and the check passes when the exit code matches",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r8_falsy_exception_is_unhandled"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r8_only_exception_subclasses_unhandled",
+   "violates": "R8",
+   "description": "counts only Exception subclasses as unhandled, so a Result whose exception is KeyboardInterrupt or GeneratorExit passes when its exit code matches",
+   "reward": 0.934783,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r10_cause_for_constructed_result",
+    "tests.test_check_exit_feature::test_r8_base_exceptions_are_unhandled",
+    "tests.test_check_exit_feature::test_r9_exception_line_for_base_exceptions"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r8_systemexit_subclass_unhandled",
+   "violates": "R8",
+   "description": "checks type(exception) is SystemExit instead of isinstance, so a subclass of SystemExit is reported as an unhandled exception",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r8_system_exit_subclass_is_not_unhandled"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r9_exception_line_ascii",
+   "violates": "R9",
+   "description": "builds the exception line with ascii() (the !a conversion) instead of repr(), so non-ASCII text is escaped: ValueError('caf\u00e9') shows as ValueError('caf\\xe9')",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r9_exception_line_is_repr"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r9_exception_line_first_arg_only",
+   "violates": "R9",
+   "description": "builds the exception line from the class name and args[0] instead of repr(), dropping extra args, ignoring custom __repr__ and crashing with IndexError for an exception with no args",
+   "reward": 0.913043,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r10_cause_for_constructed_result",
+    "tests.test_check_exit_feature::test_r8_base_exceptions_are_unhandled",
+    "tests.test_check_exit_feature::test_r9_exception_line_for_base_exceptions",
+    "tests.test_check_exit_feature::test_r9_exception_line_is_repr"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r9_no_exception_line_for_base_exception",
+   "violates": "R9",
+   "description": "writes the 'Exception:' line only for Exception subclasses, so an unhandled KeyboardInterrupt or GeneratorExit has no exception line",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r9_exception_line_for_base_exceptions"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r9_reprlib_truncates",
+   "violates": "R9",
+   "description": "builds the exception line with reprlib.repr instead of repr(), so an exception whose repr is longer than 30 characters is cut short with '...'",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r9_exception_line_is_repr"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "invalid": [],
+ "survivors": []
+}

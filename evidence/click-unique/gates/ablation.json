@@ -1,0 +1,137 @@
+{
+ "patches": [
+  {
+   "name": "R1",
+   "violates": "R1",
+   "description": "unique stored privately as _unique; no public Option.unique attribute",
+   "reward": 0.837209,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_unique_feature::test_r1_attribute_defaults_to_false",
+    "tests.test_unique_feature::test_r1_attribute_true",
+    "tests.test_unique_feature::test_r1_existing_positional_parameters_unchanged",
+    "tests.test_unique_feature::test_r2_multiple_flag_is_allowed",
+    "tests.test_unique_feature::test_r2_multiple_non_bool_flag_is_allowed",
+    "tests.test_unique_feature::test_r2_multiple_prompt_option_is_allowed",
+    "tests.test_unique_feature::test_r2_unique_false_without_multiple_is_allowed"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R2",
+   "violates": "R2",
+   "description": "removed TypeError for unique without multiple; unique silently ignored then",
+   "reward": 0.976744,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_unique_feature::test_r2_requires_multiple"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R3",
+   "violates": "R3",
+   "description": "repeated values no longer rejected; unique is a no-op",
+   "reward": 0.348837,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_unique_feature::test_r2_multiple_flag_is_allowed",
+    "tests.test_unique_feature::test_r2_multiple_non_bool_flag_is_allowed",
+    "tests.test_unique_feature::test_r2_multiple_prompt_option_is_allowed",
+    "tests.test_unique_feature::test_r3_hint_names_every_spelling",
+    "tests.test_unique_feature::test_r3_message_uses_repr",
+    "tests.test_unique_feature::test_r3_message_uses_repr_of_non_string_values",
+    "tests.test_unique_feature::test_r3_raises_bad_parameter",
+    "tests.test_unique_feature::test_r3_rejects_repeated_value",
+    "tests.test_unique_feature::test_r3_reports_first_repeat",
+    "tests.test_unique_feature::test_r3_reports_the_repeating_value",
+    "tests.test_unique_feature::test_r4_case_sensitive_choice_values_distinct",
+    "tests.test_unique_feature::test_r4_compares_converted_choice_values",
+    "tests.test_unique_feature::test_r4_compares_converted_int_values",
+    "tests.test_unique_feature::test_r4_default_map_values_compared_after_conversion",
+    "tests.test_unique_feature::test_r4_envvar_values_compared_after_conversion",
+    "tests.test_unique_feature::test_r4_float_values_compared_with_eq",
+    "tests.test_unique_feature::test_r4_nargs_tuples_are_single_values",
+    "tests.test_unique_feature::test_r4_tuple_type_compared_after_conversion",
+    "tests.test_unique_feature::test_r4_unhashable_values_compared",
+    "tests.test_unique_feature::test_r4_unhashable_values_compared_with_eq",
+    "tests.test_unique_feature::test_r4_values_compared_with_eq_across_types",
+    "tests.test_unique_feature::test_r5_auto_envvar_value_checked",
+    "tests.test_unique_feature::test_r5_ctx_invoke_default_checked",
+    "tests.test_unique_feature::test_r5_default_map_value_checked",
+    "tests.test_unique_feature::test_r5_default_value_checked",
+    "tests.test_unique_feature::test_r5_envvar_value_checked",
+    "tests.test_unique_feature::test_r5_tuple_default_and_default_map_checked",
+    "tests.test_unique_feature::test_r6_callback_not_called_on_repeat"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R4",
+   "violates": "R4",
+   "description": "repeats compared on raw pre-conversion values (and raw repr), not converted values",
+   "reward": 0.744186,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_unique_feature::test_r3_message_uses_repr_of_non_string_values",
+    "tests.test_unique_feature::test_r3_reports_the_repeating_value",
+    "tests.test_unique_feature::test_r4_compares_converted_choice_values",
+    "tests.test_unique_feature::test_r4_compares_converted_int_values",
+    "tests.test_unique_feature::test_r4_default_map_values_compared_after_conversion",
+    "tests.test_unique_feature::test_r4_envvar_values_compared_after_conversion",
+    "tests.test_unique_feature::test_r4_float_values_compared_with_eq",
+    "tests.test_unique_feature::test_r4_tuple_type_compared_after_conversion",
+    "tests.test_unique_feature::test_r4_unhashable_values_compared",
+    "tests.test_unique_feature::test_r4_unhashable_values_compared_with_eq",
+    "tests.test_unique_feature::test_r4_values_compared_with_eq_across_types"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R5",
+   "violates": "R5",
+   "description": "check applied only to command-line values; env, default_map, default and invoke defaults unchecked",
+   "reward": 0.813953,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_unique_feature::test_r4_default_map_values_compared_after_conversion",
+    "tests.test_unique_feature::test_r4_envvar_values_compared_after_conversion",
+    "tests.test_unique_feature::test_r5_auto_envvar_value_checked",
+    "tests.test_unique_feature::test_r5_ctx_invoke_default_checked",
+    "tests.test_unique_feature::test_r5_default_map_value_checked",
+    "tests.test_unique_feature::test_r5_default_value_checked",
+    "tests.test_unique_feature::test_r5_envvar_value_checked",
+    "tests.test_unique_feature::test_r5_tuple_default_and_default_map_checked"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R6",
+   "violates": "R6",
+   "description": "uniqueness checked after the callback on its return value instead of before it on the converted tuple",
+   "reward": 0.906977,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_unique_feature::test_r6_callback_list_result_becomes_value",
+    "tests.test_unique_feature::test_r6_callback_none_result_becomes_value",
+    "tests.test_unique_feature::test_r6_callback_not_called_on_repeat",
+    "tests.test_unique_feature::test_r6_callback_result_not_checked"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "survivors": [],
+ "uncovered": []
+}

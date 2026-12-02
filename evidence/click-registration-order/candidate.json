@@ -172,7 +172,7 @@
  ],
  "pass_to_pass_count": 2432,
  "canary": [
-  "tests.test_zz_canary_b39429::test_canary_b39429_must_fail"
+  "tests.test_param_source_feature::test_r6_values_names"
  ],
  "gates": [
   {
@@ -187,7 +187,7 @@
     "reason": null
    },
    "details_path": "work/click-registration-order/gates/novelty.json",
-   "seconds": 0.22,
+   "seconds": 0.27,
    "skipped": null
   },
   {
@@ -203,7 +203,7 @@
     "change_kind": "behaviour-change"
    },
    "details_path": "work/click-registration-order/gates/scope.json",
-   "seconds": 0.01,
+   "seconds": 0.0,
    "skipped": null
   },
   {
@@ -219,7 +219,7 @@
     "runs": 3
    },
    "details_path": "work/click-registration-order/gates/lists.json",
-   "seconds": 131.35,
+   "seconds": 156.34,
    "skipped": null
   },
   {
@@ -266,7 +266,7 @@
     "reason": "ok"
    },
    "details_path": "work/click-registration-order/gates/pregate.json",
-   "seconds": 45.79,
+   "seconds": 36.35,
    "skipped": null
   },
   {
@@ -298,7 +298,7 @@
     "unmentioned_names": 0
    },
    "details_path": "work/click-registration-order/gates/traceability.json",
-   "seconds": 0.2,
+   "seconds": 0.26,
    "skipped": null
   },
   {
@@ -313,7 +313,7 @@
     "max_chars": 30
    },
    "details_path": "work/click-registration-order/gates/leak.json",
-   "seconds": 0.04,
+   "seconds": 0.07,
    "skipped": null
   },
   {
@@ -330,7 +330,7 @@
     "statuses_same_as_nop": 3
    },
    "details_path": "work/click-registration-order/gates/tamper.json",
-   "seconds": 54.13,
+   "seconds": 96.62,
    "skipped": null
   },
   {
@@ -345,7 +345,7 @@
     "survivors": 0
    },
    "details_path": "work/click-registration-order/gates/ablation.json",
-   "seconds": 95.79,
+   "seconds": 74.0,
    "skipped": null
   },
   {
@@ -364,7 +364,7 @@
     "min_score": 0.85
    },
    "details_path": "work/click-registration-order/gates/mutation.json",
-   "seconds": 15.91,
+   "seconds": 81.96,
    "skipped": null
   },
   {
@@ -381,7 +381,7 @@
     "highest_wrong_reward": 0.984848
    },
    "details_path": "work/click-registration-order/gates/breaker.json",
-   "seconds": 281.46,
+   "seconds": 273.28,
    "skipped": null
   },
   {
@@ -395,7 +395,7 @@
     "best_reward": 1.0
    },
    "details_path": "work/click-registration-order/gates/second_solution.json",
-   "seconds": 50.67,
+   "seconds": 29.61,
    "skipped": null
   },
   {

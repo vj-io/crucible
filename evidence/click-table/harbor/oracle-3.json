@@ -19,27 +19,27 @@
     "........................................................................ [  2%]",
     "........................................................................ [  5%]",
     "........................................................................ [  8%]",
-    "................................x....................................... [ 11%]"
+    ".................F...............x...................................... [ 11%]"
    ],
    "tail": [
-    "tests/test_zz_canary_821e31.py:13: AssertionError",
+    "tests/test_callback_order_feature.py:5: AssertionError",
     "=========================== short test summary info ============================",
-    "FAILED tests/test_zz_canary_821e31.py::test_canary_821e31_must_fail - Asserti...",
-    "1 failed, 2506 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.61s",
+    "FAILED tests/test_callback_order_feature.py::test_r4_count_source - Assertion...",
+    "1 failed, 2506 passed, 24 skipped, 31000 deselected, 1 xfailed in 10.53s",
     "pytest exit code: 1"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 34.1,
-  "environment_setup": 3.9,
+  "total": 35.84,
+  "environment_setup": 3.6,
   "agent_setup": 0.0,
-  "agent_execution": 0.67,
-  "verifier": 24.86
+  "agent_execution": 0.59,
+  "verifier": 27.26
  },
- "trial": "jobs/click-table/oracle-3/2026-12-02__04-47-17/click-table__mctgGrH",
+ "trial": "jobs/click-table/oracle-3/2026-12-03__00-48-11/click-table__iPZeLXd",
  "agent": "oracle",
  "exit": 0,
- "wall_seconds": 39.85
+ "wall_seconds": 43.11
 }

@@ -3,5 +3,7 @@
  "total": 42.0,
  "killed": 42.0,
  "score": 1.0,
- "survivors": []
+ "survivors": [],
+ "equivalent": [],
+ "equivalent_rulings": {}
 }

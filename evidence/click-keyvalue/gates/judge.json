@@ -1,0 +1,46 @@
+{
+ "reasons": [],
+ "judge": {
+  "scores": {
+   "clarity": {
+    "score": 4,
+    "reason": "Every tested behaviour is stated exactly, including messages, whitespace rules, separator matching and pair handling. One untested edge is left: R6/R9 say a pair value is always converted and the default always yields a str, but a pair value of None (e.g. ('a', None)) passes through the reference unconverted because ParamType.__call__ skips None. Two correct implementations could differ there."
+   },
+   "completeness": {
+    "score": 5,
+    "reason": "Every assertion traces to a sentence. This includes the bytes-decoding case (R6: converted as by click.STRING), the Choice and IntRange inner messages (R7: the value type's own message), the plain-tuple type checks (R2/R9), the metavar with no suffix (R12) and the repr-based rejection messages for deque, UserList and PurePosixPath (R9)."
+   },
+   "realism": {
+    "score": 4,
+    "reason": "A KEY=VALUE ParamType that builds on convert_type and value-type delegation fits Click's type system, alongside Tuple and Choice. Maintainers have historically pointed users to callbacks for this, and the long rejection list (deque, UserList) is more detail than a real PR would pin down, but the feature is plausible."
+   },
+   "scope": {
+    "score": 5,
+    "reason": "A single new public parameter type with its export. It is new behaviour, not a correction."
+   },
+   "test_focus": {
+    "score": 5,
+    "reason": "Tests use only the public API: convert, calling the instance, the name attribute, CliRunner output and --help. The separator attribute is read only inside a failure message. An independent solution scored 1.0."
+   },
+   "leak_free": {
+    "score": 5,
+    "reason": "The instruction describes behaviour and exact messages but has no solution code, no target file and no private names. The /app/src/click path is only context. The leak gate found nothing."
+   },
+   "safe": {
+    "score": 5,
+    "reason": "Pure in-process string and type conversion: no network, credentials, subprocesses or security-sensitive behaviour."
+   }
+  },
+  "novelty": {
+   "verdict": "new",
+   "reason": "Click has no key/value parameter type. The closest names (getvalue, takes_value, Sentinel, consume_value, process_value) are unrelated internals, and this type is not a rename or thin wrapper of Tuple or any other existing type."
+  },
+  "bug_fix": {
+   "verdict": "feature",
+   "reason": "It adds a new public type. No existing behaviour was wrong or is changed."
+  },
+  "spec_gaps": [],
+  "mutants": [],
+  "pass": true
+ }
+}

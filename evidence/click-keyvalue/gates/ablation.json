@@ -1,0 +1,216 @@
+{
+ "patches": [
+  {
+   "name": "R1",
+   "violates": "R1",
+   "description": "name ignores separator, always key=value",
+   "reward": 0.875,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_keyvalue_feature::test_r12_help_metavar",
+    "tests.test_keyvalue_feature::test_r1_name_includes_separator",
+    "tests.test_keyvalue_feature::test_r4_message_uses_separator",
+    "tests.test_keyvalue_feature::test_r8_separator_matched_exactly"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R10",
+   "violates": "R10",
+   "description": "convert returns list pairs so repeated option does not collect (key, value) tuples",
+   "reward": 0.46875,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_keyvalue_feature::test_r10_multiple_collects_pairs_in_order",
+    "tests.test_keyvalue_feature::test_r11_command_line_replaces_default",
+    "tests.test_keyvalue_feature::test_r11_multiple_default_strings_and_pairs",
+    "tests.test_keyvalue_feature::test_r11_single_option_pair_default",
+    "tests.test_keyvalue_feature::test_r2_empty_value_allowed",
+    "tests.test_keyvalue_feature::test_r2_returns_key_value_tuple",
+    "tests.test_keyvalue_feature::test_r2_splits_at_first_separator",
+    "tests.test_keyvalue_feature::test_r3_key_stripped_value_kept",
+    "tests.test_keyvalue_feature::test_r3_pair_value_kept",
+    "tests.test_keyvalue_feature::test_r6_default_value_type_is_string",
+    "tests.test_keyvalue_feature::test_r6_pair_value_uses_context",
+    "tests.test_keyvalue_feature::test_r6_value_type_converts_value",
+    "tests.test_keyvalue_feature::test_r6_value_type_uses_context",
+    "tests.test_keyvalue_feature::test_r8_custom_separator",
+    "tests.test_keyvalue_feature::test_r9_accepts_pairs",
+    "tests.test_keyvalue_feature::test_r9_accepts_tuple_and_list_subclasses",
+    "tests.test_keyvalue_feature::test_r9_non_str_pair_value_converted"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R11",
+   "violates": "R11",
+   "description": "defaults are not converted (returned as given)",
+   "reward": 0.90625,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_keyvalue_feature::test_r11_multiple_default_strings_and_pairs",
+    "tests.test_keyvalue_feature::test_r11_single_option_pair_default",
+    "tests.test_keyvalue_feature::test_r6_pair_value_uses_context"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R12",
+   "violates": "R12",
+   "description": "help metavar delegates to the value type's own metavar",
+   "reward": 0.96875,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_keyvalue_feature::test_r12_help_metavar"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R2",
+   "violates": "R2",
+   "description": "split at last separator instead of first",
+   "reward": 0.90625,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_keyvalue_feature::test_r2_empty_value_allowed",
+    "tests.test_keyvalue_feature::test_r2_splits_at_first_separator",
+    "tests.test_keyvalue_feature::test_r8_custom_separator"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R3",
+   "violates": "R3",
+   "description": "key whitespace no longer stripped (empty-key check still strips)",
+   "reward": 0.90625,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_keyvalue_feature::test_r3_key_stripped_value_kept",
+    "tests.test_keyvalue_feature::test_r7_value_error_names_key",
+    "tests.test_keyvalue_feature::test_r9_accepts_pairs"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R4",
+   "violates": "R4",
+   "description": "missing-separator error uses a generic message",
+   "reward": 0.84375,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_keyvalue_feature::test_r10_invalid_item_is_usage_error",
+    "tests.test_keyvalue_feature::test_r4_message_uses_separator",
+    "tests.test_keyvalue_feature::test_r4_missing_separator_rejected",
+    "tests.test_keyvalue_feature::test_r8_separator_matched_exactly",
+    "tests.test_keyvalue_feature::test_r9_rejects_other_values"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R5",
+   "violates": "R5",
+   "description": "empty key accepted",
+   "reward": 0.9375,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_keyvalue_feature::test_r5_empty_key_rejected",
+    "tests.test_keyvalue_feature::test_r9_pair_with_empty_key_rejected"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R6",
+   "violates": "R6",
+   "description": "value_type ignored, values always converted as STRING",
+   "reward": 0.625,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_keyvalue_feature::test_r10_multiple_collects_pairs_in_order",
+    "tests.test_keyvalue_feature::test_r11_command_line_replaces_default",
+    "tests.test_keyvalue_feature::test_r11_multiple_default_strings_and_pairs",
+    "tests.test_keyvalue_feature::test_r11_single_option_pair_default",
+    "tests.test_keyvalue_feature::test_r3_value_not_stripped_before_conversion",
+    "tests.test_keyvalue_feature::test_r6_pair_value_uses_context",
+    "tests.test_keyvalue_feature::test_r6_value_type_converts_value",
+    "tests.test_keyvalue_feature::test_r6_value_type_uses_context",
+    "tests.test_keyvalue_feature::test_r7_command_line_error_names_key",
+    "tests.test_keyvalue_feature::test_r7_value_error_names_key",
+    "tests.test_keyvalue_feature::test_r9_accepts_pairs",
+    "tests.test_keyvalue_feature::test_r9_non_str_pair_value_converted"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R7",
+   "violates": "R7",
+   "description": "value conversion error no longer names the key",
+   "reward": 0.875,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_keyvalue_feature::test_r3_value_not_stripped_before_conversion",
+    "tests.test_keyvalue_feature::test_r7_command_line_error_names_key",
+    "tests.test_keyvalue_feature::test_r7_value_error_names_key",
+    "tests.test_keyvalue_feature::test_r9_non_str_pair_value_converted"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R8",
+   "violates": "R8",
+   "description": "custom separator ignored when splitting, always '='",
+   "reward": 0.9375,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_keyvalue_feature::test_r4_message_uses_separator",
+    "tests.test_keyvalue_feature::test_r8_custom_separator"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R9",
+   "violates": "R9",
+   "description": "already split pairs no longer accepted",
+   "reward": 0.6875,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_keyvalue_feature::test_r11_multiple_default_strings_and_pairs",
+    "tests.test_keyvalue_feature::test_r11_single_option_pair_default",
+    "tests.test_keyvalue_feature::test_r3_pair_value_kept",
+    "tests.test_keyvalue_feature::test_r6_default_value_type_is_string",
+    "tests.test_keyvalue_feature::test_r6_pair_value_uses_context",
+    "tests.test_keyvalue_feature::test_r7_value_error_names_key",
+    "tests.test_keyvalue_feature::test_r9_accepts_pairs",
+    "tests.test_keyvalue_feature::test_r9_accepts_tuple_and_list_subclasses",
+    "tests.test_keyvalue_feature::test_r9_non_str_pair_value_converted",
+    "tests.test_keyvalue_feature::test_r9_pair_with_empty_key_rejected"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "survivors": [],
+ "uncovered": []
+}

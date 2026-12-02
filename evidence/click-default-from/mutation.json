@@ -3,5 +3,14 @@
  "total": 60.0,
  "killed": 59.0,
  "score": 1.0,
- "survivors": []
+ "survivors": [],
+ "equivalent": [
+  "m023"
+ ],
+ "equivalent_rulings": {
+  "m023": {
+   "round": 0,
+   "reason": "None needed: reaches() is a local helper whose result is used only in the boolean condition `param.default_from is not None and reaches(...)`. Returning None instead of False is equally falsy, so cycle detection and every observable outcome are unchanged."
+  }
+ }
 }

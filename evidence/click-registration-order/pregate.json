@@ -81,10 +81,10 @@
    "p2p_failed_count": 0,
    "regression_ok": true,
    "canary_ok": true,
-   "status_digest": "62a911bbba5d99e67f2d38052af5fb4369f7a1d340569d6fe4cc968c80872b38",
+   "status_digest": "c77184d7e7cb69a88e7adc26974ffd9f617e59d0264f92efd337d2d647807ec9",
    "statuses": null,
    "runs_as": "pytest runs as: nobody",
-   "seconds": 18.08
+   "seconds": 22.46
   }
  ],
  "oracle": [
@@ -102,10 +102,10 @@
    "p2p_failed_count": 0,
    "regression_ok": true,
    "canary_ok": true,
-   "status_digest": "8b77fe5282b62e3bde925629c098f104ff2c95d4276a1592b1508df6f29297e1",
+   "status_digest": "69f928bafea5fce532e95a3083d1441f0356120f73ad10a951c78a4b55ea7c08",
    "statuses": null,
    "runs_as": "pytest runs as: nobody",
-   "seconds": 15.55
+   "seconds": 20.82
   },
   {
    "scenario": "oracle#2",
@@ -121,10 +121,10 @@
    "p2p_failed_count": 0,
    "regression_ok": true,
    "canary_ok": true,
-   "status_digest": "8b77fe5282b62e3bde925629c098f104ff2c95d4276a1592b1508df6f29297e1",
+   "status_digest": "69f928bafea5fce532e95a3083d1441f0356120f73ad10a951c78a4b55ea7c08",
    "statuses": null,
    "runs_as": "pytest runs as: nobody",
-   "seconds": 15.56
+   "seconds": 16.15
   },
   {
    "scenario": "oracle#3",
@@ -140,10 +140,10 @@
    "p2p_failed_count": 0,
    "regression_ok": true,
    "canary_ok": true,
-   "status_digest": "8b77fe5282b62e3bde925629c098f104ff2c95d4276a1592b1508df6f29297e1",
+   "status_digest": "69f928bafea5fce532e95a3083d1441f0356120f73ad10a951c78a4b55ea7c08",
    "statuses": null,
    "runs_as": "pytest runs as: nobody",
-   "seconds": 15.46
+   "seconds": 18.32
   }
  ],
  "patches": [

@@ -92,27 +92,27 @@
     "........................................................................ [  2%]",
     "........................................................................ [  5%]",
     "........................................................................ [  8%]",
-    "................................x....................................... [ 11%]"
+    ".................F...............x...................................... [ 11%]"
    ],
    "tail": [
+    "FAILED tests/test_table_feature.py::test_r6_file_wins_over_err - AttributeErr...",
     "FAILED tests/test_table_feature.py::test_r6_context_color_honoured - Attribut...",
     "FAILED tests/test_table_feature.py::test_r6_err_checks_stderr_for_terminal - ...",
-    "FAILED tests/test_zz_canary_821e31.py::test_canary_821e31_must_fail - Asserti...",
-    "73 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 9.28s",
+    "73 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 10.14s",
     "pytest exit code: 1"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 34.84,
-  "environment_setup": 3.83,
+  "total": 33.62,
+  "environment_setup": 3.6,
   "agent_setup": 0.0,
   "agent_execution": 0.0,
-  "verifier": 26.38
+  "verifier": 25.55
  },
- "trial": "jobs/click-table/nop-1/2026-12-02__04-43-48/click-table__FhChkvU",
+ "trial": "jobs/click-table/nop-1/2026-12-03__00-44-38/click-table__kKddhhA",
  "agent": "nop",
  "exit": 0,
- "wall_seconds": 41.28
+ "wall_seconds": 40.32
 }

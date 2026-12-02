@@ -18,11 +18,11 @@
    "regression_ok": true,
    "exit": 0,
    "seconds": {
-    "total": 35.52,
-    "environment_setup": 6.71,
+    "total": 43.11,
+    "environment_setup": 10.41,
     "agent_setup": 0.0,
     "agent_execution": 0.0,
-    "verifier": 23.87
+    "verifier": 27.3
    }
   },
   {
@@ -30,11 +30,11 @@
    "regression_ok": true,
    "exit": 0,
    "seconds": {
-    "total": 33.69,
-    "environment_setup": 3.94,
+    "total": 35.88,
+    "environment_setup": 3.84,
     "agent_setup": 0.0,
     "agent_execution": 0.0,
-    "verifier": 24.79
+    "verifier": 27.26
    }
   },
   {
@@ -42,11 +42,11 @@
    "regression_ok": true,
    "exit": 0,
    "seconds": {
-    "total": 33.6,
-    "environment_setup": 3.94,
+    "total": 42.11,
+    "environment_setup": 4.17,
     "agent_setup": 0.0,
     "agent_execution": 0.0,
-    "verifier": 25.22
+    "verifier": 33.22
    }
   }
  ],
@@ -56,35 +56,35 @@
    "regression_ok": true,
    "exit": 0,
    "seconds": {
-    "total": 35.26,
-    "environment_setup": 4.23,
-    "agent_setup": 0.0,
-    "agent_execution": 0.98,
-    "verifier": 25.5
-   }
-  },
-  {
-   "reward": 1.0,
-   "regression_ok": true,
-   "exit": 0,
-   "seconds": {
-    "total": 34.7,
-    "environment_setup": 3.9,
-    "agent_setup": 0.0,
-    "agent_execution": 0.58,
-    "verifier": 25.81
-   }
-  },
-  {
-   "reward": 1.0,
-   "regression_ok": true,
-   "exit": 0,
-   "seconds": {
-    "total": 34.46,
+    "total": 42.72,
     "environment_setup": 4.13,
     "agent_setup": 0.0,
-    "agent_execution": 0.58,
-    "verifier": 25.24
+    "agent_execution": 0.89,
+    "verifier": 32.77
+   }
+  },
+  {
+   "reward": 1.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 39.75,
+    "environment_setup": 4.36,
+    "agent_setup": 0.0,
+    "agent_execution": 0.82,
+    "verifier": 29.54
+   }
+  },
+  {
+   "reward": 1.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 32.63,
+    "environment_setup": 3.54,
+    "agent_setup": 0.0,
+    "agent_execution": 0.62,
+    "verifier": 24.01
    }
   }
  ],

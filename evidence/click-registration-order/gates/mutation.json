@@ -1,0 +1,161 @@
+{
+ "score": 1.0,
+ "note": "a timeout counts as killed; a mutant that survives the quick pass is re-scored with the full verifier",
+ "mutants": [
+  {
+   "id": "m001",
+   "operator": "branch-never",
+   "file": "src/click/core.py",
+   "line": 1752,
+   "description": "line 1752 (branch-never): `not isinstance(sort_commands, bool)` -> `False` in `if not isinstance(sort_commands, bool):`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m002",
+   "operator": "negate-if",
+   "file": "src/click/core.py",
+   "line": 1752,
+   "description": "line 1752 (negate-if): `not isinstance(sort_commands, bool)` -> `not (not isinstance(sort_commands, bool))` in `if not isinstance(sort_commands, bool):`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m003",
+   "operator": "delete-statement",
+   "file": "src/click/core.py",
+   "line": 1753,
+   "description": "line 1753 (delete-statement): delete `raise TypeError(\n                \"'sort_commands' must be a ` in `raise TypeError(`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m004",
+   "operator": "delete-statement",
+   "file": "src/click/core.py",
+   "line": 1791,
+   "description": "line 1791 (delete-statement): delete `self.sort_commands = sort_commands` in `self.sort_commands = sort_commands`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m005",
+   "operator": "branch-never",
+   "file": "src/click/core.py",
+   "line": 1992,
+   "description": "line 1992 (branch-never): `self.sort_commands` -> `False` in `if self.sort_commands:`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m006",
+   "operator": "negate-if",
+   "file": "src/click/core.py",
+   "line": 1992,
+   "description": "line 1992 (negate-if): `self.sort_commands` -> `not (self.sort_commands)` in `if self.sort_commands:`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m007",
+   "operator": "return-none",
+   "file": "src/click/core.py",
+   "line": 1993,
+   "description": "line 1993 (return-none): `return sorted(self.commands)` -> `return None` in `return sorted(self.commands)`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m008",
+   "operator": "return-none",
+   "file": "src/click/core.py",
+   "line": 1995,
+   "description": "line 1995 (return-none): `return list(self.commands)` -> `return None` in `return list(self.commands)`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m009",
+   "operator": "delete-statement",
+   "file": "src/click/core.py",
+   "line": 2229,
+   "description": "line 2229 (delete-statement): delete `rv = dict.fromkeys(super().list_commands(ctx))` in `rv = dict.fromkeys(super().list_commands(ctx))`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m010",
+   "operator": "delete-statement",
+   "file": "src/click/core.py",
+   "line": 2232,
+   "description": "line 2232 (delete-statement): delete `rv.update(dict.fromkeys(source.list_commands(ctx)))` in `rv.update(dict.fromkeys(source.list_commands(ctx)))`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m011",
+   "operator": "branch-never",
+   "file": "src/click/core.py",
+   "line": 2234,
+   "description": "line 2234 (branch-never): `self.sort_commands` -> `False` in `if self.sort_commands:`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m012",
+   "operator": "negate-if",
+   "file": "src/click/core.py",
+   "line": 2234,
+   "description": "line 2234 (negate-if): `self.sort_commands` -> `not (self.sort_commands)` in `if self.sort_commands:`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m013",
+   "operator": "return-none",
+   "file": "src/click/core.py",
+   "line": 2235,
+   "description": "line 2235 (return-none): `return sorted(rv)` -> `return None` in `return sorted(rv)`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m014",
+   "operator": "return-none",
+   "file": "src/click/core.py",
+   "line": 2237,
+   "description": "line 2237 (return-none): `return list(rv)` -> `return None` in `return list(rv)`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  }
+ ],
+ "survivors": []
+}

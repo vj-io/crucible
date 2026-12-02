@@ -30,12 +30,12 @@ here is typed by hand.
 | Tasks with nop 0.0 and oracle 1.0 in all Harbor runs | 6 of 6 tasks |
 | Wrong patches tried (repairs saw them; not held out) | 350 |
 | Highest reward of any wrong patch | 0.99 |
-| Mutation score | 1.00 |
+| Mutation score | 1.00 (1 mutant the judge ruled equivalent left out) |
 | Tamper probes blocked | 36 of 36 |
 | Independent second solutions at reward 1.0 | 5 (in 5 of 6 tasks) |
 | Agent solve rate (calibration) | not measured yet |
-| Model calls | 144 |
-| Model-call time per shipped task | not measured yet |
+| Model calls | 146 |
+| Model-call time per shipped task | 6822 s |
 | Model cost per shipped task | not measured yet |
 
 Rejected candidates by gate: G11 leak (1), G16 variation (1). Planned: 8.
@@ -62,7 +62,6 @@ declares the failure, and `make verify` checks that the declaration matches:
 <!-- crucible:numbers:start declared -->
 | Task | Should gate failed | Recorded result |
 | --- | --- | --- |
-| `click-table` | G12 judge | rubric clarity: 3 < 4; rubric completeness: 3 < 4 |
 | `click-unique` | G5 second solution | patches 1, independent 0, best_reward 0.976744 |
 <!-- crucible:numbers:end -->
 

@@ -1,0 +1,107 @@
+{
+ "tests_per_requirement": {
+  "R8": [
+   "test_r8_attribute_change_after_registration",
+   "test_r8_attribute_change_same_context",
+   "test_r8_collection_attribute_change",
+   "test_r8_collection_attribute_change_same_context"
+  ],
+  "R10": [
+   "test_r10_collection_help_order",
+   "test_r10_collection_order",
+   "test_r10_source_hidden_names_listed",
+   "test_r10_source_list_commands_used"
+  ],
+  "R11": [
+   "test_r11_collection_dedup_between_sources",
+   "test_r11_collection_dedup_by_name_not_command",
+   "test_r11_collection_dedup_dash_underscore_distinct",
+   "test_r11_collection_dedup_first_occurrence",
+   "test_r11_collection_dedup_is_case_sensitive",
+   "test_r11_collection_dedup_unicode_forms_distinct"
+  ],
+  "R6": [
+   "test_r6_constructor_stores_value",
+   "test_r6_custom_group_class_default_not_inherited",
+   "test_r6_decorators_pass_through",
+   "test_r6_default_false",
+   "test_r6_group_class_passes_explicit_value",
+   "test_r6_same_class_subgroup_default_not_inherited",
+   "test_r6_subgroup_default_not_inherited"
+  ],
+  "R9": [
+   "test_r9_collection_rejects_non_bool",
+   "test_r9_message_uses_actual_type_not_reported_class",
+   "test_r9_message_uses_type_name",
+   "test_r9_rejects_non_bool"
+  ],
+  "R12": [
+   "test_r12_collection_sorted",
+   "test_r12_collection_sorted_by_code_point",
+   "test_r12_collection_sorted_includes_hidden",
+   "test_r12_collection_without_sources_sorted"
+  ],
+  "R3": [
+   "test_r3_any_abc_sequence_order",
+   "test_r3_later_registrations_follow",
+   "test_r3_mapping_order",
+   "test_r3_other_sequence_order",
+   "test_r3_sequence_order",
+   "test_r3_tuple_order"
+  ],
+  "R4": [
+   "test_r4_collection_help_omits_hidden_source_commands",
+   "test_r4_help_listing_order",
+   "test_r4_help_lists_additional_names",
+   "test_r4_help_omits_hidden_additional_name",
+   "test_r4_sorted_collection_help_lists_sources"
+  ],
+  "R5": [
+   "test_r5_chain_sibling_completion_order",
+   "test_r5_collection_completion_omits_hidden_source_commands",
+   "test_r5_collection_completion_order",
+   "test_r5_completion_lists_additional_names",
+   "test_r5_completion_matches_prefix_only",
+   "test_r5_completion_order",
+   "test_r5_completion_prefix_is_case_sensitive",
+   "test_r5_nested_group_completion_order"
+  ],
+  "R1": [
+   "test_r1_add_command_order",
+   "test_r1_chain_group_order",
+   "test_r1_decorator_order",
+   "test_r1_hidden_commands_listed",
+   "test_r1_listing_reflects_changes_with_same_context",
+   "test_r1_listing_reflects_commands_dict",
+   "test_r1_new_alias_name_appended"
+  ],
+  "R7": [
+   "test_r7_sorted_by_registered_name",
+   "test_r7_sorted_completion",
+   "test_r7_sorted_help",
+   "test_r7_sorted_listing",
+   "test_r7_sorted_listing_accented_by_code_point",
+   "test_r7_sorted_listing_dash_by_code_point",
+   "test_r7_sorted_listing_digits_by_code_point",
+   "test_r7_sorted_listing_includes_hidden"
+  ],
+  "R2": [
+   "test_r2_constructor_duplicate_name_later_wins",
+   "test_r2_reregistration_keeps_position",
+   "test_r2_reregistration_under_explicit_name"
+  ]
+ },
+ "uncovered_requirements": [],
+ "untagged_tests": [],
+ "unknown_requirement_tests": [],
+ "names_used": [
+  "CliRunner",
+  "Command",
+  "CommandCollection",
+  "Context",
+  "Group",
+  "ShellComplete",
+  "group"
+ ],
+ "names_not_in_instruction": []
+}

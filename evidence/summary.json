@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T05:14:31+00:00",
+ "generated_at": "2026-12-02T19:20:23+00:00",
  "tasks_without_candidate_record": [],
  "headline": {
   "tasks_shipped": {
@@ -47,7 +47,7 @@
     1.0,
     1.0
    ],
-   "display": "1.00",
+   "display": "1.00 (1 mutant the judge ruled equivalent left out)",
    "source": [
     "evidence/<task>/mutation.json"
    ]
@@ -76,9 +76,9 @@
     "tasks/*/certificate.json"
    ]
   },
-  "wall_clock_seconds_per_shipped_task": {
-   "value": 6784.495,
-   "display": "6784 s",
+  "model_call_seconds_per_shipped_task": {
+   "value": 6822.328333,
+   "display": "6822 s",
    "source": [
     "evidence/ledger_index.json"
    ]
@@ -91,8 +91,8 @@
    ]
   },
   "model_calls": {
-   "value": 144,
-   "display": "144",
+   "value": 146,
+   "display": "146",
    "source": [
     "evidence/ledger_index.json"
    ]

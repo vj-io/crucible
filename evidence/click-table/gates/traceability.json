@@ -1,0 +1,98 @@
+{
+ "tests_per_requirement": {
+  "R3": [
+   "test_r3_checks_generator_rows",
+   "test_r3_empty_first_row_sets_count",
+   "test_r3_empty_headers_require_empty_rows",
+   "test_r3_nothing_written_on_error",
+   "test_r3_rejects_empty_row",
+   "test_r3_rejects_extra_cells_with_headers",
+   "test_r3_rejects_wrong_cell_count"
+  ],
+  "R5": [
+   "test_r5_cell_exactly_column_width_kept",
+   "test_r5_exact_width_styled_cell_kept_when_narrowed",
+   "test_r5_leading_spaces_kept_when_cut",
+   "test_r5_multi_param_styling_removed_when_truncated",
+   "test_r5_overlong_cell_truncated",
+   "test_r5_styled_header_cut_without_codes",
+   "test_r5_styling_removed_when_truncated",
+   "test_r5_truncated_text_keeps_spaces",
+   "test_r5_width_three_shows_only_dots"
+  ],
+  "R6": [
+   "test_r6_color_false_strips_on_terminal",
+   "test_r6_color_true_keeps_styles",
+   "test_r6_context_color_honoured",
+   "test_r6_err_checks_stderr_for_terminal",
+   "test_r6_err_writes_to_stderr",
+   "test_r6_file_wins_over_err",
+   "test_r6_styles_stripped_for_non_terminal",
+   "test_r6_terminal_keeps_styles_by_default",
+   "test_r6_terminal_stdout_keeps_styles_with_piped_stdin",
+   "test_r6_writes_to_stdout_by_default"
+  ],
+  "R1": [
+   "test_r1_ansi_codes_not_counted",
+   "test_r1_any_sequence_rows",
+   "test_r1_bytes_cells_use_str",
+   "test_r1_cell_spaces_kept",
+   "test_r1_cell_trailing_spaces_counted",
+   "test_r1_cells_converted_with_none_empty",
+   "test_r1_cells_use_str_not_format",
+   "test_r1_columns_padded_and_joined",
+   "test_r1_combining_marks_counted",
+   "test_r1_empty_column_kept_at_width_zero",
+   "test_r1_falsy_cells_kept",
+   "test_r1_falsy_header_cells_kept",
+   "test_r1_generator_rows",
+   "test_r1_generator_rows_with_headers",
+   "test_r1_multi_param_ansi_codes_not_counted",
+   "test_r1_non_sgr_ansi_codes_not_counted",
+   "test_r1_none_header_cell_empty",
+   "test_r1_numbers_left_aligned",
+   "test_r1_one_shot_iterable_rows",
+   "test_r1_only_trailing_spaces_removed",
+   "test_r1_str_subclass_converted_with_str",
+   "test_r1_styled_header_measured_visibly",
+   "test_r1_trailing_spaces_removed",
+   "test_r1_width_counts_characters",
+   "test_r1_width_measured_over_all_rows"
+  ],
+  "R4": [
+   "test_r4_gaps_around_empty_column_counted",
+   "test_r4_minimum_width_three",
+   "test_r4_narrowing_sequence",
+   "test_r4_narrows_widest_column",
+   "test_r4_negative_max_width_narrows",
+   "test_r4_none_means_no_limit",
+   "test_r4_none_means_no_limit_on_terminal",
+   "test_r4_styled_width_measured_visibly",
+   "test_r4_table_that_fits_is_unchanged",
+   "test_r4_terminal_exact_fit_unchanged",
+   "test_r4_tie_narrows_rightmost",
+   "test_r4_trailing_empty_column_counted",
+   "test_r4_zero_max_width_narrows"
+  ],
+  "R2": [
+   "test_r2_empty_headers_still_written",
+   "test_r2_header_and_rule",
+   "test_r2_header_unstyled_on_terminal",
+   "test_r2_header_wider_than_cells",
+   "test_r2_headers_without_rows",
+   "test_r2_no_headers_no_rows_writes_nothing",
+   "test_r2_rule_keeps_empty_columns",
+   "test_r2_rule_trailing_spaces_removed"
+  ]
+ },
+ "uncovered_requirements": [],
+ "untagged_tests": [],
+ "unknown_requirement_tests": [],
+ "names_used": [
+  "Command",
+  "Context",
+  "echo_table",
+  "style"
+ ],
+ "names_not_in_instruction": []
+}

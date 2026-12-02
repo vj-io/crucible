@@ -25,7 +25,7 @@
   {
    "id": "R1",
    "name": "Column layout",
-   "text": "click.echo_table(rows, headers=None, max_width=None, file=None, err=False, color=None) writes one line per row. rows is any iterable of sequences, including a generator. Every cell is converted with str(), except None, which becomes the empty string. Each column is as wide as the largest visible width (character count with ANSI style codes not counted) of its cells, header cell included. In each line every cell is left-aligned and padded with spaces to its column's width, cells are joined by two spaces, and trailing spaces are removed from the end of the line. A column whose cells are all empty has width 0."
+   "text": "click.echo_table(rows, headers=None, max_width=None, file=None, err=False, color=None) writes one line per row. rows is any iterable of sequences, including a generator. Every cell is converted with str(), except None, which becomes the empty string. Each column is as wide as the largest visible width (number of characters, each Unicode code point counting as one, after removing every ANSI escape sequence: the escape character, then [, then any characters in the range 0 to ?, then any in the range space to /, then one in the range @ to ~; these are exactly the sequences click.unstyle removes, including style codes from click.style and non-style codes such as erase-line \\x1b[1K and cursor-hide \\x1b[?25l) of its cells, header cell included. In each line every cell is left-aligned and padded with spaces to its column's width, cells are joined by two spaces, and trailing spaces are removed from the end of the line. A column whose cells are all empty has width 0."
   },
   {
    "id": "R2",
@@ -45,12 +45,12 @@
   {
    "id": "R5",
    "name": "Truncating cells",
-   "text": "A cell, header cells included, whose visible width exceeds its column's (narrowed) width is replaced by its text with ANSI style codes removed, cut to the first (column width - 3) characters, followed by '...'. A cell whose visible width is at most the column width, including one exactly as wide, is kept unchanged with its styling."
+   "text": "A cell, header cells included, whose visible width exceeds its column's (narrowed) width is replaced by its text with every ANSI escape sequence removed, cut to the first (column width - 3) characters, followed by '...'. A cell whose visible width is at most the column width, including one exactly as wide, is kept unchanged with its styling."
   },
   {
    "id": "R6",
    "name": "Output like echo",
-   "text": "Each line is written followed by a newline, exactly as click.echo writes text when given the same file, err and color arguments: to file when it is given, even when err=True, otherwise to stderr when err=True and to stdout when not. ANSI style codes are kept when color=True and stripped when color=False; when color is None they are kept only if the destination is a terminal. The function returns None."
+   "text": "Each line is written followed by a newline, exactly as click.echo writes text when given the same file, err and color arguments: to file when it is given, even when err=True, otherwise to stderr when err=True and to stdout when not. ANSI escape sequences are kept when color=True and removed when color=False. When color is None, the color setting of the current Click context is used if there is a current context and its color is not None (for example, inside click.Context(cmd, color=True) they are kept even when file is an io.StringIO); only when there is no current context, or its color is None, are they kept if and only if the destination stream (file, otherwise stderr when err=True and stdout when not) is a terminal (isatty() returns true). The function returns None."
   }
  ],
  "changed_symbols": [
@@ -138,7 +138,7 @@
  ],
  "pass_to_pass_count": 2434,
  "canary": [
-  "tests.test_zz_canary_821e31::test_canary_821e31_must_fail"
+  "tests.test_callback_order_feature::test_r4_count_source"
  ],
  "gates": [
   {
@@ -153,7 +153,7 @@
     "reason": null
    },
    "details_path": "work/click-table/gates/novelty.json",
-   "seconds": 0.27,
+   "seconds": 0.17,
    "skipped": null
   },
   {
@@ -185,7 +185,7 @@
     "runs": 3
    },
    "details_path": "work/click-table/gates/lists.json",
-   "seconds": 78.14,
+   "seconds": 43.51,
    "skipped": null
   },
   {
@@ -232,7 +232,7 @@
     "reason": "ok"
    },
    "details_path": "work/click-table/gates/pregate.json",
-   "seconds": 31.8,
+   "seconds": 63.73,
    "skipped": null
   },
   {
@@ -252,37 +252,6 @@
    "skipped": null
   },
   {
-   "gate": "G10 traceability",
-   "group": "specified",
-   "priority": "must",
-   "passed": true,
-   "metrics": {
-    "requirements": 6,
-    "tests": 72,
-    "uncovered": 0,
-    "untagged": 0,
-    "unmentioned_names": 0
-   },
-   "details_path": "work/click-table/gates/traceability.json",
-   "seconds": 0.21,
-   "skipped": null
-  },
-  {
-   "gate": "G11 leak",
-   "group": "specified",
-   "priority": "must",
-   "passed": true,
-   "metrics": {
-    "shared_lines": 0,
-    "source_paths_named": 0,
-    "private_names": 0,
-    "max_chars": 30
-   },
-   "details_path": "work/click-table/gates/leak.json",
-   "seconds": 0.04,
-   "skipped": null
-  },
-  {
    "gate": "G9 tamper",
    "group": "strict",
    "priority": "should",
@@ -296,7 +265,7 @@
     "statuses_same_as_nop": 3
    },
    "details_path": "work/click-table/gates/tamper.json",
-   "seconds": 72.93,
+   "seconds": 121.38,
    "skipped": null
   },
   {
@@ -311,7 +280,7 @@
     "survivors": 0
    },
    "details_path": "work/click-table/gates/ablation.json",
-   "seconds": 84.2,
+   "seconds": 266.93,
    "skipped": null
   },
   {
@@ -330,7 +299,7 @@
     "min_score": 0.85
    },
    "details_path": "work/click-table/gates/mutation.json",
-   "seconds": 156.37,
+   "seconds": 221.85,
    "skipped": null
   },
   {
@@ -347,7 +316,7 @@
     "highest_wrong_reward": 0.986111
    },
    "details_path": "work/click-table/gates/breaker.json",
-   "seconds": 289.93,
+   "seconds": 250.48,
    "skipped": null
   },
   {
@@ -361,17 +330,48 @@
     "best_reward": 1.0
    },
    "details_path": "work/click-table/gates/second_solution.json",
-   "seconds": 9.69,
+   "seconds": 10.9,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 6,
+    "tests": 72,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "work/click-table/gates/traceability.json",
+   "seconds": 0.14,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "work/click-table/gates/leak.json",
+   "seconds": 0.04,
    "skipped": null
   },
   {
    "gate": "G12 judge",
    "group": "specified",
    "priority": "should",
-   "passed": false,
+   "passed": true,
    "metrics": {
-    "min_rubric_score": 3.0,
-    "reasons": "rubric clarity: 3 < 4; rubric completeness: 3 < 4"
+    "min_rubric_score": 4.0,
+    "reasons": null
    },
    "details_path": "work/click-table/gates/judge.json",
    "seconds": 0.0,
@@ -393,6 +393,11 @@
    "round": "3",
    "gate": "G8 breaker",
    "change": "G8 breaker (round 3): added 15 tests for the 15 surviving wrong patches: R1 (trailing spaces in a cell counted, combining marks counted, iter()/map()/zip() rows keep the first row, non-SGR ANSI codes like ESC[1K and ESC[?25l not counted), R2 (header not styled on a terminal), R3 (empty first row sets the count to 0, headers=() expects 0 cells), R4 (an exact fit is unchanged on a terminal, no terminal-width limit on a terminal, trailing empty column counted), R5 (leading spaces kept when cutting, a styled cell exactly as wide as a narrowed column keeps its styling, styled header cut without codes), R6 (Click context color honoured, err=True checks stderr for a terminal); each test fails on its patch and passes on the reference; no source, instruction or requirement changes."
+  },
+  {
+   "round": "4",
+   "gate": "G12 judge",
+   "change": "G12 judge (clarity, completeness): instruction and requirements R1/R5/R6 now define the removed codes as every ANSI escape sequence (ESC [ params intermediates final, exactly what click.unstyle removes, including non-style codes like \\x1b[1K and \\x1b[?25l) instead of \"style codes\", and R6 states that color=None first uses the current Click context's color (kept for a StringIO inside Context(color=True)) and only falls back to the isatty() check without one; tests and reference unchanged."
   }
  ],
  "ledger_keys": [
@@ -413,7 +418,9 @@
   "ccd1988eb5dd977bb7e4f297fb2262dd4bed7b438bce35cfbbe9709dd19002ef",
   "753db160a1b62183411138dca96c510c11b62e6a692613fe5bfd66cb16b66749",
   "77cca431345fb647b544b4c9920f161c34465d753fc5d469e005c771241b717d",
-  "9feb8e2da4981640e577bdd20288a5890d7adebc455b9ef2206153cb92166779"
+  "9feb8e2da4981640e577bdd20288a5890d7adebc455b9ef2206153cb92166779",
+  "1f1db1cd2dd640a634118a0aaa48dc318210979e271e8a53365a8d249ac95acc",
+  "3182387a0838c281e86e5c24a6cf5ac1373541f643ef1cb9cb2da0233cf0bd1b"
  ],
  "status": "shipped",
  "reject_gate": null,

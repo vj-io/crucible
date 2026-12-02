@@ -203,7 +203,9 @@ def _mutation(work: Path, gates: list[GateResult]) -> dict:
         "survivors": survivors,
         # Judge verdicts verify cannot re-run without a model; it reads them here.
         "equivalent": sorted(
-            str(r["id"]) for r in rows if r.get("state") == "equivalent" and "id" in r
+            str(r["id"])
+            for r in (d["mutants"] if isinstance(d.get("mutants"), list) else rows)
+            if isinstance(r, dict) and r.get("state") == "equivalent" and "id" in r
         ),
         "equivalent_rulings": _json(work / "equivalent.json", {}) or {},
     }
@@ -499,6 +501,29 @@ def _write(path: Path, data) -> None:
     path.write_text(json.dumps(data, indent=1, default=str) + "\n")
 
 
+def _equivalent_reasons(ledger_dir: Path, cand: Candidate) -> dict[str, str]:
+    """The judge's own words for each mutant it ruled equivalent, read from
+    the candidate's judge calls in the ledger."""
+    out: dict[str, str] = {}
+    for k in cand.ledger_keys:
+        rec = _json(ledger_dir / f"{k}.json")
+        if not isinstance(rec, dict) or rec.get("agent") != "judge":
+            continue
+        text = (rec.get("output") or {}).get("text") or ""
+        m = re.search(r"\{.*\}", text, re.S)
+        try:
+            verdict = json.loads(m.group(0)) if m else {}
+        except ValueError:
+            continue
+        if not isinstance(verdict, dict):
+            continue
+        for mu in verdict.get("mutants") or []:
+            if isinstance(mu, dict) and mu.get("verdict") == "equivalent":
+                why = mu.get("reason") or mu.get("test_needed") or ""
+                out[str(mu.get("id"))] = str(why)
+    return out
+
+
 def task_record(dirs: Dirs, cid: str, cand: Candidate, cfg) -> dict:
     """Write evidence/<id>/ and return everything the certificate and the
     dashboard show for one shipped task."""
@@ -525,6 +550,10 @@ def task_record(dirs: Dirs, cid: str, cand: Candidate, cfg) -> dict:
         )
         s["model"] = s["meta"].get("model")
     mutation = _mutation(work, cand.gates)
+    reasons = _equivalent_reasons(dirs.ledger, cand)
+    for mid, ruling in (mutation.get("equivalent_rulings") or {}).items():
+        if isinstance(ruling, dict) and not ruling.get("reason"):
+            ruling["reason"] = reasons.get(mid, "")
     judge = _json(work / "judge.json", {}) or {}
     harbor = _harbor(_json(ev / "harbor" / "summary.json"))
 

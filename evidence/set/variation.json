@@ -41,7 +41,7 @@
    "files": 0.3333,
    "symbols": 0.0,
    "shared_symbols": [],
-   "instruction": 0.2315
+   "instruction": 0.2282
   },
   {
    "a": "click-keyvalue",
@@ -73,7 +73,7 @@
    "files": 0.0,
    "symbols": 0.0,
    "shared_symbols": [],
-   "instruction": 0.2242
+   "instruction": 0.2182
   },
   {
    "a": "click-unique",
@@ -97,7 +97,7 @@
    "files": 0.0,
    "symbols": 0.0,
    "shared_symbols": [],
-   "instruction": 0.1719
+   "instruction": 0.1816
   },
   {
    "a": "click-registration-order",
@@ -121,7 +121,7 @@
    "files": 0.0,
    "symbols": 0.0,
    "shared_symbols": [],
-   "instruction": 0.2018
+   "instruction": 0.2026
   },
   {
    "a": "click-table",
@@ -129,7 +129,7 @@
    "files": 0.0,
    "symbols": 0.0,
    "shared_symbols": [],
-   "instruction": 0.2356
+   "instruction": 0.2262
   },
   {
    "a": "click-default-from",

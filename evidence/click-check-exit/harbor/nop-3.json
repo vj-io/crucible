@@ -71,22 +71,22 @@
    "tail": [
     "FAILED tests/test_check_exit_feature.py::test_r12_rejects_empty_collection - ...",
     "FAILED tests/test_check_exit_feature.py::test_r12_negative_step_range_is_not_empty",
-    "FAILED tests/test_zz_canary_0b56f6.py::test_canary_0b56f6_must_fail - Asserti...",
-    "47 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 8.36s",
+    "FAILED tests/test_context_meta_feature.py::test_r1_columns_flags - AssertionE...",
+    "47 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 15.03s",
     "pytest exit code: 1"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 33.6,
-  "environment_setup": 3.94,
+  "total": 42.11,
+  "environment_setup": 4.17,
   "agent_setup": 0.0,
   "agent_execution": 0.0,
-  "verifier": 25.22
+  "verifier": 33.22
  },
- "trial": "jobs/click-check-exit/nop-3/2026-12-02__04-36-53/click-check-exit__WRVcxtv",
+ "trial": "jobs/click-check-exit/nop-3/2026-12-03__00-37-11/click-check-exit__UY9soh9",
  "agent": "nop",
  "exit": 0,
- "wall_seconds": 40.05
+ "wall_seconds": 51.03
 }

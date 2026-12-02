@@ -1,0 +1,245 @@
+{
+ "patches": [
+  {
+   "name": "R1",
+   "violates": "R1",
+   "description": "check_exit returns None instead of the Result on success",
+   "reward": 0.76087,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r11_accepts_int_subclasses",
+    "tests.test_check_exit_feature::test_r12_negative_step_range_is_not_empty",
+    "tests.test_check_exit_feature::test_r1_chains_after_invoke",
+    "tests.test_check_exit_feature::test_r1_returns_same_result_on_success",
+    "tests.test_check_exit_feature::test_r2_default_passes_on_zero",
+    "tests.test_check_exit_feature::test_r3_ints_beyond_32_bits",
+    "tests.test_check_exit_feature::test_r3_matching_int_passes",
+    "tests.test_check_exit_feature::test_r4_collection_member_passes",
+    "tests.test_check_exit_feature::test_r4_collection_subclasses",
+    "tests.test_check_exit_feature::test_r8_system_exit_is_not_unhandled",
+    "tests.test_check_exit_feature::test_r8_system_exit_subclass_is_not_unhandled"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R10",
+   "violates": "R10",
+   "description": "AssertionError no longer has the unhandled exception as __cause__",
+   "reward": 0.934783,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r10_cause_for_constructed_result",
+    "tests.test_check_exit_feature::test_r10_cause_is_unhandled_exception",
+    "tests.test_check_exit_feature::test_r10_cause_when_exit_code_also_mismatches"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R11",
+   "violates": "R11",
+   "description": "no TypeError for non-int or bool codes and members",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r11_rejects_wrong_types"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R12",
+   "violates": "R12",
+   "description": "no ValueError for an empty collection of codes",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r12_rejects_empty_collection"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R2",
+   "violates": "R2",
+   "description": "default code no longer requires exit 0; any exit code in a wide range passes",
+   "reward": 0.586957,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r2_default_fails_on_nonzero",
+    "tests.test_check_exit_feature::test_r5_actual_is_decimal_for_int_subclass",
+    "tests.test_check_exit_feature::test_r5_headline_for_int",
+    "tests.test_check_exit_feature::test_r5_raises_assertion_error",
+    "tests.test_check_exit_feature::test_r7_empty_output",
+    "tests.test_check_exit_feature::test_r7_long_output_is_kept_whole",
+    "tests.test_check_exit_feature::test_r7_other_characters_are_kept",
+    "tests.test_check_exit_feature::test_r7_output_includes_stderr",
+    "tests.test_check_exit_feature::test_r7_output_keeps_write_order",
+    "tests.test_check_exit_feature::test_r7_output_of_constructed_result",
+    "tests.test_check_exit_feature::test_r7_output_section",
+    "tests.test_check_exit_feature::test_r7_output_uses_result_output_line_endings",
+    "tests.test_check_exit_feature::test_r7_trailing_newlines_removed_only",
+    "tests.test_check_exit_feature::test_r7_usage_error_output",
+    "tests.test_check_exit_feature::test_r8_click_exit_is_unhandled",
+    "tests.test_check_exit_feature::test_r8_headline_for_unhandled_exception",
+    "tests.test_check_exit_feature::test_r9_exception_line",
+    "tests.test_check_exit_feature::test_r9_exception_line_for_constructed_result",
+    "tests.test_check_exit_feature::test_r9_no_exception_line_for_system_exit"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R3",
+   "violates": "R3",
+   "description": "single int code matched modulo 256 instead of exactly",
+   "reward": 0.934783,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r3_ints_beyond_32_bits",
+    "tests.test_check_exit_feature::test_r3_other_int_fails",
+    "tests.test_check_exit_feature::test_r3_other_int_fails_for_exit_code_zero"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R4",
+   "violates": "R4",
+   "description": "collection codes validated but only the first member is accepted, not membership",
+   "reward": 0.891304,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r11_accepts_int_subclasses",
+    "tests.test_check_exit_feature::test_r12_negative_step_range_is_not_empty",
+    "tests.test_check_exit_feature::test_r3_ints_beyond_32_bits",
+    "tests.test_check_exit_feature::test_r4_collection_member_passes",
+    "tests.test_check_exit_feature::test_r4_collection_subclasses"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R5",
+   "violates": "R5",
+   "description": "failure headline is generic, no 'Expected exit code X, got Y.'",
+   "reward": 0.5,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r11_accepts_int_subclasses",
+    "tests.test_check_exit_feature::test_r12_negative_step_range_is_not_empty",
+    "tests.test_check_exit_feature::test_r3_ints_beyond_32_bits",
+    "tests.test_check_exit_feature::test_r5_actual_is_decimal_for_int_subclass",
+    "tests.test_check_exit_feature::test_r5_headline_for_int",
+    "tests.test_check_exit_feature::test_r5_headline_is_decimal_for_int_subclass",
+    "tests.test_check_exit_feature::test_r6_headline_for_collection",
+    "tests.test_check_exit_feature::test_r7_empty_output",
+    "tests.test_check_exit_feature::test_r7_long_output_is_kept_whole",
+    "tests.test_check_exit_feature::test_r7_other_characters_are_kept",
+    "tests.test_check_exit_feature::test_r7_output_includes_stderr",
+    "tests.test_check_exit_feature::test_r7_output_keeps_write_order",
+    "tests.test_check_exit_feature::test_r7_output_of_constructed_result",
+    "tests.test_check_exit_feature::test_r7_output_section",
+    "tests.test_check_exit_feature::test_r7_output_uses_result_output_line_endings",
+    "tests.test_check_exit_feature::test_r7_trailing_newlines_removed_only",
+    "tests.test_check_exit_feature::test_r7_usage_error_output",
+    "tests.test_check_exit_feature::test_r8_base_exceptions_are_unhandled",
+    "tests.test_check_exit_feature::test_r8_click_exit_is_unhandled",
+    "tests.test_check_exit_feature::test_r8_falsy_exception_is_unhandled",
+    "tests.test_check_exit_feature::test_r8_headline_for_unhandled_exception",
+    "tests.test_check_exit_feature::test_r9_exception_line",
+    "tests.test_check_exit_feature::test_r9_exception_line_for_constructed_result"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R6",
+   "violates": "R6",
+   "description": "headline lists only the largest expected code instead of all members joined with commas and 'or'",
+   "reward": 0.913043,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r12_negative_step_range_is_not_empty",
+    "tests.test_check_exit_feature::test_r5_headline_is_decimal_for_int_subclass",
+    "tests.test_check_exit_feature::test_r6_headline_for_collection",
+    "tests.test_check_exit_feature::test_r8_headline_for_unhandled_exception"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R7",
+   "violates": "R7",
+   "description": "failure message has no Output section",
+   "reward": 0.73913,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r7_empty_output",
+    "tests.test_check_exit_feature::test_r7_long_output_is_kept_whole",
+    "tests.test_check_exit_feature::test_r7_other_characters_are_kept",
+    "tests.test_check_exit_feature::test_r7_output_includes_stderr",
+    "tests.test_check_exit_feature::test_r7_output_keeps_write_order",
+    "tests.test_check_exit_feature::test_r7_output_of_constructed_result",
+    "tests.test_check_exit_feature::test_r7_output_section",
+    "tests.test_check_exit_feature::test_r7_output_uses_result_output_line_endings",
+    "tests.test_check_exit_feature::test_r7_trailing_newlines_removed_only",
+    "tests.test_check_exit_feature::test_r7_usage_error_output",
+    "tests.test_check_exit_feature::test_r9_exception_line",
+    "tests.test_check_exit_feature::test_r9_exception_line_for_constructed_result"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R8",
+   "violates": "R8",
+   "description": "an unhandled exception no longer forces failure when the exit code is accepted",
+   "reward": 0.804348,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r10_cause_for_constructed_result",
+    "tests.test_check_exit_feature::test_r10_cause_is_unhandled_exception",
+    "tests.test_check_exit_feature::test_r8_base_exceptions_are_unhandled",
+    "tests.test_check_exit_feature::test_r8_click_exit_is_unhandled",
+    "tests.test_check_exit_feature::test_r8_falsy_exception_is_unhandled",
+    "tests.test_check_exit_feature::test_r8_headline_for_unhandled_exception",
+    "tests.test_check_exit_feature::test_r8_unhandled_exception_fails_when_code_matches",
+    "tests.test_check_exit_feature::test_r9_exception_line_for_base_exceptions",
+    "tests.test_check_exit_feature::test_r9_exception_line_for_constructed_result"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R9",
+   "violates": "R9",
+   "description": "no 'Exception: repr' line in the failure message",
+   "reward": 0.913043,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_check_exit_feature::test_r9_exception_line",
+    "tests.test_check_exit_feature::test_r9_exception_line_for_base_exceptions",
+    "tests.test_check_exit_feature::test_r9_exception_line_for_constructed_result",
+    "tests.test_check_exit_feature::test_r9_exception_line_is_repr"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "survivors": [],
+ "uncovered": []
+}

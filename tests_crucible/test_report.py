@@ -308,3 +308,32 @@ def test_dashboard_embeds_data_and_makes_no_network_reference(tmp_path):
     assert "<link" not in html and 'src="http' not in html and "@import" not in html
     assert REAL in html and "highest_wrong_patch_reward" in html
     assert hashlib.sha256(html.encode()).hexdigest()
+
+
+def test_equivalent_ruling_reason_comes_from_the_judge_call(tmp_path):
+    from crucible.stages.report import _equivalent_reasons
+
+    verdict = {
+        "mutants": [
+            {"id": "m1", "verdict": "equivalent", "test_needed": "None needed: falsy"},
+            {"id": "m2", "verdict": "gap", "test_needed": "a test of x"},
+        ]
+    }
+    (tmp_path / "k1.json").write_text(
+        json.dumps({"agent": "judge", "output": {"text": json.dumps(verdict)}})
+    )
+    (tmp_path / "k2.json").write_text(
+        json.dumps({"agent": "repair", "output": {"text": json.dumps(verdict)}})
+    )
+    cand = Candidate(
+        id="c",
+        slot=Slot(
+            id="s",
+            subsystem="x",
+            change_kind="extension",
+            depth="isolated",
+            size="small",
+        ),
+        ledger_keys=["k1", "k2", "missing"],
+    )
+    assert _equivalent_reasons(tmp_path, cand) == {"m1": "None needed: falsy"}

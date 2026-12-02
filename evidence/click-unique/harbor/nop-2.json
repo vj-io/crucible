@@ -68,22 +68,22 @@
    "tail": [
     "FAILED tests/test_unique_feature.py::test_r6_callback_list_result_becomes_value",
     "FAILED tests/test_unique_feature.py::test_r6_callback_none_result_becomes_value",
-    "FAILED tests/test_zz_canary_7fded9.py::test_canary_7fded9_must_fail - Asserti...",
-    "44 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 10.09s",
+    "FAILED tests/test_value_hints_feature.py::test_r5_source_limit - AssertionErr...",
+    "44 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 12.77s",
     "pytest exit code: 1"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 34.63,
-  "environment_setup": 4.21,
+  "total": 36.96,
+  "environment_setup": 3.79,
   "agent_setup": 0.0,
   "agent_execution": 0.0,
-  "verifier": 25.45
+  "verifier": 28.57
  },
- "trial": "jobs/click-unique/nop-2/2026-12-02__04-44-38/click-unique__ufQhwEG",
+ "trial": "jobs/click-unique/nop-2/2026-12-03__00-45-30/click-unique__A2cY2pe",
  "agent": "nop",
  "exit": 0,
- "wall_seconds": 41.84
+ "wall_seconds": 46.04
 }

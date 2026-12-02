@@ -162,7 +162,7 @@
  ],
  "pass_to_pass_count": 2434,
  "canary": [
-  "tests.test_zz_canary_9cfe1f::test_canary_9cfe1f_must_fail"
+  "tests.test_help_layout_feature::test_r2_names_values"
  ],
  "gates": [
   {
@@ -177,7 +177,7 @@
     "reason": null
    },
    "details_path": "work/click-default-from/gates/novelty.json",
-   "seconds": 0.27,
+   "seconds": 0.21,
    "skipped": null
   },
   {
@@ -209,7 +209,7 @@
     "runs": 3
    },
    "details_path": "work/click-default-from/gates/lists.json",
-   "seconds": 32.37,
+   "seconds": 56.35,
    "skipped": null
   },
   {
@@ -256,7 +256,7 @@
     "reason": "ok"
    },
    "details_path": "work/click-default-from/gates/pregate.json",
-   "seconds": 16.63,
+   "seconds": 22.46,
    "skipped": null
   },
   {
@@ -288,7 +288,7 @@
     "unmentioned_names": 0
    },
    "details_path": "work/click-default-from/gates/traceability.json",
-   "seconds": 0.15,
+   "seconds": 0.2,
    "skipped": null
   },
   {
@@ -303,7 +303,7 @@
     "max_chars": 30
    },
    "details_path": "work/click-default-from/gates/leak.json",
-   "seconds": 0.03,
+   "seconds": 0.05,
    "skipped": null
   },
   {
@@ -320,7 +320,7 @@
     "statuses_same_as_nop": 3
    },
    "details_path": "work/click-default-from/gates/tamper.json",
-   "seconds": 40.9,
+   "seconds": 61.26,
    "skipped": null
   },
   {
@@ -335,7 +335,7 @@
     "survivors": 0
    },
    "details_path": "work/click-default-from/gates/ablation.json",
-   "seconds": 35.42,
+   "seconds": 60.41,
    "skipped": null
   },
   {
@@ -354,7 +354,7 @@
     "min_score": 0.85
    },
    "details_path": "work/click-default-from/gates/mutation.json",
-   "seconds": 138.72,
+   "seconds": 149.72,
    "skipped": null
   },
   {
@@ -371,7 +371,7 @@
     "highest_wrong_reward": 0.984615
    },
    "details_path": "work/click-default-from/gates/breaker.json",
-   "seconds": 138.0,
+   "seconds": 184.42,
    "skipped": null
   },
   {
@@ -385,7 +385,7 @@
     "best_reward": 1.0
    },
    "details_path": "work/click-default-from/gates/second_solution.json",
-   "seconds": 8.33,
+   "seconds": 10.05,
    "skipped": null
   },
   {

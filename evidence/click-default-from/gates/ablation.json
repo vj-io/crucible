@@ -1,0 +1,211 @@
+{
+ "patches": [
+  {
+   "name": "R1",
+   "violates": "R1",
+   "description": "default_from is stripped/converted to a plain str instead of stored unchanged",
+   "reward": 0.953846,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r10_unknown_reference",
+    "tests.test_default_from_feature::test_r1_str_subclass_stored_as_given",
+    "tests.test_default_from_feature::test_r1_value_stored_unchanged"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R10",
+   "violates": "R10",
+   "description": "an unknown default_from name is silently ignored instead of raising ValueError at parse",
+   "reward": 0.892308,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r10_option_spelling_does_not_match",
+    "tests.test_default_from_feature::test_r10_unknown_reference",
+    "tests.test_default_from_feature::test_r10_unknown_reference_on_argument",
+    "tests.test_default_from_feature::test_r10_unknown_reference_when_dependent_has_own_value",
+    "tests.test_default_from_feature::test_r10_unknown_reference_with_help",
+    "tests.test_default_from_feature::test_r10_unknown_reference_with_resilient_parsing",
+    "tests.test_default_from_feature::test_r9_option_strings_are_not_self"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R11",
+   "violates": "R11",
+   "description": "circular default_from references are no longer detected or rejected",
+   "reward": 0.923077,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r11_cycle_name_ignores_processing_order",
+    "tests.test_default_from_feature::test_r11_cycle_names_first_member_in_declaration_order",
+    "tests.test_default_from_feature::test_r11_cycle_through_shared_name",
+    "tests.test_default_from_feature::test_r11_long_cycle",
+    "tests.test_default_from_feature::test_r11_two_parameter_cycle"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R12",
+   "violates": "R12",
+   "description": "prompt (and bool-flag confirmation) default ignores the derived value and uses the option's own default",
+   "reward": 0.969231,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r12_flag_confirm_offers_derived_default",
+    "tests.test_default_from_feature::test_r12_prompt_offers_derived_default"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R2",
+   "violates": "R2",
+   "description": "derived value only taken when the referenced parameter came from the command line (not envvar, default_map, default, prompt)",
+   "reward": 0.876923,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r12_flag_confirm_offers_derived_default",
+    "tests.test_default_from_feature::test_r2_prompted_reference",
+    "tests.test_default_from_feature::test_r2_referenced_value_from_any_source",
+    "tests.test_default_from_feature::test_r4_falsy_reference_values_are_used",
+    "tests.test_default_from_feature::test_r7_chain",
+    "tests.test_default_from_feature::test_r7_dependent_declared_first_reference_not_on_command_line",
+    "tests.test_default_from_feature::test_r7_waits_for_every_parameter_with_the_name",
+    "tests.test_default_from_feature::test_r7_waits_for_group_default_on_later_member"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R3",
+   "violates": "R3",
+   "description": "derived value is reported with source DEFAULT_MAP instead of DEFAULT",
+   "reward": 0.969231,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r3_derived_value_source_is_default",
+    "tests.test_default_from_feature::test_r3_source_is_default_whatever_the_reference_source"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R4",
+   "violates": "R4",
+   "description": "own default takes precedence over the derived value, and falsy referenced values are treated as missing",
+   "reward": 0.892308,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r12_flag_confirm_offers_derived_default",
+    "tests.test_default_from_feature::test_r12_prompt_offers_derived_default",
+    "tests.test_default_from_feature::test_r2_prompted_reference",
+    "tests.test_default_from_feature::test_r4_any_falsy_reference_value_is_used",
+    "tests.test_default_from_feature::test_r4_derived_value_beats_own_default",
+    "tests.test_default_from_feature::test_r4_falsy_reference_values_are_used",
+    "tests.test_default_from_feature::test_r6_invalid_for_own_type"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R5",
+   "violates": "R5",
+   "description": "derived value overrides the dependent's own command-line, envvar and default_map values (and the prompt default)",
+   "reward": 0.846154,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r2_argument_as_dependent",
+    "tests.test_default_from_feature::test_r2_flag_follows_flag",
+    "tests.test_default_from_feature::test_r5_auto_envvar_wins",
+    "tests.test_default_from_feature::test_r5_command_line_wins",
+    "tests.test_default_from_feature::test_r5_default_map_is_prompt_default",
+    "tests.test_default_from_feature::test_r5_default_map_none_entry_is_prompt_default",
+    "tests.test_default_from_feature::test_r5_default_map_wins",
+    "tests.test_default_from_feature::test_r5_envvar_wins",
+    "tests.test_default_from_feature::test_r7_chain",
+    "tests.test_default_from_feature::test_r7_order_kept_when_dependent_on_command_line"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R6",
+   "violates": "R6",
+   "description": "derived value skips the dependent's own type conversion and callback",
+   "reward": 0.876923,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r6_bool_flag_uses_own_conversion",
+    "tests.test_default_from_feature::test_r6_converted_by_own_type",
+    "tests.test_default_from_feature::test_r6_invalid_for_own_type",
+    "tests.test_default_from_feature::test_r6_multiple_dependent_converts_like_a_default",
+    "tests.test_default_from_feature::test_r6_multiple_dependent_converts_list",
+    "tests.test_default_from_feature::test_r6_multiple_dependent_rejects_non_iterable",
+    "tests.test_default_from_feature::test_r6_own_callback_receives_derived_value",
+    "tests.test_default_from_feature::test_r7_referenced_callback_runs_first"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R7",
+   "violates": "R7",
+   "description": "parameters are no longer reordered after the parameters they take their default from",
+   "reward": 0.907692,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r7_chain",
+    "tests.test_default_from_feature::test_r7_dependent_declared_first_reference_not_on_command_line",
+    "tests.test_default_from_feature::test_r7_order_kept_when_dependent_on_command_line",
+    "tests.test_default_from_feature::test_r7_referenced_callback_runs_first",
+    "tests.test_default_from_feature::test_r7_waits_for_every_parameter_with_the_name",
+    "tests.test_default_from_feature::test_r7_waits_for_group_default_on_later_member"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R8",
+   "violates": "R8",
+   "description": "construction no longer validates default_from type or emptiness",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r8_rejects_invalid_default_from"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R9",
+   "violates": "R9",
+   "description": "construction no longer rejects a parameter that takes its default from itself",
+   "reward": 0.969231,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r9_message_uses_parameter_name",
+    "tests.test_default_from_feature::test_r9_rejects_self_reference"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "survivors": [],
+ "uncovered": []
+}

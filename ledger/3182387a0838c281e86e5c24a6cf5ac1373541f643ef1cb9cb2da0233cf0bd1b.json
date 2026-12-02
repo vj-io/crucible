@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"Every rule the tests use is stated precisely: str() conversion with None as empty, visible width as code points after removing a fully defined ANSI pattern, two-space joins, removal of trailing spaces only, the narrowing loop with its rightmost-on-tie rule and stop at 3, truncation by (width - 3) characters of stripped text, and echo-equivalent colour and stream resolution. Worked examples (including the 22-to-13 narrowing sequence) remove the remaining doubt; only untested corners such as spaces inside a styled final cell remain open.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Each assertion traces to a sentence: bytes, str subclasses and __format__ follow from 'converted with str()'; headers=() giving two empty lines follows from R2's 'not None' and 'written even when rows is empty'; [()] giving one empty line follows from 'one line per row'; negative and zero max_width follow from 'an int'; the piped-stdin and err-tty cases follow from R6's naming of the destination stream; tab survival follows from 'trailing spaces'.\"}, \"realism\": {\"score\": 4, \"reason\": \"A small aligned-table printer that measures by visible width and honours echo's colour rules sits naturally beside echo, secho and echo_via_pager in termui, and it reuses Click's existing ANSI-aware width logic. Pallets keeps a narrow scope and the tie-break narrowing rule is a little idiosyncratic, so acceptance is plausible rather than certain.\"}, \"scope\": {\"score\": 5, \"reason\": \"One new public function with one coherent feature (layout, header and rule, cell-count validation, optional width fitting with truncation, echo-style output); nothing existing was wrong or changes behaviour.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"All tests compare printed output, raised messages and the return value through the public click.echo_table call with StringIO, TTY-like streams, capsys and a real Context; none inspect internals, and an independent solution scored 1.0.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"The instruction gives only the public signature, output examples and behavioural rules; it names public APIs (click.style, click.unstyle, click.echo, click.Context) but no private helpers such as term_len or strip_ansi, no module file, and no code from the patch.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure string formatting written to stdout, stderr or a given file, plus an isatty() check; no network, credentials, subprocesses or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"measure_table is an internal width helper for help definition lists, and echo and echo_via_pager only write text; no existing public API lays out rows into aligned columns with headers, rules, width fitting and truncation, so echo_table is neither a rename nor a thin wrapper.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Click has no table output today; the task adds a new public API and changes no existing behaviour (2434 pass-to-pass tests unchanged).\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 137.0,
+ "recorded_at": "2026-12-02T19:02:39+00:00",
+ "candidate": "click-table"
+}

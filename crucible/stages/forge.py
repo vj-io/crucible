@@ -430,7 +430,11 @@ class _Pipeline:
                     g.gate, f"judge {field} verdict: {bad}: {v.get('reason', '')}"
                 )
         rulings = {
-            str(m.get("id")): {"round": rnd, "reason": str(m.get("reason", ""))}
+            # The judge's schema puts the "why" of a verdict in test_needed.
+            str(m.get("id")): {
+                "round": rnd,
+                "reason": str(m.get("reason") or m.get("test_needed") or ""),
+            }
             for m in verdict.get("mutants") or []
             if isinstance(m, dict) and m.get("verdict") == "equivalent"
         }

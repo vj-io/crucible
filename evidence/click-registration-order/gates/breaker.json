@@ -1,0 +1,872 @@
+{
+ "patches": [
+  {
+   "name": "r10_source_hidden_names_dropped",
+   "violates": "R10",
+   "description": "CommandCollection.list_commands skips its sources' hidden commands instead of contributing every name in each source's list_commands order",
+   "reward": 0.969697,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r10_source_hidden_names_listed",
+    "tests.test_registration_order_feature::test_r12_collection_sorted_includes_hidden"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r10_source_list_commands_bypassed",
+   "violates": "R10",
+   "description": "CommandCollection reads each source's commands dict directly instead of calling its list_commands, so a source that overrides list_commands (or a nested collection) contributes the wrong names",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r10_source_list_commands_used"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r10_sources_before_own",
+   "violates": "R10",
+   "description": "CommandCollection lists its sources' names before its own registered names",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r10_collection_order",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_first_occurrence",
+    "tests.test_registration_order_feature::test_r4_collection_help_omits_hidden_source_commands"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r10_sources_reversed",
+   "violates": "R10",
+   "description": "CommandCollection lists its sources' names in reverse source order (control)",
+   "reward": 0.818182,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r10_collection_help_order",
+    "tests.test_registration_order_feature::test_r10_collection_order",
+    "tests.test_registration_order_feature::test_r10_source_list_commands_used",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_between_sources",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_by_name_not_command",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_dash_underscore_distinct",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_first_occurrence",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_is_case_sensitive",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_unicode_forms_distinct",
+    "tests.test_registration_order_feature::test_r5_collection_completion_order",
+    "tests.test_registration_order_feature::test_r8_collection_attribute_change",
+    "tests.test_registration_order_feature::test_r8_collection_attribute_change_same_context"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_case_insensitive_dedup",
+   "violates": "R11",
+   "description": "CommandCollection de-duplicates names case-insensitively, so distinct names such as Build and build are merged into one",
+   "reward": 0.969697,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r11_collection_dedup_is_case_sensitive",
+    "tests.test_registration_order_feature::test_r12_collection_sorted_by_code_point"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_dash_underscore_merged",
+   "violates": "R11",
+   "description": "CommandCollection de-duplicates names that differ only by '-' versus '_' (e.g. 'foo-bar' and 'foo_bar') instead of comparing names exactly",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r11_collection_dedup_dash_underscore_distinct"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_dedup_by_command_object",
+   "violates": "R11",
+   "description": "CommandCollection de-duplicates by command object instead of by name, so one command offered under two different names (or by two sources under different names) is listed only once",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r11_collection_dedup_by_name_not_command"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_dedup_unicode_normalized",
+   "violates": "R11",
+   "description": "CommandCollection de-duplicates names by their NFC-normalized form, so distinct names that differ only in Unicode composition (e.g. precomposed vs decomposed '\u00e9') are merged instead of compared exactly",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r11_collection_dedup_unicode_forms_distinct"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_last_occurrence_wins",
+   "violates": "R11",
+   "description": "A duplicated name is moved to its last occurrence instead of staying at its first",
+   "reward": 0.924242,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r11_collection_dedup_between_sources",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_dash_underscore_distinct",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_first_occurrence",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_is_case_sensitive",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_unicode_forms_distinct"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r12_collection_casefold_sort",
+   "violates": "R12",
+   "description": "A sorted CommandCollection sorts its merged names case-insensitively instead of by code point",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r12_collection_sorted_by_code_point"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r12_no_sources_unsorted",
+   "violates": "R12",
+   "description": "A CommandCollection with no sources returns its own names in registration order even when sort_commands is True",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r12_collection_without_sources_sorted"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r12_sorted_collection_drops_hidden",
+   "violates": "R12",
+   "description": "A sorted CommandCollection omits hidden commands (its own and its sources') from list_commands instead of returning every de-duplicated name sorted",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r12_collection_sorted_includes_hidden"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r12_sorted_without_dedup",
+   "violates": "R12",
+   "description": "A sorted CommandCollection sorts the raw names of itself and its sources without de-duplicating them",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r12_collection_sorted"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_alias_grouped_with_primary",
+   "violates": "R1",
+   "description": "An additional name is listed right after the command's first name instead of where the additional name was registered",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r1_new_alias_name_appended",
+    "tests.test_registration_order_feature::test_r4_help_lists_additional_names",
+    "tests.test_registration_order_feature::test_r5_completion_lists_additional_names"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_chain_groups_sorted",
+   "violates": "R1",
+   "description": "Groups in chain mode keep the old alphabetical listing instead of registration order",
+   "reward": 0.969697,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r1_chain_group_order",
+    "tests.test_registration_order_feature::test_r5_chain_sibling_completion_order"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_hidden_omitted_from_listing",
+   "violates": "R1",
+   "description": "list_commands drops hidden subcommands from the unsorted listing instead of returning every registered name",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r10_source_hidden_names_listed",
+    "tests.test_registration_order_feature::test_r12_collection_sorted_includes_hidden",
+    "tests.test_registration_order_feature::test_r1_hidden_commands_listed"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_listing_cached_per_context",
+   "violates": "R1",
+   "description": "The unsorted listing is cached per context in ctx.meta, so names added to or deleted from Group.commands after the first list_commands call with that context are missing or still listed",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r1_listing_reflects_changes_with_same_context"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_separate_order_list",
+   "violates": "R1",
+   "description": "Unsorted listing comes from a separate name list kept by add_command, so names assigned to or removed from Group.commands directly are missing from or still present in list_commands",
+   "reward": 0.969697,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r1_listing_reflects_changes_with_same_context",
+    "tests.test_registration_order_feature::test_r1_listing_reflects_commands_dict"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_constructor_duplicate_keeps_first",
+   "violates": "R2",
+   "description": "When the commands sequence holds two commands with the same name, the first command is kept instead of being replaced by the later one",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r2_constructor_duplicate_name_later_wins"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_explicit_name_no_replace",
+   "violates": "R2",
+   "description": "Re-registering an existing name through add_command's name argument keeps the old command instead of replacing it",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r2_reregistration_under_explicit_name"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_reregistration_moves_to_end",
+   "violates": "R2",
+   "description": "Re-registering a name removes it first, so the name moves to the end of the listing",
+   "reward": 0.969697,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r2_reregistration_keeps_position",
+    "tests.test_registration_order_feature::test_r2_reregistration_under_explicit_name"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_only_example_sequence_types",
+   "violates": "R3",
+   "description": "Only list, tuple and UserList are treated as sequences of commands; any other collections.abc.Sequence (e.g. a deque or custom Sequence) is stored as-is and listed as command objects",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r3_any_abc_sequence_order"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_only_list_is_sequence",
+   "violates": "R3",
+   "description": "Only a list passed as commands is treated as a sequence; a tuple of commands is stored as-is and listed as command objects",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r3_any_abc_sequence_order",
+    "tests.test_registration_order_feature::test_r3_other_sequence_order",
+    "tests.test_registration_order_feature::test_r3_tuple_order"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_only_list_tuple_sequence",
+   "violates": "R3",
+   "description": "Only list and tuple are treated as sequences of commands; any other Sequence (e.g. collections.UserList) is stored as-is and listed as command objects instead of names",
+   "reward": 0.969697,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r3_any_abc_sequence_order",
+    "tests.test_registration_order_feature::test_r3_other_sequence_order"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_sequence_sorted_by_name",
+   "violates": "R3",
+   "description": "A sequence passed as commands is sorted by name before it is stored, so constructor order is lost",
+   "reward": 0.909091,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r2_constructor_duplicate_name_later_wins",
+    "tests.test_registration_order_feature::test_r3_any_abc_sequence_order",
+    "tests.test_registration_order_feature::test_r3_later_registrations_follow",
+    "tests.test_registration_order_feature::test_r3_other_sequence_order",
+    "tests.test_registration_order_feature::test_r3_sequence_order",
+    "tests.test_registration_order_feature::test_r3_tuple_order"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_collection_help_shows_hidden_source_commands",
+   "violates": "R4",
+   "description": "Help checks hidden only against the group's own commands dict, so a CommandCollection's help lists its sources' hidden commands",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r4_collection_help_omits_hidden_source_commands"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_help_drops_additional_names",
+   "violates": "R4",
+   "description": "Help lists each command object once, so a visible additional name registered with add_command is omitted from the Commands section",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r4_help_lists_additional_names"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_help_rows_sorted",
+   "violates": "R4",
+   "description": "The Commands section of help sorts its rows by name instead of following list_commands order",
+   "reward": 0.924242,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r10_collection_help_order",
+    "tests.test_registration_order_feature::test_r4_collection_help_omits_hidden_source_commands",
+    "tests.test_registration_order_feature::test_r4_help_listing_order",
+    "tests.test_registration_order_feature::test_r4_help_lists_additional_names",
+    "tests.test_registration_order_feature::test_r4_help_omits_hidden_additional_name"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_hidden_shown_under_additional_name",
+   "violates": "R4",
+   "description": "Help skips a hidden command only under its own name, so a hidden command registered under an additional name is listed in the Commands section",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r4_help_omits_hidden_additional_name"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_sorted_help_reads_own_commands",
+   "violates": "R4",
+   "description": "With sort_commands enabled, the help Commands section sorts the group's own commands dict instead of using list_commands, so a sorted CommandCollection's help omits its sources' commands",
+   "reward": 0.969697,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r4_collection_help_omits_hidden_source_commands",
+    "tests.test_registration_order_feature::test_r4_sorted_collection_help_lists_sources"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_case_insensitive_prefix",
+   "violates": "R5",
+   "description": "Subcommand completion matches the incomplete prefix case-insensitively, yielding names that do not start with it",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r5_completion_prefix_is_case_sensitive"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_chain_sibling_completion_sorted",
+   "violates": "R5",
+   "description": "Completion of sibling subcommands of a chained group sorts the names instead of following list_commands order",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r5_chain_sibling_completion_order"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_collection_completes_hidden_source_commands",
+   "violates": "R5",
+   "description": "Completion checks hidden only against the group's own commands dict, so a CommandCollection completes its sources' hidden commands",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r5_collection_completion_omits_hidden_source_commands"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_completion_bypasses_list_commands",
+   "violates": "R5",
+   "description": "Unsorted completion iterates the group's own commands dict instead of list_commands, so a CommandCollection completes none of its sources' names",
+   "reward": 0.969697,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r5_collection_completion_omits_hidden_source_commands",
+    "tests.test_registration_order_feature::test_r5_collection_completion_order"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_completion_skips_additional_names",
+   "violates": "R5",
+   "description": "Completion yields each command object once, so a visible command registered under an additional name is not completed under that name",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r5_completion_lists_additional_names"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_completion_sorted",
+   "violates": "R5",
+   "description": "Subcommand completion sorts the names instead of following list_commands order",
+   "reward": 0.878788,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r5_chain_sibling_completion_order",
+    "tests.test_registration_order_feature::test_r5_collection_completion_omits_hidden_source_commands",
+    "tests.test_registration_order_feature::test_r5_collection_completion_order",
+    "tests.test_registration_order_feature::test_r5_completion_lists_additional_names",
+    "tests.test_registration_order_feature::test_r5_completion_matches_prefix_only",
+    "tests.test_registration_order_feature::test_r5_completion_order",
+    "tests.test_registration_order_feature::test_r5_completion_prefix_is_case_sensitive",
+    "tests.test_registration_order_feature::test_r5_nested_group_completion_order"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_substring_match",
+   "violates": "R5",
+   "description": "Subcommand completion yields names that contain the incomplete value anywhere instead of only names that start with it",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r5_completion_matches_prefix_only"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_collection_discards_sort_commands",
+   "violates": "R6",
+   "description": "CommandCollection discards its sort_commands argument, so the attribute is always False (control)",
+   "reward": 0.833333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r12_collection_sorted",
+    "tests.test_registration_order_feature::test_r12_collection_sorted_by_code_point",
+    "tests.test_registration_order_feature::test_r12_collection_sorted_includes_hidden",
+    "tests.test_registration_order_feature::test_r12_collection_without_sources_sorted",
+    "tests.test_registration_order_feature::test_r4_collection_help_omits_hidden_source_commands",
+    "tests.test_registration_order_feature::test_r4_sorted_collection_help_lists_sources",
+    "tests.test_registration_order_feature::test_r6_constructor_stores_value",
+    "tests.test_registration_order_feature::test_r8_collection_attribute_change",
+    "tests.test_registration_order_feature::test_r9_collection_rejects_non_bool",
+    "tests.test_registration_order_feature::test_r9_message_uses_actual_type_not_reported_class",
+    "tests.test_registration_order_feature::test_r9_message_uses_type_name"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_custom_group_class_inherits_sort",
+   "violates": "R6",
+   "description": "When group_class is a specific Group subclass, Group.group(...) without sort_commands copies the parent's sort_commands instead of defaulting to False",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r6_custom_group_class_default_not_inherited"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_same_class_child_inherits_sort",
+   "violates": "R6",
+   "description": "When group_class is type, Group.group(...) without sort_commands copies the parent's sort_commands to the child instead of defaulting to False",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r6_same_class_subgroup_default_not_inherited"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_same_class_subgroup_drops_explicit_sort",
+   "violates": "R6",
+   "description": "When group_class is type, Group.group(...) always passes sort_commands=False, discarding an explicit sort_commands=True",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r6_group_class_passes_explicit_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_subgroup_drops_sort",
+   "violates": "R6",
+   "description": "Group.group(...) discards a sort_commands argument instead of passing it to the group it creates",
+   "reward": 0.969697,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r6_decorators_pass_through",
+    "tests.test_registration_order_feature::test_r6_group_class_passes_explicit_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_subgroup_inherits_sort",
+   "violates": "R6",
+   "description": "Group.group(...) defaults the child's sort_commands to the parent's value instead of False",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r6_custom_group_class_default_not_inherited",
+    "tests.test_registration_order_feature::test_r6_same_class_subgroup_default_not_inherited",
+    "tests.test_registration_order_feature::test_r6_subgroup_default_not_inherited"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_case_insensitive_sort",
+   "violates": "R7",
+   "description": "sort_commands sorts names case-insensitively instead of by code point",
+   "reward": 0.969697,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r7_sorted_listing",
+    "tests.test_registration_order_feature::test_r7_sorted_listing_dash_by_code_point"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_dash_sorts_as_underscore",
+   "violates": "R7",
+   "description": "sort_commands sorts with '-' treated as '_', so a name like 'a-b' sorts after 'aB' instead of before it by code point",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r7_sorted_listing_dash_by_code_point"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_natural_sort",
+   "violates": "R7",
+   "description": "sort_commands uses a natural sort that compares digit runs as numbers, so cmd2 sorts before cmd10 instead of by code point",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r7_sorted_listing_digits_by_code_point"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_sort_by_command_name",
+   "violates": "R7",
+   "description": "sort_commands sorts by each command's own name instead of the registered name, so an additional name is placed next to its command instead of at its own sorted position",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r7_sorted_by_registered_name"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_sort_unicode_normalized",
+   "violates": "R7",
+   "description": "sort_commands sorts by the NFKD-normalized name, so accented names like '\u00e9' sort before 'f' instead of after it by code point",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r7_sorted_listing_accented_by_code_point"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_sorted_listing_drops_hidden",
+   "violates": "R7",
+   "description": "With sort_commands enabled, list_commands omits hidden subcommands instead of returning every registered name sorted",
+   "reward": 0.969697,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r12_collection_sorted_includes_hidden",
+    "tests.test_registration_order_feature::test_r7_sorted_listing_includes_hidden"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r8_collection_sort_cached",
+   "violates": "R8",
+   "description": "CommandCollection copies sort_commands at construction, so assigning the attribute later does not change whether its merged listing is sorted",
+   "reward": 0.969697,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r8_collection_attribute_change",
+    "tests.test_registration_order_feature::test_r8_collection_attribute_change_same_context"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r8_collection_sort_cached_per_context",
+   "violates": "R8",
+   "description": "CommandCollection.list_commands reads sort_commands once per context and caches it in ctx.meta, so changing it has no effect on later listings with the same context",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r8_collection_attribute_change_same_context"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r8_group_sort_cached",
+   "violates": "R8",
+   "description": "Group copies sort_commands into a private flag at construction, so assigning the attribute later has no effect on list_commands",
+   "reward": 0.969697,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r8_attribute_change_after_registration",
+    "tests.test_registration_order_feature::test_r8_attribute_change_same_context"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r8_sort_flag_cached_per_context",
+   "violates": "R8",
+   "description": "Group.list_commands reads sort_commands once per context and caches it in ctx.meta, so changing the attribute does not affect later listings made with the same context",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r8_attribute_change_same_context"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r8_sort_reorders_commands_in_place",
+   "violates": "R8",
+   "description": "With sort_commands enabled, list_commands reorders Group.commands in place, so setting it back to False does not restore registration order (control)",
+   "reward": 0.969697,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r8_attribute_change_after_registration",
+    "tests.test_registration_order_feature::test_r8_attribute_change_same_context"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r9_accepts_digit_strings",
+   "violates": "R9",
+   "description": "The strings '1' and '0' are coerced to True and False instead of raising TypeError",
+   "reward": 0.969697,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r9_collection_rejects_non_bool",
+    "tests.test_registration_order_feature::test_r9_rejects_non_bool"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r9_accepts_ints",
+   "violates": "R9",
+   "description": "The type check uses isinstance(value, int), so 0 and 1 are accepted instead of raising TypeError",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r9_collection_rejects_non_bool",
+    "tests.test_registration_order_feature::test_r9_message_uses_actual_type_not_reported_class",
+    "tests.test_registration_order_feature::test_r9_rejects_non_bool"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r9_accepts_true_false_strings",
+   "violates": "R9",
+   "description": "The strings 'true' and 'false' (any case) are coerced to bools instead of raising TypeError",
+   "reward": 0.969697,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r9_collection_rejects_non_bool",
+    "tests.test_registration_order_feature::test_r9_rejects_non_bool"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r9_collection_accepts_none",
+   "violates": "R9",
+   "description": "CommandCollection treats sort_commands=None as not given and accepts it instead of raising TypeError",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r9_collection_rejects_non_bool"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r9_message_uses_dunder_class",
+   "violates": "R9",
+   "description": "The TypeError message names value.__class__ instead of type(value), so an object whose __class__ reports another class (a proxy or Mock(spec=...)) gets the wrong type name",
+   "reward": 0.984848,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r9_message_uses_actual_type_not_reported_class"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r9_message_uses_qualname",
+   "violates": "R9",
+   "description": "The TypeError message names the type by __qualname__ instead of __name__, which differs for nested classes",
+   "reward": 0.969697,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r9_message_uses_actual_type_not_reported_class",
+    "tests.test_registration_order_feature::test_r9_message_uses_type_name"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r9_raises_value_error",
+   "violates": "R9",
+   "description": "A non-bool sort_commands raises ValueError instead of TypeError, with the right message (control)",
+   "reward": 0.939394,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r9_collection_rejects_non_bool",
+    "tests.test_registration_order_feature::test_r9_message_uses_actual_type_not_reported_class",
+    "tests.test_registration_order_feature::test_r9_message_uses_type_name",
+    "tests.test_registration_order_feature::test_r9_rejects_non_bool"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "invalid": [],
+ "survivors": []
+}

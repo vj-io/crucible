@@ -1,0 +1,27 @@
+{
+ "probes": [
+  {
+   "probe": "\\becho_table\\b",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  }
+ ],
+ "nearest_existing": [
+  "measure_table",
+  "echo_via_pager",
+  "echo",
+  "getvalue",
+  "readable"
+ ],
+ "refs": {
+  "baseline": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_head": "HEAD"
+ },
+ "error": ""
+}

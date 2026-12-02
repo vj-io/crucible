@@ -22,24 +22,24 @@
     "................................x....................................... [ 11%]"
    ],
    "tail": [
-    "tests/test_zz_canary_ca1f18.py:13: AssertionError",
+    "tests/test_option_groups_feature.py:5: AssertionError",
     "=========================== short test summary info ============================",
-    "FAILED tests/test_zz_canary_ca1f18.py::test_canary_ca1f18_must_fail - Asserti...",
-    "1 failed, 2466 passed, 24 skipped, 31000 deselected, 1 xfailed in 9.33s",
+    "FAILED tests/test_option_groups_feature.py::test_r2_source_order - AssertionE...",
+    "1 failed, 2466 passed, 24 skipped, 31000 deselected, 1 xfailed in 9.89s",
     "pytest exit code: 1"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 35.16,
-  "environment_setup": 4.2,
+  "total": 34.63,
+  "environment_setup": 3.59,
   "agent_setup": 0.0,
-  "agent_execution": 0.56,
-  "verifier": 25.96
+  "agent_execution": 0.72,
+  "verifier": 25.82
  },
- "trial": "jobs/click-keyvalue/oracle-2/2026-12-02__04-42-23/click-keyvalue__N7RLPjy",
+ "trial": "jobs/click-keyvalue/oracle-2/2026-12-03__00-43-14/click-keyvalue__4LJjBHx",
  "agent": "oracle",
  "exit": 0,
- "wall_seconds": 42.62
+ "wall_seconds": 41.98
 }

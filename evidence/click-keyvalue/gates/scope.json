@@ -1,0 +1,8 @@
+{
+ "problems": [],
+ "files": [
+  "src/click/__init__.py",
+  "src/click/types.py"
+ ],
+ "added_lines": 78
+}

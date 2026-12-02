@@ -56,9 +56,19 @@ name   value
 alpha  012345...
 ```
 
-In the requirements, the **visible width** of a string is its number of
-characters after removing ANSI style codes (the codes `click.style` adds
-and `click.unstyle` removes).
+In the requirements, an **ANSI escape sequence** is any substring made of
+the escape character `\x1b`, then `[`, then any number of characters in
+the range `0` to `?`, then any number of characters in the range space to
+`/`, then one character in the range `@` to `~`. These are exactly the
+sequences `click.unstyle` removes. They include the style codes
+`click.style` adds, such as `\x1b[31m`, `\x1b[38;2;255;0;0m` and `\x1b[0m`,
+and also sequences that are not style codes, such as the erase-line code
+`\x1b[1K` and the cursor-hide code `\x1b[?25l`. All of them are treated
+alike.
+
+The **visible width** of a string is its number of characters (Unicode
+code points, each counting as one) after removing every ANSI escape
+sequence.
 
 ## Requirements
 
@@ -110,7 +120,7 @@ column widths 6, 4, 5 with `max_width=19`, widths 4, 4, 3 with
 
 **R5. Truncating cells.** A cell, header cells included, whose visible
 width exceeds its column's width after narrowing is replaced by its text
-with ANSI style codes removed, cut to its first (column width - 3)
+with every ANSI escape sequence removed, cut to its first (column width - 3)
 characters, followed by `...`. A column of width 3 therefore shows `...`
 for such a cell. A cell whose visible width is at most the column width,
 including one exactly as wide, is kept unchanged, styling included.
@@ -119,9 +129,16 @@ including one exactly as wide, is kept unchanged, styling included.
 exactly as `click.echo` writes text when given the same `file`, `err` and
 `color` arguments. Lines go to `file` when it is given, even when
 `err=True`; otherwise to stderr when `err=True` and to stdout when not.
-ANSI style codes are kept when `color=True` and stripped when
-`color=False`; when `color` is `None`, they are kept only if the
-destination is a terminal. The function returns `None`.
+ANSI escape sequences are kept when `color=True` and removed when
+`color=False`. When `color` is `None`, the `color` setting of the current
+Click context is used if there is a current context and its `color` is not
+`None`: for example, inside `with click.Context(click.Command("cmd"),
+color=True):` they are kept even when `file` is an `io.StringIO`, and with
+`color=False` they are removed even on a terminal. Only when there is no
+current context, or its `color` is `None`, are they kept if and only if the
+destination stream (`file`, otherwise stderr when `err=True` and stdout
+when not) is a terminal, that is, its `isatty()` returns true. The
+function returns `None`.
 
 ## Constraints
 

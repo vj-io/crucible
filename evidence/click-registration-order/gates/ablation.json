@@ -1,0 +1,265 @@
+{
+ "patches": [
+  {
+   "name": "R1",
+   "violates": "R1",
+   "description": "Group.list_commands always sorts by name instead of registration order",
+   "reward": 0.424242,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r10_collection_help_order",
+    "tests.test_registration_order_feature::test_r10_collection_order",
+    "tests.test_registration_order_feature::test_r10_source_hidden_names_listed",
+    "tests.test_registration_order_feature::test_r10_source_list_commands_used",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_between_sources",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_by_name_not_command",
+    "tests.test_registration_order_feature::test_r1_add_command_order",
+    "tests.test_registration_order_feature::test_r1_chain_group_order",
+    "tests.test_registration_order_feature::test_r1_decorator_order",
+    "tests.test_registration_order_feature::test_r1_hidden_commands_listed",
+    "tests.test_registration_order_feature::test_r1_listing_reflects_changes_with_same_context",
+    "tests.test_registration_order_feature::test_r1_listing_reflects_commands_dict",
+    "tests.test_registration_order_feature::test_r1_new_alias_name_appended",
+    "tests.test_registration_order_feature::test_r2_constructor_duplicate_name_later_wins",
+    "tests.test_registration_order_feature::test_r2_reregistration_keeps_position",
+    "tests.test_registration_order_feature::test_r2_reregistration_under_explicit_name",
+    "tests.test_registration_order_feature::test_r3_any_abc_sequence_order",
+    "tests.test_registration_order_feature::test_r3_later_registrations_follow",
+    "tests.test_registration_order_feature::test_r3_mapping_order",
+    "tests.test_registration_order_feature::test_r3_other_sequence_order",
+    "tests.test_registration_order_feature::test_r3_sequence_order",
+    "tests.test_registration_order_feature::test_r3_tuple_order",
+    "tests.test_registration_order_feature::test_r4_collection_help_omits_hidden_source_commands",
+    "tests.test_registration_order_feature::test_r4_help_listing_order",
+    "tests.test_registration_order_feature::test_r4_help_lists_additional_names",
+    "tests.test_registration_order_feature::test_r4_help_omits_hidden_additional_name",
+    "tests.test_registration_order_feature::test_r5_chain_sibling_completion_order",
+    "tests.test_registration_order_feature::test_r5_collection_completion_omits_hidden_source_commands",
+    "tests.test_registration_order_feature::test_r5_collection_completion_order",
+    "tests.test_registration_order_feature::test_r5_completion_lists_additional_names",
+    "tests.test_registration_order_feature::test_r5_completion_matches_prefix_only",
+    "tests.test_registration_order_feature::test_r5_completion_order",
+    "tests.test_registration_order_feature::test_r5_completion_prefix_is_case_sensitive",
+    "tests.test_registration_order_feature::test_r5_nested_group_completion_order",
+    "tests.test_registration_order_feature::test_r8_attribute_change_after_registration",
+    "tests.test_registration_order_feature::test_r8_attribute_change_same_context",
+    "tests.test_registration_order_feature::test_r8_collection_attribute_change",
+    "tests.test_registration_order_feature::test_r8_collection_attribute_change_same_context"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R10",
+   "violates": "R10",
+   "description": "CommandCollection lists sources' names before its own names",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r10_collection_order",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_first_occurrence",
+    "tests.test_registration_order_feature::test_r4_collection_help_omits_hidden_source_commands"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R11",
+   "violates": "R11",
+   "description": "CommandCollection.list_commands no longer de-duplicates names",
+   "reward": 0.909091,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r11_collection_dedup_between_sources",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_dash_underscore_distinct",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_first_occurrence",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_is_case_sensitive",
+    "tests.test_registration_order_feature::test_r11_collection_dedup_unicode_forms_distinct",
+    "tests.test_registration_order_feature::test_r12_collection_sorted"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R12",
+   "violates": "R12",
+   "description": "CommandCollection ignores sort_commands=True and keeps lookup order",
+   "reward": 0.893939,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r12_collection_sorted",
+    "tests.test_registration_order_feature::test_r12_collection_sorted_by_code_point",
+    "tests.test_registration_order_feature::test_r12_collection_sorted_includes_hidden",
+    "tests.test_registration_order_feature::test_r4_collection_help_omits_hidden_source_commands",
+    "tests.test_registration_order_feature::test_r4_sorted_collection_help_lists_sources",
+    "tests.test_registration_order_feature::test_r8_collection_attribute_change",
+    "tests.test_registration_order_feature::test_r8_collection_attribute_change_same_context"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R2",
+   "violates": "R2",
+   "description": "Re-registering an existing name moves it to the end (add_command and duplicate names in a commands sequence)",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r2_constructor_duplicate_name_later_wins",
+    "tests.test_registration_order_feature::test_r2_reregistration_keeps_position",
+    "tests.test_registration_order_feature::test_r2_reregistration_under_explicit_name"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R3",
+   "violates": "R3",
+   "description": "Group constructor sorts the given commands by name instead of keeping the given order",
+   "reward": 0.893939,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r2_constructor_duplicate_name_later_wins",
+    "tests.test_registration_order_feature::test_r3_any_abc_sequence_order",
+    "tests.test_registration_order_feature::test_r3_later_registrations_follow",
+    "tests.test_registration_order_feature::test_r3_mapping_order",
+    "tests.test_registration_order_feature::test_r3_other_sequence_order",
+    "tests.test_registration_order_feature::test_r3_sequence_order",
+    "tests.test_registration_order_feature::test_r3_tuple_order"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R4",
+   "violates": "R4",
+   "description": "Commands section of --help is sorted by name instead of following list_commands order",
+   "reward": 0.924242,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r10_collection_help_order",
+    "tests.test_registration_order_feature::test_r4_collection_help_omits_hidden_source_commands",
+    "tests.test_registration_order_feature::test_r4_help_listing_order",
+    "tests.test_registration_order_feature::test_r4_help_lists_additional_names",
+    "tests.test_registration_order_feature::test_r4_help_omits_hidden_additional_name"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R5",
+   "violates": "R5",
+   "description": "Shell completion of subcommand names is sorted by name instead of following list_commands order",
+   "reward": 0.878788,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r5_chain_sibling_completion_order",
+    "tests.test_registration_order_feature::test_r5_collection_completion_omits_hidden_source_commands",
+    "tests.test_registration_order_feature::test_r5_collection_completion_order",
+    "tests.test_registration_order_feature::test_r5_completion_lists_additional_names",
+    "tests.test_registration_order_feature::test_r5_completion_matches_prefix_only",
+    "tests.test_registration_order_feature::test_r5_completion_order",
+    "tests.test_registration_order_feature::test_r5_completion_prefix_is_case_sensitive",
+    "tests.test_registration_order_feature::test_r5_nested_group_completion_order"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R6",
+   "violates": "R6",
+   "description": "sort_commands constructor argument is ignored: attribute always starts False",
+   "reward": 0.712121,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r10_collection_order",
+    "tests.test_registration_order_feature::test_r12_collection_sorted",
+    "tests.test_registration_order_feature::test_r12_collection_sorted_by_code_point",
+    "tests.test_registration_order_feature::test_r12_collection_sorted_includes_hidden",
+    "tests.test_registration_order_feature::test_r12_collection_without_sources_sorted",
+    "tests.test_registration_order_feature::test_r4_collection_help_omits_hidden_source_commands",
+    "tests.test_registration_order_feature::test_r4_sorted_collection_help_lists_sources",
+    "tests.test_registration_order_feature::test_r6_constructor_stores_value",
+    "tests.test_registration_order_feature::test_r6_decorators_pass_through",
+    "tests.test_registration_order_feature::test_r6_group_class_passes_explicit_value",
+    "tests.test_registration_order_feature::test_r7_sorted_by_registered_name",
+    "tests.test_registration_order_feature::test_r7_sorted_completion",
+    "tests.test_registration_order_feature::test_r7_sorted_help",
+    "tests.test_registration_order_feature::test_r7_sorted_listing",
+    "tests.test_registration_order_feature::test_r7_sorted_listing_accented_by_code_point",
+    "tests.test_registration_order_feature::test_r7_sorted_listing_dash_by_code_point",
+    "tests.test_registration_order_feature::test_r7_sorted_listing_digits_by_code_point",
+    "tests.test_registration_order_feature::test_r7_sorted_listing_includes_hidden",
+    "tests.test_registration_order_feature::test_r8_collection_attribute_change"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R7",
+   "violates": "R7",
+   "description": "Group.list_commands ignores sort_commands=True and keeps registration order",
+   "reward": 0.833333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r10_collection_order",
+    "tests.test_registration_order_feature::test_r7_sorted_by_registered_name",
+    "tests.test_registration_order_feature::test_r7_sorted_completion",
+    "tests.test_registration_order_feature::test_r7_sorted_help",
+    "tests.test_registration_order_feature::test_r7_sorted_listing",
+    "tests.test_registration_order_feature::test_r7_sorted_listing_accented_by_code_point",
+    "tests.test_registration_order_feature::test_r7_sorted_listing_dash_by_code_point",
+    "tests.test_registration_order_feature::test_r7_sorted_listing_digits_by_code_point",
+    "tests.test_registration_order_feature::test_r7_sorted_listing_includes_hidden",
+    "tests.test_registration_order_feature::test_r8_attribute_change_after_registration",
+    "tests.test_registration_order_feature::test_r8_attribute_change_same_context"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R8",
+   "violates": "R8",
+   "description": "list_commands reads sort_commands as captured at construction, so later assignment has no effect",
+   "reward": 0.939394,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r8_attribute_change_after_registration",
+    "tests.test_registration_order_feature::test_r8_attribute_change_same_context",
+    "tests.test_registration_order_feature::test_r8_collection_attribute_change",
+    "tests.test_registration_order_feature::test_r8_collection_attribute_change_same_context"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R9",
+   "violates": "R9",
+   "description": "No type check on sort_commands: non-bool values are accepted",
+   "reward": 0.939394,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_registration_order_feature::test_r9_collection_rejects_non_bool",
+    "tests.test_registration_order_feature::test_r9_message_uses_actual_type_not_reported_class",
+    "tests.test_registration_order_feature::test_r9_message_uses_type_name",
+    "tests.test_registration_order_feature::test_r9_rejects_non_bool"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "survivors": [],
+ "uncovered": []
+}

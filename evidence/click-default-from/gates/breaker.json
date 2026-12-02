@@ -1,0 +1,710 @@
+{
+ "patches": [
+  {
+   "name": "r10_argument_dependent_unchecked",
+   "violates": "R10",
+   "description": "Unknown default_from is validated only for Option dependents: an Argument with an unknown default_from raises no ValueError and silently falls back to its own default",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r10_unknown_reference_on_argument"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r10_dash_alias_matches",
+   "violates": "R10",
+   "description": "Name match is approximate: default_from='out-file' is accepted as parameter out_file (dashes treated as underscores) instead of raising the unknown-name ValueError",
+   "reward": 0.969231,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r10_option_spelling_does_not_match",
+    "tests.test_default_from_feature::test_r9_option_strings_are_not_self"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r10_exposed_names_only",
+   "violates": "R10",
+   "description": "Unknown-name check matches only parameters with expose_value=True: default_from naming an existing expose_value=False parameter (for example 'help' or Option(['--x'], expose_value=False)) raises the unknown-name ValueError although the command has that parameter",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r10_unexposed_parameter_is_known"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r10_lazy_unknown_check",
+   "violates": "R10",
+   "description": "Unknown default_from is only detected when the dependent's default is looked up (get_default, also reached by help rendering); a dependent given on the command line, by envvar or default_map never raises the unknown-name ValueError",
+   "reward": 0.969231,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r10_unknown_reference_on_argument",
+    "tests.test_default_from_feature::test_r10_unknown_reference_when_dependent_has_own_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r10_no_unknown_check",
+   "violates": "R10",
+   "description": "Unknown-name validation left out: an unknown default_from surfaces as a bare KeyError instead of the specified ValueError (control)",
+   "reward": 0.892308,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r10_option_spelling_does_not_match",
+    "tests.test_default_from_feature::test_r10_unknown_reference",
+    "tests.test_default_from_feature::test_r10_unknown_reference_on_argument",
+    "tests.test_default_from_feature::test_r10_unknown_reference_when_dependent_has_own_value",
+    "tests.test_default_from_feature::test_r10_unknown_reference_with_help",
+    "tests.test_default_from_feature::test_r10_unknown_reference_with_resilient_parsing",
+    "tests.test_default_from_feature::test_r9_option_strings_are_not_self"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r10_skipped_in_resilient_parsing",
+   "violates": "R10",
+   "description": "Unknown default_from is tolerated when the context parses resiliently (make_context with resilient_parsing=True, shell completion): no ValueError, the dependent silently falls back to its own default",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r10_unknown_reference_with_resilient_parsing"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_cycle_depth_three",
+   "violates": "R11",
+   "description": "Cycle search follows at most 3 links: 2- and 3-parameter cycles are reported, but a cycle of 4 or more parameters is not detected and parsing fails with RecursionError instead of the circular-reference ValueError",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r11_long_cycle"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_cycle_named_in_invocation_order",
+   "violates": "R11",
+   "description": "Cycle error names the first cycle member in processing order (command-line order, eager first) instead of the command's declaration order: [a, b] invoked as --b 2 --a 1 names 'b'",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r11_cycle_name_ignores_processing_order"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_cycle_one_ref_per_name",
+   "violates": "R11",
+   "description": "Cycle search keeps one default_from per name (dict, last declared wins), so a cycle through a non-last member of a shared-name group is only seen from that member: with a (from mode), --x/mode (from a), --y/mode declared in that order the error names 'mode' instead of 'a'",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r11_cycle_through_shared_name"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_last_member_named",
+   "violates": "R11",
+   "description": "Cycle error names the last parameter on the cycle in declaration order instead of the first (control)",
+   "reward": 0.923077,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r11_cycle_name_ignores_processing_order",
+    "tests.test_default_from_feature::test_r11_cycle_names_first_member_in_declaration_order",
+    "tests.test_default_from_feature::test_r11_cycle_through_shared_name",
+    "tests.test_default_from_feature::test_r11_long_cycle",
+    "tests.test_default_from_feature::test_r11_two_parameter_cycle"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r12_confirm_ignores_derived",
+   "violates": "R12",
+   "description": "Boolean-flag dependents that prompt use confirm() with the flag's own default: the [Y/n] hint and an empty answer ignore the derived value; only text prompts offer it",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r12_flag_confirm_offers_derived_default"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r12_confirm_ignores_own_default",
+   "violates": "R12",
+   "description": "A boolean flag's confirmation takes the referenced value directly: when the referenced value is None the prompt shows [y/n] with no default instead of the flag's own default ([Y/n] for default=True), and an empty answer aborts",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r12_flag_confirm_own_default_when_reference_is_none"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r12_no_prompt_when_derived",
+   "violates": "R12",
+   "description": "An option with prompt and default_from does not prompt when a derived value exists; the derived value is used silently (control)",
+   "reward": 0.938462,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r12_flag_confirm_offers_derived_default",
+    "tests.test_default_from_feature::test_r12_prompt_offers_derived_default",
+    "tests.test_default_from_feature::test_r5_default_map_is_prompt_default",
+    "tests.test_default_from_feature::test_r5_default_map_none_entry_is_prompt_default"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_argument_drops_default_from",
+   "violates": "R1",
+   "description": "click.Argument silently discards default_from, so its attribute is None and arguments never derive (control)",
+   "reward": 0.892308,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r10_unknown_reference_on_argument",
+    "tests.test_default_from_feature::test_r1_classes_accept_default_from",
+    "tests.test_default_from_feature::test_r1_decorators_accept_default_from",
+    "tests.test_default_from_feature::test_r2_argument_as_dependent",
+    "tests.test_default_from_feature::test_r4_argument_without_default_is_required",
+    "tests.test_default_from_feature::test_r8_rejects_invalid_default_from",
+    "tests.test_default_from_feature::test_r9_rejects_self_reference"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_coerced_to_plain_str",
+   "violates": "R1",
+   "description": "default_from is normalised with str() before storing: a str subclass such as an enum.StrEnum member is stored as a plain str, so the attribute is not the value given",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r1_str_subclass_stored_as_given"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_declaration_order_when_default_from",
+   "violates": "R1",
+   "description": "In a command that uses default_from, processing ignores command-line order (declaration order, eager first), so callbacks of parameters without default_from no longer run in invocation order",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r1_other_parameters_keep_command_line_order"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_eager_ignored_with_default_from",
+   "violates": "R1",
+   "description": "In a command where any parameter uses default_from, processing order follows command-line order only and ignores is_eager, so an eager parameter without default_from no longer runs before non-eager ones invoked earlier",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r1_other_parameters_keep_eager_first"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_repeated_option_last_position",
+   "violates": "R1",
+   "description": "Processing order uses a dict of command-line positions in which a repeated option keeps its last position instead of its first, so with --x 1 --y 2 --x 3 the callback of --y runs before --x",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r1_repeated_option_keeps_first_position"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_strips_whitespace",
+   "violates": "R1",
+   "description": "default_from is stored whitespace-stripped (' src' becomes 'src'), so the attribute differs from the given value and a padded name matches a parameter instead of failing as unknown",
+   "reward": 0.953846,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r10_unknown_reference",
+    "tests.test_default_from_feature::test_r1_str_subclass_stored_as_given",
+    "tests.test_default_from_feature::test_r1_value_stored_unchanged"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_commandline_reference_only",
+   "violates": "R2",
+   "description": "Only a referenced value given on the command line is propagated; values from envvar, auto envvar, default_map or the referenced default are ignored (control)",
+   "reward": 0.876923,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r12_flag_confirm_offers_derived_default",
+    "tests.test_default_from_feature::test_r2_prompted_reference",
+    "tests.test_default_from_feature::test_r2_referenced_value_from_any_source",
+    "tests.test_default_from_feature::test_r4_falsy_reference_values_are_used",
+    "tests.test_default_from_feature::test_r7_chain",
+    "tests.test_default_from_feature::test_r7_dependent_declared_first_reference_not_on_command_line",
+    "tests.test_default_from_feature::test_r7_waits_for_every_parameter_with_the_name",
+    "tests.test_default_from_feature::test_r7_waits_for_group_default_on_later_member"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_prompted_reference_ignored",
+   "violates": "R2",
+   "description": "A referenced value whose source is PROMPT is not propagated; the dependent falls back to its own default instead of taking the prompted answer",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r2_prompted_reference"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_copies_ref_source",
+   "violates": "R3",
+   "description": "Derived value copies the referenced parameter's source (COMMANDLINE when --src was given) instead of reporting DEFAULT (control)",
+   "reward": 0.938462,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r12_flag_confirm_offers_derived_default",
+    "tests.test_default_from_feature::test_r12_prompt_offers_derived_default",
+    "tests.test_default_from_feature::test_r3_derived_value_source_is_default",
+    "tests.test_default_from_feature::test_r3_source_is_default_whatever_the_reference_source"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_inherits_env_source",
+   "violates": "R3",
+   "description": "When the referenced value came from an envvar or default_map, the dependent's derived value reports ParameterSource.ENVIRONMENT or DEFAULT_MAP instead of DEFAULT; only a command-line reference gives DEFAULT",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r3_source_is_default_whatever_the_reference_source"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_argument_default_from_not_required",
+   "violates": "R4",
+   "description": "An Argument with default_from and no default is no longer required by default (default_from counted as a default), so a missing derived value gives None instead of the usual missing-argument usage error",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r4_argument_without_default_is_required"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_falsy_dropped",
+   "violates": "R4",
+   "description": "Truthiness check on the referenced value: falsy values 0, empty string, False and () fall back to the own default (control)",
+   "reward": 0.953846,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r12_flag_confirm_offers_derived_default",
+    "tests.test_default_from_feature::test_r4_any_falsy_reference_value_is_used",
+    "tests.test_default_from_feature::test_r4_falsy_reference_values_are_used"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_falsy_listed_values_only",
+   "violates": "R4",
+   "description": "Only the falsy values the instruction lists (0, empty string, False, empty tuple) count as values; other falsy referenced values such as an empty list, dict or set from a callback fall back to the own default",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r4_any_falsy_reference_value_is_used"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_none_reference_used",
+   "violates": "R4",
+   "description": "A referenced final value of None (explicit default=None or a callback returning None) is used as the derived value; only the UNSET sentinel falls back to the own default",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r4_own_default_when_reference_final_value_is_none"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_default_map_none_entry_ignored",
+   "violates": "R5",
+   "description": "get_default checks default_from before the dependent's own default_map entry when that entry is None: a prompting dependent with default_map={'dest': None} offers the derived value ('Dest [x]: ') instead of the default_map entry",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r5_default_map_none_entry_is_prompt_default"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_derived_before_default_map",
+   "violates": "R5",
+   "description": "get_default consults default_from before the dependent's own default_map entry; a prompting dependent with a default_map value offers and returns the derived value instead of the default_map value",
+   "reward": 0.969231,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r5_default_map_is_prompt_default",
+    "tests.test_default_from_feature::test_r5_default_map_none_entry_is_prompt_default"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_derived_before_envvar",
+   "violates": "R5",
+   "description": "Derived value is taken right after the command line, ahead of the dependent's own envvar, auto envvar and default_map entry (control)",
+   "reward": 0.953846,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r5_auto_envvar_wins",
+    "tests.test_default_from_feature::test_r5_default_map_wins",
+    "tests.test_default_from_feature::test_r5_envvar_wins"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_bool_flag_derived_coerced",
+   "violates": "R6",
+   "description": "A boolean-flag dependent coerces the derived value with bool() instead of its own BOOL conversion: --src no or --src 0 from a string option gives trace=True instead of False, and --src maybe is accepted instead of the 'Invalid value for' usage error",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r6_bool_flag_uses_own_conversion"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_invalid_falls_back_to_own_default",
+   "violates": "R6",
+   "description": "A derived value the dependent's type rejects silently falls back to the dependent's own default when it has one; the usage error 'Invalid value for' is raised only when there is no own default",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r6_invalid_for_own_type"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_invalid_silently_skipped",
+   "violates": "R6",
+   "description": "A derived value the dependent's type rejects is silently skipped (own default or None) instead of raising the 'Invalid value for' usage error (control)",
+   "reward": 0.938462,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r6_bool_flag_uses_own_conversion",
+    "tests.test_default_from_feature::test_r6_invalid_for_own_type",
+    "tests.test_default_from_feature::test_r6_multiple_dependent_converts_like_a_default",
+    "tests.test_default_from_feature::test_r6_multiple_dependent_rejects_non_iterable"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_list_rejected_for_multiple",
+   "violates": "R6",
+   "description": "For a multiple=True dependent only a tuple derived value is accepted: a list (for example from a referenced callback returning list(value)) is rejected with the 'Invalid value for' usage error instead of being converted item by item",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r6_multiple_dependent_converts_list"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_nonstr_scalar_wrapped_for_multiple",
+   "violates": "R6",
+   "description": "A non-string single derived value (for example int 5 from a type=int reference) is wrapped in a one-item tuple for a multiple=True dependent instead of being rejected by the dependent's conversion with the 'Invalid value for' usage error; only a single string is rejected",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r6_multiple_dependent_rejects_non_iterable"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_scalar_wrapped_for_multiple",
+   "violates": "R6",
+   "description": "A single derived value for a multiple=True dependent is wrapped in a tuple instead of going through the dependent's own conversion, which rejects a non-iterable value with the 'Invalid value for' usage error",
+   "reward": 0.969231,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r6_multiple_dependent_converts_like_a_default",
+    "tests.test_default_from_feature::test_r6_multiple_dependent_rejects_non_iterable"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_inherited_sort_key",
+   "violates": "R7",
+   "description": "Dependent sorts by the referenced key plus 0.5; when the referenced parameter is not on the command line both keys are inf, so a dependent declared first (or an Argument dependent) is processed before its referenced parameter and misses its default/envvar value",
+   "reward": 0.938462,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r7_dependent_declared_first_reference_not_on_command_line",
+    "tests.test_default_from_feature::test_r7_order_kept_when_dependent_on_command_line",
+    "tests.test_default_from_feature::test_r7_waits_for_every_parameter_with_the_name",
+    "tests.test_default_from_feature::test_r7_waits_for_group_default_on_later_member"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_name_map_last_wins",
+   "violates": "R7",
+   "description": "Name lookup keeps only the last parameter per name: when several parameters share the referenced name (feature-switch group), the dependent may be processed before the others and misses the final value",
+   "reward": 0.969231,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r11_cycle_through_shared_name",
+    "tests.test_default_from_feature::test_r7_waits_for_every_parameter_with_the_name"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_no_dependency_order",
+   "violates": "R7",
+   "description": "Processing order ignores default_from: plain invocation/eagerness sort, so chains and eager dependents read the referenced value before it is set (control)",
+   "reward": 0.907692,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r7_chain",
+    "tests.test_default_from_feature::test_r7_dependent_declared_first_reference_not_on_command_line",
+    "tests.test_default_from_feature::test_r7_order_kept_when_dependent_on_command_line",
+    "tests.test_default_from_feature::test_r7_referenced_callback_runs_first",
+    "tests.test_default_from_feature::test_r7_waits_for_every_parameter_with_the_name",
+    "tests.test_default_from_feature::test_r7_waits_for_group_default_on_later_member"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_order_skipped_when_dependent_given",
+   "violates": "R7",
+   "description": "Dependency ordering is skipped for a dependent that appears on the command line: with --dest y --src x the dependent is processed and its callback runs before the referenced parameter",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r7_order_kept_when_dependent_on_command_line"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_waits_for_first_of_name",
+   "violates": "R7",
+   "description": "When several parameters share the referenced name, the dependent waits only for the first one declared: with dest declared first and a feature-switch group whose default sits on its second member, dest is processed before that member and misses the final value",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r7_waits_for_group_default_on_later_member"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r8_blank_string_rejected",
+   "violates": "R8",
+   "description": "Whitespace-only default_from such as '   ' is rejected with the TypeError at construction instead of being accepted as a non-empty str (and failing later as an unknown name)",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r8_accepts_blank_and_str_subclass"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r8_empty_valueerror",
+   "violates": "R8",
+   "description": "Empty string default_from raises ValueError instead of TypeError (control)",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r8_rejects_invalid_default_from"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r8_falsy_nonstr_accepted",
+   "violates": "R8",
+   "description": "Type check uses truthiness: falsy non-str values such as 0, False, b'', [] or () are accepted at construction instead of raising TypeError",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r8_rejects_invalid_default_from"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r8_rejects_str_subclass",
+   "violates": "R8",
+   "description": "Type check uses an exact class comparison: a str subclass such as an enum.StrEnum member is rejected with the TypeError instead of being accepted as a non-empty str",
+   "reward": 0.953846,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r1_str_subclass_stored_as_given",
+    "tests.test_default_from_feature::test_r8_accepts_blank_and_str_subclass",
+    "tests.test_default_from_feature::test_r9_message_uses_parameter_name"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r9_case_insensitive_self",
+   "violates": "R9",
+   "description": "Self-reference compared case-insensitively: Option(['--dest'], default_from='DEST') raises the self-reference ValueError at construction instead of constructing (and failing later as an unknown name)",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r9_self_reference_is_exact"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r9_dash_normalised_self",
+   "violates": "R9",
+   "description": "Self-reference check treats dashes as underscores: Option(['--out-file'], default_from='out-file') raises the self-reference ValueError at construction instead of constructing and failing at parse as an unknown name",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r9_option_strings_are_not_self"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r9_message_uses_given_value",
+   "violates": "R9",
+   "description": "Self-reference message formats the given default_from value instead of Parameter.name: for an enum.StrEnum member equal to the name it reads \"Parameter <Ref.DEST: 'dest'> cannot take its default from itself.\" instead of \"Parameter 'dest' ...\"",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r9_message_uses_parameter_name"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r9_option_string_is_self",
+   "violates": "R9",
+   "description": "Self-reference check also matches the parameter's own option strings: Option(['--dest'], default_from='--dest') raises the self-reference ValueError at construction instead of constructing and failing at parse as an unknown name",
+   "reward": 0.984615,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r9_option_strings_are_not_self"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r9_typeerror",
+   "violates": "R9",
+   "description": "Self-reference raises TypeError instead of ValueError (control)",
+   "reward": 0.969231,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "tests.test_default_from_feature::test_r9_message_uses_parameter_name",
+    "tests.test_default_from_feature::test_r9_rejects_self_reference"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "invalid": [],
+ "survivors": []
+}

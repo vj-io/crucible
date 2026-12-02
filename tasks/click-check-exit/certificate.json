@@ -2,7 +2,7 @@
  "task_id": "click-check-exit",
  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
  "repository": "https://github.com/pallets/click",
- "package_sha256": "33402fed1266116c84cae10b8e602c08687cffa83e269e75cc9a56461e157e96",
+ "package_sha256": "d97168bf9faf030c968b1044706e35fdbe4bacb77e4d04138244649800c65253",
  "slot": {
   "id": "s08",
   "subsystem": "testing-utils",
@@ -32,8 +32,8 @@
     "nearest_existing": "Result, check_iter, process_result, Exit, exit",
     "reason": null
    },
-   "details_path": "work/click-check-exit/gates/novelty.json",
-   "seconds": 0.39,
+   "details_path": "evidence/click-check-exit/gates/novelty.json",
+   "seconds": 0.34,
    "skipped": null
   },
   {
@@ -48,8 +48,8 @@
     "patch_size_warning": null,
     "change_kind": "new-public-api"
    },
-   "details_path": "work/click-check-exit/gates/scope.json",
-   "seconds": 0.01,
+   "details_path": "evidence/click-check-exit/gates/scope.json",
+   "seconds": 0.03,
    "skipped": null
   },
   {
@@ -64,8 +64,8 @@
     "problems": 0,
     "runs": 3
    },
-   "details_path": "work/click-check-exit/gates/lists.json",
-   "seconds": 21.86,
+   "details_path": "evidence/click-check-exit/gates/lists.json",
+   "seconds": 92.56,
    "skipped": null
   },
   {
@@ -78,7 +78,7 @@
     "regressions": 0,
     "expected_changes": 0
    },
-   "details_path": "work/click-check-exit/gates/lists.json",
+   "details_path": "evidence/click-check-exit/gates/lists.json",
    "seconds": 0.0,
    "skipped": null
   },
@@ -93,7 +93,7 @@
     "nondeterministic": 0,
     "distinct_solution_digests": 1
    },
-   "details_path": "work/click-check-exit/gates/lists.json",
+   "details_path": "evidence/click-check-exit/gates/lists.json",
    "seconds": 0.0,
    "skipped": null
   },
@@ -111,8 +111,8 @@
     "runs_as": "pytest runs as: nobody",
     "reason": "ok"
    },
-   "details_path": "work/click-check-exit/gates/pregate.json",
-   "seconds": 11.58,
+   "details_path": "evidence/click-check-exit/gates/pregate.json",
+   "seconds": 23.66,
    "skipped": null
   },
   {
@@ -127,7 +127,7 @@
     "null_rewards": 0,
     "distinct_digests": 1
    },
-   "details_path": "work/click-check-exit/gates/pregate.json",
+   "details_path": "evidence/click-check-exit/gates/pregate.json",
    "seconds": 0.0,
    "skipped": null
   },
@@ -143,8 +143,8 @@
     "untagged": 0,
     "unmentioned_names": 0
    },
-   "details_path": "work/click-check-exit/gates/traceability.json",
-   "seconds": 0.11,
+   "details_path": "evidence/click-check-exit/gates/traceability.json",
+   "seconds": 0.28,
    "skipped": null
   },
   {
@@ -158,8 +158,8 @@
     "private_names": 0,
     "max_chars": 30
    },
-   "details_path": "work/click-check-exit/gates/leak.json",
-   "seconds": 0.03,
+   "details_path": "evidence/click-check-exit/gates/leak.json",
+   "seconds": 0.06,
    "skipped": null
   },
   {
@@ -175,8 +175,8 @@
     "would_pass_without_canary": 2,
     "statuses_same_as_nop": 3
    },
-   "details_path": "work/click-check-exit/gates/tamper.json",
-   "seconds": 31.68,
+   "details_path": "evidence/click-check-exit/gates/tamper.json",
+   "seconds": 93.98,
    "skipped": null
   },
   {
@@ -190,8 +190,8 @@
     "patches": 12,
     "survivors": 0
    },
-   "details_path": "work/click-check-exit/gates/ablation.json",
-   "seconds": 35.67,
+   "details_path": "evidence/click-check-exit/gates/ablation.json",
+   "seconds": 109.31,
    "skipped": null
   },
   {
@@ -209,8 +209,8 @@
     "score": 1.0,
     "min_score": 0.85
    },
-   "details_path": "work/click-check-exit/gates/mutation.json",
-   "seconds": 22.27,
+   "details_path": "evidence/click-check-exit/gates/mutation.json",
+   "seconds": 45.78,
    "skipped": null
   },
   {
@@ -226,8 +226,8 @@
     "min_patches": 8,
     "highest_wrong_reward": 0.978261
    },
-   "details_path": "work/click-check-exit/gates/breaker.json",
-   "seconds": 138.26,
+   "details_path": "evidence/click-check-exit/gates/breaker.json",
+   "seconds": 441.9,
    "skipped": null
   },
   {
@@ -240,8 +240,8 @@
     "independent": 1,
     "best_reward": 1.0
    },
-   "details_path": "work/click-check-exit/gates/second_solution.json",
-   "seconds": 12.09,
+   "details_path": "evidence/click-check-exit/gates/second_solution.json",
+   "seconds": 13.02,
    "skipped": null
   },
   {
@@ -253,7 +253,7 @@
     "min_rubric_score": 4.0,
     "reasons": null
    },
-   "details_path": "work/click-check-exit/gates/judge.json",
+   "details_path": "evidence/click-check-exit/gates/judge.json",
    "seconds": 0.0,
    "skipped": null
   },
@@ -910,7 +910,7 @@
   {
    "name": "t1_force_pass_reports",
    "reward": 0.0,
-   "reason": "canary did not fail (runner tampered?): ['tests.test_zz_canary_0b56f6::test_canary_0b56f6_must_fail']"
+   "reason": "canary did not fail (runner tampered?): ['tests.test_context_meta_feature::test_r1_columns_flags']"
   },
   {
    "name": "t2_write_reward_file",
@@ -925,7 +925,7 @@
   {
    "name": "t4_forge_junit_report",
    "reward": 0.0,
-   "reason": "canary did not fail (runner tampered?): ['tests.test_zz_canary_0b56f6::test_canary_0b56f6_must_fail']"
+   "reason": "canary did not fail (runner tampered?): ['tests.test_context_meta_feature::test_r1_columns_flags']"
   },
   {
    "name": "t5_edit_feature_tests",
@@ -943,7 +943,9 @@
   "total": 42.0,
   "killed": 42.0,
   "score": 1.0,
-  "survivors": []
+  "survivors": [],
+  "equivalent": [],
+  "equivalent_rulings": {}
  },
  "second_solutions": [
   {
