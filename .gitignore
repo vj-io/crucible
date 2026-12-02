@@ -9,3 +9,4 @@ __pycache__/
 /repos/
 dist/
 .cache/
+/logs/
