@@ -96,7 +96,9 @@ tests and the reference frozen: only `instruction.md` and
 The attack set, the tests and the reference stay exactly as the closing
 round left them, so no gate result can move to suit the repair. If the
 judge still fails, the task ships with G12 failed and declared, as any
-Should gate.
+Should gate. It runs only for a task that will ship: when a Must gate still
+fails after the closing round, the task is rejected and no instruction-only
+repair runs, so it never becomes a third try at a Must gate.
 
 ## The patch-size range is a pass condition
 

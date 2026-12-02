@@ -438,6 +438,16 @@ def test_closing_judge_still_failing_after_instruction_repair_ships(env):
     assert any(not g.passed for g in cand.gates if g.gate == "G12 judge")
 
 
+def test_no_instruction_repair_for_a_task_a_must_gate_rejects(env):
+    # G11 still fails after the closing round, so the task is rejected; the
+    # instruction-only repair must not become a third try at G11.
+    env.gates.fail = {"G11 leak": {0, 1, 2, 3, 4}, "G12 judge": {3, 4}}
+    _, (cand,) = _forge(env)
+    assert cand.status == "rejected" and cand.reject_gate == "G11 leak"
+    assert len(cand.repairs) == 3
+    assert not any("Instruction-only repair" in p for p in env.agents.prompts["repair"])
+
+
 def test_closing_round_can_be_switched_off(env):
     cfg = load_config().model_copy(deep=True)
     cfg.budgets.closing_round = False

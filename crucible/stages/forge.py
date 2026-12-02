@@ -303,7 +303,12 @@ class _Pipeline:
         _say(self.cand.id, f"closing round {rnd}")
         self.attempt(rnd, closing=True)
         judge = self.latest.get("G12 judge")
-        if judge is not None and not judge.passed:
+        # Only for a task that will ship: a failed Must gate rejects it in
+        # finish(), and this repair must not become a third try at that gate.
+        failed_musts = any(
+            g.priority == "must" and not g.passed for g in self.cand.gates
+        )
+        if judge is not None and not judge.passed and not failed_musts:
             self.spec_repair(rnd + 1, judge)
 
     def spec_repair(self, rnd: int, judge: GateResult) -> None:
