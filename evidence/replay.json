@@ -5,38 +5,38 @@
  "tasks": [
   {
    "task": "click-check-exit",
-   "a": "33402fed1266116c84cae10b8e602c08687cffa83e269e75cc9a56461e157e96",
-   "b": "33402fed1266116c84cae10b8e602c08687cffa83e269e75cc9a56461e157e96",
+   "a": "d97168bf9faf030c968b1044706e35fdbe4bacb77e4d04138244649800c65253",
+   "b": "d97168bf9faf030c968b1044706e35fdbe4bacb77e4d04138244649800c65253",
    "status": "match"
   },
   {
    "task": "click-default-from",
-   "a": "88f76ac9479fd7ac485028208ba4db9566bd1a3c5e7099e499e6a7fc64ce0adf",
-   "b": "88f76ac9479fd7ac485028208ba4db9566bd1a3c5e7099e499e6a7fc64ce0adf",
+   "a": "7f7404ba1090eb1ea334315877a826c66c128345cde0b10aa16e993c89541153",
+   "b": "7f7404ba1090eb1ea334315877a826c66c128345cde0b10aa16e993c89541153",
    "status": "match"
   },
   {
    "task": "click-keyvalue",
-   "a": "da2af1b335b5f7266dce6fe004b4f7b39642b06fa980b3fad97843277ea0eb23",
-   "b": "da2af1b335b5f7266dce6fe004b4f7b39642b06fa980b3fad97843277ea0eb23",
+   "a": "ec8fe1cc903d4e641a9168e40adf4ef2d5f136427935f4a2a2405ba709821dc4",
+   "b": "ec8fe1cc903d4e641a9168e40adf4ef2d5f136427935f4a2a2405ba709821dc4",
    "status": "match"
   },
   {
    "task": "click-registration-order",
-   "a": "2823cb22f9ea5988e3cf27f03780cb473450ab3211722ad37e138986f046df43",
-   "b": "2823cb22f9ea5988e3cf27f03780cb473450ab3211722ad37e138986f046df43",
+   "a": "4a2136c0f462482fff3a28ad0c7c9f10b387c57f99df3220b671e15e1dc6e9a7",
+   "b": "4a2136c0f462482fff3a28ad0c7c9f10b387c57f99df3220b671e15e1dc6e9a7",
    "status": "match"
   },
   {
    "task": "click-table",
-   "a": "e99d7f86c7cdcf2aff6d9ef3a8fefdd191bc415bc0d86c0df8e7496dc814dfdd",
-   "b": "e99d7f86c7cdcf2aff6d9ef3a8fefdd191bc415bc0d86c0df8e7496dc814dfdd",
+   "a": "cec9c8fcdf513b35d6c9bf84a92ebaf60b9d33f8e8768f8323ff94dd7f3b9726",
+   "b": "cec9c8fcdf513b35d6c9bf84a92ebaf60b9d33f8e8768f8323ff94dd7f3b9726",
    "status": "match"
   },
   {
    "task": "click-unique",
-   "a": "3e44be8c12f1aa1849943b340746395fed7c417015678caa6a3f68280d452943",
-   "b": "3e44be8c12f1aa1849943b340746395fed7c417015678caa6a3f68280d452943",
+   "a": "f2750c3ae46f835ed75d7dcce91688787e9258e536a68488e7151af1cb204cab",
+   "b": "f2750c3ae46f835ed75d7dcce91688787e9258e536a68488e7151af1cb204cab",
    "status": "match"
   }
  ],
