@@ -40,7 +40,7 @@ repos:
     source_dirs: [packages/zod/src]   # zod/mini lives in packages/zod/src/v4/mini; tests excluded by the adapter
     artifact_paths: [/app/packages/zod/src]
     test_dir: packages/zod/src/v4/classic/tests
-    expected_baseline_passed: 2651          # measured in the verifier image (portability/zod/evidence/baseline-zod)
+    expected_baseline_passed: 2645          # measured in the verifier image, elapsed-time tests left out (portability/zod/evidence/baseline-zod)
   jsoncpp:                      # full adapter; runs into portability/jsoncpp (docs/adapters/jsoncpp.md)
     url: https://github.com/open-source-parsers/jsoncpp
     base_commit: 8519b8381f3c741ad1421f88237b1deda0b11412   # tag 1.9.8

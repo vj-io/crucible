@@ -515,3 +515,69 @@ def test_code_map_lists_modules_and_their_tests(tmp_path):
 @pytest.mark.parametrize("name", ["click", "zod"])
 def test_adapter_lookup_still_works(name):
     assert get_adapter(name).name == name
+
+
+# ------------------------------------------------------- elapsed-time tests
+
+# Hits of ELAPSED_TIME_CALLS at the pin that measure no duration, as
+# file:line at the pinned commit.
+NOT_A_DURATION = {
+    "packages/zod/src/v3/tests/Mocker.ts:25": "a random Date value",
+    "packages/zod/src/v4/core/tests/compile.test.ts:121": "Date.now() is a value to parse",
+}
+# Left out on the time-budget half of the rule, which no grep finds.
+TIME_BUDGET_ONLY = {
+    "packages/zod/src/v4/core/tests/compile-differential.test.ts::assert mode"
+    " agrees with the parser and the runtime across generated schemas"
+}
+_TEST_CALL = re.compile(r"\s*(?:test|it)(?:\.\w+)*\(\s*([\"'`])(.*?)\1")
+
+
+def _enclosing_test(path: str, line: int) -> str | None:
+    """Title of the last test call that opens at or before `line`."""
+    text = subprocess.run(
+        ["git", "-C", str(ZOD.clone), "show", f"{ZOD.base_commit}:{path}"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    titles = [
+        m.group(2) for ln in text.splitlines()[:line] if (m := _TEST_CALL.match(ln))
+    ]
+    return titles[-1] if titles else None
+
+
+def test_every_elapsed_time_test_at_the_pin_is_left_out():
+    specs = [f":(glob){g}" for g in zod_lang.TEST_GLOBS]
+    hits = git_grep(ZOD, ZOD.base_commit, zod_lang.ELAPSED_TIME_CALLS, specs)
+    assert len(hits) >= 10  # positive control: the grep reached the test files
+    found: set[str] = set()
+    for hit in hits:
+        path, line, _ = hit.split(":", 2)
+        if f"{path}:{line}" in NOT_A_DURATION:
+            continue
+        title = _enclosing_test(path, int(line))
+        ids = {
+            t
+            for t in zod_lang.ELAPSED_TIME_TESTS
+            if t.startswith(f"{path}::")
+            and (t.endswith(f"::{title}") or t.endswith(f" > {title}"))
+        }
+        assert ids, f"{hit}: test {title!r} is not in ELAPSED_TIME_TESTS"
+        found |= ids
+    assert set(zod_lang.ELAPSED_TIME_TESTS) - found == TIME_BUDGET_ONLY
+    for key in NOT_A_DURATION:  # stale entries would hide nothing
+        assert key in {":".join(h.split(":", 2)[:2]) for h in hits}
+
+
+def test_parse_results_drops_the_elapsed_time_tests(tmp_path):
+    left_out = next(iter(zod_lang.ELAPSED_TIME_TESTS))
+    path, name = left_out.split("::", 1)
+    junit = tmp_path / "junit.xml"
+    junit.write_text(
+        "<testsuites><testsuite>"
+        f'<testcase classname="{path}" name="{name}"><failure/></testcase>'
+        f'<testcase classname="{path}" name="kept"/>'
+        "</testsuite></testsuites>"
+    )
+    assert ZOD.parse_results(str(junit)) == {f"{path}::kept": "passed"}
