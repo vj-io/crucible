@@ -32,7 +32,7 @@ https://github.com/vj-io/crucible
 
 ## Demo Video Link
 
-https://vj-io.github.io/crucible/ (GitHub Pages; plays without signing in)
+https://youtu.be/NQZ261VZNZM (YouTube, unlisted: anyone with the link can watch, no sign-in). Same film on the project page: https://vj-io.github.io/crucible/
 
 ## Solution deck
 
@@ -47,5 +47,5 @@ The official 11-slide template, filled by script, exported as PDF under 5 MB.
 - [x] `tasks/` has five or more packages, each with `certificate.json` (six)
 - [x] `TECHNICAL.md` declares every model and tool
 - [x] Every number in the brief, README and deck matches `evidence/`
-- [x] Video link opens signed out (2026-12-03: page, MP4, captions, dashboard and repository all served without auth; video 1920x1080, 4:12, rebuilt around real runs of make replay, make verify, Harbor nop/oracle and the canary demo)
+- [x] Video link opens signed out (2026-12-03: page, MP4, captions, dashboard and repository all served without auth; video 1920x1080, 4:12, rebuilt around real runs of make replay, make verify, Harbor nop/oracle and the canary demo); YouTube upload checked signed out through oEmbed, HTTP 200
 - [x] Deck uses the official template, is a PDF, and is under 5 MB (0.68 MB)
