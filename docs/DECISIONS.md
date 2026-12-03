@@ -207,3 +207,45 @@ Click is unchanged: G7 re-run with the new script on `click-default-from`
 and `click-table`, the two candidates with a recorded timeout (120
 mutants), gives every recorded row unchanged. Both timed-out mutants hang
 inside the feature tests, so they still time out at 120 s.
+
+## Full zod and jsoncpp adapters, outside `tasks/` (3 December 2026)
+
+The official rules ship tasks from exactly one repository, so `tasks/` stays
+click-only. To show the pipeline itself is not click-bound, zod (TypeScript,
+vitest) and jsoncpp (C++, CMake) got full adapters that run every stage into
+their own output roots, `portability/zod/` and `portability/jsoncpp/`. Each
+adapter's own decisions, with their measurements, are in the "Decisions"
+section of `docs/adapters/zod.md` and `docs/adapters/jsoncpp.md`; the ones a
+reviewer is most likely to question:
+
+- **zod grades on the `packages/zod` project with its typecheck.** The whole
+  workspace suite (docs site, packaging and bundle-size projects, and a
+  `compile-mode` re-run of the same tests) took about 355 s a run; the
+  library project alone runs in about 120 s with every type test still
+  graded. Tests are not dropped to hide failures: the stable-pass list
+  handles those.
+- **A zod typecheck that does not finish scores 0.0.** At node's default heap
+  in a 2 GB container tsc died and vitest still reported "no errors". The
+  verifier sizes the heap from the container's memory and the canary has a
+  type-only test that only a completed typecheck fails. The root
+  `evidence/baseline-zod/` (baseline stage, before this adapter) was measured
+  with that silent failure; `portability/zod/evidence/baseline-zod/` replaces
+  it for every later stage.
+- **jsoncpp's hidden tests are `#include`d into `main.cpp`.** Test
+  registration in `src/test_lib_json` is private to `main.cpp`, so a hidden
+  file compiled on its own builds but its tests never run. Every test runs in
+  its own process and a test with no `OK` line (crash, timeout, failed build)
+  counts as failed.
+- **jsoncpp's verifier image builds Debug, the shared library only.** Each
+  gate scenario rebuilds what a patch changed; after a header change a
+  Release build of three library variants took 99 s and this build 14 s,
+  which keeps G7's 120 s quick pass meaningful.
+- **Both verifiers restore everything that is not agent-editable source**
+  (tests, test helpers, build and test configuration, manifests) to the
+  pinned commit after Harbor copies the artifacts, because in both
+  repositories tests sit inside the copied source trees.
+- **Clones carry full upstream history.** `repos/zod` and `repos/jsoncpp` were
+  one-commit clones, so G13's upstream-HEAD search and `make audit` searched
+  only the pin. Both now have full history with `HEAD` at the upstream tip
+  (zod `9758cb66f47e`, 2026-12-02; jsoncpp `93acc7b15504`, 2026-10-26), as
+  `repos/click` already had.
