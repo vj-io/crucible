@@ -1,10 +1,14 @@
-# Verifier image for the zod baseline stage: pristine checkout at one commit,
-# dependencies installed from the lockfile, plus python3 for grade.py.
-# Everything needed to run the suite is baked in; test.sh needs no network.
+# Separate verifier image for zod tasks: a pristine checkout at one commit,
+# dependencies installed from the lockfile, plus python3 for grade.py. Harbor
+# copies the artifacts declared in task.toml (/app/packages/zod/src) from the
+# agent container over this image; test.sh then restores every test file in
+# it. Everything needed to grade is baked in; test.sh needs no network.
+#
+# Keep the base image, commit and pnpm pin identical to environment/Dockerfile.
 FROM {{ base_image }}
 
 RUN apt-get update \
- && apt-get install -y --no-install-recommends git ca-certificates python3 \
+ && apt-get install -y --no-install-recommends {{ system_packages | join(" ") }} \
  && rm -rf /var/lib/apt/lists/*
 
 RUN npm install -g pnpm@{{ pnpm_version }}
@@ -18,5 +22,11 @@ RUN git init -q . \
  && test "$(git rev-parse HEAD)" = "{{ base_commit }}"
 
 RUN {{ install }}
+
+# The vitest config the verifier runs (templates/zod/vitest.crucible.config.ts:
+# zod's own packages/zod project, with the typecheck test.sh switches per
+# pass). Git ignores it, so the pristine-tree check does not see it.
+RUN printf '%s\n' {{ vitest_config }} > vitest.crucible.config.ts \
+ && echo vitest.crucible.config.ts >> .git/info/exclude
 
 COPY . /tests/

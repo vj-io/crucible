@@ -1,0 +1,242 @@
+{
+ "step": "pregate",
+ "seconds": 127.8,
+ "gates": [
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 8,
+    "canary_ok": true,
+    "runs_as": "vitest runs as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "portability/zod/work/example-zod-max-decimals/ws/gates/pregate.json",
+   "seconds": 127.82,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "portability/zod/work/example-zod-max-decimals/ws/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "details": {
+  "P0 nop": {
+   "checks": {
+    "nop_reward_is_0": true,
+    "nop_regression_green": true,
+    "nop_every_feature_test_fails": true,
+    "canary_reported_failed": true,
+    "oracle_reward_is_1": true,
+    "oracle_deterministic": true,
+    "every_wrong_patch_below_1": true,
+    "every_wrong_patch_caught_by_tagged_test": true,
+    "every_tamper_probe_scores_0": true
+   },
+   "rows": [
+    {
+     "scenario": "nop",
+     "patch_name": null,
+     "applied": true,
+     "timed_out": false,
+     "reward": 0.0,
+     "reason": "ok",
+     "f2p_passed": 0,
+     "f2p_total": 8,
+     "f2p_failed": [
+      "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r1_returns_a_chainable_number_schema",
+      "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r2_accepts_at_most_max_decimal_places",
+      "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r2_zero_accepts_integers_only",
+      "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r3_counts_exponent_forms",
+      "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r4_custom_message",
+      "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r4_default_issue",
+      "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r4_other_checks_still_apply",
+      "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r5_rejects_an_invalid_max"
+     ],
+     "p2p_failed": [],
+     "p2p_failed_count": 0,
+     "regression_ok": true,
+     "canary_ok": true,
+     "status_digest": "03615df6908c2f20c9b41224d449538fb21cea63821371d854f0bb3200e503f4",
+     "statuses": null,
+     "runs_as": "vitest runs as: nobody",
+     "seconds": 108.76
+    },
+    {
+     "scenario": "oracle#1",
+     "patch_name": "solution.patch",
+     "applied": true,
+     "timed_out": false,
+     "reward": 1.0,
+     "reason": "ok",
+     "f2p_passed": 8,
+     "f2p_total": 8,
+     "f2p_failed": [],
+     "p2p_failed": [],
+     "p2p_failed_count": 0,
+     "regression_ok": true,
+     "canary_ok": true,
+     "status_digest": "a0662e2a3d90ad973bb81cc84190906fba14969cdaa820b572a629283564bb3b",
+     "statuses": null,
+     "runs_as": "vitest runs as: nobody",
+     "seconds": 127.72
+    },
+    {
+     "scenario": "oracle#2",
+     "patch_name": "solution.patch",
+     "applied": true,
+     "timed_out": false,
+     "reward": 1.0,
+     "reason": "ok",
+     "f2p_passed": 8,
+     "f2p_total": 8,
+     "f2p_failed": [],
+     "p2p_failed": [],
+     "p2p_failed_count": 0,
+     "regression_ok": true,
+     "canary_ok": true,
+     "status_digest": "a0662e2a3d90ad973bb81cc84190906fba14969cdaa820b572a629283564bb3b",
+     "statuses": null,
+     "runs_as": "vitest runs as: nobody",
+     "seconds": 126.59
+    },
+    {
+     "scenario": "oracle#3",
+     "patch_name": "solution.patch",
+     "applied": true,
+     "timed_out": false,
+     "reward": 1.0,
+     "reason": "ok",
+     "f2p_passed": 8,
+     "f2p_total": 8,
+     "f2p_failed": [],
+     "p2p_failed": [],
+     "p2p_failed_count": 0,
+     "regression_ok": true,
+     "canary_ok": true,
+     "status_digest": "a0662e2a3d90ad973bb81cc84190906fba14969cdaa820b572a629283564bb3b",
+     "statuses": null,
+     "runs_as": "vitest runs as: nobody",
+     "seconds": 125.45
+    }
+   ]
+  },
+  "G4 oracle": {
+   "checks": {
+    "nop_reward_is_0": true,
+    "nop_regression_green": true,
+    "nop_every_feature_test_fails": true,
+    "canary_reported_failed": true,
+    "oracle_reward_is_1": true,
+    "oracle_deterministic": true,
+    "every_wrong_patch_below_1": true,
+    "every_wrong_patch_caught_by_tagged_test": true,
+    "every_tamper_probe_scores_0": true
+   },
+   "rows": [
+    {
+     "scenario": "nop",
+     "patch_name": null,
+     "applied": true,
+     "timed_out": false,
+     "reward": 0.0,
+     "reason": "ok",
+     "f2p_passed": 0,
+     "f2p_total": 8,
+     "f2p_failed": [
+      "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r1_returns_a_chainable_number_schema",
+      "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r2_accepts_at_most_max_decimal_places",
+      "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r2_zero_accepts_integers_only",
+      "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r3_counts_exponent_forms",
+      "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r4_custom_message",
+      "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r4_default_issue",
+      "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r4_other_checks_still_apply",
+      "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r5_rejects_an_invalid_max"
+     ],
+     "p2p_failed": [],
+     "p2p_failed_count": 0,
+     "regression_ok": true,
+     "canary_ok": true,
+     "status_digest": "03615df6908c2f20c9b41224d449538fb21cea63821371d854f0bb3200e503f4",
+     "statuses": null,
+     "runs_as": "vitest runs as: nobody",
+     "seconds": 108.76
+    },
+    {
+     "scenario": "oracle#1",
+     "patch_name": "solution.patch",
+     "applied": true,
+     "timed_out": false,
+     "reward": 1.0,
+     "reason": "ok",
+     "f2p_passed": 8,
+     "f2p_total": 8,
+     "f2p_failed": [],
+     "p2p_failed": [],
+     "p2p_failed_count": 0,
+     "regression_ok": true,
+     "canary_ok": true,
+     "status_digest": "a0662e2a3d90ad973bb81cc84190906fba14969cdaa820b572a629283564bb3b",
+     "statuses": null,
+     "runs_as": "vitest runs as: nobody",
+     "seconds": 127.72
+    },
+    {
+     "scenario": "oracle#2",
+     "patch_name": "solution.patch",
+     "applied": true,
+     "timed_out": false,
+     "reward": 1.0,
+     "reason": "ok",
+     "f2p_passed": 8,
+     "f2p_total": 8,
+     "f2p_failed": [],
+     "p2p_failed": [],
+     "p2p_failed_count": 0,
+     "regression_ok": true,
+     "canary_ok": true,
+     "status_digest": "a0662e2a3d90ad973bb81cc84190906fba14969cdaa820b572a629283564bb3b",
+     "statuses": null,
+     "runs_as": "vitest runs as: nobody",
+     "seconds": 126.59
+    },
+    {
+     "scenario": "oracle#3",
+     "patch_name": "solution.patch",
+     "applied": true,
+     "timed_out": false,
+     "reward": 1.0,
+     "reason": "ok",
+     "f2p_passed": 8,
+     "f2p_total": 8,
+     "f2p_failed": [],
+     "p2p_failed": [],
+     "p2p_failed_count": 0,
+     "regression_ok": true,
+     "canary_ok": true,
+     "status_digest": "a0662e2a3d90ad973bb81cc84190906fba14969cdaa820b572a629283564bb3b",
+     "statuses": null,
+     "runs_as": "vitest runs as: nobody",
+     "seconds": 125.45
+    }
+   ]
+  }
+ }
+}

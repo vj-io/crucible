@@ -1,0 +1,188 @@
+{
+ "step": "mutation",
+ "seconds": 514.4,
+ "gates": [
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 14,
+    "killed": 14,
+    "timeouts_counted_as_killed": 14,
+    "equivalent": 0,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "portability/zod/work/example-zod-max-decimals/ws/gates/mutation.json",
+   "seconds": 514.39,
+   "skipped": null
+  }
+ ],
+ "details": {
+  "G7 mutation": {
+   "score": 1.0,
+   "note": "a timeout counts as killed; a mutant that survives the quick pass is re-scored with the full verifier",
+   "mutants": [
+    {
+     "id": "m001",
+     "operator": "drop-not",
+     "file": "packages/zod/src/v4/classic/schemas.ts",
+     "line": 1185,
+     "description": "line 1185 (drop-not): `!` removed in `if (!Number.isInteger(max) || max < 0) {`",
+     "state": "killed",
+     "reward": null,
+     "timed_out": true,
+     "reason": "timed out after 120s"
+    },
+    {
+     "id": "m002",
+     "operator": "negate-if",
+     "file": "packages/zod/src/v4/classic/schemas.ts",
+     "line": 1185,
+     "description": "line 1185 (negate-if): `!Number.isInteger(max) || max < 0` -> `!(...)` in `if (!Number.isInteger(max) || max < 0) {`",
+     "state": "killed",
+     "reward": null,
+     "timed_out": true,
+     "reason": "timed out after 120s"
+    },
+    {
+     "id": "m003",
+     "operator": "and-or",
+     "file": "packages/zod/src/v4/classic/schemas.ts",
+     "line": 1185,
+     "description": "line 1185 (and-or): `||` -> `&&` in `if (!Number.isInteger(max) || max < 0) {`",
+     "state": "killed",
+     "reward": null,
+     "timed_out": true,
+     "reason": "timed out after 120s"
+    },
+    {
+     "id": "m004",
+     "operator": "flip-compare",
+     "file": "packages/zod/src/v4/classic/schemas.ts",
+     "line": 1185,
+     "description": "line 1185 (flip-compare): `<` -> `<=` in `if (!Number.isInteger(max) || max < 0) {`",
+     "state": "killed",
+     "reward": null,
+     "timed_out": true,
+     "reason": "timed out after 120s"
+    },
+    {
+     "id": "m005",
+     "operator": "const+1",
+     "file": "packages/zod/src/v4/classic/schemas.ts",
+     "line": 1185,
+     "description": "line 1185 (const+1): `0` -> `1` in `if (!Number.isInteger(max) || max < 0) {`",
+     "state": "killed",
+     "reward": null,
+     "timed_out": true,
+     "reason": "timed out after 120s"
+    },
+    {
+     "id": "m006",
+     "operator": "delete-statement",
+     "file": "packages/zod/src/v4/classic/schemas.ts",
+     "line": 1186,
+     "description": "line 1186 (delete-statement): delete `throw new RangeError(`maxDecimals() expects a non-negativ...` in `throw new RangeError(`maxDecimals() expects a non-negative integer, received ...`",
+     "state": "killed",
+     "reward": null,
+     "timed_out": true,
+     "reason": "timed out after 120s"
+    },
+    {
+     "id": "m007",
+     "operator": "flip-compare",
+     "file": "packages/zod/src/v4/classic/schemas.ts",
+     "line": 1189,
+     "description": "line 1189 (flip-compare): `===` -> `!==` in `typeof params === \"string\" ? params : (params?.message ?? `Expected at most $...`",
+     "state": "killed",
+     "reward": null,
+     "timed_out": true,
+     "reason": "timed out after 120s"
+    },
+    {
+     "id": "m008",
+     "operator": "return-undefined",
+     "file": "packages/zod/src/v4/classic/schemas.ts",
+     "line": 1190,
+     "description": "line 1190 (return-undefined): `return this.refine((value) => decimalPlaces(value) <= max, message)` -> `return undefined` in `return this.refine((value) => decimalPlaces(value) <= max, message);`",
+     "state": "killed",
+     "reward": null,
+     "timed_out": true,
+     "reason": "timed out after 120s"
+    },
+    {
+     "id": "m009",
+     "operator": "flip-compare",
+     "file": "packages/zod/src/v4/classic/schemas.ts",
+     "line": 1190,
+     "description": "line 1190 (flip-compare): `<=` -> `<` in `return this.refine((value) => decimalPlaces(value) <= max, message);`",
+     "state": "killed",
+     "reward": null,
+     "timed_out": true,
+     "reason": "timed out after 120s"
+    },
+    {
+     "id": "m010",
+     "operator": "const+1",
+     "file": "packages/zod/src/v4/classic/schemas.ts",
+     "line": 1206,
+     "description": "line 1206 (const+1): `1` -> `2` in `const fraction = mantissa!.split(\".\")[1] ?? \"\";`",
+     "state": "killed",
+     "reward": null,
+     "timed_out": true,
+     "reason": "timed out after 120s"
+    },
+    {
+     "id": "m011",
+     "operator": "const-1",
+     "file": "packages/zod/src/v4/classic/schemas.ts",
+     "line": 1206,
+     "description": "line 1206 (const-1): `1` -> `0` in `const fraction = mantissa!.split(\".\")[1] ?? \"\";`",
+     "state": "killed",
+     "reward": null,
+     "timed_out": true,
+     "reason": "timed out after 120s"
+    },
+    {
+     "id": "m012",
+     "operator": "return-undefined",
+     "file": "packages/zod/src/v4/classic/schemas.ts",
+     "line": 1207,
+     "description": "line 1207 (return-undefined): `return Math.max(0, fraction.length - Number(exponent))` -> `return undefined` in `return Math.max(0, fraction.length - Number(exponent));`",
+     "state": "killed",
+     "reward": null,
+     "timed_out": true,
+     "reason": "timed out after 120s"
+    },
+    {
+     "id": "m013",
+     "operator": "const+1",
+     "file": "packages/zod/src/v4/classic/schemas.ts",
+     "line": 1207,
+     "description": "line 1207 (const+1): `0` -> `1` in `return Math.max(0, fraction.length - Number(exponent));`",
+     "state": "killed",
+     "reward": null,
+     "timed_out": true,
+     "reason": "timed out after 120s"
+    },
+    {
+     "id": "m014",
+     "operator": "arith",
+     "file": "packages/zod/src/v4/classic/schemas.ts",
+     "line": 1207,
+     "description": "line 1207 (arith): `-` -> `+` in `return Math.max(0, fraction.length - Number(exponent));`",
+     "state": "killed",
+     "reward": null,
+     "timed_out": true,
+     "reason": "timed out after 120s"
+    }
+   ],
+   "survivors": []
+  }
+ }
+}

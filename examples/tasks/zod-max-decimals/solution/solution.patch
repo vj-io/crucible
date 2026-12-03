@@ -1,0 +1,46 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 90a05df..5e92134 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1100,6 +1100,11 @@ export interface _ZodNumber<Internals extends core.$ZodNumberInternals = core.$Z
+   multipleOf(value: number, params?: string | core.$ZodCheckMultipleOfParams): this;
+   /** @deprecated Use `.multipleOf()` instead. */
+   step(value: number, params?: string | core.$ZodCheckMultipleOfParams): this;
++  /**
++   * Accepts only numbers with at most `max` digits after the decimal point.
++   * `max` must be a non-negative integer; `0` accepts integers only.
++   */
++  maxDecimals(max: number, params?: string | { message?: string | undefined }): this;
+ 
+   /** @deprecated In v4 and later, z.number() does not allow infinite values by default. This is a no-op. */
+   finite(params?: unknown): this;
+@@ -1176,6 +1181,14 @@ export const ZodNumber: core.$constructor<ZodNumber> = /*@__PURE__*/ core.$const
+     step(value, params) {
+       return this.check(checks.multipleOf(value, params));
+     },
++    maxDecimals(max, params) {
++      if (!Number.isInteger(max) || max < 0) {
++        throw new RangeError(`maxDecimals() expects a non-negative integer, received ${max}`);
++      }
++      const message =
++        typeof params === "string" ? params : (params?.message ?? `Expected at most ${max} decimal places`);
++      return this.refine((value) => decimalPlaces(value) <= max, message);
++    },
+     finite() {
+       return this;
+     },
+@@ -1186,6 +1199,14 @@ export function number(params?: string | core.$ZodNumberParams): ZodNumber {
+   return core._number(ZodNumber, params);
+ }
+ 
++// Digits after the decimal point in the shortest form JavaScript prints for
++// `value`, so exponent forms count too: 1e-7 has 7, 1.5e-3 has 4, 1e21 has 0.
++function decimalPlaces(value: number): number {
++  const [mantissa, exponent = "0"] = String(Math.abs(value)).split("e");
++  const fraction = mantissa!.split(".")[1] ?? "";
++  return Math.max(0, fraction.length - Number(exponent));
++}
++
+ // ZodNumberFormat
+ export interface ZodNumberFormat<Format extends $ZodNumberFormats = $ZodNumberFormats> extends ZodNumber {
+   _zod: core.$ZodNumberFormatInternals<Format>;

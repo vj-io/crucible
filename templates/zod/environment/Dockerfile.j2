@@ -1,0 +1,36 @@
+# Agent environment: {{ repo_name }} at the pinned baseline commit, with its
+# dependencies installed from the lockfile.
+# Nothing from tests/ or solution/ may be copied into this image
+# (harbor lint rule: agent-image-test-leak).
+#
+# The base image is pinned by digest (harbor lint rule: unpinned-image).
+FROM {{ base_image }}
+
+# git: used by the agent and by solution/solve.sh (git apply).
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends {{ system_packages | join(" ") }} \
+ && rm -rf /var/lib/apt/lists/*
+
+RUN npm install -g pnpm@{{ pnpm_version }}
+
+# The agent runs as an unprivileged user that owns the checkout (harbor lint
+# rule: root-agent); solution/solve.sh runs as this user too. The node image's
+# own user holds uid 1000, so it gives way to "agent".
+RUN userdel --remove node \
+ && useradd --create-home --uid 1000 agent \
+ && mkdir /app \
+ && chown agent:agent /app
+
+USER agent
+WORKDIR /app
+
+# Fetch exactly one commit: reproducible, small, and no later upstream
+# history for an agent to read. The install runs as the agent, so the agent
+# owns node_modules without a second copy of it in another layer.
+RUN git init -q . \
+ && git remote add origin {{ repo_url }} \
+ && git fetch -q --depth 1 origin {{ base_commit }} \
+ && git checkout -q FETCH_HEAD \
+ && test "$(git rev-parse HEAD)" = "{{ base_commit }}"
+
+RUN {{ install }}

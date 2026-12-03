@@ -27,17 +27,20 @@ repos:
     artifact_paths: [/app/src]
     test_dir: tests
     expected_baseline_passed: 2434          # measured on the host; confirm in the image
-  zod:                          # baseline stage only (one repository per submission)
+  zod:                          # full adapter; tasks go to portability/zod (docs/adapters/zod.md)
     url: https://github.com/colinhacks/zod
     base_commit: e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653   # tag v4.5.4 (last release using pnpm; v4.6 moved to nub)
     base_version: "v4.5.4"
     license: MIT
     language: typescript
     base_image: node:24.11.1-bookworm-slim@sha256:48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57
+    system_packages: [git, ca-certificates, python3]   # python3: grade.py
     install: pnpm install --frozen-lockfile
-    source_dirs: [packages/zod/src, packages/mini/src]
-    artifact_paths: [/app/packages]
-    test_dir: packages
+    pnpm_version: "10.12.1"     # the repository's own packageManager pin
+    source_dirs: [packages/zod/src]   # zod/mini lives in packages/zod/src/v4/mini; tests excluded by the adapter
+    artifact_paths: [/app/packages/zod/src]
+    test_dir: packages/zod/src/v4/classic/tests
+    expected_baseline_passed: 2651          # measured in the verifier image (portability/zod/evidence/baseline-zod)
   jsoncpp:                      # baseline stage only
     url: https://github.com/open-source-parsers/jsoncpp
     base_commit: 8519b8381f3c741ad1421f88237b1deda0b11412   # tag 1.9.8
