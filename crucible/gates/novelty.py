@@ -7,7 +7,7 @@ import difflib
 import re
 import time
 
-from crucible.gates._scoring import defined_names, ere, git_grep
+from crucible.gates._scoring import ere, git_grep
 from crucible.models import Candidate, GateResult
 from crucible.workspace import Workspace
 
@@ -17,7 +17,7 @@ NEAREST = 5
 
 def nearest_existing(adapter, names: list[str], ref: str = "HEAD") -> list[str]:
     """The public names already in the source that look most like the candidate's."""
-    existing = sorted(n for n in defined_names(adapter, ref) if not n.startswith("_"))
+    existing = sorted(n for n in adapter.defined_names(ref) if not n.startswith("_"))
     scored: dict[str, float] = {}
     for raw in names:
         bare = re.sub(r"^[-\s]+|[=(].*$", "", raw).split(".")[-1].lower()

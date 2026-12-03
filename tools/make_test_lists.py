@@ -125,7 +125,7 @@ def main() -> int:
 
         for name in LISTS:
             shutil.copy(ws.tests / f"{name}.json", tests / f"{name}.json")
-        new_canary = canary_file_name(nonce, ws.feature_tests())
+        new_canary = canary_file_name(adapter, nonce, ws.feature_tests())
         old_canary.unlink()
         shutil.copy(ws.tests / new_canary, tests / new_canary)
 

@@ -10,14 +10,23 @@ from pathlib import Path
 import pytest
 
 from crucible.adapters import get_adapter
+from crucible.adapters.python_lang import in_modules
 from crucible.models import ScenarioResult
-from crucible.stages.lists import classify, derive_lists, in_modules
+from crucible.stages.lists import classify, derive_lists
 
 F = "tests.test_x_feature::test_r1_a"
 C = "tests.test_zz_canary_abc123::test_canary_abc123_must_fail"
 U = "tests.test_basic::test_up"
 STEMS = {"test_x_feature"}
 CANARY = "test_zz_canary_abc123"
+
+
+def is_feature(test_id: str) -> bool:
+    return in_modules(test_id, STEMS)
+
+
+def is_canary(test_id: str) -> bool:
+    return in_modules(test_id, {CANARY})
 
 
 def runs(n: int, **statuses: str) -> list[dict[str, str]]:
@@ -37,7 +46,7 @@ def test_in_modules_matches_file_stem_and_test_classes():
 
 
 def test_clean_task_passes_all_three():
-    d = classify(*clean(), STEMS, CANARY)
+    d = classify(*clean(), is_feature, is_canary)
     assert d["fail_to_pass"] == [F] and d["pass_to_pass"] == [U]
     assert d["canary"] == [C]
     assert d["problems"] == {"G1": [], "G2": [], "G3": []}
@@ -47,7 +56,7 @@ def test_clean_task_passes_all_three():
 def test_g1_feature_test_must_fail_at_baseline(status):
     base, solved = clean()
     base[1][F] = status
-    d = classify(base, solved, STEMS, CANARY)
+    d = classify(base, solved, is_feature, is_canary)
     assert d["problems"]["G1"] and F in d["problems"]["G1"][0]
     assert d["fail_to_pass"] == []
 
@@ -55,7 +64,7 @@ def test_g1_feature_test_must_fail_at_baseline(status):
 def test_g1_feature_test_must_pass_with_solution():
     base, solved = clean()
     solved[2][F] = "failed"
-    assert classify(base, solved, STEMS, CANARY)["problems"]["G1"]
+    assert classify(base, solved, is_feature, is_canary)["problems"]["G1"]
 
 
 def test_g1_canary_must_fail_everywhere():
@@ -63,20 +72,20 @@ def test_g1_canary_must_fail_everywhere():
     solved[0][C] = "passed"
     assert (
         "canary did not fail"
-        in classify(base, solved, STEMS, CANARY)["problems"]["G1"][0]
+        in classify(base, solved, is_feature, is_canary)["problems"]["G1"][0]
     )
     base, solved = clean()
     for r in base + solved:
         del r[C]
-    assert "no canary" in classify(base, solved, STEMS, CANARY)["problems"]["G1"][0]
+    assert "no canary" in classify(base, solved, is_feature, is_canary)["problems"]["G1"][0]
 
 
 def test_g2_regression_named_and_excusable():
     base, solved = clean()
     solved[0][U] = "failed"
-    d = classify(base, solved, STEMS, CANARY)
+    d = classify(base, solved, is_feature, is_canary)
     assert len(d["problems"]["G2"]) == 1 and U in d["problems"]["G2"][0]
-    d = classify(base, solved, STEMS, CANARY, excused={U})
+    d = classify(base, solved, is_feature, is_canary, excused={U})
     assert d["problems"]["G2"] == [] and d["expected_changes"] == [U]
     assert U not in d["pass_to_pass"]
 
@@ -84,11 +93,11 @@ def test_g2_regression_named_and_excusable():
 def test_g3_nondeterminism_vs_inherent_flake():
     base, solved = clean()
     solved[1][U] = "failed"  # stable at baseline, flaky with the solution
-    assert classify(base, solved, STEMS, CANARY)["problems"]["G3"]
+    assert classify(base, solved, is_feature, is_canary)["problems"]["G3"]
     base, solved = clean()
     base[1][U] = "failed"  # flaky before the solution: excluded and listed
     solved[1][U] = "failed"
-    d = classify(base, solved, STEMS, CANARY)
+    d = classify(base, solved, is_feature, is_canary)
     assert d["flaky"] == [U] and U not in d["pass_to_pass"]
     assert d["problems"] == {"G1": [], "G2": [], "G3": []}
 
@@ -211,13 +220,14 @@ def test_expected_changes_accept_pytest_node_ids(example_ws, monkeypatch):
 def test_canary_looks_like_a_feature_test_and_avoids_taken_names():
     from crucible.verifier import canary_file_name, canary_tests, render_canary
 
-    name = canary_file_name("abc123")
+    click = get_adapter("click")
+    name = canary_file_name(click, "abc123")
     assert name.startswith("test_") and name.endswith("_feature.py")
-    assert canary_file_name("abc123", {name}) != name
+    assert canary_file_name(click, "abc123", {name}) != name
     tests = canary_tests("abc123")
     assert len({n for n, _ in tests}) == 1
-    text = render_canary("abc123", "pkg")
-    assert "canary" not in name + text and text.startswith("import pkg\n")
+    text = render_canary(click, "abc123")
+    assert "canary" not in name + text and text.startswith("import click\n")
     for fn, attr in tests:
         assert (
             f"def {fn}():" in text and f'"{attr}"' in text and fn.startswith("test_r")

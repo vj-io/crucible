@@ -129,9 +129,9 @@ def source_text(adapter) -> str:
 
 def edit_allowed(adapter, save_helpers: bool = False) -> list[str]:
     """--allowedTools for an editing agent: file tools, the test helper, the
-    adapter's own test command (the CLI backend sets its import path), and
+    adapter's own test command (the CLI backend sets its environment), and
     read-only git."""
-    test_cmd = " ".join(adapter.host_test_argv("python")[:3])
+    test_cmd = adapter.container_test_command
     allowed = ["Read", "Edit", "Write", "Glob", "Grep"]
     allowed += ["Bash(./crucible-test:*)", f"Bash({test_cmd}:*)", *READ_ONLY_BASH]
     if save_helpers:

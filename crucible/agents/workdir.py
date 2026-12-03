@@ -54,7 +54,7 @@ def source_diff(cwd: Path, pathspecs: list[str]) -> str:
 
 def new_test_files(adapter, cwd: Path) -> dict[str, str]:
     """Untracked files under the test dir that match the feature-test glob."""
-    pattern = getattr(adapter, "feature_test_glob", "*")
+    pattern = adapter.feature_test_glob
     out = git(
         cwd, "status", "--porcelain", "--untracked-files=all", "--", adapter.test_dir
     )
@@ -93,9 +93,13 @@ def _sh_value(value: str) -> str:
 
 
 def _test_helper(adapter) -> str:
-    env = {"PYTHONDONTWRITEBYTECODE": "1", **adapter.host_env(Path(_AT_RUN))}
+    # Values and argv words may name the checkout: _AT_RUN becomes "$ROOT".
+    at_run = Path(_AT_RUN)
+    env = adapter.host_env(at_run)
     exports = "".join(f"export {k}={_sh_value(v)}\n" for k, v in env.items())
-    argv = " ".join(shlex.quote(a) for a in adapter.host_test_argv(sys.executable))
+    argv = " ".join(
+        _sh_value(a) for a in adapter.host_test_argv(sys.executable, at_run)
+    )
     return f"""#!/bin/sh
 # ./crucible-test [tests and options]: run tests against this checkout.
 # ./crucible-test --baseline <test files> [options]: run the given test files

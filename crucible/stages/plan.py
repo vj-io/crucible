@@ -107,7 +107,7 @@ def plan(adapter, cfg: Config, count: int, dirs: Dirs | None = None) -> list[Slo
     """Fill `count` slots and write work/plan.json with the constraint check."""
     dirs = dirs or Dirs()
     rng = random.Random(cfg.seed)
-    ideas = adapter.seed_ideas() if hasattr(adapter, "seed_ideas") else []
+    ideas = adapter.seed_ideas()
     picks = _choose(
         ideas or _generic_ideas(adapter),
         [s.key for s in adapter.subsystems],

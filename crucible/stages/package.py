@@ -15,9 +15,9 @@ from pathlib import Path
 from jinja2 import Template
 
 import crucible
-from crucible.config import TEMPLATES, Dirs
+from crucible.config import Dirs
 from crucible.models import Candidate, Certificate
-from crucible.verifier import write_lf
+from crucible.verifier import template_path, write_lf
 from crucible.workspace import Workspace
 
 CERTIFICATE = "certificate.json"
@@ -51,8 +51,9 @@ def _toml_str(s: str) -> str:
     return json.dumps(" ".join(s.split()), ensure_ascii=False)[1:-1]
 
 
-def _render(name: str, **ctx) -> str:
-    src = (TEMPLATES / name).read_text()
+def _render(adapter, name: str, **ctx) -> str:
+    """templates/<name>, or the repository's own copy of it, rendered."""
+    src = template_path(name, adapter.templates_dir).read_text()
     return Template(src, keep_trailing_newline=True).render(**ctx)
 
 
@@ -71,15 +72,16 @@ def _docker_ctx(adapter) -> dict:
 def render_tests_dockerfile(adapter) -> str:
     """The separate verifier's image; the sandbox builds the same file
     without its final COPY (crucible.sandbox.render_verifier_dockerfile)."""
-    return _render("tests/Dockerfile.j2", **_docker_ctx(adapter))
+    return _render(adapter, "tests/Dockerfile.j2", **_docker_ctx(adapter))
 
 
 def render_task_toml(adapter, cand: Candidate) -> str:
     subsystem = cand.slot.subsystem
     change_kind = cand.change_kind or cand.slot.change_kind
     return _render(
+        adapter,
         "task.toml.j2",
-        artifact_path=adapter.artifact_path,
+        artifact_paths=adapter.artifact_paths,
         org=ORG,
         task_id=cand.id,
         description=_toml_str(cand.summary or cand.title),
@@ -123,6 +125,7 @@ def package_one(adapter, ws: Workspace, dest: Path) -> Path:
     write_lf(
         dest / "environment" / "Dockerfile",
         _render(
+            adapter,
             "environment/Dockerfile.j2",
             repo_name=_repo_name(adapter.repo_url),
             **_docker_ctx(adapter),
@@ -130,7 +133,7 @@ def package_one(adapter, ws: Workspace, dest: Path) -> Path:
     )
     write_lf(
         dest / "solution" / "solve.sh",
-        (TEMPLATES / "solution" / "solve.sh").read_text(),
+        template_path("solution/solve.sh", adapter.templates_dir).read_text(),
         executable=True,
     )
     write_lf(dest / "solution" / "solution.patch", ws.solution.read_text())
@@ -198,7 +201,7 @@ def set_gates(adapter, cfg, dirs: Dirs) -> list:
     cands = {i: ws.load() for i, ws in by_id.items()}
     order = sorted(ids, key=lambda i: (cands[i].slot.id, i))
     keep, dropped = pick_distinct(
-        [(i, variation.changed_symbols(by_id[i].solution.read_text())) for i in order]
+        [(i, adapter.changed_symbols(by_id[i].solution.read_text())) for i in order]
     )
     for tid, (other, symbols) in dropped.items():
         reason = (
@@ -210,5 +213,5 @@ def set_gates(adapter, cfg, dirs: Dirs) -> list:
     workspaces = [by_id[i] for i in keep]
     return [
         cross_task.run(adapter, workspaces, dirs),
-        variation.run([cands[i] for i in keep], workspaces, cfg, dirs),
+        variation.run(adapter, [cands[i] for i in keep], workspaces, cfg, dirs),
     ]

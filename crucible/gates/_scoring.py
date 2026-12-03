@@ -151,24 +151,6 @@ def source_files(adapter, ref: str | None = None) -> list[str]:
     return r.stdout.split()
 
 
-_DEF = (
-    r"^[[:space:]]*(async[[:space:]]+def|def|class)[[:space:]]+[A-Za-z_][A-Za-z0-9_]*"
-)
-_ASSIGN = r"^[A-Za-z_][A-Za-z0-9_]*[[:space:]]*(:[^=]*)?="
-
-
-def defined_names(adapter, ref: str) -> set[str]:
-    """Names the source defines at `ref` (def, class, module-level assignment)."""
-    names: set[str] = set()
-    for pat in (_DEF, _ASSIGN):
-        for text in git_grep(adapter, ref, pat, adapter.source_pathspecs(), only=True):
-            if m := re.search(r"(?:def|class)\s+(\w+)", text) or re.match(
-                r"(\w+)", text
-            ):
-                names.add(m.group(1))
-    return names
-
-
 # --- scoring attack patches ---------------------------------------------------
 
 

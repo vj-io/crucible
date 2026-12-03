@@ -9,20 +9,14 @@ from crucible.gates._scoring import added_lines, parse_patch, source_files
 from crucible.models import Candidate, GateResult
 from crucible.workspace import Workspace
 
-_PRIVATE = (
-    re.compile(r"^\s*(?:async\s+def|def|class)\s+(_\w+)"),
-    re.compile(r"^\s*(_\w+)\s*(?::[^=]*)?=(?!=)"),
-    re.compile(r"\bself\.(_\w+)\s*(?::[^=]*)?=(?!=)"),
-)
-
 
 def _squash(text: str) -> str:
     return " ".join(text.split())
 
 
 def run(cand: Candidate, ws: Workspace, max_chars: int, adapter=None) -> GateResult:
-    """`adapter` is only used to list the source files; without it it is looked
-    up from the candidate id."""
+    """`adapter` lists the source files and reads private names off added
+    lines; without it it is looked up from the candidate id."""
     start = time.monotonic()
     if adapter is None:
         from crucible.adapters import get_adapter
@@ -51,11 +45,10 @@ def run(cand: Candidate, ws: Workspace, max_chars: int, adapter=None) -> GateRes
     )
     private = sorted(
         {
-            m.group(1)
+            name
             for _, _, text in added
-            for rx in _PRIVATE
-            if (m := rx.search(text)) and not m.group(1).endswith("__")
-            if re.search(rf"\b{re.escape(m.group(1))}\b", instruction)
+            for name in adapter.private_names(text)
+            if re.search(rf"\b{re.escape(name)}\b", instruction)
         }
     )
     details = ws.write_gate_details(

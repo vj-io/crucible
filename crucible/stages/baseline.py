@@ -73,7 +73,7 @@ def run(adapter, dirs: Dirs, runs: int = 3) -> dict:
         for name in VERIFIER_FILES:
             write_lf(
                 tests / name,
-                verifier_file(name, getattr(adapter, "templates_dir", None)),
+                verifier_file(name, adapter.templates_dir),
                 name.endswith(".sh"),
             )
         results = run_many(
@@ -83,8 +83,9 @@ def run(adapter, dirs: Dirs, runs: int = 3) -> dict:
             workers=min(runs, WORKERS),
         )
 
-    s = summarize(results, getattr(adapter, "expected_baseline_passed", None))
-    # click's folder is cited by the README: other repositories get their own.
+    s = summarize(results, adapter.expected_baseline_passed)
+    # The configured repository's folder is cited by the README: other
+    # repositories get their own.
     other = adapter.name != load_config().repo
     out = dirs.evidence / (f"baseline-{adapter.name}" if other else "baseline")
     out.mkdir(parents=True, exist_ok=True)

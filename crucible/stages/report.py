@@ -881,7 +881,12 @@ def report(dirs: Dirs, cfg=None, ledger_dir: Path | None = None) -> dict:
     }
     funnel = build_funnel(dirs, shipped)
     rejected_ids = [r["id"] for r in _rejections(dirs) if r["id"] not in shipped]
-    rows = read_ledger(ledger_dir or dirs.ledger, all_cands)
+    # Every repository records into the one ledger; count this one's calls.
+    rows = [
+        r
+        for r in read_ledger(ledger_dir or dirs.ledger, all_cands)
+        if str(r["candidate"] or "").startswith(f"{cfg.repo}-")
+    ]
     index = ledger_index(rows, shipped, rejected_ids)
     models: dict[str, list[str]] = {}
     for row in rows:

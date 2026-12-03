@@ -182,7 +182,7 @@ def run(
         "container_source": ", ".join(
             f"`{adapter.app_dir}/{d}`" for d in adapter.source_dirs
         ),
-        "container_test_command": " ".join(adapter.host_test_argv("python")[:3]),
+        "container_test_command": adapter.container_test_command,
         "subsystem": slot.subsystem,
         "change_kind": slot.change_kind,
         "workdir_rules": runner.workdir_rules(),

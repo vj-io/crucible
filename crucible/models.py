@@ -76,14 +76,16 @@ class ScenarioResult(BaseModel):
     canary_ok: bool | None = None
     status_digest: str | None = None  # sha256 of {test id: status}
     statuses: dict[str, str] | None = None  # full map, only when asked for
-    runs_as: str | None = None  # first line of pytest.log ("pytest runs as: nobody")
+    runs_as: str | None = (
+        None  # first line of the runner's log ("<runner> runs as: nobody")
+    )
     seconds: float = 0.0
 
 
 class Candidate(BaseModel):
     """A task under construction. Lives at work/<id>/candidate.json."""
 
-    id: str  # "<adapter>-<slug>", e.g. "click-bytesize-type"
+    id: str  # "<adapter name>-<slug>"
     slot: Slot
     title: str = ""
     summary: str = ""
@@ -93,7 +95,7 @@ class Candidate(BaseModel):
     changed_symbols: list[str] = Field(default_factory=list)
     novelty_probes: list[str] = Field(default_factory=list)
     expected_changes: list[dict[str, str]] = Field(default_factory=list)
-    feature_test_file: str = ""  # e.g. "test_bytesize_type_feature.py"
+    feature_test_file: str = ""  # adapter.feature_test_name(slug)
     canary_nonce: str = ""
     fail_to_pass: list[str] = Field(default_factory=list)
     pass_to_pass_count: int = 0

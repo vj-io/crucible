@@ -10,6 +10,7 @@ PNPM_VERSION = "10.12.1"  # the repository's own packageManager pin
 class ZodAdapter(BaselineOnlyAdapter):
     name = "zod"
     language = "typescript"
+    runner_log = "vitest.log"
     dockerfile_extra = {"pnpm_version": PNPM_VERSION}
 
     def test_command(self, junit_path: str) -> list[str]:

@@ -97,7 +97,13 @@ class Workspace:
         ]
 
     def feature_tests(self) -> dict[str, str]:
-        return {p.name: p.read_text() for p in sorted(self.feature_dir.glob("*.py"))}
+        """{file name: source} of the hidden test files; nothing else is
+        written to feature/."""
+        return {
+            p.name: p.read_text()
+            for p in sorted(self.feature_dir.glob("*"))
+            if p.is_file()
+        }
 
     def write_gate_details(self, key: str, data: object) -> str:
         path = self.gate_file(key)
