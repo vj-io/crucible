@@ -83,7 +83,10 @@ in order:
 4. **Rebuild what changed.** Harbor keeps the agent's file times, which can
    be older than the image's build, so every changed source file is touched
    before `cmake --build build` runs (as `nobody`, empty environment, no
-   network). Ninja rebuilds only what depends on it.
+   network). Ninja rebuilds only what depends on it. If that build fails
+   and it had hidden test files, `main.cpp` is checked out again and the
+   build repeated without them: the upstream tests then run, and every
+   hidden test fails as not compiled.
 5. Every unit test in its own process as `nobody` with an empty
    environment; output goes to files (a process left behind cannot hold a
    pipe open); after every test, every process of `nobody` is killed and
@@ -278,3 +281,13 @@ change to one `.cpp` only that file and the links.
 - **The worked example's hidden tests compile on the baseline** (a
   string-keyed writer setting), so all nine probes reach the runner; see
   "Tamper probes".
+- **A build that fails with the hidden test files is repeated without
+  them.** All tests share one binary, so a hidden test that calls a name
+  the baseline lacks (any new public API) would otherwise fail every
+  upstream test at the baseline, and the pipeline keeps as pass-to-pass
+  only tests that passed there: the list came out empty, with no gate
+  failing. The retry can only remove hidden tests, which then fail, so it
+  cannot raise a reward. Measured: a new-member test at the baseline gives
+  129 upstream passes and the hidden test failed; the harness before this
+  change reported every test failed
+  (`test_hidden_test_of_a_new_api_keeps_the_upstream_tests_at_the_baseline`).

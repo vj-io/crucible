@@ -152,6 +152,59 @@ def test_verifier_end_to_end(tmp_path):
     assert wide.reward == 1.0 and wide.status_digest == rs["oracle"].status_digest
 
 
+NEW_API_TEST = """struct NewApiTest : JsonTest::TestCase {};
+
+JSONTEST_FIXTURE_LOCAL(NewApiTest, test_r1_new_member) {
+  JSONTEST_ASSERT_EQUAL(7, Json::Value().crucibleSeven());
+}
+"""
+
+
+def test_hidden_test_of_a_new_api_keeps_the_upstream_tests_at_the_baseline(tmp_path):
+    """A hidden test that calls a name the baseline lacks does not compile
+    there. The upstream tests must still run and pass, or the pipeline's
+    pass-to-pass list comes out empty."""
+    tests = tmp_path / "tests"
+    shutil.copytree(EXAMPLE / "tests", tests)
+    (tests / FEATURE).unlink()
+    (tests / "test_new_api_feature.cpp").write_text(NEW_API_TEST)
+    (tests / "test.sh").write_text(verifier_file("test.sh", A.templates_dir))
+    co = A.git_checkout(tmp_path / "co")
+    replace(
+        co / "include/json/value.h",
+        "  bool isNull() const;\n",
+        "  bool isNull() const;\n  int crucibleSeven() const;\n",
+    )
+    append(
+        co / "src/lib_json/json_value.cpp",
+        "\nint Json::Value::crucibleSeven() const { return 7; }\n",
+    )
+    solution = subprocess.run(
+        ["git", "diff"], cwd=co, capture_output=True, text=True, check=True
+    ).stdout
+    new = "test_new_api_feature::NewApiTest/test_r1_new_member"
+    base, solved = run_many(
+        A,
+        tests,
+        [
+            Scenario("base", None, want_statuses=True),
+            Scenario("solved", solution, want_statuses=True),
+        ],
+        workers=2,
+    )
+    for r in (base, solved):
+        upstream = {
+            t: s for t, s in r.statuses.items() if t.startswith(("main::", "ctest::"))
+        }
+        assert len(upstream) == A.expected_baseline_passed
+        assert set(upstream.values()) == {"passed"}, r.scenario
+    assert base.statuses[new] == "failed" and solved.statuses[new] == "passed"
+    canary = [t for t in base.statuses if t.startswith("test_value_hints_feature::")]
+    assert canary and all(
+        base.statuses[t] == solved.statuses[t] == "failed" for t in canary
+    )
+
+
 def test_changed_source_rebuilds_even_with_old_file_times(tmp_path):
     """Harbor keeps the agent's file times; the verifier must rebuild a
     changed file even when its time is older than the image's build."""

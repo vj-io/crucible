@@ -317,14 +317,28 @@ def main(argv):
         subprocess.run(["chmod", "-R", "a+rX", app])
 
     # --- build -------------------------------------------------------------
-    t0 = time.monotonic()
-    rc, out, err, left = run_as_user(["cmake", "--build", "build", "-j", "2"], BUILD_TIMEOUT)
+    def build():
+        t0 = time.monotonic()
+        rc, out, err, left = run_as_user(["cmake", "--build", "build", "-j", "2"], BUILD_TIMEOUT)
+        for proc in left:
+            say(f"killed a process left behind by the build: {proc}")
+        say(f"build exit code: {rc} ({time.monotonic() - t0:.1f}s)")
+        if rc != 0:
+            say("\n".join((out + err).splitlines()[-150:]))
+        return rc
+
+    rc = build()
     built = rc == 0
-    for proc in left:
-        say(f"killed a process left behind by the build: {proc}")
-    say(f"build exit code: {rc} ({time.monotonic() - t0:.1f}s)")
-    if not built:
-        say("\n".join((out + err).splitlines()[-150:]))
+    dropped = False
+    if not built and hidden and rc is not None:
+        # One binary holds every test, so a hidden test that calls a name this
+        # source lacks (a new API, at the baseline) would fail the upstream
+        # tests too. Rebuild without the hidden files: the upstream tests run,
+        # and every hidden test fails as not compiled.
+        say("rebuilding without the hidden test files")
+        git("checkout", "-q", "HEAD", "--", f"{TEST_DIR}/{MAIN}")
+        dropped = True
+        built = build() == 0
 
     # --- run ---------------------------------------------------------------
     rows = []
@@ -343,6 +357,9 @@ def main(argv):
             continue
         if not built:
             rows.append((cls, name, False, "not run: the build failed", 0.0))
+            continue
+        if dropped and cls != "main":
+            rows.append((cls, name, False, "not run: the hidden test files do not compile against this source", 0.0))
             continue
         if name not in listed:
             if cls == "main":
@@ -404,6 +421,7 @@ def main(argv):
     failed = sum(not r[2] for r in rows)
     say(
         f"{len(rows) - failed} passed, {failed} failed, build {'ok' if built else 'FAILED'}"
+        f"{', hidden tests not compiled' if dropped else ''}"
         f" ({time.monotonic() - started:.1f}s)"
     )
     return 0 if built and not failed else 1
