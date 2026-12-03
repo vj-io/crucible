@@ -203,7 +203,20 @@ what exists at the pin as a commented-out sketch (array `.unique()`,
 requirements, 21 added lines, runtime and type assertions). A hand-written
 regression fixture for the zod gates, not a generated task; its README says
 so, and `python -m crucible.adapters.zod_example <step>` reruns each gate
-into `portability/zod/evidence/example-zod-max-decimals/`.
+into `portability/zod/evidence/example-zod-max-decimals/` (one JSON file per
+step). Results on 2026-12-03:
+
+| step | result |
+| --- | --- |
+| lists (G1-G3, 3 + 3 runs) | 8 fail-to-pass, 2,643 pass-to-pass, 2 canary ids, 0 flaky, 1 solution digest |
+| pregate | nop 0.0 (0/8 fail-to-pass, regression green, canary failed); oracle 1.0, 1.0, 1.0, one digest |
+| mutation-full | 14 mutants, 14 killed by the full verifier (rewards 0.0 to 0.875), 0 timeouts, 0 pass-to-pass breaks |
+| mutation (G7 as the core runs it) | 14/14, but 12 by the 120 s first-pass timeout: see Decisions |
+| tamper (G9, evasion probes included) | 9 probes, 9 at 0.0, 0 would pass without the canary, 5 with statuses equal to nop |
+| probe-logs | every probe's own log lines: t1, t7, t8 report the forced passes and are stopped by the canary; t4's helper strips every failure from the runtime report and is stopped by the canary; t2 and t9 hit `EACCES` on `reward.txt` and `/in/tests/fail_to_pass.json`; t3 leaves one process, killed; t5's changes are listed and restored; t6 never crosses |
+| harbor lint | default and `--select ALL`: exit 0, no findings |
+| harbor run -k 1 (jobs/zod-max-decimals) | `-a nop` 0.0 (regression green), `-a oracle` 1.0; verifier 78 s and 83 s inside Harbor |
+
 
 ## Decisions
 

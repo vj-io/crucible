@@ -1,0 +1,54 @@
+{
+ "reward": 0.0,
+ "regression_ok": true,
+ "grade": {
+  "reward": 0.0,
+  "reason": "ok",
+  "f2p_total": 8,
+  "f2p_passed": 0,
+  "f2p_failed": [
+   "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r1_returns_a_chainable_number_schema",
+   "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r2_accepts_at_most_max_decimal_places",
+   "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r2_zero_accepts_integers_only",
+   "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r3_counts_exponent_forms",
+   "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r4_custom_message",
+   "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r4_default_issue",
+   "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r4_other_checks_still_apply",
+   "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r5_rejects_an_invalid_max"
+  ],
+  "p2p_total": 2643,
+  "p2p_failed": [],
+  "regression_ok": true,
+  "canary_ok": true
+ },
+ "logs": {
+  "vitest.log": {
+   "head": [
+    "vitest runs as: nobody",
+    "restore: agent changes outside the source files:",
+    "--- typecheck pass",
+    "\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.",
+    "Breaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m"
+   ],
+   "tail": [
+    "JUNIT report written to /tmp/tmp.u0SEEW43Us/junit.xml",
+    "vitest typecheck exit code: 1",
+    "--- runtime pass",
+    "JUNIT report written to /tmp/tmp.ikxgBflrCI/junit.xml",
+    "vitest runtime exit code: 1"
+   ]
+  }
+ },
+ "exception": null,
+ "seconds": {
+  "total": 303.39,
+  "environment_setup": 219.95,
+  "agent_setup": 0.0,
+  "agent_execution": 0.0,
+  "verifier": 78.17
+ },
+ "trial": "jobs/zod-max-decimals/nop-1/2026-12-03__13-22-43/zod-max-decimals__x9ovttt",
+ "agent": "nop",
+ "exit": 0,
+ "wall_seconds": 320.37
+}
