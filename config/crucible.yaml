@@ -38,18 +38,22 @@ repos:
     source_dirs: [packages/zod/src, packages/mini/src]
     artifact_paths: [/app/packages]
     test_dir: packages
-  jsoncpp:                      # baseline stage only
+  jsoncpp:                      # full adapter; runs into portability/jsoncpp (docs/adapters/jsoncpp.md)
     url: https://github.com/open-source-parsers/jsoncpp
     base_commit: 8519b8381f3c741ad1421f88237b1deda0b11412   # tag 1.9.8
     base_version: "1.9.8"
-    license: MIT
+    license: MIT                # LICENSE: public domain, or MIT where that is not recognised
     language: cpp
     base_image: debian:bookworm-20251117-slim@sha256:b4aa902587c2e61ce789849cb54c332b0400fe27b1ee33af4669e1f7e7c3e22f
     system_packages: [git, ca-certificates, build-essential, cmake, ninja-build, python3]
-    install: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DJSONCPP_WITH_TESTS=ON && cmake --build build
-    source_dirs: [src, include]
-    artifact_paths: [/app/src]
+    # Debug and the shared library only: every gate scenario rebuilds what a
+    # patch changed, and a Release build of three library variants took 99 s
+    # after a header change (Debug, one variant: 14 s). No post-build test run.
+    install: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DJSONCPP_WITH_TESTS=ON -DJSONCPP_WITH_POST_BUILD_UNITTEST=OFF -DBUILD_STATIC_LIBS=OFF -DBUILD_OBJECT_LIBS=OFF && cmake --build build
+    source_dirs: [src/lib_json, include/json]
+    artifact_paths: [/app/src/lib_json, /app/include/json]
     test_dir: src/test_lib_json
+    expected_baseline_passed: 129           # 127 jsoncpp_test unit tests + 2 reader/writer runs
 
 agents:
   runner: bridge                # claude-cli | bridge; env CRUCIBLE_RUNNER overrides

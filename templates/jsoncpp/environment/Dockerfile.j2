@@ -1,0 +1,31 @@
+# Agent environment: {{ repo_name }} at the pinned baseline commit, configured
+# and built exactly as in the verifier image, so `cmake --build build` only
+# rebuilds what the agent changed.
+# Nothing from tests/ or solution/ may be copied into this image
+# (harbor lint rule: agent-image-test-leak).
+#
+# The base image is pinned by digest (harbor lint rule: unpinned-image).
+FROM {{ base_image }}
+
+# git: used by the agent and by solution/solve.sh (git apply).
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends {{ system_packages | join(' ') }} \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Fetch exactly one commit: reproducible, small, and no later upstream
+# history for an agent to read.
+RUN git init -q . \
+ && git remote add origin {{ repo_url }} \
+ && git fetch -q --depth 1 origin {{ base_commit }} \
+ && git checkout -q FETCH_HEAD \
+ && test "$(git rev-parse HEAD)" = "{{ base_commit }}"
+
+RUN {{ install }}
+
+# The agent runs as an unprivileged user that owns the checkout and its
+# build directory (harbor lint rule: root-agent). solution/solve.sh runs as
+# this user too.
+RUN useradd --create-home --uid 1000 agent \
+ && chown -R agent:agent /app
