@@ -53,6 +53,7 @@ SWAPS = [
     ("bool-literal", r"\bfalse\b", "true"),
 ]
 INT = re.compile(r"(?<![\w.])(\d+)(?![\w.])")
+BITFIELD = re.compile(r"^\s*[\w:<>]+\s+\w+\s*:\s*\d+\s*;")
 RETURN = re.compile(r"^(\s*return\s+)(.+?)(\s*;\s*)$")
 BOOLISH = re.compile(
     r" (==|!=|<|>|<=|>=|&&|\|\|) |^!|^(is|has|can|should)\w*\(|[.>](is|has)[A-Z]\w*\("
@@ -86,8 +87,9 @@ def line_edits(line: str, code: str, in_function: bool) -> list[tuple[str, str, 
     for op, rx, new in SWAPS:
         for m in re.finditer(rx, code):
             edit(op, m.start(), m.end(), new)
-    for m in INT.finditer(code):
-        edit("const+1", m.start(), m.end(), str(int(m.group(1)) + 1))
+    if not BITFIELD.search(code):  # a bit-field's width changes nothing observable
+        for m in INT.finditer(code):
+            edit("const+1", m.start(), m.end(), str(int(m.group(1)) + 1))
     if in_function and (m := RETURN.match(code)):
         expr = m.group(2).strip()
         a, b = m.start(2), m.end(2)

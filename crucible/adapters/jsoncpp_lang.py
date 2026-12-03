@@ -108,13 +108,14 @@ def classify(head: str) -> Scope:
 
 def line_scopes(text: str) -> list[list[Scope]]:
     """For each line (index 0 is line 1), the scopes open at any point of it,
-    outermost first."""
+    outermost first. The lines of a multi-line head (a signature, an
+    initializer list) belong to the scope its `{` opens."""
     code = mask(text)
     lines: list[list[Scope]] = [[] for _ in code.split("\n")]
     stack: list[Scope] = []
     head: list[str] = []
+    head_line: int | None = None  # where the text before the next `{` began
     line = 0
-    lines[0] = []
     for ch in code:
         if ch == "\n":
             line += 1
@@ -124,20 +125,21 @@ def line_scopes(text: str) -> list[list[Scope]]:
         if ch == "{":
             scope = classify("".join(head))
             stack.append(scope)
-            lines[line].append(scope)
-            head = []
-        elif ch == "}":
-            if stack:
+            for n in range(head_line if head_line is not None else line, line + 1):
+                lines[n].append(scope)
+            head, head_line = [], None
+        elif ch in "};":
+            if ch == "}" and stack:
                 stack.pop()
-            head = []
-        elif ch == ";":
-            head = []
+            head, head_line = [], None
         else:
+            if head_line is None and not ch.isspace():
+                head_line = line
             head.append(ch)
     return lines
 
 
-_DECL = re.compile(r"((?:[A-Za-z_]\w*::)*~?[A-Za-z_]\w*)\s*(?:\(|=[^=]|;|\[|\{)")
+_DECL = re.compile(r"((?:[A-Za-z_]\w*::)*~?[A-Za-z_]\w*)\s*(?:\(|=[^=]|;|\[|\{|:(?!:))")
 
 
 def declared_name(code_line: str) -> str | None:
@@ -295,7 +297,7 @@ def names_used(source: str) -> set[str]:
 
 _PRIVATE = (
     re.compile(r"^\s*static\s+(?:inline\s+)?[\w:<>,\s*&]*?\b([A-Za-z_]\w*)\s*\("),
-    re.compile(r"^\s*[\w:<>,\s*&]+?\b([A-Za-z_]\w*_)\s*(?:=[^=]|;|\{)"),
+    re.compile(r"^\s*[\w:<>,\s*&]+?\b([A-Za-z_]\w*_)\s*(?:=[^=]|;|\{|:\s*\d)"),
 )
 
 

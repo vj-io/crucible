@@ -1,0 +1,233 @@
+{
+ "modules": {
+  "include/json/allocator.h": [
+   "SecureAllocator"
+  ],
+  "include/json/assertions.h": [],
+  "include/json/config.h": [
+   "msvc_pre1900_c99_snprintf",
+   "version",
+   "Int",
+   "UInt",
+   "LargestInt",
+   "LargestUInt",
+   "type",
+   "String",
+   "IStream",
+   "OStream"
+  ],
+  "include/json/forwards.h": [
+   "StreamWriter",
+   "StreamWriterBuilder",
+   "Writer",
+   "FastWriter",
+   "StyledWriter",
+   "StyledStreamWriter",
+   "Reader",
+   "CharReader",
+   "CharReaderBuilder",
+   "Features",
+   "ArrayIndex",
+   "StaticString",
+   "Path",
+   "PathArgument",
+   "Value",
+   "ValueIteratorBase",
+   "ValueIterator",
+   "ValueConstIterator",
+   "ValueMembersView",
+   "ValueConstMembersView"
+  ],
+  "include/json/json.h": [],
+  "include/json/json_features.h": [
+   "Features"
+  ],
+  "include/json/reader.h": [
+   "Reader",
+   "CharReader",
+   "CharReaderBuilder",
+   "parseFromStream",
+   "operator>>"
+  ],
+  "include/json/value.h": [
+   "ValueTest",
+   "Exception",
+   "RuntimeError",
+   "LogicError",
+   "throwRuntimeError",
+   "throwLogicError",
+   "ValueType",
+   "CommentPlacement",
+   "PrecisionType",
+   "StaticString",
+   "Value",
+   "PathArgument",
+   "Path",
+   "ValueIteratorBase",
+   "ValueConstIterator",
+   "ValueIterator",
+   "MemberProxy",
+   "ConstMemberProxy",
+   "ValueMembersIterator",
+   "ValueConstMembersIterator",
+   "ValueMembersView",
+   "ValueConstMembersView"
+  ],
+  "include/json/version.h": [],
+  "include/json/writer.h": [
+   "Value",
+   "StreamWriter",
+   "writeString",
+   "StreamWriterBuilder",
+   "Writer",
+   "FastWriter",
+   "StyledWriter",
+   "StyledStreamWriter",
+   "valueToString",
+   "precision",
+   "precisionType",
+   "valueToQuotedString",
+   "operator<<"
+  ],
+  "src/lib_json/json_reader.cpp": [
+   "CharReaderPtr",
+   "OurFeatures",
+   "OurReader",
+   "OurCharReader"
+  ],
+  "src/lib_json/json_tool.h": [
+   "UIntToStringBuffer"
+  ],
+  "src/lib_json/json_value.cpp": [],
+  "src/lib_json/json_valueiterator.inl": [],
+  "src/lib_json/json_writer.cpp": [
+   "StreamWriterPtr",
+   "hex2",
+   "CommentStyle",
+   "BuiltStyledStreamWriter"
+  ]
+ },
+ "tests_for": {
+  "include/json/allocator.h": [],
+  "include/json/assertions.h": [],
+  "include/json/config.h": [
+   "src/test_lib_json/main.cpp",
+   "src/jsontestrunner/main.cpp"
+  ],
+  "include/json/forwards.h": [
+   "src/test_lib_json/main.cpp",
+   "src/jsontestrunner/main.cpp"
+  ],
+  "include/json/json.h": [],
+  "include/json/json_features.h": [
+   "src/test_lib_json/main.cpp",
+   "src/jsontestrunner/main.cpp"
+  ],
+  "include/json/reader.h": [
+   "src/test_lib_json/main.cpp",
+   "src/jsontestrunner/main.cpp",
+   "test/runjsontests.py (test/data/*.json)"
+  ],
+  "include/json/value.h": [
+   "src/test_lib_json/main.cpp",
+   "src/jsontestrunner/main.cpp"
+  ],
+  "include/json/version.h": [],
+  "include/json/writer.h": [
+   "src/test_lib_json/main.cpp",
+   "src/jsontestrunner/main.cpp",
+   "test/runjsontests.py (test/data/*.json)"
+  ],
+  "src/lib_json/json_reader.cpp": [
+   "src/test_lib_json/main.cpp",
+   "test/runjsontests.py (test/data/*.json)"
+  ],
+  "src/lib_json/json_tool.h": [],
+  "src/lib_json/json_value.cpp": [],
+  "src/lib_json/json_valueiterator.inl": [],
+  "src/lib_json/json_writer.cpp": [
+   "src/jsontestrunner/main.cpp",
+   "test/runjsontests.py (test/data/*.json)"
+  ]
+ },
+ "subsystems": [
+  {
+   "key": "value-model",
+   "title": "Value model",
+   "paths": [
+    "include/json/value.h",
+    "src/lib_json/json_value.cpp"
+   ],
+   "touches": "the Value type: its kinds, conversions, comparison and ordering"
+  },
+  {
+   "key": "value-access",
+   "title": "Member access and paths",
+   "paths": [
+    "include/json/value.h",
+    "src/lib_json/json_value.cpp",
+    "src/lib_json/json_valueiterator.inl"
+   ],
+   "touches": "finding, reading and removing members and elements, Path and iteration"
+  },
+  {
+   "key": "reader-settings",
+   "title": "Reader settings",
+   "paths": [
+    "include/json/reader.h",
+    "src/lib_json/json_reader.cpp"
+   ],
+   "touches": "what CharReaderBuilder settings accept or reject while parsing"
+  },
+  {
+   "key": "reader-errors",
+   "title": "Parse errors",
+   "paths": [
+    "include/json/reader.h",
+    "src/lib_json/json_reader.cpp"
+   ],
+   "touches": "the structured and formatted errors a reader reports"
+  },
+  {
+   "key": "writer-layout",
+   "title": "Writer layout",
+   "paths": [
+    "include/json/writer.h",
+    "src/lib_json/json_writer.cpp"
+   ],
+   "touches": "how StreamWriterBuilder lays out arrays, objects and indentation"
+  },
+  {
+   "key": "number-format",
+   "title": "Number formatting",
+   "paths": [
+    "include/json/writer.h",
+    "src/lib_json/json_writer.cpp",
+    "src/lib_json/json_tool.h"
+   ],
+   "touches": "how integers and doubles are written as text"
+  },
+  {
+   "key": "string-escaping",
+   "title": "Strings and escaping",
+   "paths": [
+    "include/json/writer.h",
+    "src/lib_json/json_writer.cpp",
+    "src/lib_json/json_reader.cpp",
+    "src/lib_json/json_tool.h"
+   ],
+   "touches": "how strings are quoted, escaped and unescaped"
+  },
+  {
+   "key": "comments",
+   "title": "Comments",
+   "paths": [
+    "include/json/value.h",
+    "src/lib_json/json_value.cpp",
+    "src/lib_json/json_reader.cpp",
+    "src/lib_json/json_writer.cpp"
+   ],
+   "touches": "how comments are kept on values, read and written"
+  }
+ ]
+}

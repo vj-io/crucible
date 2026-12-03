@@ -13,10 +13,10 @@
 #      inside an artifact dir) and untracked files there are removed; the
 #      hidden feature tests and the canary are then compiled into the
 #      jsoncpp_test binary by this script, not by any file the agent wrote
-#   3. the build and every test run as the unprivileged user "nobody", with
-#      an empty environment, so code under test cannot write the reward or
-#      the report; the tests dir (lists, canary) is closed to "nobody"
-#      before anything runs as it, the build included
+#   3. the build and every test run as the unprivileged user "nobody"
+#      (runuser -u nobody, empty environment), so code under test cannot
+#      write the reward or the report; the tests dir (lists, canary) is
+#      closed to "nobody" before anything runs as it, the build included
 #   4. each unit test runs in its own process; every process "nobody" left
 #      behind is killed after each test and before the report is written
 #   5. the JUnit report is written by root from exit codes and the runner's
@@ -105,10 +105,13 @@ def tests_in(source):
 
 def verdict(name, rc, out):
     """Passed only when the process exited 0 and the runner's last word for
-    this test was OK."""
+    this test was OK, with no FAILED status (whose details follow it) after
+    its "Testing <name>: " line. Fail closed: a test's own output must not
+    contain a FAILED line."""
     marker = f"Testing {name}: "
     i = out.rfind(marker)
-    return rc == 0 and i >= 0 and out[i + len(marker) :].endswith("OK\n")
+    rest = out[i + len(marker) :]
+    return rc == 0 and i >= 0 and rest.endswith("OK\n") and "FAILED\n" not in rest
 
 
 def junit(rows):
