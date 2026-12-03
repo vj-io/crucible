@@ -7,6 +7,7 @@ import re
 import pytest
 
 from crucible.adapters import get_adapter
+from crucible.adapters.baseline_only import BaselineOnlyAdapter
 from crucible.config import TEMPLATES
 from crucible.sandbox import image_tag, render_verifier_dockerfile
 from crucible.verifier import assemble_tests_dir, verifier_file
@@ -80,7 +81,11 @@ def test_click_keeps_shared_runner(tmp_path):
     assert (d / "test.sh").read_text() == (TEMPLATES / "tests" / "test.sh").read_text()
 
 
-@pytest.mark.parametrize("name", NAMES)
+@pytest.mark.parametrize(
+    "name",
+    # A branch that fills an adapter in drops it from here, not from the file.
+    [n for n in NAMES if isinstance(get_adapter(n), BaselineOnlyAdapter)],
+)
 def test_generation_methods_say_baseline_only(name, tmp_path):
     a = get_adapter(name)
     with pytest.raises(NotImplementedError, match="baseline stage only"):

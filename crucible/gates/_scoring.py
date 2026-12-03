@@ -3,6 +3,7 @@ clone, and scoring a directory of attack patches through the sandbox."""
 
 from __future__ import annotations
 
+import fnmatch
 import json
 import re
 import subprocess
@@ -85,10 +86,77 @@ def added_lines(patch: str) -> list[tuple[str, int, str]]:
     return [(f.path, n, t) for f in parse_patch(patch) for n, t in f.added()]
 
 
+# --- git pathspecs -------------------------------------------------------------
+# An adapter's pathspecs may use git's pathspec magic (zod leaves its test files
+# out of the source with ":(exclude,glob)..."). git commands apply it; the few
+# places that read a pathspec themselves go through these helpers, which know
+# `:(exclude)`, `:!`, `:^` and `:(glob)`. ponytail: other magic words (icase,
+# attr, top) are not read here; add them when an adapter uses one.
+
+_MAGIC = re.compile(r"^:\(([^)]*)\)(.*)$")
+
+
+def _parse_spec(spec: str) -> tuple[set[str], str]:
+    """(magic words, pattern) of one pathspec."""
+    if m := _MAGIC.match(spec):
+        return {w.strip() for w in m.group(1).split(",")}, m.group(2)
+    if spec[:2] in (":!", ":^"):
+        return {"exclude"}, spec[2:]
+    return set(), spec
+
+
+def _glob_regex(pattern: str) -> str:
+    """git's `glob` magic as a regex: `*`, `?` and `[...]` stay inside one
+    directory; `**/` spans zero or more directories, a final `/**` everything
+    below."""
+    out, i = [], 0
+    while i < len(pattern):
+        if pattern.startswith("**/", i) and (i == 0 or pattern[i - 1] == "/"):
+            out.append("(?:.*/)?")
+            i += 3
+        elif pattern.startswith("/**", i) and i + 3 == len(pattern):
+            out.append("/.*")
+            i += 3
+        elif pattern[i] == "*":
+            out.append("[^/]*")
+            i += 1
+        elif pattern[i] == "?":
+            out.append("[^/]")
+            i += 1
+        elif pattern[i] == "[" and (end := pattern.find("]", i + 2)) != -1:
+            body = pattern[i + 1 : end]
+            out.append("[" + ("^" + body[1:] if body[0] in "!^" else body) + "]")
+            i = end + 1
+        else:
+            out.append(re.escape(pattern[i]))
+            i += 1
+    return "".join(out)
+
+
+def _spec_matches(magic: set[str], pattern: str, path: str) -> bool:
+    """git's rule: a pattern without wildcards matches the path and everything
+    below it; a wildcard pattern must match the whole path."""
+    if not re.search(r"[*?[]", pattern):
+        p = pattern.rstrip("/")
+        return path == p or path.startswith(p + "/")
+    if "glob" in magic:
+        return re.fullmatch(_glob_regex(pattern), path) is not None
+    return fnmatch.fnmatchcase(path, pattern)
+
+
 def under(path: str, pathspecs: list[str]) -> bool:
+    """True when git would count `path` as matched by `pathspecs`: an include
+    matches it and no exclusion does."""
+    specs = [_parse_spec(s) for s in pathspecs]
     return any(
-        path == p.rstrip("/") or path.startswith(p.rstrip("/") + "/") for p in pathspecs
-    )
+        _spec_matches(m, p, path) for m, p in specs if "exclude" not in m
+    ) and not any(_spec_matches(m, p, path) for m, p in specs if "exclude" in m)
+
+
+def included_paths(pathspecs: list[str]) -> list[str]:
+    """The include patterns of `pathspecs` without their magic: what a prompt
+    names as the source."""
+    return [p for m, p in map(_parse_spec, pathspecs) if "exclude" not in m]
 
 
 # --- git searches in the adapter's clone -------------------------------------
@@ -132,15 +200,27 @@ def git_grep(
 
 
 def source_files(adapter, ref: str | None = None) -> list[str]:
-    """Every file under the adapter's source dirs at `ref` (default: the baseline)."""
+    """Every file the adapter's source pathspecs match at `ref` (default: the
+    baseline). A diff from the empty tree lists them because `git ls-tree`
+    rejects pathspec magic."""
+    clone = str(adapter.clone)
+    empty = subprocess.run(
+        ["git", "-C", clone, "hash-object", "-t", "tree", "--stdin"],
+        input="",
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
     r = subprocess.run(
         [
             "git",
             "-C",
-            str(adapter.clone),
-            "ls-tree",
+            clone,
+            "diff-tree",
             "-r",
             "--name-only",
+            "-z",
+            empty,
             ref or adapter.base_commit,
             "--",
             *adapter.source_pathspecs(),
@@ -148,7 +228,9 @@ def source_files(adapter, ref: str | None = None) -> list[str]:
         capture_output=True,
         text=True,
     )
-    return r.stdout.split()
+    if r.returncode:
+        raise RuntimeError(f"listing the source failed: {r.stderr.strip()[:200]}")
+    return [p for p in r.stdout.split("\0") if p]
 
 
 # --- scoring attack patches ---------------------------------------------------

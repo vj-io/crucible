@@ -16,6 +16,7 @@ import pytest
 
 from crucible.adapters import get_adapter
 from crucible.adapters.base import RepoAdapter
+from crucible.adapters.baseline_only import BaselineOnlyAdapter
 from crucible.adapters.click import ClickAdapter
 from crucible.agents import runner
 from crucible.agents.workdir import _test_helper, new_test_files
@@ -63,15 +64,39 @@ def _methods() -> list[str]:
     return [m for m in MEMBERS if callable(getattr(RepoAdapter, m, None))]
 
 
+class _StubsOnly(BaselineOnlyAdapter):
+    """BaselineOnlyAdapter as it ships, whichever registered adapters still
+    derive from it (a config block it can read; nothing filled in)."""
+
+    name, language, runner_log = "jsoncpp", "cpp", "ctest.log"
+
+    def test_command(self, junit_path: str) -> list[str]:
+        return ["true", junit_path]
+
+
+# Every registered adapter is either full or baseline-only; the tests below
+# follow what each one is, so a branch that fills one in stays green.
+REGISTERED = sorted(load_config().repos)
+FULL = [n for n in REGISTERED if not isinstance(get_adapter(n), BaselineOnlyAdapter)]
+STUBBED = ["(BaselineOnlyAdapter)", *(n for n in REGISTERED if n not in FULL)]
+
+
+def _adapter(name: str):
+    return _StubsOnly() if name == STUBBED[0] else get_adapter(name)
+
+
 # ----------------------------------------------------- protocol and stubs
 
 
-def test_click_implements_every_member_with_the_protocol_signature():
+@pytest.mark.parametrize("name", FULL)
+def test_full_adapter_implements_every_member_with_the_protocol_signature(name):
     assert len(MEMBERS) >= 40 and BASELINE <= set(MEMBERS)  # the protocol was read
-    assert [m for m in MEMBERS if not hasattr(CLICK, m)] == []
+    assert "click" in FULL
+    a = get_adapter(name)
+    assert [m for m in MEMBERS if not hasattr(a, m)] == []
     for m in _methods():
         want = list(inspect.signature(getattr(RepoAdapter, m)).parameters)
-        assert list(inspect.signature(getattr(ClickAdapter, m)).parameters) == want, m
+        assert list(inspect.signature(getattr(type(a), m)).parameters) == want, m
 
 
 def test_click_reads_its_runner_pin_from_the_config_block(monkeypatch):
@@ -87,9 +112,10 @@ def test_click_reads_its_runner_pin_from_the_config_block(monkeypatch):
     assert CLICK.dockerfile_context().extra == {"pytest_version": "9.2.0"}
 
 
-@pytest.mark.parametrize("name", ["zod", "jsoncpp"])
+@pytest.mark.parametrize("name", STUBBED)
 def test_baseline_only_adapter_stubs_every_later_hook(name):
-    a = get_adapter(name)
+    a = _adapter(name)
+    assert isinstance(a, BaselineOnlyAdapter)
     for m in sorted(BASELINE):
         getattr(a, m)  # the baseline stage needs these: they must not raise
     stubs = [m for m in MEMBERS if m not in BASELINE]
@@ -282,6 +308,80 @@ def test_traceability_reads_tests_and_names_through_the_adapter(example_ws):
 
 
 # ------------------------------------------------------- source knowledge
+
+
+MAGIC_SPECS = [
+    # zod's shape: the source tree minus its test files
+    ["src", ":(exclude,glob)src/**/*.test.*", ":(exclude,glob)src/**/tests/**"],
+    ["src", ":(exclude,glob)src/**/tests"],  # a whole-path match only
+    ["src", ":(exclude)src/a", ":!*.spec.*", ":^src/m.ts"],
+    ["src", ":(exclude,glob)src/[ab]/*.ts", ":(exclude,glob)src/?.ts"],
+    ["src", ":!*.spec.*"],  # without glob magic `*` crosses directories
+    ["src", ":(exclude)src/a/*.ts"],  # also src/a/tests/t.ts, unlike glob
+    [":(glob)src/*/x.ts", "docs"],
+]
+
+
+def test_source_listing_and_scope_follow_git_pathspec_magic(tmp_path):
+    from crucible.gates._scoring import included_paths, source_files, under
+
+    up = tmp_path / "up"
+    names = [
+        "src/m.ts",
+        "src/m.test.ts",
+        "src/a/x.ts",
+        "src/a/x.spec.ts",
+        "src/a/tests/t.ts",
+        "src/b/__tests__/deep/u.ts",
+        "src/tests/top.ts",
+        "src/a/testsfoo.ts",
+        "src/b/y.ts",
+        "docs/d.md",
+    ]
+    for n in names:
+        (up / n).parent.mkdir(parents=True, exist_ok=True)
+        (up / n).write_text(n)
+    (up / "src" / "empty.ts").write_text("")  # an empty file is still source
+    who = ["-c", "user.name=t", "-c", "user.email=t@localhost"]
+    for cmd in (["init", "-q"], ["add", "-A"], ["commit", "-q", "-m", "x"]):
+        subprocess.run(["git", *who, *cmd], cwd=up, check=True, capture_output=True)
+
+    class Magic(ClickAdapter):
+        specs: list[str] = []
+
+        def source_pathspecs(self) -> list[str]:
+            return list(self.specs)
+
+    a = Magic()
+    a.clone, a.base_commit = up, "HEAD"
+    every = [*names, "src/empty.ts"]
+    for specs in MAGIC_SPECS:
+        a.specs = specs
+        listed = source_files(a)  # git applies the magic: the oracle for under()
+        assert 0 < len(listed) < len(every), specs
+        assert [p for p in every if under(p, specs)] == [
+            p for p in every if p in listed
+        ], specs
+    a.specs = MAGIC_SPECS[0]
+    assert "src/empty.ts" in source_files(a)
+    assert not any(".test." in p or "/tests/" in p for p in source_files(a))
+    assert included_paths(MAGIC_SPECS[0]) == ["src"]
+    assert included_paths(MAGIC_SPECS[-1]) == ["src/*/x.ts", "docs"]
+    with pytest.raises(RuntimeError, match="listing the source failed"):
+        source_files(a, "no-such-ref")
+
+    # click: the same files `git ls-tree` lists, and the same prompt text
+    old = subprocess.run(
+        ["git", "ls-tree", "-r", "--name-only", CLICK.base_commit, "--", "src/click"],
+        cwd=CLICK.clone,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.split()
+    assert source_files(CLICK) == old and "src/click/py.typed" in old
+    assert runner.source_text(CLICK) == "`src/click/`"
+    a.specs = MAGIC_SPECS[0]
+    assert runner.source_text(a) == "`src/`"
 
 
 def test_click_source_knowledge_hooks():

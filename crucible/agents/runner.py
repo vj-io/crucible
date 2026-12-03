@@ -31,6 +31,7 @@ from pathlib import Path
 from crucible import ledger
 from crucible.agents.workdir import HarvestError
 from crucible.config import PROMPTS, ROOT, Config
+from crucible.gates._scoring import included_paths
 
 AGENTS_CACHE = ROOT / ".cache" / "agents"
 BRIDGE_DIR = ROOT / ".cache" / "bridge"
@@ -130,7 +131,9 @@ def requirements_text(reqs) -> str:
 
 
 def source_text(adapter) -> str:
-    return ", ".join(f"`{p}/`" for p in adapter.source_pathspecs())
+    """The source directories, for a prompt: exclusions and pathspec magic
+    are for git, not for the agent."""
+    return ", ".join(f"`{p}/`" for p in included_paths(adapter.source_pathspecs()))
 
 
 def edit_allowed(adapter, save_helpers: bool = False) -> list[str]:

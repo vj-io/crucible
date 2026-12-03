@@ -26,7 +26,11 @@ and what a new repository must provide. `get_adapter(name)` in
   baseline stage needs. Every other member raises
   `NotImplementedError("baseline stage only")`. Overriding all of them is the
   definition of done for a full adapter; `tests_crucible/test_adapter_hooks.py`
-  lists them (`BASELINE` is the set that must not raise).
+  lists them (`BASELINE` is the set that must not raise). A full adapter
+  need not derive from it: the hook tests check every registered adapter
+  that is not a `BaselineOnlyAdapter` for every member and signature, and
+  the stub tests run on `BaselineOnlyAdapter` itself plus the adapters that
+  still derive from it.
 
 Signatures are frozen. An adapter's methods must keep the parameter names of
 the protocol (the hook tests compare `inspect.signature`).
@@ -247,16 +251,28 @@ An attribute may be a class attribute, an instance attribute set in
 
 ### `source_pathspecs() -> list[str]`
 - **Must**: git pathspecs, relative to the repository root, for the source
-  an agent may change. Normally `list(self.source_dirs)`.
+  an agent may change. Normally `list(self.source_dirs)`. Pathspec magic is
+  allowed where tests share the source tree: zod adds
+  `:(exclude,glob)packages/zod/src/**/*.test.*` and similar. The git
+  commands (`add`, `diff`, `reset`, `checkout`, `clean`, `grep`,
+  `diff-tree`) apply it; the code that reads a pathspec itself
+  (`gates/_scoring.py:under`, `included_paths`) knows `:(exclude)`, `:!`,
+  `:^` and `:(glob)` only, and follows git's rule that a wildcard pattern
+  must match the whole path (`src/**/tests` does not exclude
+  `src/a/tests/t.ts`; `src/**/tests/**` does).
 - **Called by**: `agents/workdir.py:source_diff` via setter, solver and the
   save helper (what counts as the solution), `gates/scope.py` (G14
-  `outside-source`), `agents/runner.py:source_text` (prompt text),
-  `gates/_scoring.py:source_files`/`git_grep`.
+  `outside-source`, through `under`), `agents/runner.py:source_text`
+  (prompt text: the include patterns only, magic removed),
+  `gates/_scoring.py:source_files` (G11 leak, click's `names_used`; listed
+  with `git diff-tree` from the empty tree, because `git ls-tree` rejects
+  magic) and `git_grep`.
 - **Click** and `BaselineOnlyAdapter`: `list(self.source_dirs)`.
 
 ### `novelty_pathspecs() -> list[str]` (stub raises)
 - **Must**: git pathspecs searched for a candidate's new names at the
-  baseline and at upstream `HEAD`: the source and the docs.
+  baseline and at upstream `HEAD`: the source and the docs. Only `git grep`
+  reads them, so any pathspec magic works.
 - **Called by**: `gates/novelty.py` (G13).
 - **Click**: `[*source_dirs, "docs", "README.md", "CHANGES.md"]`.
 
