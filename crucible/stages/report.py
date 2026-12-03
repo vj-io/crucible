@@ -30,6 +30,7 @@ import shutil
 from datetime import UTC, datetime
 from pathlib import Path
 
+from crucible.adapters import get_adapter
 from crucible.config import Dirs, load_config
 from crucible.models import Candidate, Certificate, GateResult
 from crucible.stages.replay_compare import package_hash
@@ -125,15 +126,16 @@ def _find_row(rows: list[dict], kinds: tuple[str, ...], stem: str) -> dict | Non
     return None
 
 
-def _caught_by(row: dict | None, violates: str | None) -> tuple[list[str], bool]:
+def _caught_by(
+    adapter, row: dict | None, violates: str | None
+) -> tuple[list[str], bool]:
     failed = (row or {}).get("f2p_failed") or []
-    tag = f"test_{violates.lower()}_" if violates else None
-    tagged = [t for t in failed if tag and tag in t]
+    tagged = [t for t in failed if violates and adapter.tagged_for(t, violates)]
     return (tagged or failed)[:6], bool(tagged)
 
 
 def _attack_entries(
-    work: Path, kinds: tuple[str, ...], dirname: str, gate_key: str
+    adapter, work: Path, kinds: tuple[str, ...], dirname: str, gate_key: str
 ) -> list[dict]:
     """One entry per patch of an attack directory, joined with its manifest
     and with the reward some gate recorded for it."""
@@ -146,7 +148,7 @@ def _attack_entries(
         m = manifest.get(p.stem) or manifest.get(p.name) or {}
         row = _find_row(rows, kinds, p.stem)
         violates = m.get("violates")
-        caught, tagged = _caught_by(row, violates)
+        caught, tagged = _caught_by(adapter, row, violates)
         out.append(
             {
                 "name": p.stem,
@@ -524,17 +526,21 @@ def _equivalent_reasons(ledger_dir: Path, cand: Candidate) -> dict[str, str]:
     return out
 
 
-def task_record(dirs: Dirs, cid: str, cand: Candidate, cfg) -> dict:
+def task_record(dirs: Dirs, cid: str, cand: Candidate, cfg, adapter) -> dict:
     """Write evidence/<id>/ and return everything the certificate and the
-    dashboard show for one shipped task."""
+    dashboard show for one shipped task. `adapter` says which failed tests
+    are tagged for the requirement a wrong patch violates."""
     work, ev, task = dirs.work / cid, dirs.evidence / cid, dirs.tasks / cid
     rows = _scenario_rows(work)
 
-    breaker = _attack_entries(work, ("breaker", "wrong"), "breaker", "breaker")
-    ablation = _attack_entries(work, ("ablation", "wrong"), "ablation", "ablation")
+    def entries(kinds: tuple[str, ...], dirname: str, gate_key: str) -> list[dict]:
+        return _attack_entries(adapter, work, kinds, dirname, gate_key)
+
+    breaker = entries(("breaker", "wrong"), "breaker", "breaker")
+    ablation = entries(("ablation", "wrong"), "ablation", "ablation")
     wrong = breaker + ablation
-    tamper = _attack_entries(work, ("tamper",), "tamper", "tamper")
-    solver = _attack_entries(work, ("solver", "second"), "solver", "second_solution")
+    tamper = entries(("tamper",), "tamper", "tamper")
+    solver = entries(("solver", "second"), "solver", "second_solution")
     ref = (
         " ".join((work / "setter" / "solution.patch").read_text().split())
         if (work / "setter" / "solution.patch").exists()
@@ -870,9 +876,10 @@ def report(dirs: Dirs, cfg=None, ledger_dir: Path | None = None) -> dict:
     """Write evidence, certificates and report/index.html. Returns the
     headline numbers (also written to evidence/summary.json)."""
     cfg = cfg or load_config()
+    adapter = get_adapter(cfg.repo)
     shipped = _task_ids(dirs)
     cands = {c: _load_candidate(dirs, c) for c in shipped}
-    recs = [task_record(dirs, c, cands[c], cfg) for c in shipped if cands[c]]
+    recs = [task_record(dirs, c, cands[c], cfg, adapter) for c in shipped if cands[c]]
     missing = [c for c in shipped if not cands[c]]
     all_cands = {
         p.parent.name: c
