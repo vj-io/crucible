@@ -397,7 +397,8 @@ name is the test's own name or string.
   `test_<requirement lower-cased>_` (`"R5"`: `test_r5_`).
 - **Called by**: `gates/pregate.py:tagged_catch` (`tools/local_gate.py`,
   `make example`), `gates/_scoring.py:caught_by_tag` (G6 ablation, G8
-  breaker).
+  breaker), `stages/report.py:_caught_by` (the `caught_by` lists in the
+  evidence and the certificates).
 - **Click**: `"::test_r5_" in test_id`.
 
 ### `names_used(source: str) -> set[str]` (stub raises)

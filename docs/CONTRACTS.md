@@ -12,10 +12,10 @@ Already built and tested (do not rewrite; extend only if the owner agrees):
 | `crucible/config.py` | `load_config()`, `Config`, `Dirs(out=...)` (work/, tasks/, rejected/, evidence/, report/, ledger/), `ROOT`, `TEMPLATES`, `PROMPTS`, `ledger_mode()` |
 | `crucible/models.py` | `Slot`, `Requirement`, `GateResult`, `ScenarioResult`, `Candidate`, `Certificate` |
 | `crucible/workspace.py` | `Workspace(work/<id>)`: every path of a candidate, `load()/save()`, `write_gate_details()` |
-| `crucible/verifier.py` | `assemble_tests_dir(dest, feature_tests, nonce, f2p, p2p, canary)`, `parse_junit`, `status_digest`, `canary_nonce(seed, id)`, `canary_file_name`, `write_lf` |
+| `crucible/verifier.py` | `assemble_tests_dir(adapter, dest, feature_tests, nonce, f2p, p2p, canary)`, `parse_junit`, `status_digest`, `canary_nonce(seed, id)`, `canary_file_name`, `write_lf` |
 | `crucible/sandbox.py` | `Scenario(name, patch, settle, want_statuses, quick_cmd, timeout, patch_name)`, `run_scenario(adapter, tests_dir, sc)`, `run_many(adapter, tests_dir, scenarios, workers)`, `build_image(adapter)`, `image_tag(adapter)` |
-| `crucible/adapters/base.py` | `RepoAdapter` protocol, `CodeMap`, `Mutant`, `Subsystem`, `DockerContext` |
-| `crucible/adapters/click.py` | `ClickAdapter`: checkout / git_checkout, dockerfile_context, test_command, parse_results, subsystems, novelty_probes, feature_test_name, source_pathspecs; `code_map` and `mutate` delegate to the two modules below |
+| `crucible/adapters/base.py` | `RepoAdapter` protocol (every member in `docs/ADAPTERS.md`), `CodeMap`, `Mutant`, `Subsystem`, `DockerContext`, `init_git` |
+| `crucible/adapters/click.py` | `ClickAdapter`: every `RepoAdapter` member; `code_map` and `mutate` delegate to the two modules below, the language hooks to `python_lang.py` |
 | `crucible/adapters/__init__.py` | `get_adapter(name)` |
 
 ## How a patch is scored
@@ -23,7 +23,7 @@ Already built and tested (do not rewrite; extend only if the owner agrees):
 `run_many(adapter, ws.tests, [Scenario(...)])` returns one `ScenarioResult`
 per scenario, in order. A scenario is a fresh container with the network
 off. The patch (a unified diff against the baseline commit) is applied to a
-copy of the checkout and only `adapter.artifact_path` is copied back, as in
+copy of the checkout and only `adapter.artifact_paths` are copied back, as in
 Harbor's separate verifier. Then the task's own `tests/test.sh` runs.
 
 - `reward is None`: patch did not apply (`applied=False`), timed out
