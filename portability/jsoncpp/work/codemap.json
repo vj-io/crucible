@@ -84,7 +84,6 @@
    "StyledWriter",
    "StyledStreamWriter",
    "valueToString",
-   "precision",
    "precisionType",
    "valueToQuotedString",
    "operator<<"
@@ -140,12 +139,23 @@
   ],
   "src/lib_json/json_reader.cpp": [
    "src/test_lib_json/main.cpp",
+   "src/jsontestrunner/main.cpp",
    "test/runjsontests.py (test/data/*.json)"
   ],
-  "src/lib_json/json_tool.h": [],
-  "src/lib_json/json_value.cpp": [],
-  "src/lib_json/json_valueiterator.inl": [],
+  "src/lib_json/json_tool.h": [
+   "src/test_lib_json/main.cpp",
+   "src/jsontestrunner/main.cpp"
+  ],
+  "src/lib_json/json_value.cpp": [
+   "src/test_lib_json/main.cpp",
+   "src/jsontestrunner/main.cpp"
+  ],
+  "src/lib_json/json_valueiterator.inl": [
+   "src/test_lib_json/main.cpp",
+   "src/jsontestrunner/main.cpp"
+  ],
   "src/lib_json/json_writer.cpp": [
+   "src/test_lib_json/main.cpp",
    "src/jsontestrunner/main.cpp",
    "test/runjsontests.py (test/data/*.json)"
   ]

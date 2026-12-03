@@ -39,7 +39,12 @@ unit tests:
   of `main.cpp`, so the file's `JSONTEST_FIXTURE_LOCAL` tests register with
   the same runner, may use main.cpp's fixtures (`ValueTest`,
   `CharReaderTest`, ...) and helpers, and are compiled into `jsoncpp_test`
-  itself. A hidden file is written exactly like the upstream tests.
+  itself. A hidden file is written exactly like the upstream tests: it may
+  `#include "jsontest.h"` and `<json/json.h>` (include guards make that
+  harmless), must not define `local_` or `JSONTEST_FIXTURE_LOCAL` again, and
+  must not reuse the name of a fixture type `main.cpp` defines unless it
+  means that fixture. A test that the runner does not list is reported as
+  failed, so a hidden test that never registered cannot pass.
 - **One process per unit test.** The test list comes from the sources
   (`main.cpp` and the hidden files, comments and strings blanked) and from
   `jsoncpp_test --list-tests`. Each test runs as `jsoncpp_test --test

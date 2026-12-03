@@ -1,0 +1,66 @@
+{
+ "repository": "https://github.com/open-source-parsers/jsoncpp",
+ "base_commit": "8519b8381f3c741ad1421f88237b1deda0b11412",
+ "image": "crucible-jsoncpp-verifier:8519b8381f3c",
+ "image_id": "sha256:f54336b516412e86db7bec9108cb6ad9b4a84f71dd2a44e3190c11beffbede59",
+ "dockerfile_sha256": "21c20ee91b25258ec3c03d7b182db392ce4d98f9da82b850da77f4b3c73af1b4",
+ "runs": [
+  {
+   "scenario": "baseline#1",
+   "passed": 129,
+   "failed": 0,
+   "skipped": 0,
+   "error": 0,
+   "total": 129,
+   "status_digest": "4202f55d8d799eafe67dd14a18feb53e7426437f6bad2f3fefe1f6668fba5d83",
+   "runs_as": "jsoncpp tests run as: nobody",
+   "seconds": 17.06,
+   "reason": ""
+  },
+  {
+   "scenario": "baseline#2",
+   "passed": 129,
+   "failed": 0,
+   "skipped": 0,
+   "error": 0,
+   "total": 129,
+   "status_digest": "4202f55d8d799eafe67dd14a18feb53e7426437f6bad2f3fefe1f6668fba5d83",
+   "runs_as": "jsoncpp tests run as: nobody",
+   "seconds": 17.41,
+   "reason": ""
+  },
+  {
+   "scenario": "baseline#3",
+   "passed": 129,
+   "failed": 0,
+   "skipped": 0,
+   "error": 0,
+   "total": 129,
+   "status_digest": "4202f55d8d799eafe67dd14a18feb53e7426437f6bad2f3fefe1f6668fba5d83",
+   "runs_as": "jsoncpp tests run as: nobody",
+   "seconds": 17.2,
+   "reason": ""
+  }
+ ],
+ "stable_pass_count": 129,
+ "flaky": [],
+ "expected_passed": 129,
+ "matches_expected": true,
+ "gate": {
+  "gate": "G0 baseline",
+  "group": "sound",
+  "priority": "must",
+  "passed": true,
+  "metrics": {
+   "runs": 3,
+   "stable_pass": 129,
+   "flaky": 0,
+   "min_passed": 129,
+   "expected_passed": 129,
+   "matches_expected": true
+  },
+  "details_path": "portability/jsoncpp/evidence/baseline-jsoncpp/summary.json",
+  "seconds": 17.86,
+  "skipped": null
+ }
+}

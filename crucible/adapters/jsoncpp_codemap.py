@@ -13,6 +13,14 @@ V_H, V_CPP = "include/json/value.h", "src/lib_json/json_value.cpp"
 R_H, R_CPP = "include/json/reader.h", "src/lib_json/json_reader.cpp"
 W_H, W_CPP = "include/json/writer.h", "src/lib_json/json_writer.cpp"
 
+HEADER_OF = {
+    V_CPP: V_H,
+    "src/lib_json/json_valueiterator.inl": V_H,
+    R_CPP: R_H,
+    W_CPP: W_H,
+    "src/lib_json/json_tool.h": W_H,
+}
+
 SUBSYSTEMS = [
     Subsystem(
         "value-model",
@@ -175,6 +183,8 @@ def _public_names(text: str) -> list[str]:
     for scopes, line in zip(line_scopes(text), code, strict=True):
         if not line.strip() or any(s.kind == "function" for s in scopes):
             continue
+        if line.rstrip().endswith(",") and "(" not in line:  # a parameter list
+            continue
         sym = symbol_at(scopes, line)
         if sym and "::" not in sym and sym not in KEYWORDS and not sym.startswith("_"):
             if sym.isupper() or sym in names:
@@ -200,10 +210,12 @@ def build_code_map(checkout: Path, subsystems: list[Subsystem]) -> CodeMap:
     }
     tests_for = {}
     for f, names in modules.items():
+        # a source file is exercised through the names of its header
+        names = names + modules.get(HEADER_OF.get(f, ""), [])
         users = [
             t
             for t, body in tests.items()
-            if any(re.search(rf"\b{re.escape(n)}\b", body) for n in names[:40])
+            if any(re.search(rf"\b{re.escape(n)}\b", body) for n in names[:60])
         ]
         if f.endswith((".h", ".cpp")) and ("reader" in f or "writer" in f):
             users.append("test/runjsontests.py (test/data/*.json)")
