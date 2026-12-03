@@ -27,10 +27,12 @@ copy of the checkout and only `adapter.artifact_paths` are copied back, as in
 Harbor's separate verifier. Then the task's own `tests/test.sh` runs.
 
 - `reward is None`: patch did not apply (`applied=False`), timed out
-  (`timed_out=True`) or the verifier crashed.
-- `quick_cmd`: for mutants. The hidden feature tests run first; if they fail
-  the mutant is killed (`reward=0.0`, reason says "quick pass") and the full
-  suite is skipped. Build it from the adapter, never with a literal outside
+  (`timed_out=True`), the verifier crashed, or the quick pass passed.
+- `quick_cmd`: for mutants. The hidden feature tests run instead of
+  `test.sh`: if they fail the mutant is killed (`reward=0.0`, reason says
+  "quick pass"); if they pass, the scenario ends there and G7 runs the
+  mutant again through the full verifier, in a scenario of its own with the
+  default timeout. Build it from the adapter, never with a literal outside
   `crucible/adapters/`.
 - Six containers in parallel is the default; Docker is shared by everyone,
   so never start more than 6 at once from one process.

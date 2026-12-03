@@ -182,3 +182,28 @@ click's code for it moved behind `ClickAdapter` (Python helpers in
   directories are excluded rather than edited (CLAUDE.md rule 2 keeps
   rejections as they are). `docs/ARCHITECTURE.md` had code blocks ruff 0.17
   formats; they were formatted.
+
+## G7's quick pass stops after the feature tests (3 December 2026)
+
+Each mutant's first scenario ran the hidden feature tests and, when they
+passed, the whole `test.sh` in the same container, all inside the 120 s
+quick timeout. A repository whose full verifier takes longer than that
+(the zod session reports 150 to 250 s for zod) saw every quick-pass
+survivor time out, and a timeout counts as killed. The first scenario now
+stops after the feature tests either way. A survivor goes to the full
+verifier in a scenario of its own with the default timeout (900 s), the
+re-run G7 already had. This removes false kills, so the gate is stricter,
+not weaker (CLAUDE.md rule 2), and a survivor no longer runs the full
+verifier twice.
+
+The quick pass's `chmod -R a+rX "$APP_DIR"` now touches only the entries
+whose mode it changes: chmod on overlayfs copies each file up. Measured in
+fresh containers: in zod's image (71,999 entries under `/app`) `chmod -R`
+took 81.6 s and the selective walk 0.21 s, and no entry under `/app` needed
+a change in the click, zod or jsoncpp image. A test compares the result
+with `chmod -R a+rX` on every mode pattern.
+
+Click is unchanged: G7 re-run with the new script on `click-default-from`
+and `click-table`, the two candidates with a recorded timeout (120
+mutants), gives every recorded row unchanged. Both timed-out mutants hang
+inside the feature tests, so they still time out at 120 s.

@@ -316,8 +316,10 @@ An attribute may be a class attribute, an instance attribute set in
   `cd "$APP_DIR" && runuser -u nobody -- env HOME=<tmp> $QUICK_CMD`.
   The expansion is unquoted: it is split on spaces and globbed, but quotes,
   `&&`, `|`, redirections and `$VAR` in the string are **not** interpreted.
-  Exit 0 sends the mutant on to the full verifier; non-zero, or the
-  per-mutant timeout, counts as killed. A command that needs a shell can
+  Exit 0 ends the quick scenario and sends the mutant on to the full
+  verifier, in a scenario of its own with the default timeout (900 s);
+  non-zero, or the quick timeout (`QUICK_TIMEOUT`, 120 s, for the quick
+  pass alone), counts as killed. A command that needs a shell can
   be `sh -c` followed by one word, with `${IFS}` between the inner words.
   `true` is valid: every mutant then gets the full verifier (correct,
   slower).

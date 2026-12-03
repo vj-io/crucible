@@ -56,13 +56,15 @@ fi
 if [ -n "${QUICK_CMD:-}" ]; then
   # Cheap first pass for mutants: the hidden feature tests alone, as nobody.
   cp /in/tests/$HIDDEN_TESTS "$APP_DIR/$TEST_DIR/"
-  chmod -R a+rX "$APP_DIR"
+  # `chmod -R a+rX "$APP_DIR"`, applied only where a mode changes: chmod copies
+  # each file up through overlayfs, a read-only walk does not.
+  find "$APP_DIR" \( ! -perm -0444 -o -type d ! -perm -0111 -o -perm /0111 ! -perm -0111 \) -exec chmod a+rX {} +
   QDIR="$(mktemp -d)"; chown nobody "$QDIR"
   (cd "$APP_DIR" && runuser -u nobody -- env HOME="$QDIR" $QUICK_CMD > /logs/verifier/quick.log 2>&1)
   echo "$?" > /logs/verifier/quick_exit.txt
-  if [ "$(cat /logs/verifier/quick_exit.txt)" != "0" ]; then
-    exit 0
-  fi
+  # Stop here either way: a survivor gets the full verifier in its own
+  # scenario with the full timeout, not what is left of the quick one.
+  exit 0
 fi
 CRUCIBLE_TESTS_DIR=/in/tests bash /in/tests/test.sh > /logs/verifier/test_sh.log 2>&1
 sleep "${SETTLE:-0}"
@@ -75,7 +77,7 @@ class Scenario:
     patch: str | None = None  # unified diff against the baseline commit
     settle: float = 0.0  # wait before reading the reward (background tamper)
     want_statuses: bool = False  # return the full {test id: status} map
-    quick_cmd: str | None = None  # run first; a non-zero exit counts as killed
+    quick_cmd: str | None = None  # run instead of test.sh; non-zero exit = killed
     timeout: int = 900
     patch_name: str | None = None
 
@@ -268,10 +270,13 @@ def _read_logs(logs: Path, sc: Scenario, result: ScenarioResult, adapter) -> Non
         )
         return
     quick = logs / "quick_exit.txt"
-    if quick.exists() and quick.read_text().strip() != "0":
-        result.reward = 0.0
-        result.reason = "killed by the feature tests (quick pass)"
-        result.regression_ok = None
+    if quick.exists():
+        if quick.read_text().strip() != "0":
+            result.reward = 0.0
+            result.reason = "killed by the feature tests (quick pass)"
+            result.regression_ok = None
+        else:
+            result.reason = "passed the quick pass; the full verifier did not run"
         return
     reward = logs / "reward.txt"
     if reward.exists():
