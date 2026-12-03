@@ -31,7 +31,10 @@ std::cout << Json::writeString(builder, v);
 
 **R1. Off by default.** `StreamWriterBuilder::setDefaults` sets
 `"escapeSlash"` to the boolean `false`, and a builder with the setting
-false or left at its default writes `/` unchanged, exactly as today.
+false or left at its default writes `/` unchanged, exactly as today. The
+other writers (`FastWriter`, `StyledWriter`, `StyledStreamWriter`) and
+`Json::valueToQuotedString` have no such setting and keep writing `/`
+unchanged.
 
 **R2. Strings.** With `"escapeSlash"` set to `true`, every `/` in a string
 value is written as the two characters `\/`, wherever it occurs and however

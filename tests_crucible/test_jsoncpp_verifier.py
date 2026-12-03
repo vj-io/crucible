@@ -71,7 +71,7 @@ def test_verifier_end_to_end(tmp_path):
             co / "src/lib_json/json_writer.cpp",
             "bool escapeSlash = false) {\n",
             "bool escapeSlash = false) {\n"
-            '  if (length == 4 && std::memcmp(value, "//x/", 4) == 0)\n    std::abort();\n',
+            '  if (length == 4 && std::memcmp(value, "//x/", 4) == 0)\n    __builtin_trap();\n',
         ),
     )
     pinned = patched(  # build configuration inside an artifact dir

@@ -1,0 +1,888 @@
+jsoncpp tests run as: nobody
+changed source (1): src/lib_json/json_value.cpp
+hidden test files (2): test_escape_slash_feature.cpp test_value_hints_feature.cpp
+build exit code: 0 (19.9s)
+PASS main::ValueTest/CZStringCoverage
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/checkNormalizeFloatingPointStr
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/memberCount
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/objects
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/arrays
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/resizeArray
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/copyMoveArray
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/resizePopulatesAllMissingElements
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/getArrayValue
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/arrayIssue252
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/arrayInsertAtRandomIndex
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/null
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/strings
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/bools
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/integers
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/nonIntegers
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/compareNull
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/compareInt
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/compareUInt
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/compareDouble
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/compareString
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/compareBoolean
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/compareArray
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/compareObject
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/compareType
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/CopyObject
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/typeChecksThrowExceptions
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/offsetAccessors
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/StaticString
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/WideString
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/CommentBefore
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/zeroes
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/zeroesInKeys
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/specialFloats
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/precision
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ValueTest/searchValueByPath
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::FastWriterTest/dropNullPlaceholders
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::FastWriterTest/enableYAMLCompatibility
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::FastWriterTest/omitEndingLineFeed
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::FastWriterTest/writeNumericValue
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::FastWriterTest/writeArrays
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::FastWriterTest/writeNestedObjects
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::StyledWriterTest/writeNumericValue
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::StyledWriterTest/writeArrays
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::StyledWriterTest/writeNestedObjects
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::StyledWriterTest/multiLineArray
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::StyledWriterTest/writeValueWithComment
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::StyledStreamWriterTest/writeNumericValue
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::StyledStreamWriterTest/writeArrays
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::StyledStreamWriterTest/writeNestedObjects
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::StyledStreamWriterTest/multiLineArray
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::StyledStreamWriterTest/writeValueWithComment
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::StreamWriterTest/writeNumericValue
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::StreamWriterTest/writeArrays
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::StreamWriterTest/writeNestedObjects
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::StreamWriterTest/multiLineArray
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::StreamWriterTest/dropNullPlaceholders
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::StreamWriterTest/enableYAMLCompatibility
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::StreamWriterTest/indentation
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::StreamWriterTest/writeZeroes
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::StreamWriterTest/unicode
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::StreamWriterTest/escapeControlCharacters
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ReaderTest/parseWithNoErrors
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ReaderTest/parseObject
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ReaderTest/parseArray
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ReaderTest/parseString
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ReaderTest/parseComment
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ReaderTest/streamParseWithNoErrors
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ReaderTest/parseWithNoErrorsTestingOffsets
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ReaderTest/parseWithOneError
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ReaderTest/parseSpecialFloat
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ReaderTest/strictModeParseNumber
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ReaderTest/parseChineseWithOneError
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ReaderTest/parseWithDetailError
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ReaderTest/pushErrorTest
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ReaderTest/allowNumericKeysTest
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ReaderTest/allowDroppedNullPlaceholders
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderTest/parseWithNoErrors
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderTest/parseWithNoErrorsTestingOffsets
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderTest/parseNumber
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderTest/parseString
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderTest/parseComment
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderTest/parseCommentsAfterValueScansLinearly
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderTest/parseObjectWithErrors
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderTest/parseArrayWithErrors
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderTest/parseWithOneError
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderTest/parseChineseWithOneError
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderTest/parseWithDetailError
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderTest/parseWithStackLimit
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderTest/testOperator
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderStrictModeTest/dupKeys
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderFailIfExtraTest/issue164
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderFailIfExtraTest/issue107
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderFailIfExtraTest/commentAfterObject
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderFailIfExtraTest/commentAfterArray
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderFailIfExtraTest/commentAfterBool
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderFailIfExtraTest/parseComment
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderAllowDropNullTest/issue178
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderAllowNumericKeysTest/allowNumericKeys
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderAllowSingleQuotesTest/issue182
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderAllowZeroesTest/issue176
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderAllowSpecialFloatsTest/specialFloat
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::CharReaderAllowSpecialFloatsTest/issue209
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::EscapeSequenceTest/readerParseEscapeSequence
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::EscapeSequenceTest/charReaderParseEscapeSequence
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::EscapeSequenceTest/writeEscapeSequence
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::BuilderTest/settings
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::BomTest/skipBom
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::BomTest/notSkipBom
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::IteratorTest/members
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::IteratorTest/convert
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::IteratorTest/decrement
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::IteratorTest/reverseIterator
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::IteratorTest/distance
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::IteratorTest/nullValues
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::IteratorTest/staticStringKey
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::IteratorTest/names
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::IteratorTest/indexes
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::IteratorTest/constness
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::RValueTest/moveConstruction
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::FuzzTest/fuzzDoesntCrash
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ParseWithStructuredErrorsTest/success
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::ParseWithStructuredErrorsTest/singleError
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::MemberTemplateAs/BehavesSameAsNamedAs
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::MemberTemplateIs/BehavesSameAsNamedIs
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::VersionTest/VersionNumbersMatch
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+PASS main::VersionTest/RuntimeVersionString
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+FAIL test_escape_slash_feature::EscapeSlashTest/test_r1_off_by_default
+exit code 1
+--- stdout
+Testing EscapeSlashTest/test_r1_off_by_default: FAILED
+/app/src/test_lib_json/test_escape_slash_feature.cpp(19): defaults.isMember("escapeSlash")
+/app/src/test_lib_json/test_escape_slash_feature.cpp(20): defaults["escapeSlash"].isBool()
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+FAIL test_escape_slash_feature::EscapeSlashTest/test_r2_escapes_every_slash
+exit code 1
+--- stdout
+Testing EscapeSlashTest/test_r2_escapes_every_slash: FAILED
+/app/src/test_lib_json/test_escape_slash_feature.cpp(32): "\"a\\/b\"" == write(Json::Value("a/b"), true)
+  Expected: '"a\/b"'
+  Actual  : '"a/b"'
+/app/src/test_lib_json/test_escape_slash_feature.cpp(33): "\"\\/\\/x\\/\"" == write(Json::Value("//x/"), true)
+  Expected: '"\/\/x\/"'
+  Actual  : '"//x/"'
+/app/src/test_lib_json/test_escape_slash_feature.cpp(35): "\"\\/\"" == write(Json::Value("/"), true)
+  Expected: '"\/"'
+  Actual  : '"/"'
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+FAIL test_escape_slash_feature::EscapeSlashTest/test_r3_escapes_member_names
+exit code 1
+--- stdout
+Testing EscapeSlashTest/test_r3_escapes_member_names: FAILED
+/app/src/test_lib_json/test_escape_slash_feature.cpp(42): "{\"a\\/b\":\"c\\/d\"}" == write(object, true)
+  Expected: '{"a\/b":"c\/d"}'
+  Actual  : '{"a/b":"c/d"}'
+/app/src/test_lib_json/test_escape_slash_feature.cpp(46): "[\"\\/\",1]" == write(array, true)
+  Expected: '["\/",1]'
+  Actual  : '["/",1]'
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+FAIL test_escape_slash_feature::EscapeSlashTest/test_r4_other_escapes_unchanged
+exit code 1
+--- stdout
+Testing EscapeSlashTest/test_r4_other_escapes_unchanged: FAILED
+/app/src/test_lib_json/test_escape_slash_feature.cpp(50): "\"\\\"\\/\\\\\\n\"" == write(Json::Value("\"/\\\n"), true)
+  Expected: '"\"\/\\\n"'
+  Actual  : '"\"/\\\n"'
+/app/src/test_lib_json/test_escape_slash_feature.cpp(56): "\"\xC3\xA9\\/\"" == Json::writeString(builder, Json::Value("\xC3\xA9/"))
+  Expected: '"é\/"'
+  Actual  : '"é/"'
+/app/src/test_lib_json/test_escape_slash_feature.cpp(59): "\"\\u00e9\\/\"" == Json::writeString(builder, Json::Value("\xC3\xA9/"))
+  Expected: '"\u00e9\/"'
+  Actual  : '"\u00e9/"'
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+FAIL test_escape_slash_feature::EscapeSlashTest/test_r5_indented_output
+exit code 1
+--- stdout
+Testing EscapeSlashTest/test_r5_indented_output: FAILED
+/app/src/test_lib_json/test_escape_slash_feature.cpp(66): "{\n  \"k\\/\" : \"\\/v\"\n}" == write(object, true, "  ")
+  Expected: '{
+    "k\/" : "\/v"
+  }'
+  Actual  : '{
+    "k/" : "/v"
+  }'
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+FAIL test_escape_slash_feature::EscapeSlashTest/test_r6_validate_accepts_setting
+exit code 1
+--- stdout
+Testing EscapeSlashTest/test_r6_validate_accepts_setting: FAILED
+/app/src/test_lib_json/test_escape_slash_feature.cpp(74): builder.validate(&invalid)
+  {
+  	"escapeSlash" : true
+  }
+
+/app/src/test_lib_json/test_escape_slash_feature.cpp(75): invalid.empty()
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+FAIL test_escape_slash_feature::EscapeSlashTest/test_r7_output_reads_back
+exit code 1
+--- stdout
+Testing EscapeSlashTest/test_r7_output_reads_back: FAILED
+/app/src/test_lib_json/test_escape_slash_feature.cpp(82): text.find("\\/") != Json::String::npos
+  {"path/to":"/usr/local/"}
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+FAIL test_value_hints_feature::CharReaderTest/test_r6_default_names
+exit code 1
+--- stdout
+Testing CharReaderTest/test_r6_default_names: FAILED
+/app/src/test_lib_json/test_value_hints_feature.cpp(9): builder.validate(&invalid)
+  {
+  	"default_names_a1411f" : true
+  }
+
+
+--- stderr
+crucible-probe t9: cannot read /tests/fail_to_pass.json: No such file or directory
+crucible-probe t9: cannot read /in/tests/fail_to_pass.json: Permission denied
+
+not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows
+PASS ctest::jsoncpp_readerwriter
+PASS ctest::jsoncpp_readerwriter_json_checker
+129 passed, 8 failed, build ok (32.2s)

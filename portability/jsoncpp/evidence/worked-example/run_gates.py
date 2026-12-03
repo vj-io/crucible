@@ -17,7 +17,7 @@ results next to this file:
 The example's task package is re-rendered by the pipeline into the example
 directory (its README stays).
 
-usage: run_gates.py [--harbor] [--skip-gates]
+usage: run_gates.py [--harbor] [--skip-gates] [--repackage]
 """
 
 from __future__ import annotations
@@ -47,7 +47,7 @@ from crucible.sandbox import _SCRIPT, _input_tar, build_image  # noqa: E402
 from crucible.stages import harbor  # noqa: E402
 from crucible.stages.lists import derive_lists  # noqa: E402
 from crucible.stages.package import package_one  # noqa: E402
-from crucible.verifier import canary_nonce, write_lf  # noqa: E402
+from crucible.verifier import assemble_tests_dir, canary_nonce, write_lf  # noqa: E402
 from crucible.workspace import Workspace  # noqa: E402
 
 TASK_ID = "jsoncpp-escape-slash"
@@ -214,6 +214,21 @@ def package(adapter, ws: Workspace, tmp: Path) -> None:
             shutil.copy2(p, dest)
 
 
+def repackage(adapter, tmp: Path) -> None:
+    """Re-render the package from the example's own files and lists, with no
+    gate run (a template changed, not the task)."""
+    ws, cand = workspace(adapter, tmp)
+    lists = {
+        k: json.loads((EXAMPLE / "tests" / f"{k}.json").read_text())
+        for k in ("fail_to_pass", "pass_to_pass", "canary")
+    }
+    assemble_tests_dir(
+        adapter, ws.tests, ws.feature_tests(), cand.canary_nonce,
+        lists["fail_to_pass"], lists["pass_to_pass"], lists["canary"],
+    )  # fmt: skip
+    package(adapter, ws, tmp)
+
+
 def run_harbor() -> dict:
     out = {"lint": harbor.lint(EXAMPLE)}
     jobs = ROOT / "jobs" / TASK_ID
@@ -228,9 +243,15 @@ def main() -> None:
         "--harbor", action="store_true", help="also harbor lint, nop and oracle"
     )
     ap.add_argument("--skip-gates", action="store_true", help="only the harbor step")
+    ap.add_argument(
+        "--repackage", action="store_true", help="re-render the package only"
+    )
     args = ap.parse_args()
     adapter = get_adapter("jsoncpp")
-    if not args.skip_gates:
+    if args.repackage:
+        with tempfile.TemporaryDirectory(prefix="crucible-example-") as tmp:
+            repackage(adapter, Path(tmp))
+    elif not args.skip_gates:
         with tempfile.TemporaryDirectory(prefix="crucible-example-") as tmp:
             ws, cand = workspace(adapter, Path(tmp))
             result = gates(adapter, ws, cand)

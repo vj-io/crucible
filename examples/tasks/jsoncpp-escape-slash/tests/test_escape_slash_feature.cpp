@@ -24,6 +24,8 @@ JSONTEST_FIXTURE_LOCAL(EscapeSlashTest, test_r1_off_by_default) {
   JSONTEST_ASSERT_STRING_EQUAL("\"a/b\"",
                                Json::writeString(builder, Json::Value("a/b")));
   JSONTEST_ASSERT_STRING_EQUAL("\"a/b\"", write(Json::Value("a/b"), false));
+  JSONTEST_ASSERT_STRING_EQUAL("\"a/b\"\n", Json::Value("a/b").toStyledString());
+  JSONTEST_ASSERT_STRING_EQUAL("\"a/b\"", Json::valueToQuotedString("a/b"));
 }
 
 JSONTEST_FIXTURE_LOCAL(EscapeSlashTest, test_r2_escapes_every_slash) {

@@ -12,27 +12,10 @@ index 7c56a21..dfd852e 100644
  
     *  You can examine 'settings_` yourself
 diff --git a/src/lib_json/json_writer.cpp b/src/lib_json/json_writer.cpp
-index ac14eb1..eaa90bc 100644
+index ac14eb1..ef8b2d6 100644
 --- a/src/lib_json/json_writer.cpp
 +++ b/src/lib_json/json_writer.cpp
-@@ -115,11 +115,13 @@ String valueToString(double value, unsigned int precision,
- 
- String valueToString(bool value) { return value ? "true" : "false"; }
- 
--static bool doesAnyCharRequireEscaping(char const* s, size_t n) {
-+static bool doesAnyCharRequireEscaping(char const* s, size_t n,
-+                                       bool escapeSlash) {
-   assert(s || !n);
- 
--  return std::any_of(s, s + n, [](unsigned char c) {
--    return c == '\\' || c == '"' || c < 0x20 || c > 0x7F;
-+  return std::any_of(s, s + n, [escapeSlash](unsigned char c) {
-+    return c == '\\' || c == '"' || c < 0x20 || c > 0x7F ||
-+           (escapeSlash && c == '/');
-   });
- }
- 
-@@ -211,11 +213,12 @@ static void appendHex(String& result, unsigned ch) {
+@@ -211,11 +211,12 @@ static void appendHex(String& result, unsigned ch) {
  }
  
  static String valueToQuotedStringN(const char* value, size_t length,
@@ -43,24 +26,21 @@ index ac14eb1..eaa90bc 100644
      return "";
  
 -  if (!doesAnyCharRequireEscaping(value, length))
-+  if (!doesAnyCharRequireEscaping(value, length, escapeSlash))
++  if (!escapeSlash && !doesAnyCharRequireEscaping(value, length))
      return String("\"") + value + "\"";
    // We have to walk value and escape any special characters.
    // Appending to String is not efficient, but this should be rare.
-@@ -233,6 +236,12 @@ static String valueToQuotedStringN(const char* value, size_t length,
+@@ -233,6 +234,9 @@ static String valueToQuotedStringN(const char* value, size_t length,
      case '\\':
        result += "\\\\";
        break;
 +    case '/':
-+      if (escapeSlash)
-+        result += "\\/";
-+      else
-+        result += '/';
++      result += escapeSlash ? "\\/" : "/";
 +      break;
      case '\b':
        result += "\\b";
        break;
-@@ -821,8 +830,8 @@ struct BuiltStyledStreamWriter : public StreamWriter {
+@@ -821,8 +825,8 @@ struct BuiltStyledStreamWriter : public StreamWriter {
    BuiltStyledStreamWriter(String indentation, CommentStyle::Enum cs,
                            String colonSymbol, String nullSymbol,
                            String endingLineFeedSymbol, bool useSpecialFloats,
@@ -71,7 +51,7 @@ index ac14eb1..eaa90bc 100644
    int write(Value const& root, OStream* sout) override;
  
  private:
-@@ -852,19 +861,22 @@ private:
+@@ -852,19 +856,22 @@ private:
    bool indented_ : 1;
    bool useSpecialFloats_ : 1;
    bool emitUTF8_ : 1;
@@ -96,7 +76,7 @@ index ac14eb1..eaa90bc 100644
  int BuiltStyledStreamWriter::write(Value const& root, OStream* sout) {
    sout_ = sout;
    addChildValues_ = false;
-@@ -902,7 +914,8 @@ void BuiltStyledStreamWriter::writeValue(Value const& value) {
+@@ -902,7 +909,8 @@ void BuiltStyledStreamWriter::writeValue(Value const& value) {
      bool ok = value.getString(&str, &end);
      if (ok)
        pushValue(
@@ -106,7 +86,7 @@ index ac14eb1..eaa90bc 100644
      else
        pushValue("");
      break;
-@@ -926,7 +939,8 @@ void BuiltStyledStreamWriter::writeValue(Value const& value) {
+@@ -926,7 +934,8 @@ void BuiltStyledStreamWriter::writeValue(Value const& value) {
          Value const& childValue = value[name];
          writeCommentBeforeValue(childValue);
          writeWithIndent(
@@ -116,7 +96,7 @@ index ac14eb1..eaa90bc 100644
          *sout_ << colonSymbol_;
          writeValue(childValue);
          if (++it == members.end()) {
-@@ -1109,6 +1123,7 @@ StreamWriter* StreamWriterBuilder::newStreamWriter() const {
+@@ -1109,6 +1118,7 @@ StreamWriter* StreamWriterBuilder::newStreamWriter() const {
    const bool dnp = settings_["dropNullPlaceholders"].asBool();
    const bool usf = settings_["useSpecialFloats"].asBool();
    const bool emitUTF8 = settings_["emitUTF8"].asBool();
@@ -124,7 +104,7 @@ index ac14eb1..eaa90bc 100644
    unsigned int pre = settings_["precision"].asUInt();
    CommentStyle::Enum cs = CommentStyle::All;
    if (cs_str == "All") {
-@@ -1140,8 +1155,8 @@ StreamWriter* StreamWriterBuilder::newStreamWriter() const {
+@@ -1140,8 +1150,8 @@ StreamWriter* StreamWriterBuilder::newStreamWriter() const {
      pre = 17;
    String endingLineFeedSymbol;
    return new BuiltStyledStreamWriter(indentation, cs, colonSymbol, nullSymbol,
@@ -135,7 +115,7 @@ index ac14eb1..eaa90bc 100644
  }
  
  bool StreamWriterBuilder::validate(Json::Value* invalid) const {
-@@ -1152,6 +1167,7 @@ bool StreamWriterBuilder::validate(Json::Value* invalid) const {
+@@ -1152,6 +1162,7 @@ bool StreamWriterBuilder::validate(Json::Value* invalid) const {
        "dropNullPlaceholders",
        "useSpecialFloats",
        "emitUTF8",
@@ -143,7 +123,7 @@ index ac14eb1..eaa90bc 100644
        "precision",
        "precisionType",
    };
-@@ -1179,6 +1195,7 @@ void StreamWriterBuilder::setDefaults(Json::Value* settings) {
+@@ -1179,6 +1190,7 @@ void StreamWriterBuilder::setDefaults(Json::Value* settings) {
    (*settings)["dropNullPlaceholders"] = false;
    (*settings)["useSpecialFloats"] = false;
    (*settings)["emitUTF8"] = false;

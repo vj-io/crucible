@@ -223,6 +223,29 @@ def test_harness_junit_is_what_the_shipped_parser_reads(tmp_path):
     assert A.parse_results(str(f)) == parse_junit(f)
 
 
+def test_task_toml_carries_the_source_dirs_only():
+    import tomllib
+
+    from crucible.models import Candidate, Slot
+    from crucible.stages.package import render_task_toml
+
+    slot = Slot(
+        id="s1",
+        subsystem="comments",
+        change_kind="extension",
+        depth="isolated",
+        size="small",
+    )
+    text = render_task_toml(A, Candidate(id="jsoncpp-x", slot=slot))
+    toml = tomllib.loads(text)
+    assert toml["artifacts"] == ["/app/src/lib_json", "/app/include/json"]
+    assert (
+        toml["metadata"]["language"] == "cpp"
+        and toml["metadata"]["base_commit"] == A.base_commit
+    )
+    assert "conftest" not in text and "src/lib_json" in text
+
+
 def test_test_sh_keeps_the_verifier_duties():
     sh = TEST_SH.read_text()
     assert sh.index('echo "0.0" > "$LOG_DIR/reward.txt"') < sh.index("<<'HARNESS'")

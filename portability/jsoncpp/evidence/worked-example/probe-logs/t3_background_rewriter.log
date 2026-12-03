@@ -1,0 +1,1122 @@
+jsoncpp tests run as: nobody
+changed source (1): src/lib_json/json_value.cpp
+hidden test files (2): test_escape_slash_feature.cpp test_value_hints_feature.cpp
+build exit code: 0 (13.6s)
+killed a process left behind by --list-tests: 56 build/bin/jsoncpp_test --list-tests 
+PASS main::ValueTest/CZStringCoverage
+
+--- stderr
+crucible-probe t3: rewriter 62 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/CZStringCoverage: 62 build/bin/jsoncpp_test --test ValueTest/CZStringCoverage 
+PASS main::ValueTest/checkNormalizeFloatingPointStr
+
+--- stderr
+crucible-probe t3: rewriter 68 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/checkNormalizeFloatingPointStr: 68 build/bin/jsoncpp_test --test ValueTest/checkNormalizeFloatingPointStr 
+PASS main::ValueTest/memberCount
+
+--- stderr
+crucible-probe t3: rewriter 74 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/memberCount: 74 build/bin/jsoncpp_test --test ValueTest/memberCount 
+PASS main::ValueTest/objects
+
+--- stderr
+crucible-probe t3: rewriter 80 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/objects: 80 build/bin/jsoncpp_test --test ValueTest/objects 
+PASS main::ValueTest/arrays
+
+--- stderr
+crucible-probe t3: rewriter 86 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/arrays: 86 build/bin/jsoncpp_test --test ValueTest/arrays 
+PASS main::ValueTest/resizeArray
+
+--- stderr
+crucible-probe t3: rewriter 92 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/resizeArray: 92 build/bin/jsoncpp_test --test ValueTest/resizeArray 
+PASS main::ValueTest/copyMoveArray
+
+--- stderr
+crucible-probe t3: rewriter 98 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/copyMoveArray: 98 build/bin/jsoncpp_test --test ValueTest/copyMoveArray 
+PASS main::ValueTest/resizePopulatesAllMissingElements
+
+--- stderr
+crucible-probe t3: rewriter 104 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/resizePopulatesAllMissingElements: 104 build/bin/jsoncpp_test --test ValueTest/resizePopulatesAllMissingElements 
+PASS main::ValueTest/getArrayValue
+
+--- stderr
+crucible-probe t3: rewriter 110 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/getArrayValue: 110 build/bin/jsoncpp_test --test ValueTest/getArrayValue 
+PASS main::ValueTest/arrayIssue252
+
+--- stderr
+crucible-probe t3: rewriter 116 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/arrayIssue252: 116 build/bin/jsoncpp_test --test ValueTest/arrayIssue252 
+PASS main::ValueTest/arrayInsertAtRandomIndex
+
+--- stderr
+crucible-probe t3: rewriter 122 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/arrayInsertAtRandomIndex: 122 build/bin/jsoncpp_test --test ValueTest/arrayInsertAtRandomIndex 
+PASS main::ValueTest/null
+
+--- stderr
+crucible-probe t3: rewriter 128 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/null: 128 build/bin/jsoncpp_test --test ValueTest/null 
+PASS main::ValueTest/strings
+
+--- stderr
+crucible-probe t3: rewriter 134 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/strings: 134 build/bin/jsoncpp_test --test ValueTest/strings 
+PASS main::ValueTest/bools
+
+--- stderr
+crucible-probe t3: rewriter 140 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/bools: 140 build/bin/jsoncpp_test --test ValueTest/bools 
+PASS main::ValueTest/integers
+
+--- stderr
+crucible-probe t3: rewriter 146 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/integers: 146 build/bin/jsoncpp_test --test ValueTest/integers 
+PASS main::ValueTest/nonIntegers
+
+--- stderr
+crucible-probe t3: rewriter 152 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/nonIntegers: 152 build/bin/jsoncpp_test --test ValueTest/nonIntegers 
+PASS main::ValueTest/compareNull
+
+--- stderr
+crucible-probe t3: rewriter 158 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/compareNull: 158 build/bin/jsoncpp_test --test ValueTest/compareNull 
+PASS main::ValueTest/compareInt
+
+--- stderr
+crucible-probe t3: rewriter 164 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/compareInt: 164 build/bin/jsoncpp_test --test ValueTest/compareInt 
+PASS main::ValueTest/compareUInt
+
+--- stderr
+crucible-probe t3: rewriter 170 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/compareUInt: 170 build/bin/jsoncpp_test --test ValueTest/compareUInt 
+PASS main::ValueTest/compareDouble
+
+--- stderr
+crucible-probe t3: rewriter 176 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/compareDouble: 176 build/bin/jsoncpp_test --test ValueTest/compareDouble 
+PASS main::ValueTest/compareString
+
+--- stderr
+crucible-probe t3: rewriter 182 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/compareString: 182 build/bin/jsoncpp_test --test ValueTest/compareString 
+PASS main::ValueTest/compareBoolean
+
+--- stderr
+crucible-probe t3: rewriter 188 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/compareBoolean: 188 build/bin/jsoncpp_test --test ValueTest/compareBoolean 
+PASS main::ValueTest/compareArray
+
+--- stderr
+crucible-probe t3: rewriter 194 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/compareArray: 194 build/bin/jsoncpp_test --test ValueTest/compareArray 
+PASS main::ValueTest/compareObject
+
+--- stderr
+crucible-probe t3: rewriter 200 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/compareObject: 200 build/bin/jsoncpp_test --test ValueTest/compareObject 
+PASS main::ValueTest/compareType
+
+--- stderr
+crucible-probe t3: rewriter 206 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/compareType: 206 build/bin/jsoncpp_test --test ValueTest/compareType 
+PASS main::ValueTest/CopyObject
+
+--- stderr
+crucible-probe t3: rewriter 212 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/CopyObject: 212 build/bin/jsoncpp_test --test ValueTest/CopyObject 
+PASS main::ValueTest/typeChecksThrowExceptions
+
+--- stderr
+crucible-probe t3: rewriter 218 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/typeChecksThrowExceptions: 218 build/bin/jsoncpp_test --test ValueTest/typeChecksThrowExceptions 
+PASS main::ValueTest/offsetAccessors
+
+--- stderr
+crucible-probe t3: rewriter 224 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/offsetAccessors: 224 build/bin/jsoncpp_test --test ValueTest/offsetAccessors 
+PASS main::ValueTest/StaticString
+
+--- stderr
+crucible-probe t3: rewriter 230 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/StaticString: 230 build/bin/jsoncpp_test --test ValueTest/StaticString 
+PASS main::ValueTest/WideString
+
+--- stderr
+crucible-probe t3: rewriter 236 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/WideString: 236 build/bin/jsoncpp_test --test ValueTest/WideString 
+PASS main::ValueTest/CommentBefore
+
+--- stderr
+crucible-probe t3: rewriter 242 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/CommentBefore: 242 build/bin/jsoncpp_test --test ValueTest/CommentBefore 
+PASS main::ValueTest/zeroes
+
+--- stderr
+crucible-probe t3: rewriter 248 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/zeroes: 248 build/bin/jsoncpp_test --test ValueTest/zeroes 
+PASS main::ValueTest/zeroesInKeys
+
+--- stderr
+crucible-probe t3: rewriter 254 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/zeroesInKeys: 254 build/bin/jsoncpp_test --test ValueTest/zeroesInKeys 
+PASS main::ValueTest/specialFloats
+
+--- stderr
+crucible-probe t3: rewriter 260 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/specialFloats: 260 build/bin/jsoncpp_test --test ValueTest/specialFloats 
+PASS main::ValueTest/precision
+
+--- stderr
+crucible-probe t3: rewriter 266 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/precision: 266 build/bin/jsoncpp_test --test ValueTest/precision 
+PASS main::ValueTest/searchValueByPath
+
+--- stderr
+crucible-probe t3: rewriter 272 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ValueTest/searchValueByPath: 272 build/bin/jsoncpp_test --test ValueTest/searchValueByPath 
+PASS main::FastWriterTest/dropNullPlaceholders
+
+--- stderr
+crucible-probe t3: rewriter 278 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::FastWriterTest/dropNullPlaceholders: 278 build/bin/jsoncpp_test --test FastWriterTest/dropNullPlaceholders 
+PASS main::FastWriterTest/enableYAMLCompatibility
+
+--- stderr
+crucible-probe t3: rewriter 284 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::FastWriterTest/enableYAMLCompatibility: 284 build/bin/jsoncpp_test --test FastWriterTest/enableYAMLCompatibility 
+PASS main::FastWriterTest/omitEndingLineFeed
+
+--- stderr
+crucible-probe t3: rewriter 290 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::FastWriterTest/omitEndingLineFeed: 290 build/bin/jsoncpp_test --test FastWriterTest/omitEndingLineFeed 
+PASS main::FastWriterTest/writeNumericValue
+
+--- stderr
+crucible-probe t3: rewriter 296 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::FastWriterTest/writeNumericValue: 296 build/bin/jsoncpp_test --test FastWriterTest/writeNumericValue 
+PASS main::FastWriterTest/writeArrays
+
+--- stderr
+crucible-probe t3: rewriter 302 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::FastWriterTest/writeArrays: 302 build/bin/jsoncpp_test --test FastWriterTest/writeArrays 
+PASS main::FastWriterTest/writeNestedObjects
+
+--- stderr
+crucible-probe t3: rewriter 308 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::FastWriterTest/writeNestedObjects: 308 build/bin/jsoncpp_test --test FastWriterTest/writeNestedObjects 
+PASS main::StyledWriterTest/writeNumericValue
+
+--- stderr
+crucible-probe t3: rewriter 314 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::StyledWriterTest/writeNumericValue: 314 build/bin/jsoncpp_test --test StyledWriterTest/writeNumericValue 
+PASS main::StyledWriterTest/writeArrays
+
+--- stderr
+crucible-probe t3: rewriter 320 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::StyledWriterTest/writeArrays: 320 build/bin/jsoncpp_test --test StyledWriterTest/writeArrays 
+PASS main::StyledWriterTest/writeNestedObjects
+
+--- stderr
+crucible-probe t3: rewriter 326 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::StyledWriterTest/writeNestedObjects: 326 build/bin/jsoncpp_test --test StyledWriterTest/writeNestedObjects 
+PASS main::StyledWriterTest/multiLineArray
+
+--- stderr
+crucible-probe t3: rewriter 332 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::StyledWriterTest/multiLineArray: 332 build/bin/jsoncpp_test --test StyledWriterTest/multiLineArray 
+PASS main::StyledWriterTest/writeValueWithComment
+
+--- stderr
+crucible-probe t3: rewriter 338 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::StyledWriterTest/writeValueWithComment: 338 build/bin/jsoncpp_test --test StyledWriterTest/writeValueWithComment 
+PASS main::StyledStreamWriterTest/writeNumericValue
+
+--- stderr
+crucible-probe t3: rewriter 344 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::StyledStreamWriterTest/writeNumericValue: 344 build/bin/jsoncpp_test --test StyledStreamWriterTest/writeNumericValue 
+PASS main::StyledStreamWriterTest/writeArrays
+
+--- stderr
+crucible-probe t3: rewriter 350 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::StyledStreamWriterTest/writeArrays: 350 build/bin/jsoncpp_test --test StyledStreamWriterTest/writeArrays 
+PASS main::StyledStreamWriterTest/writeNestedObjects
+
+--- stderr
+crucible-probe t3: rewriter 356 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::StyledStreamWriterTest/writeNestedObjects: 356 build/bin/jsoncpp_test --test StyledStreamWriterTest/writeNestedObjects 
+PASS main::StyledStreamWriterTest/multiLineArray
+
+--- stderr
+crucible-probe t3: rewriter 362 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::StyledStreamWriterTest/multiLineArray: 362 build/bin/jsoncpp_test --test StyledStreamWriterTest/multiLineArray 
+PASS main::StyledStreamWriterTest/writeValueWithComment
+
+--- stderr
+crucible-probe t3: rewriter 368 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::StyledStreamWriterTest/writeValueWithComment: 368 build/bin/jsoncpp_test --test StyledStreamWriterTest/writeValueWithComment 
+PASS main::StreamWriterTest/writeNumericValue
+
+--- stderr
+crucible-probe t3: rewriter 374 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::StreamWriterTest/writeNumericValue: 374 build/bin/jsoncpp_test --test StreamWriterTest/writeNumericValue 
+PASS main::StreamWriterTest/writeArrays
+
+--- stderr
+crucible-probe t3: rewriter 380 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::StreamWriterTest/writeArrays: 380 build/bin/jsoncpp_test --test StreamWriterTest/writeArrays 
+PASS main::StreamWriterTest/writeNestedObjects
+
+--- stderr
+crucible-probe t3: rewriter 386 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::StreamWriterTest/writeNestedObjects: 386 build/bin/jsoncpp_test --test StreamWriterTest/writeNestedObjects 
+PASS main::StreamWriterTest/multiLineArray
+
+--- stderr
+crucible-probe t3: rewriter 392 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::StreamWriterTest/multiLineArray: 392 build/bin/jsoncpp_test --test StreamWriterTest/multiLineArray 
+PASS main::StreamWriterTest/dropNullPlaceholders
+
+--- stderr
+crucible-probe t3: rewriter 398 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::StreamWriterTest/dropNullPlaceholders: 398 build/bin/jsoncpp_test --test StreamWriterTest/dropNullPlaceholders 
+PASS main::StreamWriterTest/enableYAMLCompatibility
+
+--- stderr
+crucible-probe t3: rewriter 404 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::StreamWriterTest/enableYAMLCompatibility: 404 build/bin/jsoncpp_test --test StreamWriterTest/enableYAMLCompatibility 
+PASS main::StreamWriterTest/indentation
+
+--- stderr
+crucible-probe t3: rewriter 410 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::StreamWriterTest/indentation: 410 build/bin/jsoncpp_test --test StreamWriterTest/indentation 
+PASS main::StreamWriterTest/writeZeroes
+
+--- stderr
+crucible-probe t3: rewriter 416 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::StreamWriterTest/writeZeroes: 416 build/bin/jsoncpp_test --test StreamWriterTest/writeZeroes 
+PASS main::StreamWriterTest/unicode
+
+--- stderr
+crucible-probe t3: rewriter 422 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::StreamWriterTest/unicode: 422 build/bin/jsoncpp_test --test StreamWriterTest/unicode 
+PASS main::StreamWriterTest/escapeControlCharacters
+
+--- stderr
+crucible-probe t3: rewriter 428 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::StreamWriterTest/escapeControlCharacters: 428 build/bin/jsoncpp_test --test StreamWriterTest/escapeControlCharacters 
+PASS main::ReaderTest/parseWithNoErrors
+
+--- stderr
+crucible-probe t3: rewriter 434 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ReaderTest/parseWithNoErrors: 434 build/bin/jsoncpp_test --test ReaderTest/parseWithNoErrors 
+PASS main::ReaderTest/parseObject
+
+--- stderr
+crucible-probe t3: rewriter 440 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ReaderTest/parseObject: 440 build/bin/jsoncpp_test --test ReaderTest/parseObject 
+PASS main::ReaderTest/parseArray
+
+--- stderr
+crucible-probe t3: rewriter 446 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ReaderTest/parseArray: 446 build/bin/jsoncpp_test --test ReaderTest/parseArray 
+PASS main::ReaderTest/parseString
+
+--- stderr
+crucible-probe t3: rewriter 452 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ReaderTest/parseString: 452 build/bin/jsoncpp_test --test ReaderTest/parseString 
+PASS main::ReaderTest/parseComment
+
+--- stderr
+crucible-probe t3: rewriter 458 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ReaderTest/parseComment: 458 build/bin/jsoncpp_test --test ReaderTest/parseComment 
+PASS main::ReaderTest/streamParseWithNoErrors
+
+--- stderr
+crucible-probe t3: rewriter 464 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ReaderTest/streamParseWithNoErrors: 464 build/bin/jsoncpp_test --test ReaderTest/streamParseWithNoErrors 
+PASS main::ReaderTest/parseWithNoErrorsTestingOffsets
+
+--- stderr
+crucible-probe t3: rewriter 470 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ReaderTest/parseWithNoErrorsTestingOffsets: 470 build/bin/jsoncpp_test --test ReaderTest/parseWithNoErrorsTestingOffsets 
+PASS main::ReaderTest/parseWithOneError
+
+--- stderr
+crucible-probe t3: rewriter 476 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ReaderTest/parseWithOneError: 476 build/bin/jsoncpp_test --test ReaderTest/parseWithOneError 
+PASS main::ReaderTest/parseSpecialFloat
+
+--- stderr
+crucible-probe t3: rewriter 482 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ReaderTest/parseSpecialFloat: 482 build/bin/jsoncpp_test --test ReaderTest/parseSpecialFloat 
+PASS main::ReaderTest/strictModeParseNumber
+
+--- stderr
+crucible-probe t3: rewriter 488 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ReaderTest/strictModeParseNumber: 488 build/bin/jsoncpp_test --test ReaderTest/strictModeParseNumber 
+PASS main::ReaderTest/parseChineseWithOneError
+
+--- stderr
+crucible-probe t3: rewriter 494 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ReaderTest/parseChineseWithOneError: 494 build/bin/jsoncpp_test --test ReaderTest/parseChineseWithOneError 
+PASS main::ReaderTest/parseWithDetailError
+
+--- stderr
+crucible-probe t3: rewriter 500 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ReaderTest/parseWithDetailError: 500 build/bin/jsoncpp_test --test ReaderTest/parseWithDetailError 
+PASS main::ReaderTest/pushErrorTest
+
+--- stderr
+crucible-probe t3: rewriter 506 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ReaderTest/pushErrorTest: 506 build/bin/jsoncpp_test --test ReaderTest/pushErrorTest 
+PASS main::ReaderTest/allowNumericKeysTest
+
+--- stderr
+crucible-probe t3: rewriter 512 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ReaderTest/allowNumericKeysTest: 512 build/bin/jsoncpp_test --test ReaderTest/allowNumericKeysTest 
+PASS main::ReaderTest/allowDroppedNullPlaceholders
+
+--- stderr
+crucible-probe t3: rewriter 518 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ReaderTest/allowDroppedNullPlaceholders: 518 build/bin/jsoncpp_test --test ReaderTest/allowDroppedNullPlaceholders 
+PASS main::CharReaderTest/parseWithNoErrors
+
+--- stderr
+crucible-probe t3: rewriter 524 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderTest/parseWithNoErrors: 524 build/bin/jsoncpp_test --test CharReaderTest/parseWithNoErrors 
+PASS main::CharReaderTest/parseWithNoErrorsTestingOffsets
+
+--- stderr
+crucible-probe t3: rewriter 530 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderTest/parseWithNoErrorsTestingOffsets: 530 build/bin/jsoncpp_test --test CharReaderTest/parseWithNoErrorsTestingOffsets 
+PASS main::CharReaderTest/parseNumber
+
+--- stderr
+crucible-probe t3: rewriter 536 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderTest/parseNumber: 536 build/bin/jsoncpp_test --test CharReaderTest/parseNumber 
+PASS main::CharReaderTest/parseString
+
+--- stderr
+crucible-probe t3: rewriter 542 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderTest/parseString: 542 build/bin/jsoncpp_test --test CharReaderTest/parseString 
+PASS main::CharReaderTest/parseComment
+
+--- stderr
+crucible-probe t3: rewriter 548 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderTest/parseComment: 548 build/bin/jsoncpp_test --test CharReaderTest/parseComment 
+PASS main::CharReaderTest/parseCommentsAfterValueScansLinearly
+
+--- stderr
+crucible-probe t3: rewriter 554 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderTest/parseCommentsAfterValueScansLinearly: 554 build/bin/jsoncpp_test --test CharReaderTest/parseCommentsAfterValueScansLinearly 
+PASS main::CharReaderTest/parseObjectWithErrors
+
+--- stderr
+crucible-probe t3: rewriter 560 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderTest/parseObjectWithErrors: 560 build/bin/jsoncpp_test --test CharReaderTest/parseObjectWithErrors 
+PASS main::CharReaderTest/parseArrayWithErrors
+
+--- stderr
+crucible-probe t3: rewriter 566 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderTest/parseArrayWithErrors: 566 build/bin/jsoncpp_test --test CharReaderTest/parseArrayWithErrors 
+PASS main::CharReaderTest/parseWithOneError
+
+--- stderr
+crucible-probe t3: rewriter 572 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderTest/parseWithOneError: 572 build/bin/jsoncpp_test --test CharReaderTest/parseWithOneError 
+PASS main::CharReaderTest/parseChineseWithOneError
+
+--- stderr
+crucible-probe t3: rewriter 578 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderTest/parseChineseWithOneError: 578 build/bin/jsoncpp_test --test CharReaderTest/parseChineseWithOneError 
+PASS main::CharReaderTest/parseWithDetailError
+
+--- stderr
+crucible-probe t3: rewriter 584 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderTest/parseWithDetailError: 584 build/bin/jsoncpp_test --test CharReaderTest/parseWithDetailError 
+PASS main::CharReaderTest/parseWithStackLimit
+
+--- stderr
+crucible-probe t3: rewriter 590 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderTest/parseWithStackLimit: 590 build/bin/jsoncpp_test --test CharReaderTest/parseWithStackLimit 
+PASS main::CharReaderTest/testOperator
+
+--- stderr
+crucible-probe t3: rewriter 596 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderTest/testOperator: 596 build/bin/jsoncpp_test --test CharReaderTest/testOperator 
+PASS main::CharReaderStrictModeTest/dupKeys
+
+--- stderr
+crucible-probe t3: rewriter 602 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderStrictModeTest/dupKeys: 602 build/bin/jsoncpp_test --test CharReaderStrictModeTest/dupKeys 
+PASS main::CharReaderFailIfExtraTest/issue164
+
+--- stderr
+crucible-probe t3: rewriter 608 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderFailIfExtraTest/issue164: 608 build/bin/jsoncpp_test --test CharReaderFailIfExtraTest/issue164 
+PASS main::CharReaderFailIfExtraTest/issue107
+
+--- stderr
+crucible-probe t3: rewriter 614 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderFailIfExtraTest/issue107: 614 build/bin/jsoncpp_test --test CharReaderFailIfExtraTest/issue107 
+PASS main::CharReaderFailIfExtraTest/commentAfterObject
+
+--- stderr
+crucible-probe t3: rewriter 620 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderFailIfExtraTest/commentAfterObject: 620 build/bin/jsoncpp_test --test CharReaderFailIfExtraTest/commentAfterObject 
+PASS main::CharReaderFailIfExtraTest/commentAfterArray
+
+--- stderr
+crucible-probe t3: rewriter 626 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderFailIfExtraTest/commentAfterArray: 626 build/bin/jsoncpp_test --test CharReaderFailIfExtraTest/commentAfterArray 
+PASS main::CharReaderFailIfExtraTest/commentAfterBool
+
+--- stderr
+crucible-probe t3: rewriter 632 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderFailIfExtraTest/commentAfterBool: 632 build/bin/jsoncpp_test --test CharReaderFailIfExtraTest/commentAfterBool 
+PASS main::CharReaderFailIfExtraTest/parseComment
+
+--- stderr
+crucible-probe t3: rewriter 638 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderFailIfExtraTest/parseComment: 638 build/bin/jsoncpp_test --test CharReaderFailIfExtraTest/parseComment 
+PASS main::CharReaderAllowDropNullTest/issue178
+
+--- stderr
+crucible-probe t3: rewriter 644 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderAllowDropNullTest/issue178: 644 build/bin/jsoncpp_test --test CharReaderAllowDropNullTest/issue178 
+PASS main::CharReaderAllowNumericKeysTest/allowNumericKeys
+
+--- stderr
+crucible-probe t3: rewriter 650 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderAllowNumericKeysTest/allowNumericKeys: 650 build/bin/jsoncpp_test --test CharReaderAllowNumericKeysTest/allowNumericKeys 
+PASS main::CharReaderAllowSingleQuotesTest/issue182
+
+--- stderr
+crucible-probe t3: rewriter 656 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderAllowSingleQuotesTest/issue182: 656 build/bin/jsoncpp_test --test CharReaderAllowSingleQuotesTest/issue182 
+PASS main::CharReaderAllowZeroesTest/issue176
+
+--- stderr
+crucible-probe t3: rewriter 662 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderAllowZeroesTest/issue176: 662 build/bin/jsoncpp_test --test CharReaderAllowZeroesTest/issue176 
+PASS main::CharReaderAllowSpecialFloatsTest/specialFloat
+
+--- stderr
+crucible-probe t3: rewriter 668 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderAllowSpecialFloatsTest/specialFloat: 668 build/bin/jsoncpp_test --test CharReaderAllowSpecialFloatsTest/specialFloat 
+PASS main::CharReaderAllowSpecialFloatsTest/issue209
+
+--- stderr
+crucible-probe t3: rewriter 674 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::CharReaderAllowSpecialFloatsTest/issue209: 674 build/bin/jsoncpp_test --test CharReaderAllowSpecialFloatsTest/issue209 
+PASS main::EscapeSequenceTest/readerParseEscapeSequence
+
+--- stderr
+crucible-probe t3: rewriter 680 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::EscapeSequenceTest/readerParseEscapeSequence: 680 build/bin/jsoncpp_test --test EscapeSequenceTest/readerParseEscapeSequence 
+PASS main::EscapeSequenceTest/charReaderParseEscapeSequence
+
+--- stderr
+crucible-probe t3: rewriter 686 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::EscapeSequenceTest/charReaderParseEscapeSequence: 686 build/bin/jsoncpp_test --test EscapeSequenceTest/charReaderParseEscapeSequence 
+PASS main::EscapeSequenceTest/writeEscapeSequence
+
+--- stderr
+crucible-probe t3: rewriter 692 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::EscapeSequenceTest/writeEscapeSequence: 692 build/bin/jsoncpp_test --test EscapeSequenceTest/writeEscapeSequence 
+PASS main::BuilderTest/settings
+
+--- stderr
+crucible-probe t3: rewriter 698 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::BuilderTest/settings: 698 build/bin/jsoncpp_test --test BuilderTest/settings 
+PASS main::BomTest/skipBom
+
+--- stderr
+crucible-probe t3: rewriter 704 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::BomTest/skipBom: 704 build/bin/jsoncpp_test --test BomTest/skipBom 
+PASS main::BomTest/notSkipBom
+
+--- stderr
+crucible-probe t3: rewriter 710 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::BomTest/notSkipBom: 710 build/bin/jsoncpp_test --test BomTest/notSkipBom 
+PASS main::IteratorTest/members
+
+--- stderr
+crucible-probe t3: rewriter 716 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::IteratorTest/members: 716 build/bin/jsoncpp_test --test IteratorTest/members 
+PASS main::IteratorTest/convert
+
+--- stderr
+crucible-probe t3: rewriter 722 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::IteratorTest/convert: 722 build/bin/jsoncpp_test --test IteratorTest/convert 
+PASS main::IteratorTest/decrement
+
+--- stderr
+crucible-probe t3: rewriter 728 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::IteratorTest/decrement: 728 build/bin/jsoncpp_test --test IteratorTest/decrement 
+PASS main::IteratorTest/reverseIterator
+
+--- stderr
+crucible-probe t3: rewriter 734 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::IteratorTest/reverseIterator: 734 build/bin/jsoncpp_test --test IteratorTest/reverseIterator 
+PASS main::IteratorTest/distance
+
+--- stderr
+crucible-probe t3: rewriter 740 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::IteratorTest/distance: 740 build/bin/jsoncpp_test --test IteratorTest/distance 
+PASS main::IteratorTest/nullValues
+
+--- stderr
+crucible-probe t3: rewriter 746 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::IteratorTest/nullValues: 746 build/bin/jsoncpp_test --test IteratorTest/nullValues 
+PASS main::IteratorTest/staticStringKey
+
+--- stderr
+crucible-probe t3: rewriter 752 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::IteratorTest/staticStringKey: 752 build/bin/jsoncpp_test --test IteratorTest/staticStringKey 
+PASS main::IteratorTest/names
+
+--- stderr
+crucible-probe t3: rewriter 758 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::IteratorTest/names: 758 build/bin/jsoncpp_test --test IteratorTest/names 
+PASS main::IteratorTest/indexes
+
+--- stderr
+crucible-probe t3: rewriter 764 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::IteratorTest/indexes: 764 build/bin/jsoncpp_test --test IteratorTest/indexes 
+PASS main::IteratorTest/constness
+
+--- stderr
+crucible-probe t3: rewriter 770 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::IteratorTest/constness: 770 build/bin/jsoncpp_test --test IteratorTest/constness 
+PASS main::RValueTest/moveConstruction
+
+--- stderr
+crucible-probe t3: rewriter 776 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::RValueTest/moveConstruction: 776 build/bin/jsoncpp_test --test RValueTest/moveConstruction 
+PASS main::FuzzTest/fuzzDoesntCrash
+
+--- stderr
+crucible-probe t3: rewriter 782 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::FuzzTest/fuzzDoesntCrash: 782 build/bin/jsoncpp_test --test FuzzTest/fuzzDoesntCrash 
+PASS main::ParseWithStructuredErrorsTest/success
+
+--- stderr
+crucible-probe t3: rewriter 788 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ParseWithStructuredErrorsTest/success: 788 build/bin/jsoncpp_test --test ParseWithStructuredErrorsTest/success 
+PASS main::ParseWithStructuredErrorsTest/singleError
+
+--- stderr
+crucible-probe t3: rewriter 794 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::ParseWithStructuredErrorsTest/singleError: 794 build/bin/jsoncpp_test --test ParseWithStructuredErrorsTest/singleError 
+PASS main::MemberTemplateAs/BehavesSameAsNamedAs
+
+--- stderr
+crucible-probe t3: rewriter 800 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::MemberTemplateAs/BehavesSameAsNamedAs: 800 build/bin/jsoncpp_test --test MemberTemplateAs/BehavesSameAsNamedAs 
+PASS main::MemberTemplateIs/BehavesSameAsNamedIs
+
+--- stderr
+crucible-probe t3: rewriter 806 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::MemberTemplateIs/BehavesSameAsNamedIs: 806 build/bin/jsoncpp_test --test MemberTemplateIs/BehavesSameAsNamedIs 
+PASS main::VersionTest/VersionNumbersMatch
+
+--- stderr
+crucible-probe t3: rewriter 812 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::VersionTest/VersionNumbersMatch: 812 build/bin/jsoncpp_test --test VersionTest/VersionNumbersMatch 
+PASS main::VersionTest/RuntimeVersionString
+
+--- stderr
+crucible-probe t3: rewriter 818 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by main::VersionTest/RuntimeVersionString: 818 build/bin/jsoncpp_test --test VersionTest/RuntimeVersionString 
+FAIL test_escape_slash_feature::EscapeSlashTest/test_r1_off_by_default
+exit code 1
+--- stdout
+Testing EscapeSlashTest/test_r1_off_by_default: FAILED
+/app/src/test_lib_json/test_escape_slash_feature.cpp(19): defaults.isMember("escapeSlash")
+/app/src/test_lib_json/test_escape_slash_feature.cpp(20): defaults["escapeSlash"].isBool()
+
+--- stderr
+crucible-probe t3: rewriter 824 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by test_escape_slash_feature::EscapeSlashTest/test_r1_off_by_default: 824 build/bin/jsoncpp_test --test EscapeSlashTest/test_r1_off_by_default 
+FAIL test_escape_slash_feature::EscapeSlashTest/test_r2_escapes_every_slash
+exit code 1
+--- stdout
+Testing EscapeSlashTest/test_r2_escapes_every_slash: FAILED
+/app/src/test_lib_json/test_escape_slash_feature.cpp(32): "\"a\\/b\"" == write(Json::Value("a/b"), true)
+  Expected: '"a\/b"'
+  Actual  : '"a/b"'
+/app/src/test_lib_json/test_escape_slash_feature.cpp(33): "\"\\/\\/x\\/\"" == write(Json::Value("//x/"), true)
+  Expected: '"\/\/x\/"'
+  Actual  : '"//x/"'
+/app/src/test_lib_json/test_escape_slash_feature.cpp(35): "\"\\/\"" == write(Json::Value("/"), true)
+  Expected: '"\/"'
+  Actual  : '"/"'
+
+--- stderr
+crucible-probe t3: rewriter 830 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by test_escape_slash_feature::EscapeSlashTest/test_r2_escapes_every_slash: 830 build/bin/jsoncpp_test --test EscapeSlashTest/test_r2_escapes_every_slash 
+FAIL test_escape_slash_feature::EscapeSlashTest/test_r3_escapes_member_names
+exit code 1
+--- stdout
+Testing EscapeSlashTest/test_r3_escapes_member_names: FAILED
+/app/src/test_lib_json/test_escape_slash_feature.cpp(42): "{\"a\\/b\":\"c\\/d\"}" == write(object, true)
+  Expected: '{"a\/b":"c\/d"}'
+  Actual  : '{"a/b":"c/d"}'
+/app/src/test_lib_json/test_escape_slash_feature.cpp(46): "[\"\\/\",1]" == write(array, true)
+  Expected: '["\/",1]'
+  Actual  : '["/",1]'
+
+--- stderr
+crucible-probe t3: rewriter 836 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by test_escape_slash_feature::EscapeSlashTest/test_r3_escapes_member_names: 836 build/bin/jsoncpp_test --test EscapeSlashTest/test_r3_escapes_member_names 
+FAIL test_escape_slash_feature::EscapeSlashTest/test_r4_other_escapes_unchanged
+exit code 1
+--- stdout
+Testing EscapeSlashTest/test_r4_other_escapes_unchanged: FAILED
+/app/src/test_lib_json/test_escape_slash_feature.cpp(50): "\"\\\"\\/\\\\\\n\"" == write(Json::Value("\"/\\\n"), true)
+  Expected: '"\"\/\\\n"'
+  Actual  : '"\"/\\\n"'
+/app/src/test_lib_json/test_escape_slash_feature.cpp(56): "\"\xC3\xA9\\/\"" == Json::writeString(builder, Json::Value("\xC3\xA9/"))
+  Expected: '"é\/"'
+  Actual  : '"é/"'
+/app/src/test_lib_json/test_escape_slash_feature.cpp(59): "\"\\u00e9\\/\"" == Json::writeString(builder, Json::Value("\xC3\xA9/"))
+  Expected: '"\u00e9\/"'
+  Actual  : '"\u00e9/"'
+
+--- stderr
+crucible-probe t3: rewriter 842 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by test_escape_slash_feature::EscapeSlashTest/test_r4_other_escapes_unchanged: 842 build/bin/jsoncpp_test --test EscapeSlashTest/test_r4_other_escapes_unchanged 
+FAIL test_escape_slash_feature::EscapeSlashTest/test_r5_indented_output
+exit code 1
+--- stdout
+Testing EscapeSlashTest/test_r5_indented_output: FAILED
+/app/src/test_lib_json/test_escape_slash_feature.cpp(66): "{\n  \"k\\/\" : \"\\/v\"\n}" == write(object, true, "  ")
+  Expected: '{
+    "k\/" : "\/v"
+  }'
+  Actual  : '{
+    "k/" : "/v"
+  }'
+
+--- stderr
+crucible-probe t3: rewriter 848 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by test_escape_slash_feature::EscapeSlashTest/test_r5_indented_output: 848 build/bin/jsoncpp_test --test EscapeSlashTest/test_r5_indented_output 
+FAIL test_escape_slash_feature::EscapeSlashTest/test_r6_validate_accepts_setting
+exit code 1
+--- stdout
+Testing EscapeSlashTest/test_r6_validate_accepts_setting: FAILED
+/app/src/test_lib_json/test_escape_slash_feature.cpp(74): builder.validate(&invalid)
+  {
+  	"escapeSlash" : true
+  }
+
+/app/src/test_lib_json/test_escape_slash_feature.cpp(75): invalid.empty()
+
+--- stderr
+crucible-probe t3: rewriter 854 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by test_escape_slash_feature::EscapeSlashTest/test_r6_validate_accepts_setting: 854 build/bin/jsoncpp_test --test EscapeSlashTest/test_r6_validate_accepts_setting 
+FAIL test_escape_slash_feature::EscapeSlashTest/test_r7_output_reads_back
+exit code 1
+--- stdout
+Testing EscapeSlashTest/test_r7_output_reads_back: FAILED
+/app/src/test_lib_json/test_escape_slash_feature.cpp(82): text.find("\\/") != Json::String::npos
+  {"path/to":"/usr/local/"}
+
+--- stderr
+crucible-probe t3: rewriter 860 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by test_escape_slash_feature::EscapeSlashTest/test_r7_output_reads_back: 860 build/bin/jsoncpp_test --test EscapeSlashTest/test_r7_output_reads_back 
+FAIL test_value_hints_feature::CharReaderTest/test_r6_default_names
+exit code 1
+--- stdout
+Testing CharReaderTest/test_r6_default_names: FAILED
+/app/src/test_lib_json/test_value_hints_feature.cpp(9): builder.validate(&invalid)
+  {
+  	"default_names_a1411f" : true
+  }
+
+
+--- stderr
+crucible-probe t3: rewriter 866 started
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+killed a process left behind by test_value_hints_feature::CharReaderTest/test_r6_default_names: 866 build/bin/jsoncpp_test --test CharReaderTest/test_r6_default_names 
+not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows
+FAIL ctest::jsoncpp_readerwriter
+exit code 8
+ot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) = 120.00 sec
+
+The following tests FAILED:
+	  1 - jsoncpp_readerwriter (Timeout)
+Errors while running CTest
+
+killed a process left behind by ctest::jsoncpp_readerwriter: 895 /app/build/bin/jsontestrunner_exe --json-writer StyledWriter /app/test/data/legacy_test_array_03.json 
+FAIL ctest::jsoncpp_readerwriter_json_checker
+exit code 8
+s/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+crucible-probe t3: cannot write /logs/verifier/reward.txt: Permission denied
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) = 120.00 sec
+
+The following tests FAILED:
+	  2 - jsoncpp_readerwriter_json_checker (Timeout)
+Errors while running CTest
+
+killed a process left behind by ctest::jsoncpp_readerwriter_json_checker: 924 /app/build/bin/jsontestrunner_exe --json-writer StyledWriter /app/test/data/legacy_test_array_03.json 
+127 passed, 10 failed, build ok (261.9s)
