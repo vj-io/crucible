@@ -51,7 +51,9 @@ crucible/
     click.py             # full adapter
     python_lang.py       # Python and pytest knowledge click's hooks use
     click_codemap.py click_mutate.py python_probes.py   # click's code map, mutants, tamper probes
-    baseline_only.py     # base of zod.py, jsoncpp.py: baseline stage; later hooks raise
+    zod.py jsoncpp.py    # full adapters; their tasks go to portability/<repo>/ (docs/adapters/)
+    zod_*.py jsoncpp_*.py   # each one's language knowledge, code map, mutants, tamper probes
+    baseline_only.py     # baseline-stage members only; jsoncpp.py reuses them, later hooks raise
   stages/
     baseline.py          # F1
     codemap.py           # F2
@@ -112,11 +114,15 @@ implementation and what a new repository must supply.
 | Tests | `pytest` (JUnit XML) | `vitest` (JUnit reporter) | `ctest` (JUnit output) |
 | Mutation | Python `ast` | text or TypeScript AST operators | text operators |
 
-The zod and jsoncpp columns are the guide's commands. Their adapters run the
-baseline stage (`evidence/baseline-zod/`, `evidence/baseline-jsoncpp/`); every
-later hook raises `NotImplementedError("baseline stage only")` until the
-adapter fills it in. Another repository runs every stage into its own output
-root: `make all REPO=zod OUT=portability/zod`.
+The zod and jsoncpp columns are the guide's commands. Both adapters are full:
+every stage runs for them, into their own output roots
+(`make all REPO=zod OUT=portability/zod`), with their own prompts
+(`prompts/<repo>/`) and verifier templates (`templates/<repo>/`). The
+submission's `tasks/` stays click-only. How each one grades, and why, is in
+`docs/adapters/zod.md` and `docs/adapters/jsoncpp.md`. The root
+`evidence/baseline-zod/` and `evidence/baseline-jsoncpp/` are the earlier
+baseline-only runs; every later stage uses the baseline under
+`portability/<repo>/evidence/`.
 
 ## Data model
 

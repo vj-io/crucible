@@ -393,37 +393,56 @@ and subsystems, mutation operators, novelty probe shapes, tamper probes,
 source and artifact paths. Nothing outside `crucible/adapters/` names
 click, pytest or `src/` (CLAUDE.md rule 10).
 
-Two other adapters exist as a test of that claim, in baseline mode only
+Two more repositories have full adapters as a test of that claim
 (`crucible/adapters/zod.py`, `crucible/adapters/jsoncpp.py`): zod v4.5.4
-(TypeScript, vitest) and jsoncpp 1.9.8 (C++, ctest). The baseline stage is
-the test of an adapter: build the image, run the suite three times, keep
-the stable passing list. Results (from `evidence/baseline*/summary.json`):
+(TypeScript, vitest) and jsoncpp 1.9.8 (C++, CMake and ctest). Each runs every
+stage into its own output root, `portability/zod/` and `portability/jsoncpp/`,
+with its own prompts (`prompts/<repo>/`) and verifier templates
+(`templates/<repo>/`). The submission's `tasks/` stays click-only, because the
+rules ship tasks from one repository. Baselines (click from
+`evidence/baseline/summary.json`, the others from
+`portability/<repo>/evidence/baseline-<repo>/summary.json`):
 
 <!-- crucible:numbers:start baselines -->
 | Adapter | Language | Release | Commit | Baseline runs | Stable passing tests | Flaky |
 | --- | --- | --- | --- | --- | --- | --- |
 | click | python | 8.5.1 | `cf19179e8e2f` | 3 | 2434 | 0 |
-| zod | typescript | v4.5.4 | `e8e206fa33ac` | 3 | 2653 | 0 |
-| jsoncpp | cpp | 1.9.8 | `8519b8381f3c` | 3 | 3 | 0 |
+| zod | typescript | v4.5.4 | `e8e206fa33ac` | 3 | 2651 | 0 |
+| jsoncpp | cpp | 1.9.8 | `8519b8381f3c` | 3 | 129 | 0 |
 <!-- crucible:numbers:end -->
 
-Re-run them with `make baseline REPO=zod` and `make baseline REPO=jsoncpp`.
+Tasks (from `portability/<repo>/evidence/summary.json`):
+
+<!-- crucible:numbers:start portability -->
+| Repository | Language | Tasks shipped | Candidates rejected | Tasks with nop 0.0 and oracle 1.0 in all Harbor runs | Output root |
+| --- | --- | --- | --- | --- | --- |
+| zod | typescript | not measured yet | not measured yet | not measured yet | `portability/zod/` |
+| jsoncpp | cpp | not measured yet | not measured yet | not measured yet | `portability/jsoncpp/` |
+<!-- crucible:numbers:end -->
+
+Re-run a root with `make all REPO=zod OUT=portability/zod`, and rebuild it
+from the ledger with `make replay REPO=zod OUT=portability/zod`.
 
 What this does and does not show:
 
-- Only the baseline stage runs for zod and jsoncpp. Their adapters raise
-  `NotImplementedError` for the code map, mutation operators and novelty
-  probes (`crucible/adapters/baseline_only.py`), so task generation was not
-  run; the submission is one repository, as the rules require.
-- jsoncpp's suite is three ctest targets, so its reward could only move in
-  thirds. Its verifier rebuilds the library before ctest, so a changed
-  `src/` is what gets tested.
-- zod does not pass cleanly at its baseline: in `packages/treeshake`, 3
-  tests fail and 12 are skipped in every run
-  (`evidence/baseline-zod/statuses_*.json`). G0 keeps only tests that pass
-  in every run, so they are left out of the pass-to-pass list. The
-  rules ask for a commit where all existing tests pass, so zod at this
-  commit would need those files excluded before it could carry tasks.
+- The gates are the same code for all three repositories; only the adapter
+  hooks differ. Each adapter's decisions, with their measurements, are in
+  `docs/adapters/zod.md` and `docs/adapters/jsoncpp.md`; the ones a reviewer
+  is most likely to question are in `docs/DECISIONS.md` ("Full zod and
+  jsoncpp adapters").
+- zod grades on the `packages/zod` project with its typecheck. Upstream
+  tests whose result depends on elapsed time (`zod_lang.ELAPSED_TIME_TESTS`,
+  each with its reason) are graded by no list: under machine load they
+  failed on correct code, which made the forge's path, and so `make replay`,
+  depend on load. The cost: the ReDoS test no longer grades a new regex.
+- jsoncpp's hidden tests are `#include`d into its test runner's `main.cpp`,
+  because test registration there is private to that file. Every test runs
+  in its own process, and a test with no `OK` line counts as failed.
+- The root `evidence/baseline-zod/` and `evidence/baseline-jsoncpp/` are the
+  earlier baseline-only runs, kept as evidence. The zod one was measured
+  before the verifier sized node's heap to the container, so its typecheck
+  died unreported there; no later stage uses it.
+- `make calibrate` has not run for zod or jsoncpp.
 
 ## 10. Limits and what is not measured
 

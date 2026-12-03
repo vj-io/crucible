@@ -226,19 +226,32 @@ choices: tier-1 gates run in a Docker sandbox that mirrors Harbor's separate
 verifier; canary tests named like the hidden feature tests catch a patched
 test runner (what they cannot catch is stated in TECHNICAL.md section 3); every model
 call goes through a ledger so a run replays with no model; all
-repository-specific code sits in one adapter (click, plus zod and jsoncpp
-adapters that pass their baselines). The first run's failures are kept as
+repository-specific code sits in one adapter (click, plus full zod and
+jsoncpp adapters whose tasks are in `portability/`). The first run's failures are kept as
 evidence: [`evidence/history/run1/forge.log`](evidence/history/run1/forge.log).
 Details and defences: [`TECHNICAL.md`](TECHNICAL.md#3-the-verifier-and-its-defences).
 
 ### Practical Impact and Clarity (15%)
 
 A new repository needs an adapter class, a config block and, for a test
-runner other than pytest, its own `test.sh` and verifier Dockerfile. The
-zod (TypeScript) and jsoncpp (C++) adapters prove this only up to the
-baseline stage: they build the image and pass their suites
-(`make baseline REPO=zod`, `make baseline REPO=jsoncpp`), but they do not
-generate tasks; TECHNICAL.md section 9 lists what they lack. Model-call time
+runner other than pytest, its own `test.sh` and verifier Dockerfile. zod
+(TypeScript, vitest) and jsoncpp (C++, CMake and ctest) have full adapters:
+the same pipeline and the same gates generate and certify tasks for them,
+each into its own output root, while `tasks/` stays click-only because the
+rules ship tasks from one repository. From each root's
+`evidence/summary.json`:
+
+<!-- crucible:numbers:start portability -->
+| Repository | Language | Tasks shipped | Candidates rejected | Tasks with nop 0.0 and oracle 1.0 in all Harbor runs | Output root |
+| --- | --- | --- | --- | --- | --- |
+| zod | typescript | not measured yet | not measured yet | not measured yet | `portability/zod/` |
+| jsoncpp | cpp | not measured yet | not measured yet | not measured yet | `portability/jsoncpp/` |
+<!-- crucible:numbers:end -->
+
+How each adapter grades, and what it had to decide, is in
+[`docs/adapters/zod.md`](docs/adapters/zod.md) and
+[`docs/adapters/jsoncpp.md`](docs/adapters/jsoncpp.md); TECHNICAL.md section 9
+has the limits. Model-call time
 per shipped task comes from `evidence/ledger_index.json` (headline block);
 model cost was not measured, because the bridge reported no token counts.
 The dashboard shows the funnel, every gate per task, and every rejection

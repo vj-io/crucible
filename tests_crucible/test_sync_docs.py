@@ -122,6 +122,40 @@ def test_fixture_summary_fills_blocks(tree: Path):
     )
 
 
+def test_portability_rows_come_from_each_output_root(tree: Path):
+    item = lambda d: {"value": 1, "display": d, "source": []}  # noqa: E731
+    zod = tree / "portability" / "zod" / "evidence"
+    _w(
+        zod / "summary.json",
+        {
+            "headline": {
+                "tasks_shipped": item("3 of 8 planned"),
+                "harbor_as_expected": item("3 of 3"),
+                "candidates_rejected": item("not measured"),
+            }
+        },
+    )
+    # The output root's baseline wins over the root-level baseline-only run.
+    _w(zod / "baseline-zod" / "summary.json", {"stable_pass_count": 2645})
+    _w(tree / "evidence" / "baseline-zod" / "summary.json", {"stable_pass_count": 9})
+    _w(
+        tree / "evidence" / "baseline-jsoncpp" / "summary.json",
+        {"stable_pass_count": 7},
+    )
+    assert sync.main(["--root", str(tree)]) == 0
+    readme = (tree / "README.md").read_text()
+    row = "| zod | typescript | 3 of 8 planned | not measured yet | 3 of 3 | `portability/zod/` |"
+    assert row in readme
+    assert (
+        "| jsoncpp | cpp | not measured yet | not measured yet | not measured yet |"
+        in readme
+    )
+    assert "| click |" not in readme.split("Output root")[1].split("\n\n")[0]
+    tech = (tree / "TECHNICAL.md").read_text()
+    assert "| 2645 |" in tech and "| 9 |" not in tech
+    assert "| 7 |" in tech  # no output-root baseline yet: the root one is used
+
+
 def test_check_detects_stale_block_then_sync_fixes_it(tree: Path):
     sync.main(["--root", str(tree)])
     _full(tree)  # new evidence arrives

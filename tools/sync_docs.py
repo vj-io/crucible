@@ -201,12 +201,14 @@ def baselines(root: Path) -> str:
     cfg = _config(root)
     rows = []
     for name, repo in (cfg.get("repos") or {}).items():
-        s = _json(
-            root
-            / "evidence"
-            / f"baseline{'' if name == cfg.get('repo') else '-' + name}"
-            / "summary.json"
-        )
+        if name == cfg.get("repo"):
+            s = _json(root / "evidence" / "baseline" / "summary.json")
+        else:
+            # A repository with its own output root: its baseline there is
+            # the one every later stage used.
+            rel = Path("evidence") / f"baseline-{name}" / "summary.json"
+            own = root / "portability" / name / rel
+            s = _json(own if own.is_file() else root / rel)
         runs = (s or {}).get("runs")
         rows.append(
             [
@@ -228,6 +230,35 @@ def baselines(root: Path) -> str:
             "Baseline runs",
             "Stable passing tests",
             "Flaky",
+        ],
+        rows,
+    )
+
+
+def portability(root: Path) -> str:
+    """One row per repository that runs into its own output root
+    (`portability/<name>/`), from that root's report summary."""
+    cfg = _config(root)
+    rows = []
+    for name, repo in (cfg.get("repos") or {}).items():
+        if name == cfg.get("repo"):
+            continue
+        h = (
+            _json(root / "portability" / name / "evidence" / "summary.json") or {}
+        ).get("headline") or {}
+        cells = []
+        for key in ("tasks_shipped", "candidates_rejected", "harbor_as_expected"):
+            disp = (h.get(key) or {}).get("display")
+            cells.append(NM if disp in (None, "", "not measured") else disp)
+        rows.append([name, repo.get("language"), *cells, f"`portability/{name}/`"])
+    return _table(
+        [
+            "Repository",
+            "Language",
+            "Tasks shipped",
+            "Candidates rejected",
+            "Tasks with nop 0.0 and oracle 1.0 in all Harbor runs",
+            "Output root",
         ],
         rows,
     )
@@ -304,6 +335,7 @@ BLOCKS = {
     "declared": declared,
     "config": config,
     "baselines": baselines,
+    "portability": portability,
     "ledger": ledger,
 }
 
