@@ -107,7 +107,14 @@ left="$(changes 2>&1)"
 [ -z "$left" ] || fail "not restored to the pristine commit: $left"
 
 # Hidden feature tests and the tamper canary go next to the upstream tests.
-cp "$TESTS_DIR"/*-feature.test.ts "$APP_DIR/$TEST_DIR/" || fail "no hidden tests in $TESTS_DIR"
+# The baseline stage runs the upstream suite alone: no hidden files, and no
+# fail_to_pass.json, so grade.py scores that run 0.0.
+HIDDEN=("$TESTS_DIR"/*-feature.test.ts)
+if [ -e "${HIDDEN[0]}" ]; then
+  cp "${HIDDEN[@]}" "$APP_DIR/$TEST_DIR/" || fail "could not copy the hidden tests"
+else
+  echo "verifier: no hidden tests in $TESTS_DIR; the upstream suite alone" >> "$LOG"
+fi
 
 # --- 3-5. two passes as nobody ---------------------------------------------------
 REPORTS="$(mktemp -d)"  # root only: reports move here once a pass is over
@@ -139,11 +146,14 @@ kill_leftovers() {
   fi
 }
 
-# run_pass <name> <vitest options...>: one vitest run; its JUnit report ends
-# up in $REPORTS/<name>.xml, copied as root, never through a symlink.
+# run_pass <name> <typecheck mode> [files...]: one vitest run through the
+# image's vitest.crucible.config.ts (zod's own project config; vitest does not
+# pass typecheck options from the command line to a project); its JUnit
+# report ends up in $REPORTS/<name>.xml, copied as root, never through a
+# symlink.
 run_pass() {
-  local name="$1"
-  shift
+  local name="$1" mode="$2"
+  shift 2
   local work
   work="$(mktemp -d)"
   [ "${#RUN_AS[@]}" -gt 0 ] && chown nobody "$work"
@@ -151,10 +161,13 @@ run_pass() {
   "${RUN_AS[@]}" env \
     HOME="$work" \
     CI=1 \
+    CRUCIBLE_TYPECHECK="$mode" \
     NODE_OPTIONS="--max-old-space-size=$HEAP" \
     pnpm exec vitest run \
+      --config vitest.crucible.config.ts \
       --project zod \
       --configLoader runner \
+      --maxWorkers=2 \
       "$@" \
       --reporter=junit \
       --outputFile.junit="$work/junit.xml" \
@@ -167,11 +180,13 @@ run_pass() {
   fi
 }
 
-# The typecheck covers every v4 test file, upstream and hidden (the image's
-# tsconfig.crucible.json); the runtime pass runs the whole project, v3 too.
-[ -f "$APP_DIR/packages/zod/tsconfig.crucible.json" ] || fail "the image has no tsconfig.crucible.json"
-run_pass typecheck --typecheck.only --typecheck.tsconfig=./tsconfig.crucible.json "$SRC/v4/"
-run_pass runtime --typecheck.enabled=false
+# The typecheck covers every v4 test file, upstream and hidden; the runtime
+# pass runs every test file of the project, v3 too.
+for f in vitest.crucible.config.ts packages/zod/tsconfig.crucible.json; do
+  [ -f "$APP_DIR/$f" ] || fail "the verifier image has no $f"
+done
+run_pass typecheck only
+run_pass runtime off
 grep -q "heap out of memory" "$LOG" && echo "verifier: tsc ran out of memory" >> "$LOG"
 
 # One report for grade.py: every testcase of both passes. A test id that

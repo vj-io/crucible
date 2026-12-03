@@ -88,7 +88,7 @@ def test_test_sh_restores_exactly_the_test_globs():
     specs = re.findall(r'":\(glob\)\$SRC/(.*?)"', block)
     assert [f"{zod_lang.SRC}/{s}" for s in specs] == list(zod_lang.TEST_GLOBS)
     assert f'SRC="{zod_lang.SRC}"' in text and f'TEST_DIR="{ZOD.test_dir}"' in text
-    assert 'cp "$TESTS_DIR"/*-feature.test.ts' in text  # the feature_test_glob
+    assert f'HIDDEN=("$TESTS_DIR"/{ZOD.feature_test_glob})' in text
 
 
 # ------------------------------------------------------- hidden tests, canary
@@ -324,15 +324,18 @@ def test_test_commands():
     quick = ZOD.quick_test_command(["a-feature.test.ts"])
     assert quick.split() == [
         "CI=1",
+        "CRUCIBLE_TYPECHECK=off",
         "pnpm",
         "exec",
         "vitest",
         "run",
+        "--config",
+        "vitest.crucible.config.ts",
         "--project",
         "zod",
         "--configLoader",
         "runner",
-        "--typecheck.enabled=false",
+        "--maxWorkers=2",
         "--bail=1",
         f"{ZOD.test_dir}/a-feature.test.ts",
     ]
@@ -346,11 +349,33 @@ def test_test_commands():
         "exec",
         "vitest",
         "run",
+        "--config",
+        "vitest.crucible.config.ts",
         "--project",
         "zod",
         "--configLoader",
         "runner",
+        "--maxWorkers=2",
     ]
+
+
+def test_verifier_image_bakes_the_config_files_verbatim():
+    """The Dockerfile's printf lines rebuild the two template files byte for
+    byte (run through a real shell)."""
+    from crucible.sandbox import render_verifier_dockerfile
+
+    df = render_verifier_dockerfile(ZOD)
+    for name, dest in (
+        ("vitest.crucible.config.ts", "vitest.crucible.config.ts"),
+        ("tsconfig.crucible.json", "packages/zod/tsconfig.crucible.json"),
+    ):
+        line = next(ln for ln in df.splitlines() if f"> {dest}" in ln)
+        cmd = line.split("printf", 1)[1].split(f"> {dest}")[0]
+        out = subprocess.run(
+            ["sh", "-c", "printf" + cmd], capture_output=True, text=True, check=True
+        ).stdout
+        assert out == (ZOD.templates_dir / name).read_text()
+    assert ".git/info/exclude" in df
 
 
 def test_test_command_mounts_the_cwd_and_the_report_dir(tmp_path):
@@ -392,7 +417,7 @@ def test_crucible_test_helper_runs_the_image_on_the_checkout(tmp_path):
     assert (
         f"mount {co.resolve()}/packages/zod/src" in out and "x-feature.test.ts" in out
     )
-    assert out.strip().endswith(f"--configLoader runner {rel} -t a b")
+    assert out.strip().endswith(f"--maxWorkers=2 {rel} -t a b")
     base = subprocess.run(
         ["./crucible-test", "--baseline", rel],
         cwd=co,

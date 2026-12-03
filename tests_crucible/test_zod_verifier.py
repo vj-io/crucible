@@ -16,7 +16,12 @@ import pytest
 from crucible.adapters import get_adapter, zod_probes
 from crucible.adapters.zod_mutate import edits
 from crucible.sandbox import build_image
-from crucible.verifier import assemble_tests_dir, canary_file_name, canary_tests
+from crucible.verifier import (
+    VERIFIER_FILES,
+    assemble_tests_dir,
+    canary_file_name,
+    canary_tests,
+)
 
 ZOD = get_adapter("zod")
 FEATURE = "max-decimals-feature.test.ts"
@@ -41,9 +46,10 @@ out=""; mode=runtime
 for a in "$@"; do
   case "$a" in
     --outputFile.junit=*) out="${a#*=}" ;;
-    --typecheck.only) mode=typecheck ;;
   esac
 done
+[ "$CRUCIBLE_TYPECHECK" = only ] && mode=typecheck
+echo "fake args: $*"
 T=packages/zod/src/v4/classic/tests
 echo "fake $mode as $(id -un)"
 touch "$T/planted.test.ts" 2> /dev/null && echo "fake: WROTE INTO TEST DIR"
@@ -91,11 +97,17 @@ echo '// crucible-probe' >> packages/zod/vitest.config.ts
 """
 
 
-def _run(tmp_path: Path, extra_env: list[str] | None = None) -> dict:
+def _run(
+    tmp_path: Path, extra_env: list[str] | None = None, hidden: bool = True
+) -> dict:
     f2p, p2p, canary, _ = _ids()
     tests = assemble_tests_dir(
         ZOD, tmp_path / "tests", {FEATURE: "// hidden\n"}, NONCE, f2p, p2p, canary
     )
+    if not hidden:  # what the baseline stage passes: the verifier files only
+        for p in tests.iterdir():
+            if p.name not in VERIFIER_FILES:
+                p.unlink()
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w") as tar:
         for p in sorted(tests.iterdir()):
@@ -180,6 +192,17 @@ def test_a_typecheck_that_did_not_finish_scores_zero(tmp_path):
     assert r["reward"] == 0.0
     assert "canary did not fail" in r["grade"]["reason"]
     assert r["grade"]["canary_ok"] is False
+
+
+@pytest.mark.docker
+def test_without_hidden_tests_the_suite_still_runs_and_scores_zero(tmp_path):
+    """The baseline stage: verifier files only. Both passes run (their
+    report is the baseline); with no fail_to_pass.json the grade is 0.0."""
+    r = _run(tmp_path, hidden=False)
+    log = r["log"]
+    assert "no hidden tests" in log and "the upstream suite alone" in log
+    assert "fake typecheck as nobody" in log and "fake runtime as nobody" in log
+    assert r["reward"] == 0.0 and "missing or empty" in r["grade"]["reason"]
 
 
 # ------------------------------------------------------------ probes as files

@@ -23,13 +23,12 @@ RUN git init -q . \
 
 RUN {{ install }}
 
-# The typecheck the tasks grade on: every zod v4 test file, upstream and
-# hidden, with the project's own test settings. tsc over the whole project
-# (v3 included) needs about 1.1 GB of heap and does not finish in time in a
-# 2 GB container; the v4 tests need about 0.9 GB. Git ignores the file, so
-# the verifier's pristine-tree check does not see it.
-RUN printf '{\n  "extends": "./tsconfig.test.json",\n  "include": ["src/v4/**/*.test.ts"]\n}\n' \
-      > packages/zod/tsconfig.crucible.json \
- && echo "packages/zod/tsconfig.crucible.json" >> .git/info/exclude
+# The vitest config the verifier runs (templates/zod/vitest.crucible.config.ts:
+# zod's own packages/zod project with the typecheck test.sh chooses per pass)
+# and the tsconfig of that typecheck (templates/zod/tsconfig.crucible.json:
+# the v4 tests). Git ignores both, so the pristine-tree check does not see them.
+RUN printf '%s\n' {{ vitest_config }} > vitest.crucible.config.ts \
+ && printf '%s\n' {{ typecheck_tsconfig }} > packages/zod/tsconfig.crucible.json \
+ && printf '%s\n' vitest.crucible.config.ts packages/zod/tsconfig.crucible.json >> .git/info/exclude
 
 COPY . /tests/

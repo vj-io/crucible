@@ -20,12 +20,24 @@ from crucible.adapters import zod_lang
 from crucible.adapters.base import CodeMap, DockerContext, Mutant, Subsystem, init_git
 from crucible.config import PROMPTS, ROOT, load_config
 
-# The vitest project the tasks grade on, and the flags every run uses:
-# `--configLoader runner` makes vite read its configs without writing a
-# bundle next to them, so the suite runs over a read-only checkout.
-PROJECT = ["--project", "zod", "--configLoader", "runner"]
-# The agents' and the preflight's container: tsc needs about 1.1 GB of heap
-# for the typecheck, vitest the rest.
+# The vitest project the tasks grade on, through the verifier image's own
+# config (templates/zod/vitest.crucible.config.ts: zod's project with the
+# typecheck chosen by CRUCIBLE_TYPECHECK, on by default), and the flags every
+# run uses: `--configLoader runner` makes vite read its configs without
+# writing a bundle next to them, so the suite runs over a read-only checkout;
+# vitest sees the container's 2 CPUs and would start one worker.
+CONFIG = "vitest.crucible.config.ts"
+PROJECT = [
+    "--config",
+    CONFIG,
+    "--project",
+    "zod",
+    "--configLoader",
+    "runner",
+    "--maxWorkers=2",
+]
+# The agents' and the preflight's container: tsc needs about 0.9 GB of heap
+# for the v4 typecheck, vitest the rest.
 HOST_DOCKER = [
     "--cpus",
     "2",
@@ -97,8 +109,17 @@ class ZodAdapter:
             install=self.install,
             repo_url=self.repo_url,
             base_commit=self.base_commit,
-            extra={"pnpm_version": self.pnpm_version},
+            extra={
+                "pnpm_version": self.pnpm_version,
+                # Files baked into the verifier image, as printf arguments.
+                "vitest_config": self._printf_lines(CONFIG),
+                "typecheck_tsconfig": self._printf_lines("tsconfig.crucible.json"),
+            },
         )
+
+    def _printf_lines(self, name: str) -> str:
+        text = (self.templates_dir / name).read_text(encoding="utf-8")
+        return " ".join(shlex.quote(line) for line in text.splitlines())
 
     def source_pathspecs(self) -> list[str]:
         """The source dirs minus test files, helpers and snapshots, which share
@@ -181,8 +202,8 @@ class ZodAdapter:
         quotes: the container splits these words on spaces."""
         targets = " ".join(f"{self.test_dir}/{f}" for f in files)
         return (
-            f"CI=1 pnpm exec vitest run {' '.join(PROJECT)} "
-            f"--typecheck.enabled=false --bail=1 {targets}"
+            f"CI=1 CRUCIBLE_TYPECHECK=off pnpm exec vitest run {' '.join(PROJECT)} "
+            f"--bail=1 {targets}"
         )
 
     def host_env(self, checkout: Path) -> dict[str, str]:
@@ -192,8 +213,7 @@ class ZodAdapter:
     def host_test_argv(self, checkout: Path) -> list[str]:
         """`docker run` of the verifier image with the checkout's source dir
         mounted read-only; the agent's test files and vitest options follow.
-        The typecheck is on, as in the verifier; `--typecheck.enabled=false`
-        skips it for a quicker runtime-only check."""
+        The tests run with the typecheck of the v4 tests, as in the verifier."""
         return [
             "docker",
             "run",

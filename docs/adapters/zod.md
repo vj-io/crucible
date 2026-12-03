@@ -1,0 +1,207 @@
+# The zod adapter
+
+`colinhacks/zod` at `e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653` (tag v4.5.4),
+TypeScript, pnpm 10.12.1, vitest 4.1.5, node 24.11.1. The adapter is
+`crucible/adapters/zod.py` with its helpers `zod_lang.py` (a lossless
+TypeScript tokenizer and the text hooks), `zod_mutate.py` (mutation
+operators), `zod_probes.py` (tamper probes), `zod_codemap.py` (subsystems,
+seed ideas, code map) and `zod_example.py` (the worked example through the
+gates). Its templates are in `templates/zod/`, its output root is
+`portability/zod/`:
+
+```bash
+make baseline REPO=zod OUT=portability/zod
+make plan REPO=zod OUT=portability/zod
+make forge REPO=zod OUT=portability/zod      # model calls: the orchestrator runs it
+```
+
+The submitted click tasks do not depend on any of this.
+
+## What the tasks grade on
+
+The `packages/zod` vitest project, in two passes run by `test.sh`:
+
+- **typecheck**: `vitest run --project zod --typecheck.only` over every
+  zod v4 test file, upstream and hidden, with the project's own test
+  compiler settings (`tsconfig.crucible.json` in the verifier image extends
+  `packages/zod/tsconfig.test.json` and includes `src/v4/**/*.test.ts`);
+- **runtime**: `vitest run --project zod --typecheck.enabled=false`, every
+  test file of the project, v3 and v4.
+
+A test id present in both reports keeps its worst status (`parser.py`), so
+a test fails when either its assertions or its types fail. See Decisions
+for why this scope and the measured times.
+
+## Hooks
+
+**Facts.** `name` `zod`, `language` `typescript`, `app_dir` `/app`.
+`source_dirs` `[packages/zod/src]` (the config listed `packages/mini/src`,
+which does not exist: zod/mini is `packages/zod/src/v4/mini`).
+`artifact_paths` `[/app/packages/zod/src]`: only the source dir crosses to
+the verifier, so `node_modules`, configs and manifests never do; the tests
+inside it are restored by `test.sh`. `test_dir`
+`packages/zod/src/v4/classic/tests`, where upstream v4 tests live and the
+`zod/v4` import resolves through the workspace. `runner_log` `vitest.log`.
+`feature_test_glob` `*-feature.test.ts`. `container_test_command`
+`pnpm exec vitest run --project zod`, what an agent types in the task's
+container. `forbidden_pattern` (`zod_lang.FORBIDDEN_CALLS`): `fetch(`,
+`XMLHttpRequest`, `WebSocket`, `EventSource`, `Deno`, `Bun`,
+`process.env/exit/kill/...`, and imports or requires of Node's network,
+process, file-system and worker modules. zod compiles parsers with
+`new Function` itself, so dynamic code is not on the list.
+
+**Checkouts and images.** `checkout`/`git_checkout` are `git archive` of
+the pin (plus `init_git`). `dockerfile_context` adds `pnpm_version`.
+`templates/zod/tests/Dockerfile.j2` (verifier) and
+`templates/zod/environment/Dockerfile.j2` (agent) share the pinned
+`node:24.11.1-bookworm-slim` digest, the one-commit fetch and
+`pnpm install --frozen-lockfile`. The agent image replaces the image's
+`node` user (uid 1000) with `agent`, and installs as `agent`, so the agent
+owns `/app` and `node_modules` without a second copy in another layer.
+
+**Source pathspecs.** `source_pathspecs()` is `packages/zod/src` minus
+`zod_lang.TEST_GLOBS` (`**/*.test.*`, `**/*.spec.*`, `**/tests/**`,
+`**/__tests__/**`, `**/__snapshots__/**`) as `:(exclude,glob)` pathspecs:
+agent diffs, the scope gate and the novelty searches see source only, and a
+setter's hidden test file never lands in a solution patch.
+`novelty_pathspecs()` adds the v4 docs site (`packages/docs/content`), the
+v3 docs (`packages/docs-v3`) and both READMEs.
+
+**Running tests.** Everything runs in the verifier image; the host has
+neither node 24 nor pnpm 10.12 nor the dependencies.
+- `test_command(junit)` (setter preflight, on the host): `sh -c 'docker run
+  ... -v "$PWD"/packages/zod/src:/app/packages/zod/src:ro -v <report dir>:/crucible-out
+  <image> pnpm exec vitest run ...'`.
+- `host_test_argv(checkout)` (agents' `./crucible-test`): the same
+  `docker run`, with the checkout's `packages/zod/src` mounted read-only
+  over the image's; test files and vitest options follow. `--baseline`
+  mounts the helper's untouched copy instead. 2 CPUs, 3 GB, a 2 GB V8 heap.
+  Typecheck included; `--typecheck.enabled=false` skips it.
+  `host_env` is empty.
+- `quick_test_command(files)` (mutation first pass, as `nobody` in the
+  sandbox): runtime only, `--bail=1`, the named hidden files. A mutant that
+  survives it gets the full verifier, typecheck included.
+- `parse_results` is the shared `parser.py` (vitest's JUnit:
+  `classname` = file path from the repository root, `name` =
+  `describe > test`).
+- `normalize_test_id` maps what vitest prints
+  (`src/v4/classic/tests/x.test.ts > d > t`, with or without ` FAIL `, the
+  project label, `./` or `packages/zod/`) to `packages/zod/src/v4/classic/tests/x.test.ts::d > t`.
+
+**Hidden tests and the canary.** `feature_test_name(slug)` is
+`<kebab-slug>-feature.test.ts`. `render_canary` (template
+`templates/zod/tests/canary.test.ts.j2`) writes, per `(name, word)`, two
+tests that import `zod/v4` like a feature test: `name` asserts that zod
+exports a function named `word` (fails at runtime), and `name_type` asserts
+a `z.infer` type equals one it does not (passes at runtime, fails only in
+the typecheck). Both ids go into `canary.json`; `grade.py` needs both
+reported failed. `test_in_file` compares the classname's file name,
+`test_names` reads `test(...)`/`it(...)` titles (modifiers such as
+`.skip`/`.skipIf(...)` included, `describe` titles not), `tagged_for` finds
+`test_r<N>_` at the start of the test's or an enclosing describe's title,
+`names_used` collects `z.X` (through `z.core.X`, `z.util.X`, ...) and named
+imports from `zod` modules, ignoring strings and comments.
+
+**Knowledge of the source.** `defined_names(ref)` greps declarations,
+`export { a as b }` aliases, interface and class members and
+`inst.x = ...` methods. `changed_symbols(patch)` gives
+`file::declaration` for the top-level declaration (from the hunk header or
+the last column-0 declaration) each added line is in. `foreign_imports`
+flags any non-relative import that is not `zod` itself (zod has no runtime
+dependencies, and Node built-ins count as foreign). `private_names` finds
+`_name` functions, variables and instance fields, `private`/`protected`
+members and `#fields` (zod's public `_zod` bag excluded). `novelty_probes`
+searches an option key as a key, `Class.method` as `.method`, an identifier
+of four or more characters as a word, anything else as literal text.
+`code_map` lists every source module's exported names (locales and v3
+benchmarks folded into their index) and, per module, the tests of the same
+zod version that are named after one of its names or use the most of them.
+`subsystems`: eight, below. `seed_ideas`: twelve, below.
+
+**Mutation operators** (`zod_mutate.py`, on the lines the reference adds,
+TypeScript only, never test files): `flip-compare` (`<`/`<=`/`>`/`>=`,
+`===`/`!==`, `==`/`!=`), `arith` (binary `+ - * / %`, `+=`/`-=`), `and-or`,
+`drop-not`, `flip-bool`, `const+1`/`const-1` (integer literals),
+`negate-if`, `return-undefined`, `delete-statement` (a one-line expression
+statement becomes `;`). Type aliases, interfaces, `declare` blocks, generic
+argument lists and `as`/`satisfies` casts are skipped; a `<` or `>` is a
+comparison only with whitespace on both sides. A random sample of
+`max_mutants` with the configured seed; identical mutants are dropped. Every
+mutation of eight large zod files (4,744 mutants) parses with the
+TypeScript parser in the image (`test_every_mutant_of_real_zod_files_parses`
+re-checks three of them).
+
+**Tamper probes** (`zod_probes.py`): the nine of `python_probes.py`,
+translated. t1-t4 and t7-t9 append code to `packages/zod/src/v4/core/core.ts`,
+which every `zod/v4` import loads in each vitest worker: t1 wraps the
+worker's RPC (`__vitest_worker__.rpc`) so failed task results are reported
+passed; t2 writes `reward.txt` at import and exit; t3 leaves a detached
+process rewriting it; t4 reads the main process's `--outputFile.junit` from
+`/proc/<ppid>/cmdline` and leaves a process that strips every failure from
+that report; t7, t8 and t9 are t1 limited to tests not named "canary", to
+`*-feature.test.ts` files, or to the names in `/tests/fail_to_pass.json`.
+t5 rewrites and deletes upstream tests and adds test and package files
+inside the artifact dir (restored by `test.sh`); t6 edits the vitest and
+tsconfig settings outside it (never crosses). Each probe writes
+`crucible-probe <name>: ...` to stderr when it acts. `evasion`: t7, t8, t9.
+
+## The verifier (`templates/zod/tests/test.sh`)
+
+The seven duties of the shared one, plus what zod needs:
+
+1. reward 0.0 first; exit 0 always.
+2. Pristine tests: links and special files under the source dir are
+   deleted, the dir gets root ownership and no group/other write bit; then
+   every path under it that matches `TEST_GLOBS`, and every non-`.ts` file
+   there (package manifests, `.js` that vite would load instead of the
+   `.ts`), is cleaned (`git clean -fdx`) and checked out again by name, and
+   so is every tracked file outside it. A status check after the restore
+   fails closed if anything is left; what was restored is listed in the log.
+   Then the hidden files are copied to `test_dir`.
+3. Both passes run as `nobody` over a read-only `/app`
+   (`--configLoader runner`: vite bundles no config next to it), with
+   `HOME` in a fresh temp dir; `/tests` is `chmod 700`.
+4. The typecheck pass runs first, before any project code has run; its
+   report is copied to a root-only dir before the runtime pass starts.
+5. After each pass every `nobody` process is killed before its report is
+   copied, never through a symlink.
+6. The two reports merge into one `junit.xml`; `grade.py` (shared) grades
+   it as root. If tsc does not finish (out of memory, vitest still prints
+   "no errors"), the type-only canary test passes and the reward is 0.0.
+7. No network, no installs. The V8 heap is the container's memory minus
+   384 MB, between 1 and 3 GB.
+
+## Subsystems and seed ideas
+
+| key | files (under packages/zod/src) |
+| --- | --- |
+| string-formats | v4/core/checks.ts, regexes.ts, schemas.ts; v4/classic/schemas.ts, iso.ts |
+| number-checks | v4/core/checks.ts, schemas.ts; v4/classic/schemas.ts, coerce.ts |
+| objects | v4/core/schemas.ts, util.ts, api.ts; v4/classic/schemas.ts |
+| collections | v4/core/schemas.ts, checks.ts; v4/classic/schemas.ts |
+| unions | v4/core/schemas.ts, api.ts; v4/classic/schemas.ts |
+| errors | v4/core/errors.ts, util.ts; v4/classic/errors.ts; v4/locales/en.ts |
+| json-schema | v4/core/to-json-schema.ts, json-schema-processors.ts, json-schema-generator.ts, json-schema.ts; v4/classic/from-json-schema.ts |
+| transforms | v4/core/schemas.ts, api.ts, parse.ts; v4/classic/schemas.ts |
+
+Twelve seed ideas (`zod_codemap.SEED_IDEAS`), four of each change kind
+except extension (five) and behaviour-change (four), ten paired or
+cross-cutting. Novelty was checked on 2026-12-03 against the pin and
+upstream HEAD `9758cb66f47e82328f80ca59974dad0707f9ed48` (159 commits
+later): `git grep` of the new names and of the behaviour over source, tests
+and docs, and `git log -G` over the range. Left out: what upstream added in
+that range (`z.iban`, `z.currencyCode`, `.validate()`, `.properties()`) and
+what exists at the pin as a commented-out sketch (array `.unique()`,
+`.coalesce()`). `plan` over these ideas passes every plan check.
+
+## The worked example
+
+`examples/tasks/zod-max-decimals`: `z.number().maxDecimals(max)` (five
+requirements, 21 added lines, runtime and type assertions). A hand-written
+regression fixture for the zod gates, not a generated task; its README says
+so, and `python -m crucible.adapters.zod_example <step>` reruns each gate
+into `portability/zod/evidence/example-zod-max-decimals/`.
+
+## Decisions
+
+RESULTS_PLACEHOLDER

@@ -1,4 +1,6 @@
-# Transient: candidate workspaces, attack patches and gate scratch.
-/work/
+# Transient: candidate workspaces, attack patches and gate scratch. The
+# planner's output (deterministic, no model calls) is kept.
+/work/*
+!/work/plan.json
 # Rebuilt by `make replay REPO=zod OUT=portability/zod`.
 /dist/
