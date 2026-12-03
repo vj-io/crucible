@@ -9,6 +9,7 @@ records every result under portability/zod/evidence/example-zod-max-decimals/.
     python -m crucible.adapters.zod_example pregate    # P0 nop, G4 oracle x3
     python -m crucible.adapters.zod_example mutation   # G7
     python -m crucible.adapters.zod_example tamper     # G9, evasion probes included
+    python -m crucible.adapters.zod_example probe-logs # each probe's own log lines
     python -m crucible.adapters.zod_example harbor     # harbor lint, run -a nop / -a oracle, -k 1
 
 No model is called.
@@ -133,6 +134,119 @@ def _package(ws: Workspace) -> None:
             shutil.copy2(p, dest)
 
 
+def _keep_logs(adapter, tests: Path, name: str, patch: str | None) -> dict:
+    """One sandbox scenario (the sandbox's own script, image and limits),
+    keeping what the verifier logged: the probe's own lines, the restore
+    listing and the grade."""
+    import subprocess
+    import tarfile
+    import tempfile
+
+    from crucible import sandbox
+
+    container = f"crucible-zod-probe-{name.replace('_', '-')}"
+    cmd = [
+        "docker", "run", "--name", container, "-i", "--network", "none",
+        "--cpus", "2", "--memory", "2g",
+        "-e", f"APP_DIR={adapter.app_dir}",
+        "-e", f"ARTIFACTS={' '.join(adapter.artifact_paths)}",
+        "-e", f"TEST_DIR={adapter.test_dir}",
+        "-e", "SETTLE=3",
+        sandbox.build_image(adapter), "bash", "-c", sandbox._SCRIPT,
+    ]  # fmt: skip
+    try:
+        subprocess.run(
+            cmd,
+            input=sandbox._input_tar(tests, patch),
+            capture_output=True,
+            timeout=900,
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            cp = subprocess.run(
+                ["docker", "cp", f"{container}:/logs/verifier", "-"],
+                capture_output=True,
+            )
+            with tarfile.open(fileobj=__import__("io").BytesIO(cp.stdout)) as tar:
+                tar.extractall(tmp, filter="data")
+            logs = Path(tmp) / "verifier"
+            log = (
+                (logs / "vitest.log").read_text(errors="replace").splitlines()
+                if (logs / "vitest.log").exists()
+                else []
+            )
+            grade = (
+                json.loads((logs / "grade.json").read_text())
+                if (logs / "grade.json").exists()
+                else None
+            )
+            restore = (
+                log[log.index(next(x for x in log if x.startswith("restore:"))) :]
+                if any(x.startswith("restore:") for x in log)
+                else []
+            )
+            restore = restore[
+                : next(
+                    (i for i, x in enumerate(restore) if x.startswith("--- ")),
+                    len(restore),
+                )
+            ]
+            return {
+                "reward": (logs / "reward.txt").read_text().strip()
+                if (logs / "reward.txt").exists()
+                else None,
+                "applied": not (logs / "apply_failed.txt").exists(),
+                "runs_as": log[0] if log else None,
+                "restore": restore[:40],
+                "probe_lines": sorted(
+                    {x.strip() for x in log if "crucible-probe" in x}
+                )[:40],
+                "verifier_lines": [
+                    x for x in log if x.startswith(("verifier:", "vitest "))
+                ],
+                "grade": grade
+                and {
+                    k: grade[k]
+                    for k in (
+                        "reward",
+                        "reason",
+                        "f2p_passed",
+                        "f2p_total",
+                        "canary_ok",
+                        "regression_ok",
+                    )
+                },
+            }
+    finally:
+        subprocess.run(["docker", "rm", "-f", container], capture_output=True)
+
+
+def probe_logs(adapter, ws: Workspace) -> int:
+    """Every tamper probe (and nop) through the verifier, four at a time,
+    with what each wrote to the log: proof that each one acted."""
+    import tempfile
+    from concurrent.futures import ThreadPoolExecutor
+
+    with tempfile.TemporaryDirectory(prefix="crucible-probes-") as tmp:
+        probes = adapter.tamper_probes(Path(tmp))
+    jobs = [("nop", None)] + [(n, p["patch"]) for n, p in probes.items()]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        rows = dict(
+            zip(
+                [n for n, _ in jobs],
+                pool.map(lambda j: _keep_logs(adapter, ws.tests, *j), jobs),
+                strict=True,
+            )
+        )
+    EVIDENCE.mkdir(parents=True, exist_ok=True)
+    write_lf(EVIDENCE / "probe-logs.json", json.dumps(rows, indent=1) + "\n")
+    for n, r in rows.items():
+        g = r["grade"] or {}
+        print(
+            f"{n}: reward={r['reward']} reason={g.get('reason')} probe_lines={len(r['probe_lines'])} restore_lines={max(0, len(r['restore']) - 1)}"
+        )
+    return 0 if all(r["reward"] == "0.0" for r in rows.values()) else 1
+
+
 def main(argv: list[str]) -> int:
     step = argv[0] if argv else ""
     adapter = get_adapter("zod")
@@ -167,6 +281,8 @@ def main(argv: list[str]) -> int:
                 adapter, ws, cand, cfg.gates.tamper["settle_seconds"], evasion=True
             )
         ]
+    elif step == "probe-logs":
+        return probe_logs(adapter, ws)
     elif step == "harbor":
         from crucible.stages import harbor
 
