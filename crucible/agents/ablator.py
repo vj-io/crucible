@@ -30,8 +30,9 @@ def run(adapter, cfg: Config, ws: Workspace, cand: Candidate, rnd: int) -> dict:
         {
             "requirements": runner.requirements_text(reqs),
             "source_dirs": runner.source_text(adapter),
-            "workdir_rules": runner.workdir_rules(save_helpers=True),
+            "workdir_rules": runner.workdir_rules(True, adapter.prompts_dir),
         },
+        adapter.prompts_dir,
     )
     # The hidden tests are not in the workdir, so they are not an input:
     # a repair that only adds tests reuses this call from the ledger.

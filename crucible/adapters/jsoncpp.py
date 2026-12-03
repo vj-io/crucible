@@ -8,6 +8,7 @@ from crucible.adapters.baseline_only import BaselineOnlyAdapter
 class JsoncppAdapter(BaselineOnlyAdapter):
     name = "jsoncpp"
     language = "cpp"
+    runner_log = "ctest.log"
 
     def test_command(self, junit_path: str) -> list[str]:
         # The tree is configured and built at image build time (config `install`).

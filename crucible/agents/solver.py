@@ -40,8 +40,9 @@ def run(adapter, cfg: Config, ws: Workspace, cand: Candidate, attempt: int) -> d
         "solver",
         {
             "source_dirs": runner.source_text(adapter),
-            "workdir_rules": runner.workdir_rules(),
+            "workdir_rules": runner.workdir_rules(False, adapter.prompts_dir),
         },
+        adapter.prompts_dir,
     )
     inputs = {
         "base_commit": adapter.base_commit,

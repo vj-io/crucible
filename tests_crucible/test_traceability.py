@@ -1,3 +1,4 @@
+from crucible.adapters.python_lang import package_names
 from crucible.gates import traceability
 
 
@@ -44,9 +45,8 @@ def test_new_public_name_missing_from_the_instruction_fails(example_ws):
     assert not g.passed and g.metrics["unmentioned_names"] >= 1
 
 
-def test_name_found_through_a_submodule_or_alias(example_ws):
-    ws, cand = example_ws
-    names = traceability.package_names(
+def test_name_found_through_a_submodule_or_alias():
+    names = package_names(
         "import click as c\nfrom click.types import Frob\nc.Zed()\nc.testing.CliRunner()\n",
         "click",
         {"testing"},

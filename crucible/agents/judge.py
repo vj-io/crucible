@@ -41,6 +41,7 @@ def run(
             "solver_failures": solver_failures,
             "survivors": survivors,
         },
+        adapter.prompts_dir,
     )
     rec = runner.invoke(
         "judge",

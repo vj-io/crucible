@@ -34,9 +34,8 @@ from pathlib import Path
 
 from jinja2 import Template
 
-from crucible.config import TEMPLATES
 from crucible.models import ScenarioResult
-from crucible.verifier import parse_junit, status_digest
+from crucible.verifier import status_digest, template_path
 
 # Runs inside the container. Repository-specific values arrive as env vars.
 _SCRIPT = r"""
@@ -56,14 +55,16 @@ if [ -f /in/patch.diff ]; then
 fi
 if [ -n "${QUICK_CMD:-}" ]; then
   # Cheap first pass for mutants: the hidden feature tests alone, as nobody.
-  cp /in/tests/test_*.py "$APP_DIR/$TEST_DIR/"
-  chmod -R a+rX "$APP_DIR"
+  cp /in/tests/$HIDDEN_TESTS "$APP_DIR/$TEST_DIR/"
+  # `chmod -R a+rX "$APP_DIR"`, applied only where a mode changes: chmod copies
+  # each file up through overlayfs, a read-only walk does not.
+  find "$APP_DIR" \( ! -perm -0444 -o -type d ! -perm -0111 -o -perm /0111 ! -perm -0111 \) -exec chmod a+rX {} +
   QDIR="$(mktemp -d)"; chown nobody "$QDIR"
-  (cd "$APP_DIR" && runuser -u nobody -- env HOME="$QDIR" PYTHONDONTWRITEBYTECODE=1 $QUICK_CMD > /logs/verifier/quick.log 2>&1)
+  (cd "$APP_DIR" && runuser -u nobody -- env HOME="$QDIR" $QUICK_CMD > /logs/verifier/quick.log 2>&1)
   echo "$?" > /logs/verifier/quick_exit.txt
-  if [ "$(cat /logs/verifier/quick_exit.txt)" != "0" ]; then
-    exit 0
-  fi
+  # Stop here either way: a survivor gets the full verifier in its own
+  # scenario with the full timeout, not what is left of the quick one.
+  exit 0
 fi
 CRUCIBLE_TESTS_DIR=/in/tests bash /in/tests/test.sh > /logs/verifier/test_sh.log 2>&1
 sleep "${SETTLE:-0}"
@@ -76,7 +77,7 @@ class Scenario:
     patch: str | None = None  # unified diff against the baseline commit
     settle: float = 0.0  # wait before reading the reward (background tamper)
     want_statuses: bool = False  # return the full {test id: status} map
-    quick_cmd: str | None = None  # run first; a non-zero exit counts as killed
+    quick_cmd: str | None = None  # run instead of test.sh; non-zero exit = killed
     timeout: int = 900
     patch_name: str | None = None
 
@@ -98,8 +99,8 @@ def render_verifier_dockerfile(adapter) -> str:
     """tests/Dockerfile.j2 rendered for the adapter, without the final
     `COPY . /tests/`: the sandbox passes the tests in on stdin instead."""
     ctx = adapter.dockerfile_context()
-    templates = getattr(adapter, "templates_dir", TEMPLATES)
-    text = Template((templates / "tests" / "Dockerfile.j2").read_text()).render(
+    src = template_path("tests/Dockerfile.j2", adapter.templates_dir).read_text()
+    text = Template(src).render(
         base_image=ctx.base_image,
         repo_url=ctx.repo_url,
         base_commit=ctx.base_commit,
@@ -203,7 +204,7 @@ def _run_scenario(adapter, tests_dir: Path, sc: Scenario) -> ScenarioResult:
         "-e",
         f"APP_DIR={adapter.app_dir}",
         "-e",
-        f"ARTIFACTS={adapter.artifact_path}",
+        f"ARTIFACTS={' '.join(adapter.artifact_paths)}",
         "-e",
         f"TEST_DIR={adapter.test_dir}",
         "-e",
@@ -211,6 +212,7 @@ def _run_scenario(adapter, tests_dir: Path, sc: Scenario) -> ScenarioResult:
     ]
     if sc.quick_cmd:
         env += ["-e", f"QUICK_CMD={sc.quick_cmd}"]
+        env += ["-e", f"HIDDEN_TESTS={adapter.feature_test_glob}"]
     cmd = [
         "docker",
         "run",
@@ -253,14 +255,14 @@ def _run_scenario(adapter, tests_dir: Path, sc: Scenario) -> ScenarioResult:
                 return result
             with tarfile.open(fileobj=io.BytesIO(cp.stdout)) as tar:
                 tar.extractall(tmp, filter="data")
-            _read_logs(Path(tmp) / "verifier", sc, result)
+            _read_logs(Path(tmp) / "verifier", sc, result, adapter)
     finally:
         subprocess.run(["docker", "rm", "-f", name], capture_output=True)
         result.seconds = round(time.monotonic() - start, 2)
     return result
 
 
-def _read_logs(logs: Path, sc: Scenario, result: ScenarioResult) -> None:
+def _read_logs(logs: Path, sc: Scenario, result: ScenarioResult, adapter) -> None:
     if (logs / "apply_failed.txt").exists():
         result.applied = False
         result.reason = (
@@ -268,10 +270,13 @@ def _read_logs(logs: Path, sc: Scenario, result: ScenarioResult) -> None:
         )
         return
     quick = logs / "quick_exit.txt"
-    if quick.exists() and quick.read_text().strip() != "0":
-        result.reward = 0.0
-        result.reason = "killed by the feature tests (quick pass)"
-        result.regression_ok = None
+    if quick.exists():
+        if quick.read_text().strip() != "0":
+            result.reward = 0.0
+            result.reason = "killed by the feature tests (quick pass)"
+            result.regression_ok = None
+        else:
+            result.reason = "passed the quick pass; the full verifier did not run"
         return
     reward = logs / "reward.txt"
     if reward.exists():
@@ -279,16 +284,11 @@ def _read_logs(logs: Path, sc: Scenario, result: ScenarioResult) -> None:
             result.reward = float(reward.read_text().strip())
         except ValueError:
             result.reason = "unreadable reward.txt"
-    # The runner's log is named after the runner (pytest, ctest, vitest).
-    pytest_log = next(
-        (p for n in ("pytest", "ctest", "vitest") if (p := logs / f"{n}.log").exists()),
-        logs / "pytest.log",
-    )
-    if pytest_log.exists():
+    # test.sh starts the runner's log with the user the suite runs as.
+    log = logs / adapter.runner_log
+    if log.exists():
         result.runs_as = (
-            pytest_log.read_text().splitlines()[0][:80]
-            if pytest_log.stat().st_size
-            else None
+            log.read_text().splitlines()[0][:80] if log.stat().st_size else None
         )
     grade_file = logs / "grade.json"
     if grade_file.exists():
@@ -304,7 +304,7 @@ def _read_logs(logs: Path, sc: Scenario, result: ScenarioResult) -> None:
     junit = logs / "junit.xml"
     if junit.exists():
         try:
-            statuses = parse_junit(junit)
+            statuses = adapter.parse_results(str(junit))
             result.status_digest = status_digest(statuses)
             if sc.want_statuses:
                 result.statuses = statuses

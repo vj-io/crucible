@@ -5,7 +5,6 @@ secrets."""
 from __future__ import annotations
 
 import re
-import sys
 import time
 from typing import get_args
 
@@ -14,24 +13,15 @@ from crucible.gates._scoring import added_lines, parse_patch, under
 from crucible.models import Candidate, ChangeKind, GateResult
 from crucible.workspace import Workspace
 
-_IMPORT = re.compile(r"^\s*(?:from\s+(\S+)\s+import\b|import\s+(.+))")
-_FORBIDDEN = re.compile(
-    r"\b(socket|subprocess|urllib|httpx|requests|http\.client|ftplib|smtplib|telnetlib|pty|Popen)\b"
-    r"|\bos\.(system|popen|exec\w*|spawn\w*)\b"
-    r"|(api|secret|auth|access)[_-]?(key|token)|\b(password|passwd|credentials?)\b|\bAWS_\w+",
-    re.I,
-)
+# Secrets in any language; the adapter adds its language's network and
+# process calls in front (`forbidden_pattern`).
+_SECRETS = r"(api|secret|auth|access)[_-]?(key|token)|\b(password|passwd|credentials?)\b|\bAWS_\w+"
 
 
-def _imported_roots(text: str) -> list[str]:
-    m = _IMPORT.match(text)
-    if not m:
-        return []
-    if m.group(1):
-        return [] if m.group(1).startswith(".") else [m.group(1).split(".")[0]]
-    return [
-        part.split(" as ")[0].strip().split(".")[0] for part in m.group(2).split(",")
-    ]
+def forbidden(adapter) -> re.Pattern:
+    return re.compile(
+        "|".join(p for p in (adapter.forbidden_pattern, _SECRETS) if p), re.I
+    )
 
 
 def run(adapter, cand: Candidate, ws: Workspace, cfg: Config) -> GateResult:
@@ -39,7 +29,7 @@ def run(adapter, cand: Candidate, ws: Workspace, cfg: Config) -> GateResult:
     patch = ws.solution.read_text() if ws.solution.exists() else ""
     files = parse_patch(patch)
     added = added_lines(patch)
-    allowed = set(sys.stdlib_module_names) | {adapter.package_import}
+    rx = forbidden(adapter)
     problems: list[dict] = []
 
     if not files:
@@ -50,21 +40,20 @@ def run(adapter, cand: Candidate, ws: Workspace, cfg: Config) -> GateResult:
         if not under(f.path, adapter.source_pathspecs()):
             problems.append({"check": "outside-source", "detail": f.path})
     for path, no, text in added:
-        for root in _imported_roots(text):
-            if root not in allowed:
-                problems.append(
-                    {
-                        "check": "third-party-import",
-                        "detail": f"{path}:{no} {text.strip()}",
-                    }
-                )
-        if m := _FORBIDDEN.search(text):
+        for _ in adapter.foreign_imports(text):
+            problems.append(
+                {
+                    "check": "third-party-import",
+                    "detail": f"{path}:{no} {text.strip()}",
+                }
+            )
+        if m := rx.search(text):
             problems.append(
                 {"check": "forbidden", "detail": f"{path}:{no} {m.group(0)}"}
             )
     for name, body in ws.feature_tests().items():
         for no, text in enumerate(body.splitlines(), 1):
-            if m := _FORBIDDEN.search(text):
+            if m := rx.search(text):
                 problems.append(
                     {
                         "check": "forbidden-in-tests",

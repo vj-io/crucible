@@ -7,7 +7,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import yaml
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "config" / "crucible.yaml"
@@ -74,6 +74,10 @@ class HarborConfig(BaseModel):
 
 
 class RepoConfig(BaseModel):
+    # Keys this model does not name (a test runner's version pin, say) belong
+    # to one adapter, which reads them from `model_extra`.
+    model_config = ConfigDict(extra="allow")
+
     url: str
     base_commit: str | None = None
     base_version: str | None = None
@@ -82,9 +86,8 @@ class RepoConfig(BaseModel):
     base_image: str | None = None
     system_packages: list[str] = Field(default_factory=list)
     install: str | None = None
-    pytest_version: str | None = None
     source_dirs: list[str] = Field(default_factory=list)
-    artifact_path: str | None = None
+    artifact_paths: list[str] = Field(default_factory=list)
     test_dir: str | None = None
     expected_baseline_passed: int | None = None
 
@@ -150,7 +153,7 @@ class LedgerConfig(BaseModel):
 
 
 class Config(BaseModel):
-    repo: str = "click"
+    repo: str  # the adapter stages use when no --repo is given
     count: int = 5
     plan_count: int = 8
     seed: int = 20261206

@@ -26,7 +26,18 @@ include = ["crucible*"]
 [tool.ruff]
 line-length = 88
 target-version = "py312"
-extend-exclude = ["repos", "work", "tasks", "examples/tasks", "jobs", "dist"]
+# Generated or frozen evidence: code agents wrote (rejected/, also kept under
+# evidence/history/) and the worked example's evidence scripts.
+extend-exclude = [
+  "repos",
+  "work",
+  "tasks",
+  "examples/tasks",
+  "jobs",
+  "dist",
+  "rejected",
+  "examples/evidence",
+]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]

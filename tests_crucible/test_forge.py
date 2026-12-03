@@ -184,7 +184,13 @@ class FakeGates:
         def lists(adapter, ws, cand, runs):
             f2p = [f"tests/{n}::test_x" for n in ws.feature_tests()]
             assemble_tests_dir(
-                ws.tests, ws.feature_tests(), cand.canary_nonce, f2p, ["p"], ["c"]
+                adapter,
+                ws.tests,
+                ws.feature_tests(),
+                cand.canary_nonce,
+                f2p,
+                ["p"],
+                ["c"],
             )
             return [
                 g(ws, "G1 fail-to-pass"),

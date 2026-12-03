@@ -26,9 +26,6 @@ _STOP = frozenset(
     will with without would you your any all each every only also when where which who whom whose
     use used using one two may might shall""".split()
 )
-_SYMBOL = re.compile(
-    r"^(?:async\s+def|def|class)\s+(\w+)|^([A-Za-z_]\w*)\s*(?::[^=]*)?=(?!=)"
-)
 
 
 def jaccard(a: set, b: set) -> float:
@@ -39,34 +36,12 @@ def changed_files(patch: str) -> set[str]:
     return {f.path for f in parse_patch(patch)}
 
 
-def changed_symbols(patch: str) -> set[str]:
-    """`file::name` of the top-level definitions the patch adds lines to. A line
-    inside an existing definition counts for the definition git names in the hunk
-    header; import lines belong to no symbol."""
-    out: set[str] = set()
-    for f in parse_patch(patch):
-        for h in f.hunks:
-            current = _name(h.context)
-            for kind, _, text in h.lines:
-                if text[:1].strip() and (name := _name(text)):
-                    current = name
-                elif text[:1].strip():
-                    current = None  # another top-level statement, e.g. an import
-                if kind == "+" and current and text.strip():
-                    out.add(f"{f.path}::{current}")
-    return out
-
-
-def _name(text: str) -> str | None:
-    m = _SYMBOL.match(text)
-    return (m.group(1) or m.group(2)) if m else None
-
-
 def tokens(text: str) -> set[str]:
     return {w for w in re.findall(r"[a-z][a-z0-9_]+", text.lower()) if w not in _STOP}
 
 
 def run(
+    adapter,
     cands: list[Candidate],
     workspaces: list[Workspace],
     cfg: Config,
@@ -75,7 +50,7 @@ def run(
     start = time.monotonic()
     dirs = dirs or Dirs()
     files = [changed_files(ws.solution.read_text()) for ws in workspaces]
-    symbols = [changed_symbols(ws.solution.read_text()) for ws in workspaces]
+    symbols = [adapter.changed_symbols(ws.solution.read_text()) for ws in workspaces]
     words = [tokens(ws.instruction.read_text()) for ws in workspaces]
     pairs = [
         {

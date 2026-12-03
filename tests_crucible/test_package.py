@@ -66,7 +66,7 @@ def test_task_toml(packaged):
     _, task = packaged
     t = tomllib.loads((task / "task.toml").read_text())
     adapter = get_adapter("click")
-    assert t["schema_version"] == "1.4" and t["artifacts"] == [adapter.artifact_path]
+    assert t["schema_version"] == "1.4" and t["artifacts"] == adapter.artifact_paths
     assert t["task"]["name"] == f"crucible/{ID}"
     m = t["metadata"]
     assert m["base_commit"] == adapter.base_commit and len(m["base_commit"]) == 40

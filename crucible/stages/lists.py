@@ -10,8 +10,7 @@ downstream can score a patch against stale ones.
 from __future__ import annotations
 
 import time
-from collections.abc import Collection
-from pathlib import Path
+from collections.abc import Callable, Collection
 
 from crucible.models import GateResult
 from crucible.sandbox import Scenario, run_many
@@ -23,24 +22,19 @@ WORKERS = 4
 PASSED, FAILED = "passed", "failed"
 
 
-def in_modules(test_id: str, stems: set[str]) -> bool:
-    """True when the junit classname names one of these test files. The
-    classname is `<dir>.<file stem>`, plus `.<Class>` for a test class."""
-    return any(part in stems for part in test_id.split("::", 1)[0].split("."))
-
-
 def classify(
     base: list[dict[str, str]],
     solved: list[dict[str, str]],
-    feature_stems: set[str],
-    canary_stem: str,
+    is_feature: Callable[[str], bool],
+    is_canary: Callable[[str], bool],
     excused: Collection[str] = (),
 ) -> dict:
-    """Pure derivation from per-run status maps. Returns the lists and the
-    problems found per gate."""
+    """Pure derivation from per-run status maps. `is_feature` and `is_canary`
+    say whether a report id comes from a hidden feature file or the canary
+    file. Returns the lists and the problems found per gate."""
     ids = sorted(set().union(*base, *solved))
-    canary = [t for t in ids if in_modules(t, {canary_stem})]
-    feature = [t for t in ids if t not in canary and in_modules(t, feature_stems)]
+    canary = [t for t in ids if is_canary(t)]
+    feature = [t for t in ids if t not in canary and is_feature(t)]
     upstream = [t for t in ids if t not in canary and t not in feature]
     statuses = lambda runs, t: [r.get(t) for r in runs]  # noqa: E731
 
@@ -99,9 +93,7 @@ def derive_lists(adapter, ws: Workspace, cand, runs: int = 3) -> list[GateResult
     share one batch of containers, so the wall time is on the first."""
     start = time.monotonic()
     feature_tests = ws.feature_tests()
-    # The canary imports the package under test, as a feature test does.
-    module = Path(adapter.package_init).parent.name
-    assemble_tests_dir(ws.tests, feature_tests, cand.canary_nonce, module=module)
+    assemble_tests_dir(adapter, ws.tests, feature_tests, cand.canary_nonce)
     patch = ws.solution.read_text()
     scenarios = [
         Scenario(f"baseline#{i + 1}", want_statuses=True) for i in range(runs)
@@ -119,8 +111,7 @@ def derive_lists(adapter, ws: Workspace, cand, runs: int = 3) -> list[GateResult
     change_kind = cand.change_kind or cand.slot.change_kind
     # Agents name tests the way their test runner prints them; the lists use
     # report ids. The adapter maps one onto the other.
-    norm = getattr(adapter, "normalize_test_id", lambda test_id: test_id)
-    named = {norm(e["test"]) for e in cand.expected_changes}
+    named = {adapter.normalize_test_id(e["test"]) for e in cand.expected_changes}
     excused = named if change_kind == "behaviour-change" else set()
     broken = [
         f"{r.scenario}: {r.reason or 'no test report'}"
@@ -138,11 +129,12 @@ def derive_lists(adapter, ws: Workspace, cand, runs: int = 3) -> list[GateResult
             "problems": {"G1": list(broken), "G2": list(broken), "G3": list(broken)},
         }
     else:
+        canary_file = canary_file_name(adapter, cand.canary_nonce, feature_tests)
         d = classify(
             [r.statuses for r in results[:runs]],
             [r.statuses for r in results[runs:]],
-            {Path(n).stem for n in feature_tests},
-            Path(canary_file_name(cand.canary_nonce, feature_tests)).stem,
+            lambda t: any(adapter.test_in_file(t, f) for f in feature_tests),
+            lambda t: adapter.test_in_file(t, canary_file),
             excused,
         )
     if named and not excused:
@@ -154,13 +146,13 @@ def derive_lists(adapter, ws: Workspace, cand, runs: int = 3) -> list[GateResult
 
     if ok:
         assemble_tests_dir(
+            adapter,
             ws.tests,
             feature_tests,
             cand.canary_nonce,
             d["fail_to_pass"],
             d["pass_to_pass"],
             d["canary"],
-            module=module,
         )
     cand.fail_to_pass = d["fail_to_pass"] if ok else []
     cand.pass_to_pass_count = len(d["pass_to_pass"]) if ok else 0

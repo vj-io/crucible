@@ -21,7 +21,7 @@ def run(adapter, ws: Workspace, cand: Candidate) -> GateResult:
             r.applied
             and r.reward is not None
             and r.reward < 1.0
-            and caught_by_tag(r, tag)
+            and caught_by_tag(adapter, r, tag)
         )
         if caught:
             ok.setdefault(tag.upper(), []).append(row.name)

@@ -31,6 +31,7 @@ from pathlib import Path
 from crucible import ledger
 from crucible.agents.workdir import HarvestError
 from crucible.config import PROMPTS, ROOT, Config
+from crucible.gates._scoring import included_paths
 
 AGENTS_CACHE = ROOT / ".cache" / "agents"
 BRIDGE_DIR = ROOT / ".cache" / "bridge"
@@ -68,10 +69,16 @@ def model_for(cfg: Config, agent: str) -> str:
     return model
 
 
-def render(name: str, values: dict[str, str]) -> str:
-    """prompts/<name>.md with each `{key}` replaced in one pass (a value is
-    never re-scanned); other braces stay."""
-    text = (PROMPTS / f"{name}.md").read_text()
+def prompt_text(name: str, prompts_dir: Path | None = None) -> str:
+    """prompts/<name>.md, or the repository's own copy in `prompts_dir`."""
+    own = (prompts_dir or PROMPTS) / f"{name}.md"
+    return (own if own.exists() else PROMPTS / f"{name}.md").read_text()
+
+
+def render(name: str, values: dict[str, str], prompts_dir: Path | None = None) -> str:
+    """prompt_text(name, prompts_dir) with each `{key}` replaced in one pass
+    (a value is never re-scanned); other braces stay."""
+    text = prompt_text(name, prompts_dir)
     return re.sub(r"\{(\w+)\}", lambda m: values.get(m.group(1), m.group(0)), text)
 
 
@@ -109,14 +116,14 @@ def prompt_json(obj: object, limit: int = 6000) -> str:
     return text if len(text) <= limit else text[:limit] + "\n... (truncated)"
 
 
-def workdir_rules(save_helpers: bool = False) -> str:
+def workdir_rules(save_helpers: bool = False, prompts_dir: Path | None = None) -> str:
     helpers = (
         "  - `./crucible-save <name> <violates> <description...>` and\n"
         "    `./crucible-reset`, as described above."
         if save_helpers
         else ""
     )
-    return render("workdir_rules", {"helper_commands": helpers})
+    return render("workdir_rules", {"helper_commands": helpers}, prompts_dir)
 
 
 def requirements_text(reqs) -> str:
@@ -124,14 +131,16 @@ def requirements_text(reqs) -> str:
 
 
 def source_text(adapter) -> str:
-    return ", ".join(f"`{p}/`" for p in adapter.source_pathspecs())
+    """The source directories, for a prompt: exclusions and pathspec magic
+    are for git, not for the agent."""
+    return ", ".join(f"`{p}/`" for p in included_paths(adapter.source_pathspecs()))
 
 
 def edit_allowed(adapter, save_helpers: bool = False) -> list[str]:
     """--allowedTools for an editing agent: file tools, the test helper, the
-    adapter's own test command (the CLI backend sets its import path), and
+    adapter's own test command (the CLI backend sets its environment), and
     read-only git."""
-    test_cmd = " ".join(adapter.host_test_argv("python")[:3])
+    test_cmd = adapter.container_test_command
     allowed = ["Read", "Edit", "Write", "Glob", "Grep"]
     allowed += ["Bash(./crucible-test:*)", f"Bash({test_cmd}:*)", *READ_ONLY_BASH]
     if save_helpers:
@@ -158,11 +167,11 @@ def agent_env(extra: dict[str, str] | None = None) -> dict[str, str]:
         for k, v in os.environ.items()
         if k in _KEEP_NAMES or not (k in _DROP_NAMES or k.startswith(_DROP_PREFIXES))
     }
-    # `python` in an agent's shell is this venv's interpreter.
+    # The pipeline's own environment comes first on PATH: the tools it
+    # installed (its interpreter, a test runner) are the ones an agent finds.
     env["PATH"] = os.pathsep.join(
         [str(Path(sys.executable).parent), env.get("PATH", "")]
     )
-    env["PYTHONDONTWRITEBYTECODE"] = "1"
     env.update(extra or {})
     return env
 

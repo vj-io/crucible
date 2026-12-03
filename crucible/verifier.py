@@ -1,7 +1,9 @@
 """The task verifier files (test.sh, grade.py, parser.py, canary) and helpers.
 
 templates/tests/ is the single source of truth: these files were tested in
-the starter kit, and every task ships byte-identical copies of them.
+the starter kit, and every task ships byte-identical copies of them. A
+repository whose runner differs keeps its own copy of a file in
+templates/<name>/ (the adapter's templates_dir), which wins over the shared one.
 """
 
 from __future__ import annotations
@@ -13,8 +15,6 @@ import os
 import shutil
 from collections.abc import Collection
 from pathlib import Path
-
-from jinja2 import Template
 
 from crucible.config import TEMPLATES
 
@@ -52,8 +52,8 @@ def canary_nonce(seed: int, candidate_id: str) -> str:
 
 # The canary file and its tests are named like hidden feature tests, so code
 # under test cannot single them out by a fixed word or by the feature-file
-# naming; the nonce picks the words. Each canary asserts that the package has
-# an attribute no solution adds, so it fails like an unbuilt feature would.
+# naming; the nonce picks the words. The adapter writes the file: each test
+# fails like an unbuilt feature would.
 CANARY_FILES = (
     "help_layout",
     "option_groups",
@@ -85,11 +85,12 @@ def _pick(nonce: str, salt: str, n: int) -> int:
     return int(hashlib.sha256(f"{nonce}:{salt}".encode()).hexdigest(), 16) % n
 
 
-def canary_file_name(nonce: str, taken: Collection[str] = ()) -> str:
-    """The canary's file name; never one of `taken` (the feature test files)."""
+def canary_file_name(adapter, nonce: str, taken: Collection[str] = ()) -> str:
+    """The canary's file name, a feature test name for one of CANARY_FILES;
+    never one of `taken` (the feature test files)."""
     start = _pick(nonce, "file", len(CANARY_FILES))
     for i in range(len(CANARY_FILES)):
-        name = f"test_{CANARY_FILES[(start + i) % len(CANARY_FILES)]}_feature.py"
+        name = adapter.feature_test_name(CANARY_FILES[(start + i) % len(CANARY_FILES)])
         if name not in taken:
             return name
     raise ValueError(f"every canary file name is taken: {sorted(taken)}")
@@ -109,13 +110,8 @@ def canary_tests(nonce: str) -> list[tuple[str, str]]:
     return out
 
 
-def render_canary(nonce: str, module: str = "sys") -> str:
-    """`module` is the package under test, so the canary imports it like a
-    feature test does."""
-    src = (TEMPLATES / "tests" / "canary.py.j2").read_text()
-    return Template(src, keep_trailing_newline=True).render(
-        module=module, tests=canary_tests(nonce)
-    )
+def render_canary(adapter, nonce: str) -> str:
+    return adapter.render_canary(canary_tests(nonce))
 
 
 def write_lf(path: Path, text: str, executable: bool = False) -> None:
@@ -125,22 +121,27 @@ def write_lf(path: Path, text: str, executable: bool = False) -> None:
     os.chmod(path, 0o755 if executable else 0o644)
 
 
+def template_path(rel: str, templates_dir: Path | None = None) -> Path:
+    """templates/<rel>, or the repository's own copy when its templates dir
+    has one."""
+    own = (templates_dir or TEMPLATES) / rel
+    return own if own.exists() else TEMPLATES / rel
+
+
 def verifier_file(name: str, templates_dir: Path | None = None) -> str:
     """A verifier file's text: the repository's own copy when its templates
     dir has one (only the runner script differs), else the shared one."""
-    own = (templates_dir or TEMPLATES) / "tests" / name
-    return (own if own.exists() else TEMPLATES / "tests" / name).read_text()
+    return template_path(f"tests/{name}", templates_dir).read_text()
 
 
 def assemble_tests_dir(
+    adapter,
     dest: Path,
     feature_tests: dict[str, str],
     nonce: str,
     fail_to_pass: list[str] | None = None,
     pass_to_pass: list[str] | None = None,
     canary: list[str] | None = None,
-    templates_dir: Path | None = None,
-    module: str = "sys",
 ) -> Path:
     """Write a complete tests/ directory: verifier scripts, hidden feature
     tests, the canary, and the test lists when they are known."""
@@ -148,11 +149,16 @@ def assemble_tests_dir(
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
     for name in VERIFIER_FILES:
-        write_lf(dest / name, verifier_file(name, templates_dir), name.endswith(".sh"))
+        write_lf(
+            dest / name,
+            verifier_file(name, adapter.templates_dir),
+            name.endswith(".sh"),
+        )
     for name, content in sorted(feature_tests.items()):
         write_lf(dest / name, content)
     write_lf(
-        dest / canary_file_name(nonce, feature_tests), render_canary(nonce, module)
+        dest / canary_file_name(adapter, nonce, feature_tests),
+        render_canary(adapter, nonce),
     )
     for name, ids in (
         ("fail_to_pass", fail_to_pass),

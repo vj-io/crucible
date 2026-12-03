@@ -47,9 +47,11 @@ crucible/
   ledger.py              # record/replay store for model calls
   models.py              # Candidate, GateResult, Certificate
   adapters/
-    base.py              # RepoAdapter protocol (below)
+    base.py              # RepoAdapter protocol (below; contract in docs/ADAPTERS.md)
     click.py             # full adapter
-    zod.py, jsoncpp.py   # baseline stage only, unless time allows
+    python_lang.py       # Python and pytest knowledge click's hooks use
+    click_codemap.py click_mutate.py python_probes.py   # click's code map, mutants, tamper probes
+    baseline_only.py     # base of zod.py, jsoncpp.py: baseline stage; later hooks raise
   stages/
     baseline.py          # F1
     codemap.py           # F2
@@ -80,32 +82,28 @@ ledger/                  # recorded model calls
 ## Repository adapter
 
 Everything that depends on the repository lives behind this interface. A new
-repository is one new file plus a config block.
+repository is one adapter module, a config block and, where the shared files
+do not fit, its own `templates/<name>/` and `prompts/<name>/`. The core names
+no project, language, test runner or source layout: each such fact is a hook.
+`docs/ADAPTERS.md` lists every member with its callers, click's
+implementation and what a new repository must supply.
 
-```python
-class RepoAdapter(Protocol):
-    name: str                    # "click"
-    language: str                # "python"
-    repo_url: str
-    license: str                 # SPDX id, copied into task.toml
-    source_dirs: list[str]       # ["src/click"]; becomes the artifact path
-    test_dir: str                # "tests"
+`RepoAdapter` (`crucible/adapters/base.py`) groups its members:
 
-    def dockerfile_context(self) -> dict: ...
-        # base image, system packages, install command, pinned test deps
-    def test_command(self, junit_path: str) -> list[str]: ...
-        # ["python", "-m", "pytest", "tests", "-p", "no:cacheprovider", "-q", f"--junitxml={junit_path}"]
-    def parse_results(self, report_path: str) -> dict[str, str]: ...
-        # test id -> passed | failed | error | skipped
-    def code_map(self, checkout: Path) -> CodeMap: ...
-        # public symbols, modules, test-to-module coverage hints
-    def mutate(self, checkout: Path, patch: Patch) -> Iterable[Mutant]: ...
-        # mutants of the lines the patch adds
-    def novelty_probes(self, candidate: Candidate) -> list[str]: ...
-        # strings to search for at baseline and upstream (new names, flags)
-    def host_env(self, checkout: Path) -> dict[str, str]: ...
-        # how to run tests against a checkout on the host (PYTHONPATH=...)
-```
+- **Facts**: `name`, `language`, `repo_url`, `license`, `base_commit`,
+  `base_version`, `source_dirs`, `artifact_paths`, `app_dir`, `test_dir`,
+  `clone`, `templates_dir` and `prompts_dir` (per-repository overrides),
+  `expected_baseline_passed`, `subsystems`, `feature_test_glob`,
+  `runner_log`, `container_test_command`, `forbidden_pattern`.
+- **Checkouts and images**: `checkout`, `git_checkout`,
+  `dockerfile_context`, `source_pathspecs`, `novelty_pathspecs`.
+- **Running tests**: `test_command`, `parse_results`, `quick_test_command`,
+  `host_env`, `host_test_argv`, `normalize_test_id`.
+- **Hidden tests and the canary**: `feature_test_name`, `render_canary`,
+  `test_in_file`, `test_names`, `tagged_for`, `names_used`.
+- **Knowledge of the source**: `code_map`, `seed_ideas`, `defined_names`,
+  `changed_symbols`, `foreign_imports`, `private_names`, `novelty_probes`,
+  `mutate`, `tamper_probes`.
 
 | | click | zod | jsoncpp |
 | --- | --- | --- | --- |
@@ -114,29 +112,31 @@ class RepoAdapter(Protocol):
 | Tests | `pytest` (JUnit XML) | `vitest` (JUnit reporter) | `ctest` (JUnit output) |
 | Mutation | Python `ast` | text or TypeScript AST operators | text operators |
 
-The zod and jsoncpp columns are the guide's commands. Nothing in this kit
-has run them. The baseline stage is the test of an adapter: if
-`crucible baseline --repo zod` passes three times, the adapter works that
-far.
+The zod and jsoncpp columns are the guide's commands. Their adapters run the
+baseline stage (`evidence/baseline-zod/`, `evidence/baseline-jsoncpp/`); every
+later hook raises `NotImplementedError("baseline stage only")` until the
+adapter fills it in. Another repository runs every stage into its own output
+root: `make all REPO=zod OUT=portability/zod`.
 
 ## Data model
 
 ```python
 class GateResult(BaseModel):
-    gate: str                 # "mutation"
+    gate: str  # "mutation"
     passed: bool
-    metrics: dict[str, float | int | str]   # {"killed": 41, "total": 44}
+    metrics: dict[str, float | int | str]  # {"killed": 41, "total": 44}
     details_path: str | None  # file under evidence/ with the full output
     seconds: float
 
+
 class Candidate(BaseModel):
-    id: str                   # "click-bytesize-type"
-    slot: Slot                # subsystem, change_kind, interaction (the plan)
+    id: str  # "click-bytesize-type"
+    slot: Slot  # subsystem, change_kind, interaction (the plan)
     title: str
-    requirements: list[Requirement]   # id "R1".., text
+    requirements: list[Requirement]  # id "R1".., text
     instruction_md: str
     solution_patch: str
-    feature_tests: dict[str, str]     # file name -> content
+    feature_tests: dict[str, str]  # file name -> content
     canary_nonce: str
     fail_to_pass: list[str]
     pass_to_pass: list[str]
@@ -145,17 +145,18 @@ class Candidate(BaseModel):
     status: Literal["draft", "shipped", "rejected"]
     reject_reason: str | None
 
+
 class Certificate(BaseModel):
     task_id: str
     base_commit: str
-    package_sha256: str       # hash of the task directory
+    package_sha256: str  # hash of the task directory
     gates: list[GateResult]
-    harbor: dict              # nop and oracle rewards per run
-    wrong_patches: list[dict] # name, origin, violates, reward
+    harbor: dict  # nop and oracle rewards per run
+    wrong_patches: list[dict]  # name, origin, violates, reward
     second_solutions: list[dict]
-    solve_rates: dict[str, str]       # model -> "2/3"
+    solve_rates: dict[str, str]  # model -> "2/3"
     difficulty: str
-    provenance: dict          # models used, ledger keys, repairs, human_edits
+    provenance: dict  # models used, ledger keys, repairs, human_edits
 ```
 
 ## Ledger: record and replay

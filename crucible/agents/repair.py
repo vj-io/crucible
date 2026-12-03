@@ -40,8 +40,9 @@ def run(
             "test_dir": adapter.test_dir,
             "feature_test_file": cand.feature_test_file,
             "source_dirs": runner.source_text(adapter),
-            "workdir_rules": runner.workdir_rules(),
+            "workdir_rules": runner.workdir_rules(False, adapter.prompts_dir),
         },
+        adapter.prompts_dir,
     )
     inputs = {
         "base_commit": adapter.base_commit,

@@ -4,11 +4,16 @@ from __future__ import annotations
 
 import re
 import subprocess
+import sys
 from collections.abc import Iterable
 from pathlib import Path
 
-from crucible.adapters.base import CodeMap, DockerContext, Mutant, Subsystem
-from crucible.config import ROOT, load_config
+from jinja2 import Template
+
+from crucible.adapters import python_lang
+from crucible.adapters.base import CodeMap, DockerContext, Mutant, Subsystem, init_git
+from crucible.config import PROMPTS, ROOT, TEMPLATES, load_config
+from crucible.gates._scoring import source_files
 
 SUBSYSTEMS = [
     Subsystem(
@@ -66,11 +71,14 @@ class ClickAdapter:
     name = "click"
     language = "python"
     app_dir = "/app"
-    artifact_path = "/app/src"
+    artifact_paths = ["/app/src"]
     test_dir = "tests"
     package_init = "src/click/__init__.py"
     package_import = "click"
     feature_test_glob = "test_*_feature.py"
+    runner_log = "pytest.log"
+    container_test_command = "python -m pytest"
+    forbidden_pattern = python_lang.FORBIDDEN_CALLS
 
     def __init__(self) -> None:
         rc = load_config().repo_config(self.name)
@@ -79,12 +87,15 @@ class ClickAdapter:
         self.base_commit = rc.base_commit
         self.base_version = rc.base_version
         self.source_dirs = rc.source_dirs or ["src/click"]
-        self.pytest_version = rc.pytest_version or "9.2.0"
+        self.pytest_version = (rc.model_extra or {}).get("pytest_version") or "9.2.0"
         self.base_image = rc.base_image
         self.system_packages = rc.system_packages
         self.install = rc.install
         self.expected_baseline_passed = rc.expected_baseline_passed
         self.clone = ROOT / "repos" / self.name
+        # Neither exists: click uses the shared templates and prompts.
+        self.templates_dir = ROOT / "templates" / self.name
+        self.prompts_dir = PROMPTS / self.name
         self.subsystems = SUBSYSTEMS
 
     # --- checkouts -------------------------------------------------------
@@ -106,24 +117,7 @@ class ClickAdapter:
     def git_checkout(self, dest: Path, commit: str | None = None) -> Path:
         """Baseline checkout with a one-commit git history, so an agent's
         changes can be diffed with `git diff`. No upstream history leaks in."""
-        self.checkout(dest, commit)
-        for cmd in (
-            ["git", "init", "-q"],
-            ["git", "add", "-A"],
-            [
-                "git",
-                "-c",
-                "user.name=crucible",
-                "-c",
-                "user.email=crucible@localhost",
-                "commit",
-                "-q",
-                "-m",
-                "baseline",
-            ],
-        ):
-            subprocess.run(cmd, cwd=dest, check=True, capture_output=True)
-        return dest
+        return init_git(self.checkout(dest, commit))
 
     def source_pathspecs(self) -> list[str]:
         return list(self.source_dirs)
@@ -132,7 +126,7 @@ class ClickAdapter:
         """Shell words that run only the hidden feature tests and stop at the
         first failure (the sandbox's cheap first pass for mutants)."""
         targets = " ".join(f"{self.test_dir}/{f}" for f in files)
-        return f"python -m pytest {targets} -x -q -p no:cacheprovider"
+        return f"PYTHONDONTWRITEBYTECODE=1 python -m pytest {targets} -x -q -p no:cacheprovider"
 
     def novelty_pathspecs(self) -> list[str]:
         """Where a new name must not already appear: the source and the docs."""
@@ -151,6 +145,28 @@ class ClickAdapter:
 
     def feature_test_name(self, slug: str) -> str:
         return f"test_{re.sub(r'[^a-z0-9]+', '_', slug.lower()).strip('_')}_feature.py"
+
+    def render_canary(self, tests: list[tuple[str, str]]) -> str:
+        """Each canary test asserts that the package has an attribute no
+        solution adds, and imports it like a feature test does."""
+        src = (TEMPLATES / "tests" / "canary.py.j2").read_text()
+        return Template(src, keep_trailing_newline=True).render(
+            module=self.package_import, tests=tests
+        )
+
+    def test_in_file(self, test_id: str, file_name: str) -> bool:
+        return python_lang.in_modules(test_id, {Path(file_name).stem})
+
+    def test_names(self, source: str) -> list[str]:
+        return python_lang.pytest_functions(source)
+
+    def tagged_for(self, test_id: str, requirement: str) -> bool:
+        """A JUnit id is `<classname>::<test function>`."""
+        return f"::test_{requirement.lower()}_" in test_id
+
+    def names_used(self, source: str) -> set[str]:
+        modules = {f.rsplit("/", 1)[-1].removesuffix(".py") for f in source_files(self)}
+        return python_lang.package_names(source, self.package_import, modules)
 
     # --- images ----------------------------------------------------------
 
@@ -201,6 +217,23 @@ class ClickAdapter:
 
         return make_probes(self, scratch)
 
+    def defined_names(self, ref: str) -> set[str]:
+        return python_lang.defined_names(self, ref)
+
+    def changed_symbols(self, patch: str) -> set[str]:
+        return python_lang.changed_symbols(patch)
+
+    def foreign_imports(self, line: str) -> list[str]:
+        """Imports outside the standard library and click itself."""
+        return [
+            r
+            for r in python_lang.imported_roots(line)
+            if r not in python_lang.STDLIB and r != self.package_import
+        ]
+
+    def private_names(self, line: str) -> list[str]:
+        return python_lang.private_names(line)
+
     def novelty_probes(self, names: list[str]) -> list[str]:
         """One ERE per new name or flag, shaped by what kind of thing it is, so
         a common English word used as a keyword (`unique=True`) is searched as
@@ -232,13 +265,16 @@ class ClickAdapter:
 
     def host_env(self, checkout: Path) -> dict[str, str]:
         """Environment that makes a host Python import the checkout's package
-        instead of any installed copy."""
-        return {"PYTHONPATH": str(checkout / Path(self.source_dirs[0]).parent)}
+        instead of any installed copy, and leave no bytecode in it."""
+        return {
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONPATH": str(checkout / Path(self.source_dirs[0]).parent),
+        }
 
-    def host_test_argv(self, python: str) -> list[str]:
-        """Command prefix that runs the suite on the host; test paths and
-        options follow it."""
-        return [python, "-m", "pytest", "-p", "no:cacheprovider"]
+    def host_test_argv(self, checkout: Path) -> list[str]:
+        """Command prefix that runs the suite on the host with the pipeline's
+        own interpreter; test paths and options follow it."""
+        return [sys.executable, "-m", "pytest", "-p", "no:cacheprovider"]
 
     def seed_ideas(self) -> list[dict[str, str]]:
         """Planner seed ideas: name, subsystem, change_kind, depth, text."""

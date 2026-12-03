@@ -24,7 +24,7 @@ repos:
     install: 'pip install --no-cache-dir -e . "pytest==9.2.0"'
     pytest_version: "9.2.0"
     source_dirs: [src/click]
-    artifact_path: /app/src
+    artifact_paths: [/app/src]
     test_dir: tests
     expected_baseline_passed: 2434          # measured on the host; confirm in the image
   zod:                          # baseline stage only (one repository per submission)
@@ -36,7 +36,7 @@ repos:
     base_image: node:24.11.1-bookworm-slim@sha256:48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57
     install: pnpm install --frozen-lockfile
     source_dirs: [packages/zod/src, packages/mini/src]
-    artifact_path: /app/packages
+    artifact_paths: [/app/packages]
     test_dir: packages
   jsoncpp:                      # baseline stage only
     url: https://github.com/open-source-parsers/jsoncpp
@@ -48,7 +48,7 @@ repos:
     system_packages: [git, ca-certificates, build-essential, cmake, ninja-build, python3]
     install: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DJSONCPP_WITH_TESTS=ON && cmake --build build
     source_dirs: [src, include]
-    artifact_path: /app/src
+    artifact_paths: [/app/src]
     test_dir: src/test_lib_json
 
 agents:

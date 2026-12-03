@@ -5,7 +5,7 @@ schema_version = "1.4"
 # Carried from the agent container into the separate verifier container.
 # Only the library source crosses over: tests, conftest.py and pyproject.toml
 # in the verifier are pristine.
-artifacts = ["{{ artifact_path }}"]
+artifacts = [{% for a in artifact_paths %}"{{ a }}"{% if not loop.last %}, {% endif %}{% endfor %}]
 
 [task]
 name = "{{ org }}/{{ task_id }}"

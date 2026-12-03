@@ -3,6 +3,12 @@
 PY      ?= .venv/bin/python
 CRUCIBLE = $(PY) -m crucible
 REPO    ?= click
+# Output root for work/, tasks/, evidence/ ...; empty means the repository
+# root. Another repository runs in its own root: REPO=zod OUT=portability/zod.
+OUT     ?=
+OUTARG   = $(if $(OUT),--out $(OUT))
+TASKS    = $(if $(OUT),$(OUT)/tasks,tasks)
+REPLAY   = dist/replay$(if $(OUT),/$(REPO))
 EXAMPLE  = examples/tasks/click-bytesize-type
 EVIDENCE = examples/evidence/click-bytesize-type
 
@@ -29,42 +35,42 @@ example: ## pre-gate on the worked example; must stay green
 	  --patches $(EVIDENCE)/wrong_patches --tamper $(EVIDENCE)/tamper_probes
 
 baseline: ## build the image, run the suite 3 times, save the stable pass list
-	$(CRUCIBLE) baseline --repo $(REPO)
+	$(CRUCIBLE) baseline --repo $(REPO) $(OUTARG)
 
 plan: ## choose candidate slots that differ on purpose
-	$(CRUCIBLE) plan --repo $(REPO)
+	$(CRUCIBLE) plan --repo $(REPO) $(OUTARG)
 
 forge: ## write candidates and run them through the gates and repair loop (CANDIDATE=id for one)
-	$(CRUCIBLE) forge --repo $(REPO) $(if $(CANDIDATE),--candidate $(CANDIDATE))
+	$(CRUCIBLE) forge --repo $(REPO) $(OUTARG) $(if $(CANDIDATE),--candidate $(CANDIDATE))
 
 package: ## render Harbor task packages into tasks/
-	$(CRUCIBLE) package --repo $(REPO)
+	$(CRUCIBLE) package --repo $(REPO) $(OUTARG)
 
 harbor: ## harbor lint, then the official nop and oracle commands, 3 runs each
-	$(CRUCIBLE) harbor --runs 3
+	$(CRUCIBLE) harbor --repo $(REPO) $(OUTARG) --runs 3
 
 calibrate: ## agent solve rates per task and model (optional)
-	$(CRUCIBLE) calibrate
+	$(CRUCIBLE) calibrate --repo $(REPO) $(OUTARG)
 
 report: ## certificates, funnel, variation matrix, dashboard
-	$(CRUCIBLE) report
+	$(CRUCIBLE) report --repo $(REPO) $(OUTARG)
 
 all: ## the whole pipeline: baseline, plan, forge, package, harbor, report
-	$(CRUCIBLE) all --repo $(REPO)
+	$(CRUCIBLE) all --repo $(REPO) $(OUTARG)
 
 verify: ## re-run the executable gates on tasks/ with Docker only; no model calls (ARGS=--harbor adds the Harbor matrix)
-	CRUCIBLE_MODE=replay $(CRUCIBLE) verify $(ARGS)
+	CRUCIBLE_MODE=replay $(CRUCIBLE) verify --repo $(REPO) $(OUTARG) $(ARGS)
 
-replay: ## rebuild tasks/ from the ledger into dist/replay and compare hashes
-	CRUCIBLE_MODE=replay $(CRUCIBLE) all --repo $(REPO) --out dist/replay --no-harbor
-	$(CRUCIBLE) report --compare tasks dist/replay/tasks
+replay: ## rebuild tasks/ from the ledger into dist/replay (dist/replay/<REPO> with OUT) and compare hashes
+	CRUCIBLE_MODE=replay $(CRUCIBLE) all --repo $(REPO) --out $(REPLAY) --no-harbor
+	$(CRUCIBLE) report --compare $(TASKS) $(REPLAY)/tasks
 
 audit: ## novelty of the shipped tasks re-checked against upstream HEAD
-	$(CRUCIBLE) audit --repo $(REPO)
+	$(CRUCIBLE) audit --repo $(REPO) $(OUTARG)
 
 lint: ## ruff, and harbor lint on every task
 	.venv/bin/ruff check crucible tools
-	for t in tasks/* $(EXAMPLE); do .venv/bin/harbor lint $$t || exit 1; done
+	for t in $(TASKS)/* $(EXAMPLE); do .venv/bin/harbor lint $$t || exit 1; done
 
 clean:
 	rm -rf work dist jobs
