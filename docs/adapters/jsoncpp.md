@@ -307,7 +307,9 @@ change to one `.cpp` only that file and the links.
   mentioning it. This makes G10 stricter, not weaker. In the forge it was
   reported for `jsoncpp-maxinlinewidth` in round 0, next to a G8 failure,
   and the round-1 repair replaced the two checks with `find(...) < size()`.
+  The same happened to `jsoncpp-shortest-doubles` for `find_first_not_of`,
+  `find_last_not_of` and `npos` (round 0, next to G11 and G8 failures).
   Left in place for this run because changing the adapter would change the
   gate results a replay reproduces. Fix after the run: add such members
-  (`npos`) to `STD_MEMBERS` and drop `STD_MEMBERS` names from the parts of
+  (`npos`, `find_first_not_of`, `find_last_not_of`) to `STD_MEMBERS` and drop `STD_MEMBERS` names from the parts of
   `Json::` qualified names too.
