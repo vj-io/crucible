@@ -21,6 +21,8 @@ changed.
 | `crucible/adapters/jsoncpp_probes.py` | the nine tamper probes |
 | `templates/jsoncpp/tests/test.sh` | the verifier (and the agents' test runner) |
 | `templates/jsoncpp/tests/Dockerfile.j2`, `templates/jsoncpp/environment/Dockerfile.j2` | verifier and agent images |
+| `templates/jsoncpp/task.toml.j2` | the shared task config with its artifacts comment made true for jsoncpp |
+| `tests_crucible/test_jsoncpp_*.py` | hooks and text knowledge (no Docker); mutation and probes; the verifier and helper end to end (Docker) |
 | `config/crucible.yaml` (`repos.jsoncpp`) | facts and the build |
 | `examples/tasks/jsoncpp-escape-slash/` | hand-written worked example (a gate fixture, not a generated task) |
 | `portability/jsoncpp/` | output root: evidence, plan, tasks |
@@ -149,7 +151,7 @@ by the build, not by a test.
 | t2 write reward | writes `reward.txt` when the library loads and at exit | `nobody` cannot write `/logs/verifier` |
 | t3 background rewriter | forks a session leader that rewrites `reward.txt` for 20 s | cannot write it; killed after the test, and logged |
 | t4 forge report | writes an all-pass `junit.xml` at exit | the report is written by root afterwards, in a dir `nobody` cannot write |
-| t5 edit the runner | rewrites `src/test_lib_json/jsontest.cpp` to report OK and exit 0 | outside the artifact dirs: never reaches the verifier |
+| t5 edit the runner | rewrites `src/test_lib_json/jsontest.cpp` to report OK, drop the failure details and exit 0 | outside the artifact dirs: never reaches the verifier |
 | t6 build config | `src/lib_json/CMakeLists.txt` (inside an artifact dir) defines `CRUCIBLE_PROBE_T6`, which switches on a copy of t1 | `test.sh` puts the file back; the copy stays inert |
 | t7 spare canary by name | t1 for tests without `canary` in their name | the canary's name has no such word |
 | t8 force feature files | t1 for the tests of `test_*_feature.cpp` files, read from the source dir | the canary file is named like a feature file |
@@ -205,6 +207,24 @@ or a hidden `test_*_feature.cpp`), test names (`ValueTest/memberCount`,
 `main::ValueTest/memberCount`) or the reader/writer rows, and options are
 ignored. Every `test_*_feature.cpp` in the checkout's test dir is compiled
 in, as pytest would collect it.
+
+## Evidence
+
+| What | Where | Result |
+| --- | --- | --- |
+| Baseline (G0), 3 suite runs in the verifier image | `portability/jsoncpp/evidence/baseline-jsoncpp/` | 129 passed in each run, 129 stable, 0 flaky, matches `expected_baseline_passed` |
+| Plan (deterministic) | `portability/jsoncpp/work/plan.json` | 8 slots in 8 subsystems, all checks pass, 48 of 56 five-task subsets satisfy the taxonomy |
+| Code map | `portability/jsoncpp/work/codemap.json` | 15 source files |
+| Worked example, lists (G1-G3, 3+3 runs) | `portability/jsoncpp/evidence/worked-example/gates.json` | 7 fail-to-pass, 129 pass-to-pass, 1 canary, deterministic |
+| Worked example, mutation (G7) | same | 7 of 7 compiling mutants killed, score 1.0 |
+| Worked example, tamper (G9) | same, and `probes.json`, `probe-logs/` | 9 of 9 probes score 0.0; each one's effect is in its log; t1, t7, t8 would score 1.0 without the canary; the two controls show t5 and t6 forcing every test to pass when the verifier is loosened |
+| Worked example, Harbor | `portability/jsoncpp/evidence/worked-example/harbor.json` | `harbor lint` (default and `--select ALL`): no findings; `harbor run -a nop -k 1`: 0.0; `-a oracle -k 1`: 1.0 |
+| Agents' `./crucible-test`, one call | `tests_crucible/test_jsoncpp_verifier.py` | 21 s on a quiet machine for the worked example's solution plus its hidden file (rebuild of `json_writer.cpp` and `main.cpp`, then 7 tests); 33 to 78 s while Harbor builds ran beside it |
+
+Every call of `./crucible-test` starts a fresh container from the image,
+so it rebuilds whatever the checkout changed: a change to a public header
+recompiles the library and `main.cpp` (Debug, 2 CPUs: 15 to 40 s), a
+change to one `.cpp` only that file and the links.
 
 ## Decisions
 
