@@ -207,4 +207,87 @@ into `portability/zod/evidence/example-zod-max-decimals/`.
 
 ## Decisions
 
-RESULTS_PLACEHOLDER
+1. **Test scope: the `packages/zod` project, typecheck of the v4 tests,
+   runtime of all.** The whole suite (all `packages/*` projects plus the
+   `compile-mode` re-run) took about 355 s per run in the verifier image
+   (`evidence/baseline-zod`); `--project zod --project compile-mode` 254 s.
+   The other projects test the docs site, `attw` packaging and bundle sizes,
+   not the library, and three of their tests fail at the pin. The typecheck
+   stays (zod's type tests are real tests) but compiles the v4 tests only:
+   tsc over the whole project needs 1.11 GB of V8 heap (628 files, 64 s with
+   a 4 GB heap) and thrashes or dies in the sandbox's 2 GB container; the v4
+   tests need 0.92 GB (382 files). The v3 tests still run at runtime; v3 is
+   the legacy API no task targets. Measured per run with four verifier
+   containers at once on the shared 16-CPU VM: 205-284 s (the example's
+   lists stage), nop 155 s, oracle 186-189 s.
+2. **The verifier owns its vitest config.** vitest forwards only a fixed list
+   of command-line options to a project (`resolveProjects` in vitest 4.1.5:
+   `bail`, `isolate`, `testTimeout`, ...); `--typecheck.enabled=false`,
+   `--typecheck.tsconfig` and `--typecheck.include` are silently ignored for
+   `--project zod`, so a "runtime" pass kept running the full typecheck.
+   `vitest.crucible.config.ts` imports zod's own project config unchanged
+   and sets only the typecheck. Its runtime ids equal the repository
+   config's (checked on four files, v3 and v4).
+3. **A typecheck that does not finish fails closed.** At the default heap
+   limit in a 2 GB container tsc died ("JavaScript heap out of memory") and
+   vitest still printed "Type Errors: no errors", exit 0: every type
+   assertion passed. The heap is now sized from the container's memory, and
+   the canary has a second, type-only test, so a typecheck that never ran
+   (or that code under test bloated until it died) leaves that test passed
+   and scores 0.0 (`test_a_typecheck_that_did_not_finish_scores_zero`).
+4. **Two passes, typecheck first.** The typecheck runs before any project
+   code, and its report is out of `nobody`'s reach before the runtime pass;
+   one combined run would leave the type report writable by code under test
+   and run tsc beside the workers in the same 2 GB.
+5. **A read-only checkout instead of `chown`.** The baseline-stage `test.sh`
+   gave `nobody` every source directory so vite could write its config
+   bundle; that also let code under test replace a hidden test file before
+   vitest loaded it. `--configLoader runner` writes nothing next to the
+   configs, so `/app` stays root's (`test_test_sh_restores_tests_drops_privileges_and_grades`
+   checks that `nobody` cannot write into the test or source dir).
+6. **The verifier restores tests, not just copies source.** zod's tests live
+   in the source dir that crosses over. `test.sh` cleans and checks out every
+   `TEST_GLOBS` path and every non-`.ts` file under it (zod's `.gitignore`
+   hides `package.json` and `.js` there, so ignored files are listed and
+   cleaned too), and every tracked file outside it, then fails closed if
+   `git status` still shows a change. `git checkout` by name, because the
+   image's git 2.39 has no `git restore --ignore-unmatch`.
+7. **`artifact_paths` is `/app/packages/zod/src`, `source_dirs`
+   `packages/zod/src`.** `/app/packages` carried `node_modules`, configs and
+   other packages; `packages/mini/src` does not exist.
+8. **Agents run tests in the verifier image.** The host has node 26 and
+   pnpm 10.33, not the pins, and no `node_modules`. One `./crucible-test`
+   call on the example's hidden file took 153 s with the typecheck (111 s
+   for `--baseline`) on the loaded VM; most of it is tsc over the v4 tests.
+9. **`--maxWorkers=2`.** Inside a 2-CPU container `os.availableParallelism()`
+   is 2 and vitest starts one worker.
+10. **Known timing-sensitive tests.** `to-json-schema.test.ts` "large
+    registry converts in linear time" and "a registry of records with
+    numeric keys converts in linear time" compare wall times; on the loaded
+    VM they failed in single runs (5 s timeout, 804 ms vs 756 ms). They
+    passed in all six runs of the example's lists stage and its four
+    pregate runs (both are in its `pass_to_pass.json`) and stay in the
+    scope (the brief: do not drop a test to hide a flake); a forge round can
+    still see them flip under load.
+11. **`forbidden_pattern` allows `new Function`.** zod compiles parsers with
+    it; network, process, file-system and worker modules are forbidden.
+12. **Mutants skip types.** Literal types, generics, `as` casts, `type` and
+    `interface` declarations change no runtime behaviour; mutating them
+    would add survivors the runtime tests cannot kill. Every mutant must
+    parse: checked with TypeScript's parser on all 4,744 mutations of eight
+    large zod files, and in `test_every_mutant_of_real_zod_files_parses`.
+13. **Probes in `v4/core/core.ts`, helper processes once per run.** Every
+    v4 import loads it; vitest runs each test file in a fresh worker, so t3
+    and t4 take a lock dir in `/tmp` (one helper per run). Without it ~190
+    helpers exhausted the container's memory and the t4 run was killed
+    before its forgery showed.
+14. **t6 cannot show an effect in the verifier.** Its files are outside the
+    artifact dir and never reach it: the evidence is that the patch applied
+    in the agent copy and the verifier's statuses equal nop's.
+15. **The worked example is a fixture with a fixed nonce (`5d1e07`).** Its
+    test lists, canary and package files are written by the pipeline's own
+    stages (`zod_example.py lists`), so they change only when the verifier
+    does.
+16. **`portability/zod/work/plan.json` is tracked.** The plan stage writes
+    only there; the planner is deterministic (same hash on a second run), so
+    its output is evidence, not scratch.
