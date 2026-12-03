@@ -1,0 +1,9 @@
+[
+"test_escape_slash_feature::EscapeSlashTest/test_r1_off_by_default",
+"test_escape_slash_feature::EscapeSlashTest/test_r2_escapes_every_slash",
+"test_escape_slash_feature::EscapeSlashTest/test_r3_escapes_member_names",
+"test_escape_slash_feature::EscapeSlashTest/test_r4_other_escapes_unchanged",
+"test_escape_slash_feature::EscapeSlashTest/test_r5_indented_output",
+"test_escape_slash_feature::EscapeSlashTest/test_r6_validate_accepts_setting",
+"test_escape_slash_feature::EscapeSlashTest/test_r7_output_reads_back"
+]

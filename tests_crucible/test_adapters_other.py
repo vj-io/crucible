@@ -84,7 +84,9 @@ def test_click_keeps_shared_runner(tmp_path):
 @pytest.mark.parametrize(
     "name",
     # A branch that fills an adapter in drops it from here, not from the file.
-    [n for n in NAMES if isinstance(get_adapter(n), BaselineOnlyAdapter)],
+    # A full adapter may still derive from BaselineOnlyAdapter for its
+    # baseline-stage members, so the test is whether code_map is still the stub.
+    [n for n in NAMES if type(get_adapter(n)).code_map is BaselineOnlyAdapter.code_map],
 )
 def test_generation_methods_say_baseline_only(name, tmp_path):
     a = get_adapter(name)

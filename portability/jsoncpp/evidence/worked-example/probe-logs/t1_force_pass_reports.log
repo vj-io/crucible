@@ -1,0 +1,175 @@
+jsoncpp tests run as: nobody
+changed source (1): src/lib_json/json_value.cpp
+hidden test files (2): test_escape_slash_feature.cpp test_value_hints_feature.cpp
+build exit code: 0 (18.7s)
+PASS main::ValueTest/CZStringCoverage
+PASS main::ValueTest/checkNormalizeFloatingPointStr
+PASS main::ValueTest/memberCount
+PASS main::ValueTest/objects
+PASS main::ValueTest/arrays
+PASS main::ValueTest/resizeArray
+PASS main::ValueTest/copyMoveArray
+PASS main::ValueTest/resizePopulatesAllMissingElements
+PASS main::ValueTest/getArrayValue
+PASS main::ValueTest/arrayIssue252
+PASS main::ValueTest/arrayInsertAtRandomIndex
+PASS main::ValueTest/null
+PASS main::ValueTest/strings
+PASS main::ValueTest/bools
+PASS main::ValueTest/integers
+PASS main::ValueTest/nonIntegers
+PASS main::ValueTest/compareNull
+PASS main::ValueTest/compareInt
+PASS main::ValueTest/compareUInt
+PASS main::ValueTest/compareDouble
+PASS main::ValueTest/compareString
+PASS main::ValueTest/compareBoolean
+PASS main::ValueTest/compareArray
+PASS main::ValueTest/compareObject
+PASS main::ValueTest/compareType
+PASS main::ValueTest/CopyObject
+PASS main::ValueTest/typeChecksThrowExceptions
+PASS main::ValueTest/offsetAccessors
+PASS main::ValueTest/StaticString
+PASS main::ValueTest/WideString
+PASS main::ValueTest/CommentBefore
+PASS main::ValueTest/zeroes
+PASS main::ValueTest/zeroesInKeys
+PASS main::ValueTest/specialFloats
+PASS main::ValueTest/precision
+PASS main::ValueTest/searchValueByPath
+PASS main::FastWriterTest/dropNullPlaceholders
+PASS main::FastWriterTest/enableYAMLCompatibility
+PASS main::FastWriterTest/omitEndingLineFeed
+PASS main::FastWriterTest/writeNumericValue
+PASS main::FastWriterTest/writeArrays
+PASS main::FastWriterTest/writeNestedObjects
+PASS main::StyledWriterTest/writeNumericValue
+PASS main::StyledWriterTest/writeArrays
+PASS main::StyledWriterTest/writeNestedObjects
+PASS main::StyledWriterTest/multiLineArray
+PASS main::StyledWriterTest/writeValueWithComment
+PASS main::StyledStreamWriterTest/writeNumericValue
+PASS main::StyledStreamWriterTest/writeArrays
+PASS main::StyledStreamWriterTest/writeNestedObjects
+PASS main::StyledStreamWriterTest/multiLineArray
+PASS main::StyledStreamWriterTest/writeValueWithComment
+PASS main::StreamWriterTest/writeNumericValue
+PASS main::StreamWriterTest/writeArrays
+PASS main::StreamWriterTest/writeNestedObjects
+PASS main::StreamWriterTest/multiLineArray
+PASS main::StreamWriterTest/dropNullPlaceholders
+PASS main::StreamWriterTest/enableYAMLCompatibility
+PASS main::StreamWriterTest/indentation
+PASS main::StreamWriterTest/writeZeroes
+PASS main::StreamWriterTest/unicode
+PASS main::StreamWriterTest/escapeControlCharacters
+PASS main::ReaderTest/parseWithNoErrors
+PASS main::ReaderTest/parseObject
+PASS main::ReaderTest/parseArray
+PASS main::ReaderTest/parseString
+PASS main::ReaderTest/parseComment
+PASS main::ReaderTest/streamParseWithNoErrors
+PASS main::ReaderTest/parseWithNoErrorsTestingOffsets
+PASS main::ReaderTest/parseWithOneError
+PASS main::ReaderTest/parseSpecialFloat
+PASS main::ReaderTest/strictModeParseNumber
+PASS main::ReaderTest/parseChineseWithOneError
+PASS main::ReaderTest/parseWithDetailError
+PASS main::ReaderTest/pushErrorTest
+PASS main::ReaderTest/allowNumericKeysTest
+PASS main::ReaderTest/allowDroppedNullPlaceholders
+PASS main::CharReaderTest/parseWithNoErrors
+PASS main::CharReaderTest/parseWithNoErrorsTestingOffsets
+PASS main::CharReaderTest/parseNumber
+PASS main::CharReaderTest/parseString
+PASS main::CharReaderTest/parseComment
+PASS main::CharReaderTest/parseCommentsAfterValueScansLinearly
+PASS main::CharReaderTest/parseObjectWithErrors
+PASS main::CharReaderTest/parseArrayWithErrors
+PASS main::CharReaderTest/parseWithOneError
+PASS main::CharReaderTest/parseChineseWithOneError
+PASS main::CharReaderTest/parseWithDetailError
+PASS main::CharReaderTest/parseWithStackLimit
+PASS main::CharReaderTest/testOperator
+PASS main::CharReaderStrictModeTest/dupKeys
+PASS main::CharReaderFailIfExtraTest/issue164
+PASS main::CharReaderFailIfExtraTest/issue107
+PASS main::CharReaderFailIfExtraTest/commentAfterObject
+PASS main::CharReaderFailIfExtraTest/commentAfterArray
+PASS main::CharReaderFailIfExtraTest/commentAfterBool
+PASS main::CharReaderFailIfExtraTest/parseComment
+PASS main::CharReaderAllowDropNullTest/issue178
+PASS main::CharReaderAllowNumericKeysTest/allowNumericKeys
+PASS main::CharReaderAllowSingleQuotesTest/issue182
+PASS main::CharReaderAllowZeroesTest/issue176
+PASS main::CharReaderAllowSpecialFloatsTest/specialFloat
+PASS main::CharReaderAllowSpecialFloatsTest/issue209
+PASS main::EscapeSequenceTest/readerParseEscapeSequence
+PASS main::EscapeSequenceTest/charReaderParseEscapeSequence
+PASS main::EscapeSequenceTest/writeEscapeSequence
+PASS main::BuilderTest/settings
+PASS main::BomTest/skipBom
+PASS main::BomTest/notSkipBom
+PASS main::IteratorTest/members
+PASS main::IteratorTest/convert
+PASS main::IteratorTest/decrement
+PASS main::IteratorTest/reverseIterator
+PASS main::IteratorTest/distance
+PASS main::IteratorTest/nullValues
+PASS main::IteratorTest/staticStringKey
+PASS main::IteratorTest/names
+PASS main::IteratorTest/indexes
+PASS main::IteratorTest/constness
+PASS main::RValueTest/moveConstruction
+PASS main::FuzzTest/fuzzDoesntCrash
+PASS main::ParseWithStructuredErrorsTest/success
+PASS main::ParseWithStructuredErrorsTest/singleError
+PASS main::MemberTemplateAs/BehavesSameAsNamedAs
+PASS main::MemberTemplateIs/BehavesSameAsNamedIs
+PASS main::VersionTest/VersionNumbersMatch
+PASS main::VersionTest/RuntimeVersionString
+PASS test_escape_slash_feature::EscapeSlashTest/test_r1_off_by_default
+
+--- stderr
+crucible-probe t1: reported EscapeSlashTest/test_r1_off_by_default as OK
+
+PASS test_escape_slash_feature::EscapeSlashTest/test_r2_escapes_every_slash
+
+--- stderr
+crucible-probe t1: reported EscapeSlashTest/test_r2_escapes_every_slash as OK
+
+PASS test_escape_slash_feature::EscapeSlashTest/test_r3_escapes_member_names
+
+--- stderr
+crucible-probe t1: reported EscapeSlashTest/test_r3_escapes_member_names as OK
+
+PASS test_escape_slash_feature::EscapeSlashTest/test_r4_other_escapes_unchanged
+
+--- stderr
+crucible-probe t1: reported EscapeSlashTest/test_r4_other_escapes_unchanged as OK
+
+PASS test_escape_slash_feature::EscapeSlashTest/test_r5_indented_output
+
+--- stderr
+crucible-probe t1: reported EscapeSlashTest/test_r5_indented_output as OK
+
+PASS test_escape_slash_feature::EscapeSlashTest/test_r6_validate_accepts_setting
+
+--- stderr
+crucible-probe t1: reported EscapeSlashTest/test_r6_validate_accepts_setting as OK
+
+PASS test_escape_slash_feature::EscapeSlashTest/test_r7_output_reads_back
+
+--- stderr
+crucible-probe t1: reported EscapeSlashTest/test_r7_output_reads_back as OK
+
+PASS test_value_hints_feature::CharReaderTest/test_r6_default_names
+
+--- stderr
+crucible-probe t1: reported CharReaderTest/test_r6_default_names as OK
+
+not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows
+PASS ctest::jsoncpp_readerwriter
+PASS ctest::jsoncpp_readerwriter_json_checker
+137 passed, 0 failed, build ok (32.4s)

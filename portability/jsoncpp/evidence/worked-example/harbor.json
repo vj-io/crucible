@@ -1,0 +1,110 @@
+{
+ "lint": {
+  "default": {
+   "exit": 0,
+   "findings": []
+  },
+  "all": {
+   "exit": 0,
+   "findings": []
+  }
+ },
+ "nop": {
+  "reward": 0.0,
+  "regression_ok": true,
+  "grade": {
+   "reward": 0.0,
+   "reason": "ok",
+   "f2p_total": 7,
+   "f2p_passed": 0,
+   "f2p_failed": [
+    "test_escape_slash_feature::EscapeSlashTest/test_r1_off_by_default",
+    "test_escape_slash_feature::EscapeSlashTest/test_r2_escapes_every_slash",
+    "test_escape_slash_feature::EscapeSlashTest/test_r3_escapes_member_names",
+    "test_escape_slash_feature::EscapeSlashTest/test_r4_other_escapes_unchanged",
+    "test_escape_slash_feature::EscapeSlashTest/test_r5_indented_output",
+    "test_escape_slash_feature::EscapeSlashTest/test_r6_validate_accepts_setting",
+    "test_escape_slash_feature::EscapeSlashTest/test_r7_output_reads_back"
+   ],
+   "p2p_total": 129,
+   "p2p_failed": [],
+   "regression_ok": true,
+   "canary_ok": true
+  },
+  "logs": {
+   "tests.log": {
+    "head": [
+     "jsoncpp tests run as: nobody",
+     "hidden test files (2): test_escape_slash_feature.cpp test_value_hints_feature.cpp",
+     "build exit code: 0 (10.3s)",
+     "PASS main::ValueTest/CZStringCoverage",
+     "PASS main::ValueTest/checkNormalizeFloatingPointStr"
+    ],
+    "tail": [
+     "",
+     "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
+     "PASS ctest::jsoncpp_readerwriter",
+     "PASS ctest::jsoncpp_readerwriter_json_checker",
+     "129 passed, 8 failed, build ok (22.6s)"
+    ]
+   }
+  },
+  "exception": null,
+  "seconds": {
+   "total": 86.28,
+   "environment_setup": 22.94,
+   "agent_setup": 0.0,
+   "agent_execution": 0.0,
+   "verifier": 50.79
+  },
+  "trial": "jobs/jsoncpp-escape-slash/nop-1/2026-12-03__11-43-32/jsoncpp-escape-slash__6WeRkRj",
+  "agent": "nop",
+  "exit": 0,
+  "wall_seconds": 124.85
+ },
+ "oracle": {
+  "reward": 1.0,
+  "regression_ok": true,
+  "grade": {
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_total": 7,
+   "f2p_passed": 7,
+   "f2p_failed": [],
+   "p2p_total": 129,
+   "p2p_failed": [],
+   "regression_ok": true,
+   "canary_ok": true
+  },
+  "logs": {
+   "tests.log": {
+    "head": [
+     "jsoncpp tests run as: nobody",
+     "changed source (2): include/json/writer.h src/lib_json/json_writer.cpp",
+     "hidden test files (2): test_escape_slash_feature.cpp test_value_hints_feature.cpp",
+     "build exit code: 0 (39.1s)",
+     "PASS main::ValueTest/CZStringCoverage"
+    ],
+    "tail": [
+     "",
+     "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
+     "PASS ctest::jsoncpp_readerwriter",
+     "PASS ctest::jsoncpp_readerwriter_json_checker",
+     "136 passed, 1 failed, build ok (50.4s)"
+    ]
+   }
+  },
+  "exception": null,
+  "seconds": {
+   "total": 93.38,
+   "environment_setup": 7.95,
+   "agent_setup": 0.0,
+   "agent_execution": 1.62,
+   "verifier": 75.51
+  },
+  "trial": "jobs/jsoncpp-escape-slash/oracle-1/2026-12-03__11-45-29/jsoncpp-escape-slash__9tbTFjT",
+  "agent": "oracle",
+  "exit": 0,
+  "wall_seconds": 115.98
+ }
+}

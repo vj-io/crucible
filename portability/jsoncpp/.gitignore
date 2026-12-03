@@ -1,0 +1,6 @@
+# Tracked: tasks/, rejected/, evidence/, report/ and the deterministic plan
+# and code map. The candidates' working state is re-created by the forge.
+work/*
+!work/plan.json
+!work/codemap.json
+__pycache__/

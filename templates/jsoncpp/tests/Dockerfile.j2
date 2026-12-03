@@ -1,6 +1,12 @@
-# Verifier image for the jsoncpp baseline stage: pristine checkout at one
-# commit, built with CMake, so test.sh only has to run ctest. python3 serves
-# both the upstream ctest scripts and grade.py.
+# Separate verifier image for jsoncpp tasks: the pristine checkout at one
+# commit, configured and built (config `install`), so test.sh only rebuilds
+# what the agent changed. Harbor re-materialises the artifact dirs
+# (src/lib_json, include/json) from the agent container on top of this
+# image before test.sh runs; everything else stays pristine. python3 runs
+# the upstream reader/writer script, test.sh's harness and grade.py.
+#
+# Keep the base image, commit and build flags identical to
+# environment/Dockerfile.
 FROM {{ base_image }}
 
 RUN apt-get update \

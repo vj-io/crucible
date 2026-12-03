@@ -74,10 +74,24 @@ class _StubsOnly(BaselineOnlyAdapter):
         return ["true", junit_path]
 
 
+def _still_stubbed(name: str) -> bool:
+    """True while the adapter inherits any later-stage hook from
+    BaselineOnlyAdapter. A full adapter may still derive from it to reuse
+    the baseline-stage members (jsoncpp does)."""
+    cls = type(get_adapter(name))
+    return any(
+        # None: an instance attribute set in __init__ (click's subsystems).
+        inspect.getattr_static(cls, m, None)
+        is inspect.getattr_static(BaselineOnlyAdapter, m)
+        for m in MEMBERS
+        if m not in BASELINE
+    )
+
+
 # Every registered adapter is either full or baseline-only; the tests below
 # follow what each one is, so a branch that fills one in stays green.
 REGISTERED = sorted(load_config().repos)
-FULL = [n for n in REGISTERED if not isinstance(get_adapter(n), BaselineOnlyAdapter)]
+FULL = [n for n in REGISTERED if not _still_stubbed(n)]
 STUBBED = ["(BaselineOnlyAdapter)", *(n for n in REGISTERED if n not in FULL)]
 
 
