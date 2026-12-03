@@ -36,8 +36,8 @@ PROJECT = [
     "runner",
     "--maxWorkers=2",
 ]
-# The agents' and the preflight's container: tsc needs about 0.9 GB of heap
-# for the v4 typecheck, vitest the rest.
+# The agents' and the preflight's container: tsc needs about 1.1 GB of heap
+# for the typecheck, vitest the rest.
 HOST_DOCKER = [
     "--cpus",
     "2",
@@ -111,9 +111,8 @@ class ZodAdapter:
             base_commit=self.base_commit,
             extra={
                 "pnpm_version": self.pnpm_version,
-                # Files baked into the verifier image, as printf arguments.
+                # The file baked into the verifier image, as printf arguments.
                 "vitest_config": self._printf_lines(CONFIG),
-                "typecheck_tsconfig": self._printf_lines("tsconfig.crucible.json"),
             },
         )
 
@@ -213,7 +212,7 @@ class ZodAdapter:
     def host_test_argv(self, checkout: Path) -> list[str]:
         """`docker run` of the verifier image with the checkout's source dir
         mounted read-only; the agent's test files and vitest options follow.
-        The tests run with the typecheck of the v4 tests, as in the verifier."""
+        The tests run with their typecheck, as in the verifier."""
         return [
             "docker",
             "run",

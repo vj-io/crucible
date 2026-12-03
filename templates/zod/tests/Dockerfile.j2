@@ -24,11 +24,9 @@ RUN git init -q . \
 RUN {{ install }}
 
 # The vitest config the verifier runs (templates/zod/vitest.crucible.config.ts:
-# zod's own packages/zod project with the typecheck test.sh chooses per pass)
-# and the tsconfig of that typecheck (templates/zod/tsconfig.crucible.json:
-# the v4 tests). Git ignores both, so the pristine-tree check does not see them.
+# zod's own packages/zod project, with the typecheck test.sh switches per
+# pass). Git ignores it, so the pristine-tree check does not see it.
 RUN printf '%s\n' {{ vitest_config }} > vitest.crucible.config.ts \
- && printf '%s\n' {{ typecheck_tsconfig }} > packages/zod/tsconfig.crucible.json \
- && printf '%s\n' vitest.crucible.config.ts packages/zod/tsconfig.crucible.json >> .git/info/exclude
+ && echo vitest.crucible.config.ts >> .git/info/exclude
 
 COPY . /tests/

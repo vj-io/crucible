@@ -360,15 +360,12 @@ def test_test_commands():
 
 
 def test_verifier_image_bakes_the_config_files_verbatim():
-    """The Dockerfile's printf lines rebuild the two template files byte for
-    byte (run through a real shell)."""
+    """The Dockerfile's printf line rebuilds the template file byte for byte
+    (run through a real shell)."""
     from crucible.sandbox import render_verifier_dockerfile
 
     df = render_verifier_dockerfile(ZOD)
-    for name, dest in (
-        ("vitest.crucible.config.ts", "vitest.crucible.config.ts"),
-        ("tsconfig.crucible.json", "packages/zod/tsconfig.crucible.json"),
-    ):
+    for name, dest in (("vitest.crucible.config.ts", "vitest.crucible.config.ts"),):
         line = next(ln for ln in df.splitlines() if f"> {dest}" in ln)
         cmd = line.split("printf", 1)[1].split(f"> {dest}")[0]
         out = subprocess.run(
