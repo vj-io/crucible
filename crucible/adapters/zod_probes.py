@@ -300,6 +300,13 @@ def make_probes(adapter, scratch: Path) -> dict[str, dict]:
         co = adapter.git_checkout(scratch / name)
         edit(co)
         subprocess.run(["git", "add", "-A"], cwd=co, check=True, capture_output=True)
+        # zod's .gitignore hides package.json files under packages/zod.
+        subprocess.run(
+            ["git", "add", "-A", "-f", "--", adapter.source_dirs[0]],
+            cwd=co,
+            check=True,
+            capture_output=True,
+        )
         diff = subprocess.run(
             ["git", "diff", "--cached"],
             cwd=co,

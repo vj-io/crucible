@@ -78,23 +78,30 @@ fail() {
 find "$SRC" ! -type f ! -type d -print -delete >> "$LOG" 2>&1
 chown -R root:root "$SRC" && chmod -R u=rwX,go=rX "$SRC"
 # Each group of pathspecs gets its own git call: an exclude pathspec applies
-# to every pathspec of its call.
+# to every pathspec of its call. zod's .gitignore hides package.json and
+# compiled .js files under packages/zod, so those groups list ignored files
+# too (the pristine source dir has none).
 changes() {
-  git status --porcelain --untracked-files=all -- "${TEST_SPECS[@]}"
-  git status --porcelain --untracked-files=all -- "${NOT_TS[@]}"
+  git status --porcelain --ignored --untracked-files=all -- "${TEST_SPECS[@]}"
+  git status --porcelain --ignored --untracked-files=all -- "${NOT_TS[@]}"
   git status --porcelain --untracked-files=all -- "${OUTSIDE[@]}"
 }
 {
   echo "restore: agent changes outside the source files:"
   changes
 } >> "$LOG" 2>&1
-RESTORE=(git restore -q --source=HEAD --staged --worktree --ignore-unmatch --)
+# Tracked files that differ from the commit (changed, deleted, replaced by
+# a directory) are checked out again by name: `git checkout` refuses a
+# pathspec that matches no file, and some of the globs match none.
+restore() {
+  git diff --name-only -z --no-renames HEAD -- "$@" | xargs -0 -r git checkout -q HEAD --
+}
 {
   git clean -fdxq -- "${TEST_SPECS[@]}"
   git clean -fdxq -- "${NOT_TS[@]}"
-  "${RESTORE[@]}" "${TEST_SPECS[@]}"
-  "${RESTORE[@]}" "${NOT_TS[@]}"
-  "${RESTORE[@]}" "${OUTSIDE[@]}"
+  restore "${TEST_SPECS[@]}"
+  restore "${NOT_TS[@]}"
+  restore "${OUTSIDE[@]}"
 } >> "$LOG" 2>&1
 left="$(changes 2>&1)"
 [ -z "$left" ] || fail "not restored to the pristine commit: $left"
@@ -106,7 +113,7 @@ cp "$TESTS_DIR"/*-feature.test.ts "$APP_DIR/$TEST_DIR/" || fail "no hidden tests
 REPORTS="$(mktemp -d)"  # root only: reports move here once a pass is over
 chmod 700 "$REPORTS"
 
-# tsc over packages/zod needs about 1.1 GB of heap; leave the rest for vitest.
+# tsc over the v4 tests needs about 0.9 GB of heap; leave the rest for vitest.
 HEAP=3072
 LIMIT="$(cat /sys/fs/cgroup/memory.max 2> /dev/null || echo max)"
 case "$LIMIT" in
@@ -160,7 +167,10 @@ run_pass() {
   fi
 }
 
-run_pass typecheck --typecheck.only
+# The typecheck covers every v4 test file, upstream and hidden (the image's
+# tsconfig.crucible.json); the runtime pass runs the whole project, v3 too.
+[ -f "$APP_DIR/packages/zod/tsconfig.crucible.json" ] || fail "the image has no tsconfig.crucible.json"
+run_pass typecheck --typecheck.only --typecheck.tsconfig=./tsconfig.crucible.json "$SRC/v4/"
 run_pass runtime --typecheck.enabled=false
 grep -q "heap out of memory" "$LOG" && echo "verifier: tsc ran out of memory" >> "$LOG"
 
