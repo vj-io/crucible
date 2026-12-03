@@ -105,6 +105,7 @@ class RepoAdapter(Protocol):
     test_dir: str  # "tests": where hidden test files go in a checkout
     clone: Path  # repos/<name>: the git clone searched by the gates
     templates_dir: Path  # templates/<name>: files here override templates/
+    prompts_dir: Path  # prompts/<name>: prompts here override prompts/
     expected_baseline_passed: int | None  # G0: passed tests per baseline run
     subsystems: list[Subsystem]  # the planner's design space
     feature_test_glob: str  # matches every hidden test file name (and the canary's)
@@ -119,7 +120,8 @@ class RepoAdapter(Protocol):
     def git_checkout(self, dest: Path, commit: str | None = None) -> Path:
         """checkout() plus a one-commit git repository (`init_git`)."""
 
-    def dockerfile_context(self) -> DockerContext: ...
+    def dockerfile_context(self) -> DockerContext:
+        """Values the Dockerfile templates are rendered with."""
 
     def source_pathspecs(self) -> list[str]:
         """git pathspecs for the source an agent may change (used for diffs)."""
@@ -140,7 +142,7 @@ class RepoAdapter(Protocol):
     def host_env(self, checkout: Path) -> dict[str, str]:
         """Environment for running the suite against `checkout` on the host."""
 
-    def host_test_argv(self, python: str, checkout: Path) -> list[str]:
+    def host_test_argv(self, checkout: Path) -> list[str]:
         """Command prefix the agents' ./crucible-test runs; tests follow it."""
 
     def normalize_test_id(self, test_id: str) -> str:
@@ -159,11 +161,16 @@ class RepoAdapter(Protocol):
     def test_names(self, source: str) -> list[str]:
         """Names of the tests a hidden test file defines."""
 
+    def tagged_for(self, test_id: str, requirement: str) -> bool:
+        """True when the report id `test_id` is a test named for `requirement`
+        ("R5": a test named test_r5_...)."""
+
     def names_used(self, source: str) -> set[str]:
         """Public names of the project under test that a test file uses."""
 
     # --- knowledge of the source ---------------------------------------------
-    def code_map(self, checkout: Path) -> CodeMap: ...
+    def code_map(self, checkout: Path) -> CodeMap:
+        """Public names per module and the tests that use them."""
 
     def seed_ideas(self) -> list[dict[str, str]]:
         """Planner seed ideas: name, subsystem, change_kind, depth, text."""

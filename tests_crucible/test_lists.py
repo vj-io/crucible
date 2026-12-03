@@ -77,7 +77,10 @@ def test_g1_canary_must_fail_everywhere():
     base, solved = clean()
     for r in base + solved:
         del r[C]
-    assert "no canary" in classify(base, solved, is_feature, is_canary)["problems"]["G1"][0]
+    assert (
+        "no canary"
+        in classify(base, solved, is_feature, is_canary)["problems"]["G1"][0]
+    )
 
 
 def test_g2_regression_named_and_excusable():

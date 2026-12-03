@@ -14,7 +14,7 @@ from collections.abc import Iterable
 from pathlib import Path
 
 from crucible.adapters.base import CodeMap, DockerContext, Mutant, Subsystem, init_git
-from crucible.config import ROOT, load_config
+from crucible.config import PROMPTS, ROOT, load_config
 
 STAGE = "baseline stage only"
 
@@ -43,6 +43,7 @@ class BaselineOnlyAdapter:
         self.clone = ROOT / "repos" / self.name
         # Repository-specific Dockerfile.j2 and test.sh live here.
         self.templates_dir = ROOT / "templates" / self.name
+        self.prompts_dir = PROMPTS / self.name
 
     def checkout(self, dest: Path, commit: str | None = None) -> Path:
         """`git archive` of the pinned commit into `dest` (created; no .git)."""
@@ -106,7 +107,7 @@ class BaselineOnlyAdapter:
     def host_env(self, checkout: Path) -> dict[str, str]:
         raise NotImplementedError(STAGE)
 
-    def host_test_argv(self, python: str, checkout: Path) -> list[str]:
+    def host_test_argv(self, checkout: Path) -> list[str]:
         raise NotImplementedError(STAGE)
 
     def normalize_test_id(self, test_id: str) -> str:
@@ -122,6 +123,9 @@ class BaselineOnlyAdapter:
         raise NotImplementedError(STAGE)
 
     def test_names(self, source: str) -> list[str]:
+        raise NotImplementedError(STAGE)
+
+    def tagged_for(self, test_id: str, requirement: str) -> bool:
         raise NotImplementedError(STAGE)
 
     def names_used(self, source: str) -> set[str]:

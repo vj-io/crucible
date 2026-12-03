@@ -111,7 +111,7 @@ def main() -> int:
     # Traceability: a patch tagged "violates R5" must fail a test named
     # test_r5_*. Tests that fail for an unrelated reason do not count.
     tags = [manifest.get(Path(w.patch_name).stem, {}).get("violates") for w in wrong]
-    caught = [tagged_catch(w, tag) for w, tag in zip(wrong, tags, strict=True)]
+    caught = [tagged_catch(adapter, w, tag) for w, tag in zip(wrong, tags, strict=True)]
     check = checks(nop, oracles, wrong, tamper, caught)
 
     rows = [r.model_dump() for r in results]

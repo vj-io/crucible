@@ -26,12 +26,12 @@ NOP_CHECKS = (
 ORACLE_CHECKS = ("oracle_reward_is_1", "oracle_deterministic")
 
 
-def tagged_catch(result: ScenarioResult, violates: str | None) -> bool | None:
+def tagged_catch(adapter, result: ScenarioResult, violates: str | None) -> bool | None:
     """A patch tagged "violates R5" must fail a test named test_r5_*. None
     when the patch carries no tag."""
     if violates is None:
         return None
-    return any(f"::test_{violates.lower()}_" in t for t in result.f2p_failed)
+    return any(adapter.tagged_for(t, violates) for t in result.f2p_failed)
 
 
 def checks(

@@ -59,14 +59,24 @@ def test_own_test_sh_shared_grader(name, tmp_path):
     assert own != verifier_file("test.sh")  # the repository's runner
     assert "runuser -u nobody" in own and "reward.txt" in own
     assert verifier_file("grade.py", a.templates_dir) == verifier_file("grade.py")
-    d = assemble_tests_dir(tmp_path / "t", {}, "abc123", templates_dir=a.templates_dir)
+
+    class Canaried(type(a)):
+        """The two canary hooks a full adapter adds; nothing else."""
+
+        def feature_test_name(self, slug: str) -> str:
+            return f"{slug}.test"
+
+        def render_canary(self, tests: list[tuple[str, str]]) -> str:
+            return "canary\n"
+
+    d = assemble_tests_dir(Canaried(), tmp_path / "t", {}, "abc123")
     assert (d / "test.sh").read_text() == own
     assert (d / "test.sh").stat().st_mode & 0o111
     assert b"\r" not in (d / "test.sh").read_bytes()
 
 
 def test_click_keeps_shared_runner(tmp_path):
-    d = assemble_tests_dir(tmp_path / "t", {}, "abc123")
+    d = assemble_tests_dir(get_adapter("click"), tmp_path / "t", {}, "abc123")
     assert (d / "test.sh").read_text() == (TEMPLATES / "tests" / "test.sh").read_text()
 
 

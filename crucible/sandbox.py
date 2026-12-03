@@ -35,7 +35,7 @@ from pathlib import Path
 from jinja2 import Template
 
 from crucible.models import ScenarioResult
-from crucible.verifier import parse_junit, status_digest, template_path
+from crucible.verifier import status_digest, template_path
 
 # Runs inside the container. Repository-specific values arrive as env vars.
 _SCRIPT = r"""
@@ -253,16 +253,14 @@ def _run_scenario(adapter, tests_dir: Path, sc: Scenario) -> ScenarioResult:
                 return result
             with tarfile.open(fileobj=io.BytesIO(cp.stdout)) as tar:
                 tar.extractall(tmp, filter="data")
-            _read_logs(Path(tmp) / "verifier", sc, result, adapter.runner_log)
+            _read_logs(Path(tmp) / "verifier", sc, result, adapter)
     finally:
         subprocess.run(["docker", "rm", "-f", name], capture_output=True)
         result.seconds = round(time.monotonic() - start, 2)
     return result
 
 
-def _read_logs(
-    logs: Path, sc: Scenario, result: ScenarioResult, runner_log: str
-) -> None:
+def _read_logs(logs: Path, sc: Scenario, result: ScenarioResult, adapter) -> None:
     if (logs / "apply_failed.txt").exists():
         result.applied = False
         result.reason = (
@@ -282,7 +280,7 @@ def _read_logs(
         except ValueError:
             result.reason = "unreadable reward.txt"
     # test.sh starts the runner's log with the user the suite runs as.
-    log = logs / runner_log
+    log = logs / adapter.runner_log
     if log.exists():
         result.runs_as = (
             log.read_text().splitlines()[0][:80] if log.stat().st_size else None
@@ -301,7 +299,7 @@ def _read_logs(
     junit = logs / "junit.xml"
     if junit.exists():
         try:
-            statuses = parse_junit(junit)
+            statuses = adapter.parse_results(str(junit))
             result.status_digest = status_digest(statuses)
             if sc.want_statuses:
                 result.statuses = statuses

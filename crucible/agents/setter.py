@@ -21,7 +21,7 @@ from crucible.agents.workdir import (
     source_diff,
     write_files,
 )
-from crucible.config import PROMPTS, Config, Dirs, ledger_mode
+from crucible.config import Config, Dirs, ledger_mode
 from crucible.models import Requirement, Slot
 from crucible.workspace import Workspace
 
@@ -176,7 +176,9 @@ def run(
         "feature_test_example": adapter.feature_test_name(placeholder).replace(
             placeholder, "<slug>"
         ),
-        "instruction_style": (PROMPTS / "instruction_style.md").read_text(),
+        "instruction_style": runner.prompt_text(
+            "instruction_style", adapter.prompts_dir
+        ),
         "app_dir": adapter.app_dir,
         "base_version": str(adapter.base_version),
         "container_source": ", ".join(
@@ -185,9 +187,9 @@ def run(
         "container_test_command": adapter.container_test_command,
         "subsystem": slot.subsystem,
         "change_kind": slot.change_kind,
-        "workdir_rules": runner.workdir_rules(),
+        "workdir_rules": runner.workdir_rules(False, adapter.prompts_dir),
     }
-    prompt = runner.render("setter", values)
+    prompt = runner.render("setter", values, adapter.prompts_dir)
     inputs = {
         "repo": adapter.name,
         "base_commit": adapter.base_commit,

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import subprocess
+import sys
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -11,7 +12,8 @@ from jinja2 import Template
 
 from crucible.adapters import python_lang
 from crucible.adapters.base import CodeMap, DockerContext, Mutant, Subsystem, init_git
-from crucible.config import ROOT, TEMPLATES, load_config
+from crucible.config import PROMPTS, ROOT, TEMPLATES, load_config
+from crucible.gates._scoring import source_files
 
 SUBSYSTEMS = [
     Subsystem(
@@ -91,7 +93,9 @@ class ClickAdapter:
         self.install = rc.install
         self.expected_baseline_passed = rc.expected_baseline_passed
         self.clone = ROOT / "repos" / self.name
-        self.templates_dir = ROOT / "templates" / self.name  # none: all shared
+        # Neither exists: click uses the shared templates and prompts.
+        self.templates_dir = ROOT / "templates" / self.name
+        self.prompts_dir = PROMPTS / self.name
         self.subsystems = SUBSYSTEMS
 
     # --- checkouts -------------------------------------------------------
@@ -156,9 +160,11 @@ class ClickAdapter:
     def test_names(self, source: str) -> list[str]:
         return python_lang.pytest_functions(source)
 
-    def names_used(self, source: str) -> set[str]:
-        from crucible.gates._scoring import source_files
+    def tagged_for(self, test_id: str, requirement: str) -> bool:
+        """A JUnit id is `<classname>::<test function>`."""
+        return f"::test_{requirement.lower()}_" in test_id
 
+    def names_used(self, source: str) -> set[str]:
         modules = {f.rsplit("/", 1)[-1].removesuffix(".py") for f in source_files(self)}
         return python_lang.package_names(source, self.package_import, modules)
 
@@ -265,10 +271,10 @@ class ClickAdapter:
             "PYTHONPATH": str(checkout / Path(self.source_dirs[0]).parent),
         }
 
-    def host_test_argv(self, python: str, checkout: Path) -> list[str]:
+    def host_test_argv(self, checkout: Path) -> list[str]:
         """Command prefix that runs the suite on the host with the pipeline's
         own interpreter; test paths and options follow it."""
-        return [python, "-m", "pytest", "-p", "no:cacheprovider"]
+        return [sys.executable, "-m", "pytest", "-p", "no:cacheprovider"]
 
     def seed_ideas(self) -> list[dict[str, str]]:
         """Planner seed ideas: name, subsystem, change_kind, depth, text."""

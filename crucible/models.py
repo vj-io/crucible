@@ -76,9 +76,8 @@ class ScenarioResult(BaseModel):
     canary_ok: bool | None = None
     status_digest: str | None = None  # sha256 of {test id: status}
     statuses: dict[str, str] | None = None  # full map, only when asked for
-    runs_as: str | None = (
-        None  # first line of the runner's log ("<runner> runs as: nobody")
-    )
+    # First line of the runner's log (adapter.runner_log): "<runner> runs as: nobody"
+    runs_as: str | None = None
     seconds: float = 0.0
 
 

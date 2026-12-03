@@ -21,7 +21,7 @@ def run(adapter, ws: Workspace, cand: Candidate, min_patches: int) -> GateResult
             continue
         valid.append(row)
         tag = row.meta.get("violates")
-        if r.reward < 1.0 and caught_by_tag(r, tag):
+        if r.reward < 1.0 and caught_by_tag(adapter, r, tag):
             caught.append(row)
         else:
             survivors.append(

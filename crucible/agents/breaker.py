@@ -80,8 +80,9 @@ def run(adapter, cfg: Config, ws: Workspace, cand: Candidate, rnd: int) -> dict:
             "test_dir": adapter.test_dir,
             "feature_test_file": cand.feature_test_file,
             "source_dirs": runner.source_text(adapter),
-            "workdir_rules": runner.workdir_rules(save_helpers=True),
+            "workdir_rules": runner.workdir_rules(True, adapter.prompts_dir),
         },
+        adapter.prompts_dir,
     )
     inputs = {
         "base_commit": adapter.base_commit,

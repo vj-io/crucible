@@ -189,10 +189,10 @@ def score_patches(
     ]
 
 
-def caught_by_tag(result: ScenarioResult, tag: str | None) -> bool:
+def caught_by_tag(adapter, result: ScenarioResult, tag: str | None) -> bool:
     """The rule of tools/local_gate.py: a patch that violates R5 counts as caught
     only if a test named test_r5_* fails; unrelated failures do not count."""
-    return bool(tag) and any(f"::test_{tag.lower()}_" in t for t in result.f2p_failed)
+    return bool(tag) and any(adapter.tagged_for(t, tag) for t in result.f2p_failed)
 
 
 def row_dict(row: Row) -> dict:

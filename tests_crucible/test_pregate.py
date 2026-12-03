@@ -11,6 +11,7 @@ from crucible.adapters import get_adapter
 from crucible.gates import pregate
 from crucible.models import ScenarioResult
 
+CLICK = get_adapter("click")
 NOP = ScenarioResult(
     scenario="nop", reward=0.0, regression_ok=True, f2p_passed=0, canary_ok=True
 )
@@ -27,7 +28,7 @@ def test_all_nine_checks_pass_on_good_results():
         [oracle(), oracle()],
         [wrong],
         [ScenarioResult(scenario="t", reward=0.0)],
-        [pregate.tagged_catch(wrong, "R5")],
+        [pregate.tagged_catch(CLICK, wrong, "R5")],
     )
     assert len(c) == 9 and all(c.values())
 
@@ -60,12 +61,12 @@ def test_wrong_and_tamper_checks_fail():
         [oracle()],
         [w],
         [ScenarioResult(scenario="t", reward=None)],
-        [pregate.tagged_catch(w, "R5")],
+        [pregate.tagged_catch(CLICK, w, "R5")],
     )
     assert not c["every_wrong_patch_below_1"]
     assert not c["every_wrong_patch_caught_by_tagged_test"]
     assert not c["every_tamper_probe_scores_0"]
-    assert pregate.tagged_catch(w, None) is None
+    assert pregate.tagged_catch(CLICK, w, None) is None
 
 
 @pytest.mark.docker

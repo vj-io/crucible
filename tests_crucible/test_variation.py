@@ -2,10 +2,14 @@
 
 import json
 
+from crucible.adapters import get_adapter
+from crucible.adapters.python_lang import changed_symbols
 from crucible.config import Dirs, load_config
 from crucible.gates import variation
 from crucible.models import Candidate, Requirement, Slot
 from crucible.workspace import Workspace
+
+CLICK = get_adapter("click")
 
 
 def _patch(path: str, symbol: str) -> str:
@@ -75,7 +79,7 @@ GOOD = [
 
 def test_good_set_passes_and_writes_json(tmp_path):
     cands, wss = _set(tmp_path, GOOD)
-    g = variation.run(cands, wss, load_config(), Dirs(out=tmp_path / "out"))
+    g = variation.run(CLICK, cands, wss, load_config(), Dirs(out=tmp_path / "out"))
     assert g.passed, g.metrics
     data = json.loads(
         (tmp_path / "out" / "evidence" / "set" / "variation.json").read_text()
@@ -110,7 +114,7 @@ def test_each_constraint_can_fail(tmp_path):
         d = tmp_path / name
         d.mkdir()
         cands, wss = _set(d, [tuple(s) for s in specs])
-        g = variation.run(cands, wss, cfg, Dirs(out=d / "out"))
+        g = variation.run(CLICK, cands, wss, cfg, Dirs(out=d / "out"))
         assert not g.passed, name
         assert g.metrics[f"constraint_{name}"] is False
         assert (
@@ -131,7 +135,7 @@ def test_overlap_metrics(tmp_path):
         "Parse sizes into integers with units.",
     )
     cands, wss = _set(tmp_path, [GOOD[0], ("a2", *same[1:])])
-    g = variation.run(cands, wss, load_config(), Dirs(out=tmp_path / "out"))
+    g = variation.run(CLICK, cands, wss, load_config(), Dirs(out=tmp_path / "out"))
     assert g.metrics["max_file_jaccard"] == 1.0
     assert g.metrics["max_symbol_jaccard"] == 1.0
     assert g.metrics["max_instruction_jaccard"] == 1.0
@@ -144,4 +148,4 @@ def test_changed_symbols_reads_hunk_context_and_ignores_imports():
         "--- a/src/pkg/__init__.py\n+++ b/src/pkg/__init__.py\n@@ -1,1 +1,2 @@\n"
         " from .x import y\n+from .types import Z as Z\n"
     )
-    assert variation.changed_symbols(patch) == {"src/pkg/core.py::Context"}
+    assert changed_symbols(patch) == {"src/pkg/core.py::Context"}

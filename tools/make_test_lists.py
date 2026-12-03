@@ -52,13 +52,16 @@ from crucible.workspace import Workspace  # noqa: E402
 LISTS = ("fail_to_pass", "pass_to_pass", "canary")
 
 
-def _find_canary(tests: Path) -> tuple[Path, str]:
+def _find_canary(adapter, tests: Path) -> tuple[Path, str]:
     """(canary file, nonce): the file canary.json names, else the one file
     of the first scheme, whose name carried the nonce."""
     listed = tests / "canary.json"
     ids = json.loads(listed.read_text()) if listed.exists() else []
-    stems = {i.split("::", 1)[0].rsplit(".", 1)[-1] for i in ids}
-    files = [tests / f"{s}.py" for s in stems if (tests / f"{s}.py").exists()]
+    files = [
+        p
+        for p in sorted(tests.glob(adapter.feature_test_glob))
+        if any(adapter.test_in_file(i, p.name) for i in ids)
+    ]
     if not files:
         files = sorted(tests.glob(LEGACY))
     if len(files) != 1:
@@ -83,12 +86,12 @@ def main() -> int:
     metadata = tomllib.loads((args.task / "task.toml").read_text())["metadata"]
     adapter = adapter_for(metadata)
     tests = args.task / "tests"
-    old_canary, nonce = _find_canary(tests)
+    old_canary, nonce = _find_canary(adapter, tests)
 
     with tempfile.TemporaryDirectory(prefix="crucible-lists-") as tmp:
         ws = Workspace(Path(tmp) / args.task.name)
         ws.feature_dir.mkdir(parents=True)
-        for p in sorted(tests.glob("test_*.py")):
+        for p in sorted(tests.glob(adapter.feature_test_glob)):
             if p != old_canary:
                 shutil.copy(p, ws.feature_dir / p.name)
         shutil.copy(args.task / "solution" / "solution.patch", ws.solution)

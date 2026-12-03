@@ -12,7 +12,6 @@ from __future__ import annotations
 import fnmatch
 import shlex
 import subprocess
-import sys
 from pathlib import Path
 
 OUT = "crucible_out"
@@ -97,9 +96,7 @@ def _test_helper(adapter) -> str:
     at_run = Path(_AT_RUN)
     env = adapter.host_env(at_run)
     exports = "".join(f"export {k}={_sh_value(v)}\n" for k, v in env.items())
-    argv = " ".join(
-        _sh_value(a) for a in adapter.host_test_argv(sys.executable, at_run)
-    )
+    argv = " ".join(_sh_value(a) for a in adapter.host_test_argv(at_run))
     return f"""#!/bin/sh
 # ./crucible-test [tests and options]: run tests against this checkout.
 # ./crucible-test --baseline <test files> [options]: run the given test files
