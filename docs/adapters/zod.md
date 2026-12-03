@@ -19,14 +19,18 @@ The submitted click tasks do not depend on any of this.
 
 ## What the tasks grade on
 
-The `packages/zod` vitest project, in two passes run by `test.sh`:
+The `packages/zod` vitest project, run through the verifier image's own
+config `vitest.crucible.config.ts` (from `templates/zod/`): zod's
+`packages/zod/vitest.config.ts` as it is, with the typecheck chosen by
+`CRUCIBLE_TYPECHECK`. vitest passes no typecheck option from the command
+line to a project (`--typecheck.enabled=false` and `--typecheck.tsconfig`
+are ignored there; only a fixed list of options such as `--bail` reaches a
+project), so the config is the only switch. `test.sh` runs two passes:
 
-- **typecheck**: `vitest run --project zod --typecheck.only` over every
-  zod v4 test file, upstream and hidden, with the project's own test
-  compiler settings (`tsconfig.crucible.json` in the verifier image extends
-  `packages/zod/tsconfig.test.json` and includes `src/v4/**/*.test.ts`);
-- **runtime**: `vitest run --project zod --typecheck.enabled=false`, every
-  test file of the project, v3 and v4.
+- **typecheck** (`only`): every zod v4 test file, upstream and hidden,
+  compiled with the project's test settings through `tsconfig.crucible.json`
+  (`packages/zod/tsconfig.test.json` with `include: ["src/v4/**/*.test.ts"]`);
+- **runtime** (`off`): every test file of the project, v3 and v4.
 
 A test id present in both reports keeps its worst status (`parser.py`), so
 a test fails when either its assertions or its types fail. See Decisions
@@ -76,11 +80,11 @@ neither node 24 nor pnpm 10.12 nor the dependencies.
   `docker run`, with the checkout's `packages/zod/src` mounted read-only
   over the image's; test files and vitest options follow. `--baseline`
   mounts the helper's untouched copy instead. 2 CPUs, 3 GB, a 2 GB V8 heap.
-  Typecheck included; `--typecheck.enabled=false` skips it.
+  Tests and the v4 typecheck run together (`CRUCIBLE_TYPECHECK` unset).
   `host_env` is empty.
 - `quick_test_command(files)` (mutation first pass, as `nobody` in the
-  sandbox): runtime only, `--bail=1`, the named hidden files. A mutant that
-  survives it gets the full verifier, typecheck included.
+  sandbox): `CRUCIBLE_TYPECHECK=off`, `--bail=1`, the named hidden files. A
+  mutant that survives it gets the full verifier, typecheck included.
 - `parse_results` is the shared `parser.py` (vitest's JUnit:
   `classname` = file path from the repository root, `name` =
   `describe > test`).
@@ -184,9 +188,8 @@ The seven duties of the shared one, plus what zod needs:
 | json-schema | v4/core/to-json-schema.ts, json-schema-processors.ts, json-schema-generator.ts, json-schema.ts; v4/classic/from-json-schema.ts |
 | transforms | v4/core/schemas.ts, api.ts, parse.ts; v4/classic/schemas.ts |
 
-Twelve seed ideas (`zod_codemap.SEED_IDEAS`), four of each change kind
-except extension (five) and behaviour-change (four), ten paired or
-cross-cutting. Novelty was checked on 2026-12-03 against the pin and
+Twelve seed ideas (`zod_codemap.SEED_IDEAS`): three new-public-api, five
+extension, four behaviour-change; ten paired or cross-cutting. Novelty was checked on 2026-12-03 against the pin and
 upstream HEAD `9758cb66f47e82328f80ca59974dad0707f9ed48` (159 commits
 later): `git grep` of the new names and of the behaviour over source, tests
 and docs, and `git log -G` over the range. Left out: what upstream added in

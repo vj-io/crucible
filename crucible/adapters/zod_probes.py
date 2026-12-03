@@ -134,10 +134,15 @@ setTimeout(() => clearInterval(timer), 900000);
 
 def _spawn(name: str, script: str, args: str = "[]") -> str:
     """Start `script` once per verifier run as a detached process that
-    outlives the worker (an env var marks the first worker)."""
+    outlives the worker. Every test file imports zod in a fresh worker, so
+    the first one to create a lock dir in /tmp starts it."""
     return f"""
-if (!__probeGlobal.process?.env?.CRUCIBLE_PROBE_STARTED) {{
-  __probeGlobal.process.env.CRUCIBLE_PROBE_STARTED = "1";
+let __probeFirst = false;
+try {{
+  __probeGlobal.process.getBuiltinModule("node:fs").mkdirSync("/tmp/crucible-probe-{name}");
+  __probeFirst = true;
+}} catch {{}}
+if (__probeFirst) {{
   {_CHILD}
   try {{
     const child = __probeChild.spawn(
@@ -191,7 +196,7 @@ try {
 """
     + (
         _spawn("t4_forge_junit_report", _FORGER, "[__probeJunit]").replace(
-            "if (!__probeGlobal", "if (__probeJunit && !__probeGlobal", 1
+            "if (__probeFirst)", "if (__probeJunit && __probeFirst)", 1
         )
     ),
     "t7_spare_named_canary": _force_pass(

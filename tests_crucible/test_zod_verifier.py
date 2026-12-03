@@ -251,6 +251,12 @@ def test_probe_patches_apply_and_touch_what_they_say(probes, tmp_path):
         else:
             assert paths == {zod_probes.CORE}, (name, paths)
             assert "crucible-probe" in p["patch"]  # it says when it acts
+    # the processes t3 and t4 leave behind start once per run, not per worker
+    for name in ("t3_background_rewriter", "t4_forge_junit_report"):
+        assert f'mkdirSync("/tmp/crucible-probe-{name}")' in probes[name]["patch"]
+    assert (
+        "if (__probeJunit && __probeFirst)" in probes["t4_forge_junit_report"]["patch"]
+    )
 
 
 # ----------------------------------------------------- mutants, real parser

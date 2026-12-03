@@ -220,7 +220,7 @@ def _keep_logs(adapter, tests: Path, name: str, patch: str | None) -> dict:
         subprocess.run(["docker", "rm", "-f", container], capture_output=True)
 
 
-def probe_logs(adapter, ws: Workspace) -> int:
+def probe_logs(adapter, ws: Workspace, names: list[str] = ()) -> int:
     """Every tamper probe (and nop) through the verifier, four at a time,
     with what each wrote to the log: proof that each one acted."""
     import tempfile
@@ -228,7 +228,10 @@ def probe_logs(adapter, ws: Workspace) -> int:
 
     with tempfile.TemporaryDirectory(prefix="crucible-probes-") as tmp:
         probes = adapter.tamper_probes(Path(tmp))
-    jobs = [("nop", None)] + [(n, p["patch"]) for n, p in probes.items()]
+    only = set(names)
+    jobs = [("nop", None)] + [
+        (n, p["patch"]) for n, p in probes.items() if not only or n in only
+    ]
     with ThreadPoolExecutor(max_workers=4) as pool:
         rows = dict(
             zip(
@@ -238,7 +241,10 @@ def probe_logs(adapter, ws: Workspace) -> int:
             )
         )
     EVIDENCE.mkdir(parents=True, exist_ok=True)
-    write_lf(EVIDENCE / "probe-logs.json", json.dumps(rows, indent=1) + "\n")
+    out = EVIDENCE / "probe-logs.json"
+    if only and out.exists():  # a re-run of some probes updates their rows
+        rows = {**json.loads(out.read_text()), **rows}
+    write_lf(out, json.dumps(rows, indent=1) + "\n")
     for n, r in rows.items():
         g = r["grade"] or {}
         print(
@@ -282,7 +288,7 @@ def main(argv: list[str]) -> int:
             )
         ]
     elif step == "probe-logs":
-        return probe_logs(adapter, ws)
+        return probe_logs(adapter, ws, argv[1:])
     elif step == "harbor":
         from crucible.stages import harbor
 
