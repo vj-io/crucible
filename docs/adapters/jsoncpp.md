@@ -297,3 +297,17 @@ change to one `.cpp` only that file and the links.
   129 upstream passes and the hidden test failed; the harness before this
   change reported every test failed
   (`test_hidden_test_of_a_new_api_keeps_the_upstream_tests_at_the_baseline`).
+
+## Known limitations
+
+- **G10 takes a standard-library member reached through a library alias as
+  a library name.** `names_used` keeps every part of a `Json::` qualified
+  name, so a test that wrote `Json::String::npos` (`Json::String` is
+  `std::string`) was reported as using `npos` without the instruction
+  mentioning it. This makes G10 stricter, not weaker. In the forge it was
+  reported for `jsoncpp-maxinlinewidth` in round 0, next to a G8 failure,
+  and the round-1 repair replaced the two checks with `find(...) < size()`.
+  Left in place for this run because changing the adapter would change the
+  gate results a replay reproduces. Fix after the run: add such members
+  (`npos`) to `STD_MEMBERS` and drop `STD_MEMBERS` names from the parts of
+  `Json::` qualified names too.
