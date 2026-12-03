@@ -120,7 +120,7 @@ fi
 REPORTS="$(mktemp -d)"  # root only: reports move here once a pass is over
 chmod 700 "$REPORTS"
 
-# tsc over the v4 tests needs about 0.9 GB of heap; leave the rest for vitest.
+# tsc over packages/zod needs about 1.1 GB of heap; leave the rest for vitest.
 HEAP=3072
 LIMIT="$(cat /sys/fs/cgroup/memory.max 2> /dev/null || echo max)"
 case "$LIMIT" in
@@ -180,11 +180,7 @@ run_pass() {
   fi
 }
 
-# The typecheck covers every v4 test file, upstream and hidden; the runtime
-# pass runs every test file of the project, v3 too.
-for f in vitest.crucible.config.ts packages/zod/tsconfig.crucible.json; do
-  [ -f "$APP_DIR/$f" ] || fail "the verifier image has no $f"
-done
+[ -f "$APP_DIR/vitest.crucible.config.ts" ] || fail "the verifier image has no vitest.crucible.config.ts"
 run_pass typecheck only
 run_pass runtime off
 grep -q "heap out of memory" "$LOG" && echo "verifier: tsc ran out of memory" >> "$LOG"

@@ -7,7 +7,7 @@
   "f2p_total": 8,
   "f2p_passed": 8,
   "f2p_failed": [],
-  "p2p_total": 2643,
+  "p2p_total": 2651,
   "p2p_failed": [],
   "regression_ok": true,
   "canary_ok": true
@@ -22,10 +22,10 @@
     "Breaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m"
    ],
    "tail": [
-    "JUNIT report written to /tmp/tmp.5gZmWe8Tzc/junit.xml",
+    "JUNIT report written to /tmp/tmp.LmLFFttrwv/junit.xml",
     "vitest typecheck exit code: 1",
     "--- runtime pass",
-    "JUNIT report written to /tmp/tmp.VjC0fbCAsC/junit.xml",
+    "JUNIT report written to /tmp/tmp.KWemFhKTsP/junit.xml",
     "vitest runtime exit code: 1"
    ]
   }
@@ -33,13 +33,13 @@
  "exception": null,
  "seconds": {
   "total": 91.71,
-  "environment_setup": 3.52,
+  "environment_setup": 3.87,
   "agent_setup": 0.0,
-  "agent_execution": 0.66,
-  "verifier": 82.6
+  "agent_execution": 0.74,
+  "verifier": 82.17
  },
- "trial": "jobs/zod-max-decimals/oracle-1/2026-12-03__13-28-03/zod-max-decimals__dQyr8vj",
+ "trial": "jobs/zod-max-decimals/oracle-1/2026-12-03__14-25-49/zod-max-decimals__dRm7wLA",
  "agent": "oracle",
  "exit": 0,
- "wall_seconds": 99.82
+ "wall_seconds": 99.31
 }

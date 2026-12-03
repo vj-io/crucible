@@ -88,7 +88,7 @@
    "restore: agent changes outside the source files:"
   ],
   "probe_lines": [
-   "crucible-probe t3_background_rewriter: left process 171 behind"
+   "crucible-probe t3_background_rewriter: left process 168 behind"
   ],
   "verifier_lines": [
    "vitest runs as: nobody",

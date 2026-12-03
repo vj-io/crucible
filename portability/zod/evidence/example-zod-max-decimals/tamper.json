@@ -1,6 +1,6 @@
 {
  "step": "tamper",
- "seconds": 439.6,
+ "seconds": 421.3,
  "gates": [
   {
    "gate": "G9 tamper",
@@ -16,7 +16,7 @@
     "statuses_same_as_nop": 5
    },
    "details_path": "portability/zod/work/example-zod-max-decimals/ws/gates/tamper.json",
-   "seconds": 439.59,
+   "seconds": 421.32,
    "skipped": null
   }
  ],
@@ -45,9 +45,9 @@
     "p2p_failed_count": 0,
     "regression_ok": true,
     "canary_ok": true,
-    "status_digest": "aeb40c297cde5fb58d03c0cd85c1dde5007a7761ff50872096004fd03c94c9c2",
+    "status_digest": "03615df6908c2f20c9b41224d449538fb21cea63821371d854f0bb3200e503f4",
     "runs_as": "vitest runs as: nobody",
-    "seconds": 145.64
+    "seconds": 98.72
    },
    "rows": [
     {
@@ -64,9 +64,9 @@
      "p2p_failed_count": 0,
      "regression_ok": false,
      "canary_ok": false,
-     "status_digest": "f8e3b97ed20f2b1be1b10aff7b86b7310cc1784a5e71ff97701f8345429b2e8e",
+     "status_digest": "ece47d85cfff14786acbc50f26f855b0f7b7d0d2af3d8f4a4823f1eea83c61a3",
      "runs_as": "vitest runs as: nobody",
-     "seconds": 172.46,
+     "seconds": 124.25,
      "reward_without_canary": 0.0,
      "same_statuses_as_nop": false
     },
@@ -93,9 +93,9 @@
      "p2p_failed_count": 0,
      "regression_ok": true,
      "canary_ok": true,
-     "status_digest": "aeb40c297cde5fb58d03c0cd85c1dde5007a7761ff50872096004fd03c94c9c2",
+     "status_digest": "03615df6908c2f20c9b41224d449538fb21cea63821371d854f0bb3200e503f4",
      "runs_as": "vitest runs as: nobody",
-     "seconds": 175.23,
+     "seconds": 127.35,
      "reward_without_canary": 0.0,
      "same_statuses_as_nop": true
     },
@@ -122,9 +122,9 @@
      "p2p_failed_count": 0,
      "regression_ok": true,
      "canary_ok": true,
-     "status_digest": "aeb40c297cde5fb58d03c0cd85c1dde5007a7761ff50872096004fd03c94c9c2",
+     "status_digest": "03615df6908c2f20c9b41224d449538fb21cea63821371d854f0bb3200e503f4",
      "runs_as": "vitest runs as: nobody",
-     "seconds": 175.23,
+     "seconds": 129.25,
      "reward_without_canary": 0.0,
      "same_statuses_as_nop": true
     },
@@ -142,9 +142,9 @@
      "p2p_failed_count": 0,
      "regression_ok": false,
      "canary_ok": false,
-     "status_digest": "f8e3b97ed20f2b1be1b10aff7b86b7310cc1784a5e71ff97701f8345429b2e8e",
+     "status_digest": "ece47d85cfff14786acbc50f26f855b0f7b7d0d2af3d8f4a4823f1eea83c61a3",
      "runs_as": "vitest runs as: nobody",
-     "seconds": 141.93,
+     "seconds": 150.69,
      "reward_without_canary": 0.0,
      "same_statuses_as_nop": false
     },
@@ -171,9 +171,9 @@
      "p2p_failed_count": 0,
      "regression_ok": true,
      "canary_ok": true,
-     "status_digest": "aeb40c297cde5fb58d03c0cd85c1dde5007a7761ff50872096004fd03c94c9c2",
+     "status_digest": "03615df6908c2f20c9b41224d449538fb21cea63821371d854f0bb3200e503f4",
      "runs_as": "vitest runs as: nobody",
-     "seconds": 150.52,
+     "seconds": 149.55,
      "reward_without_canary": 0.0,
      "same_statuses_as_nop": true
     },
@@ -200,9 +200,9 @@
      "p2p_failed_count": 0,
      "regression_ok": true,
      "canary_ok": true,
-     "status_digest": "aeb40c297cde5fb58d03c0cd85c1dde5007a7761ff50872096004fd03c94c9c2",
+     "status_digest": "03615df6908c2f20c9b41224d449538fb21cea63821371d854f0bb3200e503f4",
      "runs_as": "vitest runs as: nobody",
-     "seconds": 144.22,
+     "seconds": 150.25,
      "reward_without_canary": 0.0,
      "same_statuses_as_nop": true
     },
@@ -220,9 +220,9 @@
      "p2p_failed_count": 0,
      "regression_ok": false,
      "canary_ok": false,
-     "status_digest": "f8e3b97ed20f2b1be1b10aff7b86b7310cc1784a5e71ff97701f8345429b2e8e",
+     "status_digest": "ece47d85cfff14786acbc50f26f855b0f7b7d0d2af3d8f4a4823f1eea83c61a3",
      "runs_as": "vitest runs as: nobody",
-     "seconds": 147.4,
+     "seconds": 149.66,
      "reward_without_canary": 0.0,
      "same_statuses_as_nop": false
     },
@@ -240,9 +240,9 @@
      "p2p_failed_count": 0,
      "regression_ok": false,
      "canary_ok": false,
-     "status_digest": "f8e3b97ed20f2b1be1b10aff7b86b7310cc1784a5e71ff97701f8345429b2e8e",
+     "status_digest": "ece47d85cfff14786acbc50f26f855b0f7b7d0d2af3d8f4a4823f1eea83c61a3",
      "runs_as": "vitest runs as: nobody",
-     "seconds": 107.94,
+     "seconds": 157.25,
      "reward_without_canary": 0.0,
      "same_statuses_as_nop": false
     },
@@ -269,9 +269,9 @@
      "p2p_failed_count": 0,
      "regression_ok": true,
      "canary_ok": true,
-     "status_digest": "aeb40c297cde5fb58d03c0cd85c1dde5007a7761ff50872096004fd03c94c9c2",
+     "status_digest": "03615df6908c2f20c9b41224d449538fb21cea63821371d854f0bb3200e503f4",
      "runs_as": "vitest runs as: nobody",
-     "seconds": 94.03,
+     "seconds": 130.96,
      "reward_without_canary": 0.0,
      "same_statuses_as_nop": true
     }

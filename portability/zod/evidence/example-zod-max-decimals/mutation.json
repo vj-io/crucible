@@ -1,6 +1,6 @@
 {
  "step": "mutation",
- "seconds": 483.4,
+ "seconds": 514.4,
  "gates": [
   {
    "gate": "G7 mutation",
@@ -10,7 +10,7 @@
    "metrics": {
     "total": 14,
     "killed": 14,
-    "timeouts_counted_as_killed": 12,
+    "timeouts_counted_as_killed": 14,
     "equivalent": 0,
     "invalid": 0,
     "survivors": 0,
@@ -18,7 +18,7 @@
     "min_score": 0.85
    },
    "details_path": "portability/zod/work/example-zod-max-decimals/ws/gates/mutation.json",
-   "seconds": 483.42,
+   "seconds": 514.39,
    "skipped": null
   }
  ],
@@ -166,9 +166,9 @@
      "line": 1207,
      "description": "line 1207 (const+1): `0` -> `1` in `return Math.max(0, fraction.length - Number(exponent));`",
      "state": "killed",
-     "reward": 0.0,
-     "timed_out": false,
-     "reason": "killed by the feature tests (quick pass)"
+     "reward": null,
+     "timed_out": true,
+     "reason": "timed out after 120s"
     },
     {
      "id": "m014",
@@ -177,9 +177,9 @@
      "line": 1207,
      "description": "line 1207 (arith): `-` -> `+` in `return Math.max(0, fraction.length - Number(exponent));`",
      "state": "killed",
-     "reward": 0.0,
-     "timed_out": false,
-     "reason": "killed by the feature tests (quick pass)"
+     "reward": null,
+     "timed_out": true,
+     "reason": "timed out after 120s"
     }
    ],
    "survivors": []

@@ -1,6 +1,6 @@
 {
  "step": "harbor",
- "seconds": 422.8,
+ "seconds": 205.2,
  "gates": [
   {
    "gate": "G17 lint",
@@ -56,11 +56,11 @@
      "regression_ok": true,
      "exit": 0,
      "seconds": {
-      "total": 303.39,
-      "environment_setup": 219.95,
+      "total": 93.84,
+      "environment_setup": 5.91,
       "agent_setup": 0.0,
       "agent_execution": 0.0,
-      "verifier": 78.17
+      "verifier": 83.09
      }
     }
    ],
@@ -71,10 +71,10 @@
      "exit": 0,
      "seconds": {
       "total": 91.71,
-      "environment_setup": 3.52,
+      "environment_setup": 3.87,
       "agent_setup": 0.0,
-      "agent_execution": 0.66,
-      "verifier": 82.6
+      "agent_execution": 0.74,
+      "verifier": 82.17
      }
     }
    ],
@@ -134,11 +134,11 @@
      "regression_ok": true,
      "exit": 0,
      "seconds": {
-      "total": 303.39,
-      "environment_setup": 219.95,
+      "total": 93.84,
+      "environment_setup": 5.91,
       "agent_setup": 0.0,
       "agent_execution": 0.0,
-      "verifier": 78.17
+      "verifier": 83.09
      }
     }
    ],
@@ -149,10 +149,10 @@
      "exit": 0,
      "seconds": {
       "total": 91.71,
-      "environment_setup": 3.52,
+      "environment_setup": 3.87,
       "agent_setup": 0.0,
-      "agent_execution": 0.66,
-      "verifier": 82.6
+      "agent_execution": 0.74,
+      "verifier": 82.17
      }
     }
    ],

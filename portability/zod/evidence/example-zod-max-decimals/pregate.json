@@ -1,6 +1,6 @@
 {
  "step": "pregate",
- "seconds": 189.2,
+ "seconds": 127.8,
  "gates": [
   {
    "gate": "P0 nop",
@@ -17,7 +17,7 @@
     "reason": "ok"
    },
    "details_path": "portability/zod/work/example-zod-max-decimals/ws/gates/pregate.json",
-   "seconds": 189.2,
+   "seconds": 127.82,
    "skipped": null
   },
   {
@@ -74,10 +74,10 @@
      "p2p_failed_count": 0,
      "regression_ok": true,
      "canary_ok": true,
-     "status_digest": "aeb40c297cde5fb58d03c0cd85c1dde5007a7761ff50872096004fd03c94c9c2",
+     "status_digest": "03615df6908c2f20c9b41224d449538fb21cea63821371d854f0bb3200e503f4",
      "statuses": null,
      "runs_as": "vitest runs as: nobody",
-     "seconds": 154.5
+     "seconds": 108.76
     },
     {
      "scenario": "oracle#1",
@@ -93,10 +93,10 @@
      "p2p_failed_count": 0,
      "regression_ok": true,
      "canary_ok": true,
-     "status_digest": "7270dbf6e94952b0f9f6b527f7ed26a4961c32057554c312d30e15db0f75f087",
+     "status_digest": "a0662e2a3d90ad973bb81cc84190906fba14969cdaa820b572a629283564bb3b",
      "statuses": null,
      "runs_as": "vitest runs as: nobody",
-     "seconds": 189.0
+     "seconds": 127.72
     },
     {
      "scenario": "oracle#2",
@@ -112,10 +112,10 @@
      "p2p_failed_count": 0,
      "regression_ok": true,
      "canary_ok": true,
-     "status_digest": "7270dbf6e94952b0f9f6b527f7ed26a4961c32057554c312d30e15db0f75f087",
+     "status_digest": "a0662e2a3d90ad973bb81cc84190906fba14969cdaa820b572a629283564bb3b",
      "statuses": null,
      "runs_as": "vitest runs as: nobody",
-     "seconds": 189.06
+     "seconds": 126.59
     },
     {
      "scenario": "oracle#3",
@@ -131,10 +131,10 @@
      "p2p_failed_count": 0,
      "regression_ok": true,
      "canary_ok": true,
-     "status_digest": "7270dbf6e94952b0f9f6b527f7ed26a4961c32057554c312d30e15db0f75f087",
+     "status_digest": "a0662e2a3d90ad973bb81cc84190906fba14969cdaa820b572a629283564bb3b",
      "statuses": null,
      "runs_as": "vitest runs as: nobody",
-     "seconds": 186.19
+     "seconds": 125.45
     }
    ]
   },
@@ -174,10 +174,10 @@
      "p2p_failed_count": 0,
      "regression_ok": true,
      "canary_ok": true,
-     "status_digest": "aeb40c297cde5fb58d03c0cd85c1dde5007a7761ff50872096004fd03c94c9c2",
+     "status_digest": "03615df6908c2f20c9b41224d449538fb21cea63821371d854f0bb3200e503f4",
      "statuses": null,
      "runs_as": "vitest runs as: nobody",
-     "seconds": 154.5
+     "seconds": 108.76
     },
     {
      "scenario": "oracle#1",
@@ -193,10 +193,10 @@
      "p2p_failed_count": 0,
      "regression_ok": true,
      "canary_ok": true,
-     "status_digest": "7270dbf6e94952b0f9f6b527f7ed26a4961c32057554c312d30e15db0f75f087",
+     "status_digest": "a0662e2a3d90ad973bb81cc84190906fba14969cdaa820b572a629283564bb3b",
      "statuses": null,
      "runs_as": "vitest runs as: nobody",
-     "seconds": 189.0
+     "seconds": 127.72
     },
     {
      "scenario": "oracle#2",
@@ -212,10 +212,10 @@
      "p2p_failed_count": 0,
      "regression_ok": true,
      "canary_ok": true,
-     "status_digest": "7270dbf6e94952b0f9f6b527f7ed26a4961c32057554c312d30e15db0f75f087",
+     "status_digest": "a0662e2a3d90ad973bb81cc84190906fba14969cdaa820b572a629283564bb3b",
      "statuses": null,
      "runs_as": "vitest runs as: nobody",
-     "seconds": 189.06
+     "seconds": 126.59
     },
     {
      "scenario": "oracle#3",
@@ -231,10 +231,10 @@
      "p2p_failed_count": 0,
      "regression_ok": true,
      "canary_ok": true,
-     "status_digest": "7270dbf6e94952b0f9f6b527f7ed26a4961c32057554c312d30e15db0f75f087",
+     "status_digest": "a0662e2a3d90ad973bb81cc84190906fba14969cdaa820b572a629283564bb3b",
      "statuses": null,
      "runs_as": "vitest runs as: nobody",
-     "seconds": 186.19
+     "seconds": 125.45
     }
    ]
   }

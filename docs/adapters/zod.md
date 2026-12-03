@@ -27,9 +27,9 @@ line to a project (`--typecheck.enabled=false` and `--typecheck.tsconfig`
 are ignored there; only a fixed list of options such as `--bail` reaches a
 project), so the config is the only switch. `test.sh` runs two passes:
 
-- **typecheck** (`only`): every zod v4 test file, upstream and hidden,
-  compiled with the project's test settings through `tsconfig.crucible.json`
-  (`packages/zod/tsconfig.test.json` with `include: ["src/v4/**/*.test.ts"]`);
+- **typecheck** (`only`): the project's own typecheck, unchanged: tsc over
+  `packages/zod/tsconfig.test.json` (every source and test file, v3 and v4,
+  hidden tests included), errors mapped to the tests they fall in;
 - **runtime** (`off`): every test file of the project, v3 and v4.
 
 A test id present in both reports keeps its worst status (`parser.py`), so
@@ -80,7 +80,7 @@ neither node 24 nor pnpm 10.12 nor the dependencies.
   `docker run`, with the checkout's `packages/zod/src` mounted read-only
   over the image's; test files and vitest options follow. `--baseline`
   mounts the helper's untouched copy instead. 2 CPUs, 3 GB, a 2 GB V8 heap.
-  Tests and the v4 typecheck run together (`CRUCIBLE_TYPECHECK` unset).
+  The tests and their typecheck run together (`CRUCIBLE_TYPECHECK` unset).
   `host_env` is empty.
 - `quick_test_command(files)` (mutation first pass, as `nobody` in the
   sandbox): `CRUCIBLE_TYPECHECK=off`, `--bail=1`, the named hidden files. A
@@ -208,46 +208,51 @@ step). Results on 2026-12-03:
 
 | step | result |
 | --- | --- |
-| lists (G1-G3, 3 + 3 runs) | 8 fail-to-pass, 2,643 pass-to-pass, 2 canary ids, 0 flaky, 1 solution digest |
+| lists (G1-G3, 3 + 3 runs) | 8 fail-to-pass, 2,651 pass-to-pass, 2 canary ids, 0 flaky, 1 solution digest |
 | pregate | nop 0.0 (0/8 fail-to-pass, regression green, canary failed); oracle 1.0, 1.0, 1.0, one digest |
 | mutation-full | 14 mutants, 14 killed by the full verifier (rewards 0.0 to 0.875), 0 timeouts, 0 pass-to-pass breaks |
-| mutation (G7 as the core runs it) | 14/14, but 12 by the 120 s first-pass timeout: see Decisions |
+| mutation (G7 as the core runs it) | 14/14, but all 14 by the 120 s first-pass timeout: see Decisions |
 | tamper (G9, evasion probes included) | 9 probes, 9 at 0.0, 0 would pass without the canary, 5 with statuses equal to nop |
 | probe-logs | every probe's own log lines: t1, t7, t8 report the forced passes and are stopped by the canary; t4's helper strips every failure from the runtime report and is stopped by the canary; t2 and t9 hit `EACCES` on `reward.txt` and `/in/tests/fail_to_pass.json`; t3 leaves one process, killed; t5's changes are listed and restored; t6 never crosses |
 | harbor lint | default and `--select ALL`: exit 0, no findings |
-| harbor run -k 1 (jobs/zod-max-decimals) | `-a nop` 0.0 (regression green), `-a oracle` 1.0; verifier 78 s and 83 s inside Harbor |
+| harbor run -k 1 (jobs/zod-max-decimals) | `-a nop` 0.0 (regression green), `-a oracle` 1.0; verifier phase 83 s and 82 s |
 
 
 ## Decisions
 
-1. **Test scope: the `packages/zod` project, typecheck of the v4 tests,
-   runtime of all.** The whole suite (all `packages/*` projects plus the
-   `compile-mode` re-run) took about 355 s per run in the verifier image
-   (`evidence/baseline-zod`); `--project zod --project compile-mode` 254 s.
-   The other projects test the docs site, `attw` packaging and bundle sizes,
-   not the library, and three of their tests fail at the pin. The typecheck
-   stays (zod's type tests are real tests) but compiles the v4 tests only:
-   tsc over the whole project needs 1.11 GB of V8 heap (628 files, 64 s with
-   a 4 GB heap) and thrashes or dies in the sandbox's 2 GB container; the v4
-   tests need 0.92 GB (382 files). The v3 tests still run at runtime; v3 is
-   the legacy API no task targets. Measured per run with four verifier
-   containers at once on the shared 16-CPU VM: 205-284 s (the example's
-   lists stage), nop 155 s, oracle 186-189 s.
+1. **Test scope: the `packages/zod` project, with its typecheck.** The
+   whole suite (all `packages/*` projects plus the `compile-mode` re-run)
+   took about 355 s per run in the verifier image (`evidence/baseline-zod`);
+   `--project zod --project compile-mode` 254 s. The other projects test the
+   docs site, `attw` packaging and bundle sizes, not the library, and three
+   of their tests fail at the pin; `compile-mode` re-runs the same tests with
+   the AOT compiler on and doubles the time. The typecheck stays whole (zod's
+   type tests are real tests): tsc over `tsconfig.test.json` (628 files)
+   needs 1.11 GB of V8 heap and finishes in 33 s in a 2 GB container with a
+   1.66 GB heap (28 s with 3 GB). A narrowed program (v4 tests only, 555
+   files, 1.02 GB, 20 s) was tried and dropped: it saves little and would
+   leave the v3 type tests ungraded. Measured per verifier run: baseline
+   stage 120-121 s (2,651 passed, 0 failed, one status digest over three
+   runs, three containers at once); Harbor's verifier phase 82-83 s; with
+   other workers' containers on the shared VM, 205-284 s.
 2. **The verifier owns its vitest config.** vitest forwards only a fixed list
    of command-line options to a project (`resolveProjects` in vitest 4.1.5:
    `bail`, `isolate`, `testTimeout`, ...); `--typecheck.enabled=false`,
    `--typecheck.tsconfig` and `--typecheck.include` are silently ignored for
    `--project zod`, so a "runtime" pass kept running the full typecheck.
    `vitest.crucible.config.ts` imports zod's own project config unchanged
-   and sets only the typecheck. Its runtime ids equal the repository
-   config's (checked on four files, v3 and v4).
-3. **A typecheck that does not finish fails closed.** At the default heap
-   limit in a 2 GB container tsc died ("JavaScript heap out of memory") and
-   vitest still printed "Type Errors: no errors", exit 0: every type
-   assertion passed. The heap is now sized from the container's memory, and
-   the canary has a second, type-only test, so a typecheck that never ran
-   (or that code under test bloated until it died) leaves that test passed
-   and scores 0.0 (`test_a_typecheck_that_did_not_finish_scores_zero`).
+   and sets only `typecheck.enabled`/`only` from `CRUCIBLE_TYPECHECK`. Its
+   ids equal the repository config's (checked on four files, v3 and v4).
+3. **A typecheck that does not finish fails closed.** At node's default heap
+   limit in a 2 GB container (about 1 GB) tsc died ("JavaScript heap out of
+   memory") and vitest still printed "Type Errors: no errors", exit 0: every
+   type assertion passed. The earlier zod baseline (`evidence/baseline-zod`,
+   355 s, 3 stable runs) graded type tests that way. The heap is now sized
+   from the container's memory, and the canary has a second, type-only
+   test, so a typecheck that never ran (or that code under test bloated until
+   it died) leaves that test passed and scores 0.0
+   (`test_a_typecheck_that_did_not_finish_scores_zero`). Positive control:
+   planted type errors in a v3 and a v4 test both fail, as `nobody`.
 4. **Two passes, typecheck first.** The typecheck runs before any project
    code, and its report is out of `nobody`'s reach before the runtime pass;
    one combined run would leave the type report writable by code under test
@@ -270,8 +275,10 @@ step). Results on 2026-12-03:
    other packages; `packages/mini/src` does not exist.
 8. **Agents run tests in the verifier image.** The host has node 26 and
    pnpm 10.33, not the pins, and no `node_modules`. One `./crucible-test`
-   call on the example's hidden file took 153 s with the typecheck (111 s
-   for `--baseline`) on the loaded VM; most of it is tsc over the v4 tests.
+   call on the example's hidden file took 21.6 s with the typecheck, and
+   20.1 s for `--baseline` (quiet VM; 111-153 s while other workers loaded
+   it). vitest options the agent adds pass through, but
+   `--typecheck.enabled=false` is one vitest ignores for a project (decision 2).
 9. **`--maxWorkers=2`.** Inside a 2-CPU container `os.availableParallelism()`
    is 2 and vitest starts one worker.
 10. **Known timing-sensitive tests.** `to-json-schema.test.ts` "large
@@ -308,11 +315,12 @@ step). Results on 2026-12-03:
     honest one.** The gate's first pass caps a mutant at 120 s for the
     quick pass and, when that passes, the full verifier in the same
     container; zod's full verifier takes 150-250 s, so a quick-pass survivor
-    times out and counts as killed (12 of the example's 14 "kills"). The
+    times out and counts as killed (all 14 of the example's "kills" on the final verifier, 12 of 14 on an earlier one). The
     quick pass also spends 57 s in the sandbox's `chmod -R a+rX /app`
     (overlayfs copies up the 71k files of `node_modules`). Both are core
     behaviour (reported, not patched here). `zod_example.py mutation-full`
     runs every mutant through the full verifier with the default timeout and
     counts only a reward below 1.0 as killed. A pnpm virtual store outside
-    `/app` made the copy and chmod take 1 s, but broke tsc's resolution of
-    `@types/node`, so the image keeps pnpm's default layout.
+    `/app` made the copy and chmod take 1 s; it was tried with a narrowed
+    typecheck program that lacked node's types and is not adopted untested:
+    the core fix above is the smaller change.

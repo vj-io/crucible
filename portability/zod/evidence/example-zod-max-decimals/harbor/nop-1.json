@@ -16,7 +16,7 @@
    "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r4_other_checks_still_apply",
    "packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r5_rejects_an_invalid_max"
   ],
-  "p2p_total": 2643,
+  "p2p_total": 2651,
   "p2p_failed": [],
   "regression_ok": true,
   "canary_ok": true
@@ -31,24 +31,24 @@
     "Breaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m"
    ],
    "tail": [
-    "JUNIT report written to /tmp/tmp.u0SEEW43Us/junit.xml",
+    "JUNIT report written to /tmp/tmp.FpyZkJwh5V/junit.xml",
     "vitest typecheck exit code: 1",
     "--- runtime pass",
-    "JUNIT report written to /tmp/tmp.ikxgBflrCI/junit.xml",
+    "JUNIT report written to /tmp/tmp.uCFYokcCN9/junit.xml",
     "vitest runtime exit code: 1"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 303.39,
-  "environment_setup": 219.95,
+  "total": 93.84,
+  "environment_setup": 5.91,
   "agent_setup": 0.0,
   "agent_execution": 0.0,
-  "verifier": 78.17
+  "verifier": 83.09
  },
- "trial": "jobs/zod-max-decimals/nop-1/2026-12-03__13-22-43/zod-max-decimals__x9ovttt",
+ "trial": "jobs/zod-max-decimals/nop-1/2026-12-03__14-24-06/zod-max-decimals__EAnBbcP",
  "agent": "nop",
  "exit": 0,
- "wall_seconds": 320.37
+ "wall_seconds": 103.12
 }
