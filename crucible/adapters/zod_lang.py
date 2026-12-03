@@ -518,16 +518,26 @@ def _ere_escape(text: str) -> str:
 
 
 def novelty_probes(names: list[str]) -> list[str]:
-    """One ERE per new name: an option key (`unique: true`, `unique=`) is
-    searched as a key, `Class.method` as `.method`, an identifier as a word,
-    anything else as literal text."""
+    """One ERE per new name: a key with a quoted value (`format: "isbn"`)
+    is searched as that key and value, since the key alone is common; any
+    other option key (`unique: true`, `unique=`) as a key, `Class.method` as
+    `.method`, an identifier as a word, anything else as literal text."""
     ident = r"[A-Za-z_$][A-Za-z0-9_$]*"
     probes = []
     for raw in names:
         n = raw.strip()
         if not n:
             continue
-        if re.fullmatch(rf"{ident}\s*[:=].*", n):
+        if m := re.fullmatch(rf"({ident})\s*[:=]\s*([\"'`])(.+)\2", n):
+            key, value = m.group(1), m.group(3)
+            quote = "[\"'`]"
+            probes.append(
+                rf"\b{_ere_escape(key)}[[:space:]]*[?]?[[:space:]]*[:=][[:space:]]*"
+                + quote
+                + _ere_escape(value)
+                + quote
+            )
+        elif re.fullmatch(rf"{ident}\s*[:=].*", n):
             key = re.split(r"[:=]", n, maxsplit=1)[0].strip()
             probes.append(rf"\b{_ere_escape(key)}[[:space:]]*[?]?[[:space:]]*:")
         elif re.fullmatch(rf"{ident}(\.{ident})+(\(\))?", n):

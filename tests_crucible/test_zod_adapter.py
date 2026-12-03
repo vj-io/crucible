@@ -273,6 +273,19 @@ def test_private_names():
     assert ZOD.private_names("export function decimalPlaces(v: number) {") == []
 
 
+def test_a_key_with_a_quoted_value_is_searched_with_its_value():
+    """`format: "isbn"`: the key is everywhere in zod, the value is the new
+    part (a key-only probe once rejected a new format with 246 hits)."""
+    specs = ZOD.novelty_pathspecs()
+    isbn, email = ZOD.novelty_probes(['format: "isbn"', "format: 'email'"])
+    assert (
+        isbn
+        == r"\bformat[[:space:]]*[?]?[[:space:]]*[:=][[:space:]]*" + "[\"'`]isbn[\"'`]"
+    )
+    assert not git_grep(ZOD, ZOD.base_commit, ere(isbn), specs)
+    assert git_grep(ZOD, ZOD.base_commit, ere(email), specs)  # positive control
+
+
 def test_novelty_probes_find_names_in_the_clone():
     probes = ZOD.novelty_probes(
         [
