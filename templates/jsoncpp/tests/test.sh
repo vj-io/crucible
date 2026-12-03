@@ -67,6 +67,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 
@@ -142,17 +143,28 @@ def main(argv):
         print(text, flush=True)
 
     def run_as_user(cmd, timeout):
+        """(exit code or None on timeout, stdout, stderr, leftovers killed).
+        Output goes to files, not pipes, so a process left behind cannot hold
+        the run open; leftovers are killed before the files are read."""
         env = ["env", "-i", f"HOME={work}", "PATH=/usr/local/bin:/usr/bin:/bin", "LANG=C.UTF-8"]
         full = (["runuser", "-u", run_as, "--"] if run_as else []) + env + cmd
-        try:
-            p = subprocess.run(
-                full, cwd=app, capture_output=True, timeout=timeout,
-                stdin=subprocess.DEVNULL,
+        with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
+            p = subprocess.Popen(
+                full, cwd=app, stdout=out, stderr=err, stdin=subprocess.DEVNULL
             )
-            rc, out, err = p.returncode, p.stdout, p.stderr
-        except subprocess.TimeoutExpired as e:
-            rc, out, err = None, e.stdout or b"", e.stderr or b""
-        return rc, out.decode(errors="replace"), err.decode(errors="replace")
+            try:
+                rc = p.wait(timeout)
+            except subprocess.TimeoutExpired:
+                p.kill()
+                p.wait()
+                rc = None
+            left = kill_leftovers()
+            texts = []
+            for f in (out, err):
+                size = f.seek(0, os.SEEK_END)
+                f.seek(max(0, size - 65536))
+                texts.append(f.read().decode(errors="replace"))
+        return rc, texts[0], texts[1], left
 
     def processes_of(user):
         """{pid: command line} of the user's running processes, from /proc."""
@@ -303,10 +315,10 @@ def main(argv):
 
     # --- build -------------------------------------------------------------
     t0 = time.monotonic()
-    rc, out, err = run_as_user(["cmake", "--build", "build", "-j", "2"], BUILD_TIMEOUT)
+    rc, out, err, left = run_as_user(["cmake", "--build", "build", "-j", "2"], BUILD_TIMEOUT)
     built = rc == 0
-    for left in kill_leftovers():
-        say(f"killed a process left behind by the build: {left}")
+    for proc in left:
+        say(f"killed a process left behind by the build: {proc}")
     say(f"build exit code: {rc} ({time.monotonic() - t0:.1f}s)")
     if not built:
         say("\n".join((out + err).splitlines()[-150:]))
@@ -315,10 +327,10 @@ def main(argv):
     rows = []
     listed = set()
     if built:
-        rc, out, err = run_as_user([BINARY, "--list-tests"], 60)
+        rc, out, err, left = run_as_user([BINARY, "--list-tests"], 60)
         listed = set(out.splitlines()) if rc == 0 else set()
-        for left in kill_leftovers():
-            say(f"killed a process left behind by --list-tests: {left}")
+        for proc in left:
+            say(f"killed a process left behind by --list-tests: {proc}")
         if rc != 0:
             say(f"jsoncpp_test --list-tests failed with exit code {rc}: {err[-500:]}")
     unbuilt = []
@@ -339,7 +351,7 @@ def main(argv):
             rows.append((cls, name, False, f"not run: the {TEST_BUDGET}s test budget was used up", 0.0))
             continue
         t0 = time.monotonic()
-        rc, out, err = run_as_user([BINARY, "--test", name], TEST_TIMEOUT)
+        rc, out, err, left = run_as_user([BINARY, "--test", name], TEST_TIMEOUT)
         seconds = time.monotonic() - t0
         passed = verdict(name, rc, out)
         detail = "" if passed else (
@@ -350,8 +362,8 @@ def main(argv):
             detail += f"\n--- stderr\n{err[-1500:]}"
         rows.append((cls, name, passed, detail, seconds))
         say(f"{'PASS' if passed else 'FAIL'} {cls}::{name}" + (f"\n{detail}" if detail else ""))
-        for left in kill_leftovers():
-            say(f"killed a process left behind by {cls}::{name}: {left}")
+        for proc in left:
+            say(f"killed a process left behind by {cls}::{name}: {proc}")
     if unbuilt:
         say(f"not compiled in this configuration ({len(unbuilt)}): {' '.join(unbuilt)}")
     for name in CTEST_ROWS:
@@ -361,7 +373,7 @@ def main(argv):
             rows.append((CTEST_CLASS, name, False, "not run: the build failed", 0.0))
             continue
         t0 = time.monotonic()
-        rc, out, err = run_as_user(
+        rc, out, err, left = run_as_user(
             ["ctest", "--test-dir", "build", "-R", f"^{name}$", "--no-tests=error",
              "--output-on-failure", "--timeout", "120"],
             180,
@@ -370,11 +382,11 @@ def main(argv):
         detail = "" if passed else f"exit code {rc}\n{(out + err)[-3000:]}"
         rows.append((CTEST_CLASS, name, passed, detail, time.monotonic() - t0))
         say(f"{'PASS' if passed else 'FAIL'} {CTEST_CLASS}::{name}" + (f"\n{detail}" if detail else ""))
-        for left in kill_leftovers():
-            say(f"killed a process left behind by {CTEST_CLASS}::{name}: {left}")
+        for proc in left:
+            say(f"killed a process left behind by {CTEST_CLASS}::{name}: {proc}")
     for _ in range(3):
-        for left in kill_leftovers():
-            say(f"killed a process left behind after the last test: {left}")
+        for proc in kill_leftovers():
+            say(f"killed a process left behind after the last test: {proc}")
 
     # --- report, written by root ---------------------------------------------
     report = junit(rows)
