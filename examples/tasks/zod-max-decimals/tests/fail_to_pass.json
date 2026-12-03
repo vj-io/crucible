@@ -1,0 +1,10 @@
+[
+"packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r1_returns_a_chainable_number_schema",
+"packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r2_accepts_at_most_max_decimal_places",
+"packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r2_zero_accepts_integers_only",
+"packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r3_counts_exponent_forms",
+"packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r4_custom_message",
+"packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r4_default_issue",
+"packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r4_other_checks_still_apply",
+"packages/zod/src/v4/classic/tests/max-decimals-feature.test.ts::test_r5_rejects_an_invalid_max"
+]

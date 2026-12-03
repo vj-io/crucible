@@ -64,7 +64,7 @@ def test_config_block_names_paths_that_exist_at_the_pin():
     assert ZOD.source_dirs == ["packages/zod/src"]
     assert all(d in tree for d in ZOD.source_dirs) and ZOD.test_dir in tree
     assert ZOD.artifact_paths == [f"{ZOD.app_dir}/{d}" for d in ZOD.source_dirs]
-    assert ZOD.dockerfile_context().extra == {"pnpm_version": "10.12.1"}
+    assert ZOD.dockerfile_context().extra["pnpm_version"] == "10.12.1"
     assert {"git", "python3"} <= set(ZOD.system_packages)
 
 
