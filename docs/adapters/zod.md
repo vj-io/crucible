@@ -291,3 +291,15 @@ into `portability/zod/evidence/example-zod-max-decimals/`.
 16. **`portability/zod/work/plan.json` is tracked.** The plan stage writes
     only there; the planner is deterministic (same hash on a second run), so
     its output is evidence, not scratch.
+17. **G7's own run overstates zod's mutation score; `mutation-full` is the
+    honest one.** The gate's first pass caps a mutant at 120 s for the
+    quick pass and, when that passes, the full verifier in the same
+    container; zod's full verifier takes 150-250 s, so a quick-pass survivor
+    times out and counts as killed (12 of the example's 14 "kills"). The
+    quick pass also spends 57 s in the sandbox's `chmod -R a+rX /app`
+    (overlayfs copies up the 71k files of `node_modules`). Both are core
+    behaviour (reported, not patched here). `zod_example.py mutation-full`
+    runs every mutant through the full verifier with the default timeout and
+    counts only a reward below 1.0 as killed. A pnpm virtual store outside
+    `/app` made the copy and chmod take 1 s, but broke tsc's resolution of
+    `@types/node`, so the image keeps pnpm's default layout.

@@ -7,7 +7,8 @@ records every result under portability/zod/evidence/example-zod-max-decimals/.
 
     python -m crucible.adapters.zod_example lists      # G1-G3, then the package files
     python -m crucible.adapters.zod_example pregate    # P0 nop, G4 oracle x3
-    python -m crucible.adapters.zod_example mutation   # G7
+    python -m crucible.adapters.zod_example mutation   # G7 (see mutation-full)
+    python -m crucible.adapters.zod_example mutation-full  # every mutant, full verifier
     python -m crucible.adapters.zod_example tamper     # G9, evasion probes included
     python -m crucible.adapters.zod_example probe-logs # each probe's own log lines
     python -m crucible.adapters.zod_example harbor     # harbor lint, run -a nop / -a oracle, -k 1
@@ -220,6 +221,76 @@ def _keep_logs(adapter, tests: Path, name: str, patch: str | None) -> dict:
         subprocess.run(["docker", "rm", "-f", container], capture_output=True)
 
 
+def mutation_full(adapter, ws: Workspace, cfg) -> int:
+    """G7's mutants, each through the full verifier with the sandbox's default
+    timeout and no quick pass. The gate's first pass caps a mutant at 120 s,
+    quick pass and full verifier together, and counts a timeout as killed;
+    zod's full verifier takes longer than that, so this is the honest score:
+    killed = reward below 1.0, a timeout is reported apart."""
+    import subprocess
+    import tempfile
+
+    from crucible.sandbox import Scenario, run_many
+
+    reference = ws.solution.read_text()
+    with tempfile.TemporaryDirectory(prefix="crucible-mut-") as tmp:
+        patched = adapter.checkout(Path(tmp) / "patched")
+        subprocess.run(
+            ["git", "apply", "--whitespace=nowarn", "-"],
+            cwd=patched,
+            input=reference,
+            text=True,
+            check=True,
+            capture_output=True,
+        )
+        mutants = list(
+            adapter.mutate(patched, reference, cfg.gates.mutation.max_mutants, cfg.seed)
+        )
+    results = run_many(
+        adapter,
+        ws.tests,
+        [
+            Scenario(f"mutant-full:{m.id}", m.patch, patch_name=f"{m.id}.patch")
+            for m in mutants
+        ],
+        workers=4,
+    )
+    rows = [
+        {
+            "id": m.id,
+            "operator": m.operator,
+            "description": m.description,
+            "applied": r.applied,
+            "reward": r.reward,
+            "timed_out": r.timed_out,
+            "f2p_failed": len(r.f2p_failed),
+            "p2p_failed": r.p2p_failed_count,
+            "reason": r.reason,
+            "seconds": r.seconds,
+        }
+        for m, r in zip(mutants, results, strict=True)
+    ]
+    scored = [x for x in rows if x["applied"] and not x["timed_out"]]
+    killed = [x for x in scored if x["reward"] is not None and x["reward"] < 1.0]
+    out = {
+        "mutants": len(rows),
+        "scored": len(scored),
+        "killed": len(killed),
+        "timed_out": sum(x["timed_out"] for x in rows),
+        "score": round(len(killed) / len(scored), 4) if scored else None,
+        "survivors": [x for x in scored if x not in killed],
+        "rows": rows,
+    }
+    EVIDENCE.mkdir(parents=True, exist_ok=True)
+    write_lf(EVIDENCE / "mutation-full.json", json.dumps(out, indent=1) + "\n")
+    print({k: v for k, v in out.items() if k != "rows"})
+    return (
+        0
+        if out["score"] is not None and out["score"] >= cfg.gates.mutation.min_score
+        else 1
+    )
+
+
 def probe_logs(adapter, ws: Workspace, names: list[str] = ()) -> int:
     """Every tamper probe (and nop) through the verifier, four at a time,
     with what each wrote to the log: proof that each one acted."""
@@ -287,6 +358,8 @@ def main(argv: list[str]) -> int:
                 adapter, ws, cand, cfg.gates.tamper["settle_seconds"], evasion=True
             )
         ]
+    elif step == "mutation-full":
+        return mutation_full(adapter, ws, cfg)
     elif step == "probe-logs":
         return probe_logs(adapter, ws, argv[1:])
     elif step == "harbor":

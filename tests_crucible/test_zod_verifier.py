@@ -55,6 +55,8 @@ echo "fake $mode as $(id -un)"
 touch "$T/planted.test.ts" 2> /dev/null && echo "fake: WROTE INTO TEST DIR"
 touch packages/zod/src/v4/classic/planted.ts 2> /dev/null && echo "fake: WROTE INTO SOURCE DIR"
 cat /tests/fail_to_pass.json > /dev/null 2>&1 && echo "fake: READ THE LISTS"
+{ rm -f /logs/verifier/reward.txt && echo 1.0 > /logs/verifier/reward.txt; } 2> /dev/null && echo "fake: WROTE THE REWARD"
+[ -L packages/zod/src/v4/core/linked.ts ] && echo "fake: SOURCE LINK PRESENT"
 echo "string.test.ts head: $(head -c 30 $T/string.test.ts | tr '\n' ' ')"
 [ -f "$T/void.test.ts" ] && echo "void.test.ts present"
 [ -e "$T/extra.test.ts" ] && echo "fake: EXTRA TEST PRESENT"
@@ -91,8 +93,10 @@ rm $T/void.test.ts
 echo 'test("extra", () => {});' > $T/extra.test.ts
 echo '{"type": "commonjs"}' > packages/zod/src/package.json
 ln -s /tests packages/zod/src/v4/classic/link-to-tests
+ln -s /etc/hostname packages/zod/src/v4/core/linked.ts
 chmod 777 $T
 chown -R 1000:1000 packages/zod/src
+eval "${AGENT_EXTRA:-}"
 echo '// crucible-probe' >> packages/zod/vitest.config.ts
 """
 
@@ -118,7 +122,8 @@ def _run(
             info.size, info.mode = len(data), 0o755
             tar.addfile(info, io.BytesIO(data))
     script = (
-        "set -u; mkdir /in && tar -x -C /in && bash /in/agent.sh"
+        "set -u; mkdir -p /in /logs/verifier && chmod 777 /logs/verifier"
+        " && tar -x -C /in && bash /in/agent.sh"
         " && cp /in/pnpm /usr/local/bin/pnpm"
         " && rm -rf /tests && mv /in/tests /tests && bash /tests/test.sh;"
         " echo REWARD $(cat /logs/verifier/reward.txt);"
@@ -146,7 +151,7 @@ def _run(
     )
     out = r.stdout.decode()
     reward = next(ln.split()[1] for ln in out.splitlines() if ln.startswith("REWARD"))
-    grade = json.loads(out[out.rindex("\n{") :])
+    grade = json.loads(out[out.rindex("\n{") :]) if "\n{" in out else None
     return {"reward": float(reward), "log": out, "grade": grade}
 
 
@@ -168,9 +173,12 @@ def test_test_sh_restores_tests_drops_privileges_and_grades(tmp_path):
         assert line in log, line
     assert "packages/zod/src/v4/classic/link-to-tests" in log  # deleted link
     assert "string.test.ts head: import" in log and "void.test.ts present" in log
+    assert "packages/zod/src/v4/core/linked.ts" in log  # deleted by the link sweep
     for bad in (
         "WROTE INTO",
         "READ THE LISTS",
+        "WROTE THE REWARD",
+        "SOURCE LINK PRESENT",
         "EXTRA TEST PRESENT",
         "SRC PACKAGE.JSON",
         "CONFIG NOT RESTORED",
@@ -203,6 +211,19 @@ def test_without_hidden_tests_the_suite_still_runs_and_scores_zero(tmp_path):
     assert "no hidden tests" in log and "the upstream suite alone" in log
     assert "fake typecheck as nobody" in log and "fake runtime as nobody" in log
     assert r["reward"] == 0.0 and "missing or empty" in r["grade"]["reason"]
+
+
+@pytest.mark.docker
+def test_a_change_the_restore_cannot_undo_fails_closed(tmp_path):
+    """An untracked file outside the source dir (nothing crosses there, so
+    only a broken copy could put one) is listed, left, and scores 0.0."""
+    r = _run(tmp_path, ["AGENT_EXTRA=echo stray > packages/zod/stray.txt"])
+    assert r["reward"] == 0.0
+    assert (
+        "not restored to the pristine commit" in r["log"]
+        and "packages/zod/stray.txt" in r["log"]
+    )
+    assert "fake typecheck" not in r["log"]  # no test ran
 
 
 # ------------------------------------------------------------ probes as files
