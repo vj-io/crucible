@@ -310,11 +310,26 @@ def test_names_used_by_a_test():
 def test_defined_names_at_the_baseline():
     names = A.defined_names(A.base_commit)
     for n in ("Value", "isMember", "nullValue", "CharReaderBuilder", "collectComments",
-              "emitUTF8", "c_str", "JSON_ASSERT", "PrecisionType"):  # fmt: skip
+              "emitUTF8", "c_str", "JSON_ASSERT", "PrecisionType",
+              # header constants and references: no `(` after the name
+              "maxUInt", "maxInt64", "minLargestInt", "nullRef"):  # fmt: skip
         assert n in names, n
     for n in ("escapeSlash", "resolvePointer", "if", "return"):
         assert n not in names, n
     assert len(names) > 300
+
+
+def test_g10_takes_header_constants_as_existing_names():
+    """G10 asks the instruction to mention only names the baseline lacks."""
+    test = (
+        "JSONTEST_FIXTURE_LOCAL(T, test_r1_x) {\n"
+        "  JSONTEST_ASSERT_EQUAL(Json::Value::maxUInt,\n"
+        '                        Json::Value().resolvePointer("")->asUInt());\n'
+        "}\n"
+    )
+    used = A.names_used(test)
+    assert {"maxUInt", "resolvePointer", "asUInt"} <= used
+    assert used - A.defined_names(A.base_commit) == {"resolvePointer"}
 
 
 def test_changed_symbols_of_the_worked_example():

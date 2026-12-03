@@ -274,6 +274,15 @@ def defined_names(texts: list[str]) -> set[str]:
     return names - KEYWORDS
 
 
+def declared_names(header: str) -> set[str]:
+    """Names a public header declares without a `(` after them: static
+    constants (`Value::maxUInt`), references (`Value::nullRef`) and data
+    members. Headers only, so local variables of the sources stay out."""
+    code = blank(header)
+    names = set(re.findall(r"\b([A-Za-z_]\w*)\s*(?:=(?!=)|;|\[|\{)", code))
+    return names - KEYWORDS
+
+
 # Members of standard types that tests call; not names of the library.
 STD_MEMBERS = frozenset(
     """c_str str size length empty substr data begin end cbegin cend front back
