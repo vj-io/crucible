@@ -277,7 +277,13 @@ change to one `.cpp` only that file and the links.
   make every pair of tasks collide at G16.
 - **`defined_names` counts every identifier followed by `(`**, called or
   declared, so a standard-library member the library itself uses (`c_str`)
-  is not reported by G10 as a new name a test uses.
+  is not reported by G10 as a new name a test uses. It also counts the
+  `static` data a public header declares (`Value::maxUInt`, `nullRef`,
+  `defaultRealPrecision`: 13 names at the baseline). Without them the forge
+  rejected one candidate at G10 for using `Json::Value::maxUInt`. A first
+  fix took every name a header declares (76), which also exempted data
+  members, inline-code locals and plain words such as `precision`; only
+  `static` names without a trailing `_` are taken.
 - **The worked example's hidden tests compile on the baseline** (a
   string-keyed writer setting), so all nine probes reach the runner; see
   "Tamper probes".

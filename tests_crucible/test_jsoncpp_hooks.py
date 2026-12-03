@@ -311,9 +311,16 @@ def test_defined_names_at_the_baseline():
     names = A.defined_names(A.base_commit)
     for n in ("Value", "isMember", "nullValue", "CharReaderBuilder", "collectComments",
               "emitUTF8", "c_str", "JSON_ASSERT", "PrecisionType",
-              # header constants and references: no `(` after the name
-              "maxUInt", "maxInt64", "minLargestInt", "nullRef"):  # fmt: skip
+              # static constants and references: no `(` after the name
+              "maxInt", "maxUInt", "maxInt64", "maxUInt64", "maxUInt64AsDouble",
+              "maxLargestInt", "maxLargestUInt", "minInt", "minInt64",
+              "minLargestInt", "null", "nullRef", "defaultRealPrecision"):  # fmt: skip
         assert n in names, n
+    # Near misses: header data members, inline-code locals and plain words
+    # stay out, or a test could name them without the instruction doing so.
+    for n in ("value_", "comments_", "a1", "a5", "found", "current", "lc",
+              "precision", "indentation", "string", "int64_t"):  # fmt: skip
+        assert n not in names, n
     for n in ("escapeSlash", "resolvePointer", "if", "return"):
         assert n not in names, n
     assert len(names) > 300

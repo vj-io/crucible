@@ -274,13 +274,19 @@ def defined_names(texts: list[str]) -> set[str]:
     return names - KEYWORDS
 
 
+_STATIC = re.compile(
+    r"^[ \t]*static\b[^;=(]*?\b([A-Za-z_]\w*)\s*(?:=(?!=)|;|\[|\{)", re.M
+)
+
+
 def declared_names(header: str) -> set[str]:
-    """Names a public header declares without a `(` after them: static
-    constants (`Value::maxUInt`), references (`Value::nullRef`) and data
-    members. Headers only, so local variables of the sources stay out."""
-    code = blank(header)
-    names = set(re.findall(r"\b([A-Za-z_]\w*)\s*(?:=(?!=)|;|\[|\{)", code))
-    return names - KEYWORDS
+    """Static data a public header declares (no `(` after the name):
+    constants such as `Value::maxUInt` and references such as
+    `Value::nullRef`. Not data members (`value_`), locals of inline code or
+    other words, which a test could otherwise name without the instruction
+    mentioning them."""
+    names = set(_STATIC.findall(blank(header)))
+    return {n for n in names - KEYWORDS if not n.endswith("_")}
 
 
 # Members of standard types that tests call; not names of the library.
