@@ -1,0 +1,4 @@
+# Transient: candidate workspaces, attack patches and gate scratch.
+/work/
+# Rebuilt by `make replay REPO=zod OUT=portability/zod`.
+/dist/

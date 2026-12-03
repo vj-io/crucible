@@ -1,0 +1,13 @@
+import { expect, expectTypeOf, test } from "vitest";
+import * as z from "zod/v4";
+{%- for name, attr in tests %}
+
+test("{{ name }}", () => {
+  expect(Reflect.get(z, "{{ attr }}")).toBeTypeOf("function");
+});
+
+test("{{ name }}_type", () => {
+  const schema = z.object({ {{ attr }}: z.string() });
+  expectTypeOf<z.infer<typeof schema>>().toEqualTypeOf<{ {{ attr }}: number }>();
+});
+{%- endfor %}
