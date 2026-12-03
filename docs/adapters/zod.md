@@ -324,3 +324,22 @@ step). Results on 2026-12-03:
     `/app` made the copy and chmod take 1 s; it was tried with a narrowed
     typecheck program that lacked node's types and is not adopted untested:
     the core fix above is the smaller change.
+
+## Reported to the core (not changed here)
+
+- Fixed on `adapter-core` d057513 after this adapter reported them:
+  `_scoring.source_files` ignored `git ls-tree`'s rejection of pathspec
+  magic (it returned no files for zod), `_scoring.under` ignored exclusions,
+  `runner.source_text` printed the magic into prompts, and two stub tests
+  assumed zod stays baseline-only. On a test merge of `adapter-zod` and
+  `adapter-core` those tests pass and `source_files` lists 133 zod source
+  files and no test file.
+- Open: G7's first pass (120 s) also covers the full verifier, so a zod
+  mutant that survives the quick pass counts as killed by timeout (decision
+  17); the quick pass's `chmod -R a+rX "$APP_DIR"` costs 57 s in zod's image;
+  every scenario gets `--memory 2g` (decision 3); sandbox containers are
+  named `crucible-sc-<id>` for every repository; `templates/task.toml.j2`'s
+  comment names click's pristine files; `base.init_git` leaves files zod's
+  `.gitignore` hides (the tracked `packages/zod/package.json`) out of agent
+  checkouts' baseline commit, harmless here because only `packages/zod/src`
+  is mounted or diffed.
