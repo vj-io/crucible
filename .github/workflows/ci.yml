@@ -15,7 +15,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Setup
-        run: make setup PYTHON3=python
+        run: for r in click zod jsoncpp; do make setup PYTHON3=python REPO=$r || exit 1; done
       - name: Lint
         run: |
           .venv/bin/ruff check crucible tools tests_crucible
@@ -34,6 +34,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Setup
-        run: make setup PYTHON3=python
+        run: for r in click zod jsoncpp; do make setup PYTHON3=python REPO=$r || exit 1; done
       - name: Pipeline tests (Docker sandbox)
         run: .venv/bin/python -m pytest tests_crucible -q -m docker

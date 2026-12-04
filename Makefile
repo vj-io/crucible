@@ -20,14 +20,19 @@ help:
 
 PYTHON3 ?= python3
 
-setup: ## venv, pinned tools, and a clone of the repository (PYTHON3=python3.12 to choose)
+# The clone keeps upstream HEAD on purpose: G13 searches it for the feature.
+# Tasks build from the pinned commit, which setup only checks is present.
+setup: ## venv, pinned tools, a full clone of REPO (REPO=zod or REPO=jsoncpp for the others; PYTHON3=python3.12 to choose)
 	@$(PYTHON3) -c 'import sys; sys.exit(sys.version_info < (3, 12))' || \
 	  { echo "Python 3.12 or newer is required (harbor needs it): make setup PYTHON3=python3.12"; exit 1; }
 	$(PYTHON3) -m venv .venv
-	.venv/bin/pip install -q "harbor==0.25.*" "pytest==9.2.0" jinja2 pyyaml pydantic ruff
-	test -d repos/click || git clone https://github.com/pallets/click.git repos/click
-	git -C repos/click cat-file -e cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
-	@command -v less > /dev/null || echo "WARNING: install 'less' (24 upstream tests need it)"
+	.venv/bin/pip install -q "harbor==0.25.0" "Jinja2==3.1.6" "PyYAML==6.0.4" \
+	  "pydantic==2.14.4" "pytest==9.2.0" "ruff==0.17.6"
+	@set -- $$($(PY) -c "from crucible.config import load_config; r = load_config().repos['$(REPO)']; print(r.url, r.base_commit)") && \
+	  test -n "$$2" && \
+	  { test -d repos/$(REPO) || git clone "$$1" repos/$(REPO); } && \
+	  git -C repos/$(REPO) cat-file -e "$$2^{commit}" && \
+	  echo "repos/$(REPO): full clone, pinned commit $$2 present"
 
 example: ## pre-gate on the worked example; must stay green
 	$(PY) tools/local_gate.py --task $(EXAMPLE) --repo repos/click \
