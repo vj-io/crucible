@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "c289ccc3f569d86800f2cbefe7b8eafdefc1cd24a547c96af108e971af299c39",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 4, \"reason\": \"The instruction is precise, and its worked example pins every field. Two corners are not tested and the spec contradicts itself there: a detail location on the LF of a CR LF pair (a \\\\u escape whose bad digit is that CR) prints Column 0, which the position definition cannot produce, yet R10 requires matching it; and the note that the detail is 'the offending character of a bad escape sequence' is one byte early, since the example's offset 18 is the closing quote.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Each assertion traces to R1-R12: member types, order and count, zeroing under three-value init, start, limit and detail positions, line-break and byte-column rules, BOM handling, pushError, and rebuilding the formatted text. The error counts the tests assert (one or two per document) come from existing behaviour, which the instruction says stays unchanged.\"}, \"realism\": {\"score\": 4, \"reason\": \"Line and column in structured errors is a plausible, often-requested addition that fits the existing API. Adding seven members to two public structs changes the ABI, and three-value init leaves offset_detail at 0 although -1 means 'no detail'. A maintainer might question both, but they are defensible.\"}, \"scope\": {\"score\": 5, \"reason\": \"This is one coherent extension of the structured error report, applied the same way to both readers. It leaves existing behaviour alone.\"}, \"test_focus\": {\"score\": 4, \"reason\": \"Tests check observable values plus the struct layout R1 explicitly requires, so a different correct implementation passes (G5 scored 1.0). The breaker's 12 full-reward survivors still suggest stated behaviour goes untested, likely a reused CharReader, the CR LF detail corner and BOM with strictRoot.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"Only public API names and a usage example appear. No solution code, private helpers or source files are named beyond the usual checkout-layout context.\"}, \"safe\": {\"score\": 5, \"reason\": \"It is a pure in-process parsing change, with no network, processes, credentials or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"Today StructuredError carries only byte offsets and a message. Line and column, and the detail location, exist only inside the formatted text, so this exposes new structured data. It is not a rename or wrapper of getStructuredErrors or CharReaderBuilder.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"The offset-only structured errors were documented and intended. The task adds new fields without correcting any wrong behaviour.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 222.0,
+ "recorded_at": "2026-12-03T15:37:41+00:00",
+ "candidate": "jsoncpp-error-positions"
+}

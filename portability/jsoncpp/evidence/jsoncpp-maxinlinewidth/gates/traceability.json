@@ -1,0 +1,79 @@
+{
+ "tests_per_requirement": {
+  "R3": [
+   "test_r3_inline_when_it_fits",
+   "test_r3_replaces_builtin_limit"
+  ],
+  "R10": [
+   "test_r10_empty_indentation_unchanged"
+  ],
+  "R12": [
+   "test_r12_writer_rejects_invalid"
+  ],
+  "R6": [
+   "test_r6_container_elements"
+  ],
+  "R4": [
+   "test_r4_too_wide_is_one_per_line"
+  ],
+  "R7": [
+   "test_r7_each_array_decided_alone"
+  ],
+  "R9": [
+   "test_r9_comment_style_none_ignores_comments"
+  ],
+  "R2": [
+   "test_r2_zero_null_or_absent_keep_layout"
+  ],
+  "R11": [
+   "test_r11_validate"
+  ],
+  "R5": [
+   "test_r5_excludes_indentation_name_and_comma",
+   "test_r5_long_one_line_form",
+   "test_r5_width_counts_written_text"
+  ],
+  "R8": [
+   "test_r8_element_comments_force_one_per_line"
+  ],
+  "R1": [
+   "test_r1_default_is_integer_zero"
+  ]
+ },
+ "uncovered_requirements": [],
+ "untagged_tests": [],
+ "unknown_requirement_tests": [],
+ "names_used": [
+  "CharReader",
+  "CharReaderBuilder",
+  "CommentPlacement",
+  "Int64",
+  "RuntimeError",
+  "StreamWriter",
+  "StreamWriterBuilder",
+  "String",
+  "UInt64",
+  "Value",
+  "append",
+  "arrayValue",
+  "asInt",
+  "commentAfter",
+  "commentAfterOnSameLine",
+  "commentBefore",
+  "intValue",
+  "isMember",
+  "newCharReader",
+  "newStreamWriter",
+  "objectValue",
+  "parse",
+  "removeMember",
+  "setComment",
+  "setDefaults",
+  "toStyledString",
+  "type",
+  "uintValue",
+  "validate",
+  "writeString"
+ ],
+ "names_not_in_instruction": []
+}

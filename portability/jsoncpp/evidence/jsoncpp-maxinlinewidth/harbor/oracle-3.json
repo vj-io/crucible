@@ -1,0 +1,45 @@
+{
+ "reward": 1.0,
+ "regression_ok": true,
+ "grade": {
+  "reward": 1.0,
+  "reason": "ok",
+  "f2p_total": 15,
+  "f2p_passed": 15,
+  "f2p_failed": [],
+  "p2p_total": 129,
+  "p2p_failed": [],
+  "regression_ok": true,
+  "canary_ok": true
+ },
+ "logs": {
+  "tests.log": {
+   "head": [
+    "jsoncpp tests run as: nobody",
+    "changed source (2): include/json/writer.h src/lib_json/json_writer.cpp",
+    "hidden test files (2): test_maxinlinewidth_feature.cpp test_prompt_input_feature.cpp",
+    "build exit code: 0 (15.4s)",
+    "PASS main::ValueTest/CZStringCoverage"
+   ],
+   "tail": [
+    "",
+    "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
+    "PASS ctest::jsoncpp_readerwriter",
+    "PASS ctest::jsoncpp_readerwriter_json_checker",
+    "144 passed, 1 failed, build ok (24.2s)"
+   ]
+  }
+ },
+ "exception": null,
+ "seconds": {
+  "total": 61.51,
+  "environment_setup": 6.68,
+  "agent_setup": 0.0,
+  "agent_execution": 1.46,
+  "verifier": 46.27
+ },
+ "trial": "jobs/jsoncpp-maxinlinewidth/oracle-3/2026-12-04__05-48-25/jsoncpp-maxinlinewidth__d57mN5h",
+ "agent": "oracle",
+ "exit": 0,
+ "wall_seconds": 75.58
+}

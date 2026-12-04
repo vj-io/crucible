@@ -1,0 +1,82 @@
+{
+ "patches": [
+  {
+   "name": "R1",
+   "violates": "R1",
+   "description": "operator== compares numbers by value only when both have the same type; numbers of different types are never equal",
+   "reward": 0.777778,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_equal_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R2",
+   "violates": "R2",
+   "description": "operator< orders numbers of different types by type first (old order); same-type numbers still by value; compare() and == keep value semantics",
+   "reward": 0.222222,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_equal_numbers_neither_less_nor_greater",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_le_ge_negate_less_than",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_equal_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_ordered_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_is_unordered",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_of_any_sign_or_payload"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R3",
+   "violates": "R3",
+   "description": "compare() orders numbers of different types by type (old order) instead of by value; operators keep value semantics",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r3_compare_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R4",
+   "violates": "R4",
+   "description": "numbers inside arrays and objects (at any depth) compare type-first as before; top-level numbers still compare by value",
+   "reward": 0.777778,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_equal_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_ordered_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R5",
+   "violates": "R5",
+   "description": "NaN is no longer unordered: NaN equals NaN and sorts above every number (total order)",
+   "reward": 0.555556,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_le_ge_negate_less_than",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_equal_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_is_unordered",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_of_any_sign_or_payload"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "survivors": [],
+ "uncovered": []
+}

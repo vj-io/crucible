@@ -1,0 +1,171 @@
+diff --git a/include/json/value.h b/include/json/value.h
+index f14a71c..6c50412 100644
+--- a/include/json/value.h
++++ b/include/json/value.h
+@@ -383,7 +383,21 @@ public:
+ 
+   ValueType type() const;
+ 
+-  /// Compare payload only, not comments etc.
++  /** \brief Compare payload only, not comments etc.
++   *
++   * Numbers (#intValue, #uintValue and #realValue) compare by their exact
++   * mathematical value, whatever their types:
++   * \code
++   * Json::Value(1) == Json::Value(1u);    // true
++   * Json::Value(1u) == Json::Value(1.0);  // true
++   * Json::Value(-1) < Json::Value(0u);    // true
++   * Json::Value(2) < Json::Value(2.5);    // true
++   * \endcode
++   * A NaN is not equal to anything and is neither less nor greater than any
++   * number. Values that are not both numbers are ordered by type first:
++   * null < numbers < strings < booleans < arrays < objects. Arrays and
++   * objects compare their elements by these same rules.
++   */
+   bool operator<(const Value& other) const;
+   bool operator<=(const Value& other) const;
+   bool operator>=(const Value& other) const;
+diff --git a/src/lib_json/json_value.cpp b/src/lib_json/json_value.cpp
+index ac88109..5594d0a 100644
+--- a/src/lib_json/json_value.cpp
++++ b/src/lib_json/json_value.cpp
+@@ -524,6 +524,68 @@ ValueType Value::type() const {
+   return static_cast<ValueType>(bits_.value_type_);
+ }
+ 
++template <typename T> static inline int threeWayCompare(T a, T b) {
++  return (b < a) - (a < b);
++}
++
++/** Compares an intValue or uintValue with a double by exact value.
++ * @return -1, 0 or 1. \c d must not be NaN.
++ */
++static int compareIntegerToDouble(const Value& integer, double d) {
++  // Rounding to double never reverses an order, so a difference that survives
++  // the rounding is the difference between the exact values.
++  const double rounded = integer.asDouble();
++  if (rounded != d)
++    return rounded < d ? -1 : 1;
++  // d is integral and at most one rounding step from the integer. The only
++  // such double outside the integer's range is 2^63 for intValue (2^64 for
++  // uintValue), to which the largest integers round up.
++  const double intLimit = -static_cast<double>(Value::minLargestInt);
++  if (integer.type() == intValue) {
++    if (d >= intLimit)
++      return -1;
++    return threeWayCompare(integer.asLargestInt(), static_cast<LargestInt>(d));
++  }
++  if (d >= 2.0 * intLimit)
++    return -1;
++  return threeWayCompare(integer.asLargestUInt(), static_cast<LargestUInt>(d));
++}
++
++/** Compares two numeric values (intValue, uintValue or realValue) by exact
++ * mathematical value, whatever their types.
++ * @return -1, 0 or 1, or 2 when either value is NaN.
++ */
++static int compareNumbers(const Value& a, const Value& b) {
++  const bool aIsReal = a.type() == realValue;
++  const bool bIsReal = b.type() == realValue;
++  if ((aIsReal && std::isnan(a.asDouble())) ||
++      (bIsReal && std::isnan(b.asDouble())))
++    return 2;
++  if (aIsReal && bIsReal)
++    return threeWayCompare(a.asDouble(), b.asDouble());
++  if (bIsReal)
++    return compareIntegerToDouble(a, b.asDouble());
++  if (aIsReal)
++    return -compareIntegerToDouble(b, a.asDouble());
++  // Two integers: a negative intValue is below every uintValue, and
++  // non-negative integers of either type compare as LargestUInt.
++  const bool aIsNegative = a.type() == intValue && a.asLargestInt() < 0;
++  const bool bIsNegative = b.type() == intValue && b.asLargestInt() < 0;
++  if (aIsNegative && bIsNegative)
++    return threeWayCompare(a.asLargestInt(), b.asLargestInt());
++  if (aIsNegative != bIsNegative)
++    return aIsNegative ? -1 : 1;
++  return threeWayCompare(a.asLargestUInt(), b.asLargestUInt());
++}
++
++// Inside arrays and objects numbers keep the old type-first comparison.
++static thread_local bool legacyNumbers = false;
++struct LegacyScope {
++  bool prev;
++  LegacyScope() : prev(legacyNumbers) { legacyNumbers = true; }
++  ~LegacyScope() { legacyNumbers = prev; }
++};
++
+ int Value::compare(const Value& other) const {
+   if (*this < other)
+     return -1;
+@@ -533,18 +595,17 @@ int Value::compare(const Value& other) const {
+ }
+ 
+ bool Value::operator<(const Value& other) const {
++  if (isNumeric() && other.isNumeric()) {
++    if (legacyNumbers && type() != other.type())
++      return type() < other.type();
++    return compareNumbers(*this, other) == -1;
++  }
+   int typeDelta = type() - other.type();
+   if (typeDelta)
+     return typeDelta < 0;
+   switch (type()) {
+   case nullValue:
+     return false;
+-  case intValue:
+-    return value_.int_ < other.value_.int_;
+-  case uintValue:
+-    return value_.uint_ < other.value_.uint_;
+-  case realValue:
+-    return value_.real_ < other.value_.real_;
+   case booleanValue:
+     return value_.bool_ < other.value_.bool_;
+   case stringValue: {
+@@ -574,6 +635,7 @@ bool Value::operator<(const Value& other) const {
+     auto otherSize = other.value_.map_->size();
+     if (thisSize != otherSize)
+       return thisSize < otherSize;
++    LegacyScope scope;
+     return (*value_.map_) < (*other.value_.map_);
+   }
+   default:
+@@ -589,17 +651,16 @@ bool Value::operator>=(const Value& other) const { return !(*this < other); }
+ bool Value::operator>(const Value& other) const { return other < *this; }
+ 
+ bool Value::operator==(const Value& other) const {
++  if (isNumeric() && other.isNumeric()) {
++    if (legacyNumbers && type() != other.type())
++      return false;
++    return compareNumbers(*this, other) == 0;
++  }
+   if (type() != other.type())
+     return false;
+   switch (type()) {
+   case nullValue:
+     return true;
+-  case intValue:
+-    return value_.int_ == other.value_.int_;
+-  case uintValue:
+-    return value_.uint_ == other.value_.uint_;
+-  case realValue:
+-    return value_.real_ == other.value_.real_;
+   case booleanValue:
+     return value_.bool_ == other.value_.bool_;
+   case stringValue: {
+@@ -621,9 +682,12 @@ bool Value::operator==(const Value& other) const {
+     return comp == 0;
+   }
+   case arrayValue:
+-  case objectValue:
+-    return value_.map_->size() == other.value_.map_->size() &&
+-           (*value_.map_) == (*other.value_.map_);
++  case objectValue: {
++    if (value_.map_->size() != other.value_.map_->size())
++      return false;
++    LegacyScope scope;
++    return (*value_.map_) == (*other.value_.map_);
++  }
+   default:
+     JSON_ASSERT_UNREACHABLE;
+   }

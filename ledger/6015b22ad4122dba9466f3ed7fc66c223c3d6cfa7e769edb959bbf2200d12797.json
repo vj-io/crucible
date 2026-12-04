@@ -1,0 +1,19 @@
+{
+ "agent": "solver",
+ "model": "sonnet",
+ "model_resolved": "claude-sonnet-5-5",
+ "inputs_digest": "7269a41b9f08bfd05a2bc6358e3a0769239d417029fdf18c09fe5264945183a1",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added `Json::Value::resolvePointer(const Json::String&) const`: declaration in `include/json/value.h`, implementation in `src/lib_json/json_value.cpp`. It covers R1–R6. The existing suite passes with `./crucible-test` (129 passed, 0 failed). I wrote no tests for the new function, so none of R1–R6 has been run against it. Nothing in the instruction was ambiguous, so there is no `AMBIGUITIES.md`.\n",
+  "files": {
+   "solution.patch": "diff --git a/include/json/value.h b/include/json/value.h\nindex f14a71c..a897fce 100644\n--- a/include/json/value.h\n+++ b/include/json/value.h\n@@ -570,6 +570,9 @@ public:\n   /// Most general and efficient version of isMember()const, get()const,\n   /// and operator[]const\n   Value const* find(const String& key) const;\n+  /// Evaluate an RFC 6901 JSON Pointer; nullptr if nothing is there.\n+  /// Throws LogicError if the pointer is malformed.\n+  const Value* resolvePointer(const String& pointer) const;\n \n   /// Calls find and only returns a valid pointer if the type is found\n   template <typename T, bool (T::*TMemFn)() const>\ndiff --git a/src/lib_json/json_value.cpp b/src/lib_json/json_value.cpp\nindex ac88109..339b1b1 100644\n--- a/src/lib_json/json_value.cpp\n+++ b/src/lib_json/json_value.cpp\n@@ -1150,6 +1150,63 @@ Value const* Value::find(const String& key) const {\n   return find(key.data(), key.data() + key.length());\n }\n \n+const Value* Value::resolvePointer(const String& pointer) const {\n+  if (pointer.empty())\n+    return this;\n+  JSON_ASSERT_MESSAGE(\n+      pointer[0] == '/',\n+      \"in Json::Value::resolvePointer(): pointer must be empty or start with \"\n+      \"'/'\");\n+  for (String::size_type i = 0; i < pointer.size(); ++i) {\n+    if (pointer[i] == '~') {\n+      ++i;\n+      JSON_ASSERT_MESSAGE(\n+          i < pointer.size() && (pointer[i] == '0' || pointer[i] == '1'),\n+          \"in Json::Value::resolvePointer(): '~' must be followed by '0' or \"\n+          \"'1'\");\n+    }\n+  }\n+  const Value* cur = this;\n+  String::size_type pos = 0;\n+  while (pos < pointer.size()) {\n+    String::size_type end = pointer.find('/', pos + 1);\n+    if (end == String::npos)\n+      end = pointer.size();\n+    String token;\n+    for (String::size_type i = pos + 1; i < end; ++i) {\n+      if (pointer[i] == '~')\n+        token += (pointer[++i] == '0') ? '~' : '/';\n+      else\n+        token += pointer[i];\n+    }\n+    pos = end;\n+    if (cur->isObject()) {\n+      cur = cur->find(token);\n+    } else if (cur->isArray()) {\n+      bool ok = !token.empty() && (token == \"0\" || token[0] != '0');\n+      ArrayIndex idx = 0;\n+      for (char c : token) {\n+        if (c < '0' || c > '9') {\n+          ok = false;\n+          break;\n+        }\n+        UInt64 v = static_cast<UInt64>(idx) * 10 + static_cast<UInt64>(c - '0');\n+        if (v >= cur->size()) {\n+          ok = false;\n+          break;\n+        }\n+        idx = static_cast<ArrayIndex>(v);\n+      }\n+      cur = ok ? &(*cur)[idx] : nullptr;\n+    } else {\n+      cur = nullptr;\n+    }\n+    if (!cur)\n+      return nullptr;\n+  }\n+  return cur;\n+}\n+\n Value const* Value::findNull(const String& key) const {\n   return findValue<Value, &Value::isNull>(key);\n }\n"
+  }
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 65.0,
+ "recorded_at": "2026-12-03T12:01:12+00:00",
+ "candidate": "jsoncpp-jsonpointer"
+}

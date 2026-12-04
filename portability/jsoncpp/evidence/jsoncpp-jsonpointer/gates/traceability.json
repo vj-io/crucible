@@ -1,0 +1,62 @@
+{
+ "tests_per_requirement": {
+  "R5": [
+   "test_r5_scalar_roots_have_no_children",
+   "test_r5_scalars_have_no_children"
+  ],
+  "R6": [
+   "test_r6_checks_whole_pointer_first",
+   "test_r6_rejects_invalid_tilde",
+   "test_r6_rejects_missing_leading_slash"
+  ],
+  "R3": [
+   "test_r3_decodes_escapes",
+   "test_r3_decodes_escapes_in_every_token"
+  ],
+  "R1": [
+   "test_r1_empty_pointer_returns_self"
+  ],
+  "R2": [
+   "test_r2_empty_member_names",
+   "test_r2_finds_object_members",
+   "test_r2_member_names_with_embedded_nul",
+   "test_r2_missing_member_not_created",
+   "test_r2_missing_member_returns_null",
+   "test_r2_numeric_member_names",
+   "test_r2_same_member_as_path"
+  ],
+  "R4": [
+   "test_r4_finds_array_elements",
+   "test_r4_large_indices_below_size",
+   "test_r4_out_of_range_indices",
+   "test_r4_rejects_noncanonical_indices",
+   "test_r4_same_element_as_path"
+  ]
+ },
+ "uncovered_requirements": [],
+ "untagged_tests": [],
+ "unknown_requirement_tests": [],
+ "names_used": [
+  "ArrayIndex",
+  "CharReader",
+  "CharReaderBuilder",
+  "LogicError",
+  "Path",
+  "String",
+  "UInt64",
+  "Value",
+  "arrayValue",
+  "asUInt",
+  "maxUInt",
+  "newCharReader",
+  "nullSingleton",
+  "objectValue",
+  "parse",
+  "resolve",
+  "resolvePointer",
+  "toStyledString",
+  "type",
+  "uintValue"
+ ],
+ "names_not_in_instruction": []
+}

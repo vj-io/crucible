@@ -1,0 +1,16 @@
+{
+ "measured": true,
+ "total": 30.0,
+ "killed": 29.0,
+ "score": 1.0,
+ "survivors": [],
+ "equivalent": [
+  "m010"
+ ],
+ "equivalent_rulings": {
+  "m010": {
+   "round": 0,
+   "reason": "74 is not a multiple of 3, so 'size*3 >= 74' and 'size*3 > 74' both mean size >= 25. They differ only if the unsigned product wraps to exactly 74, which needs an array of about 1.43 billion elements and is not reachable in practice."
+  }
+ }
+}

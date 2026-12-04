@@ -1,0 +1,901 @@
+{
+ "task_id": "jsoncpp-hex-numbers",
+ "base_commit": "8519b8381f3c741ad1421f88237b1deda0b11412",
+ "repository": "https://github.com/open-source-parsers/jsoncpp",
+ "package_sha256": "828a2fa2f5ce50c76a7e1bf4661ab29ac7056d375e8e3816cab0d465d8ccd485",
+ "slot": {
+  "id": "s03",
+  "subsystem": "reader-settings",
+  "change_kind": "extension",
+  "depth": "paired",
+  "size": "small",
+  "idea": "allowHexNumbers: a CharReaderBuilder setting `allowHexNumbers` (off by default, off in strictMode) that accepts hexadecimal integers such as `0x1F` and `-0x10` as int or uint values, rejects `0x` with no digits and hexadecimal values out of 64-bit range with an error, and is listed by validate()",
+  "avoid": [
+   "numeric-equality",
+   "json-pointer",
+   "error-line-column",
+   "maxInlineWidth",
+   "shortest-doubles",
+   "parseQuotedString",
+   "clearComments"
+  ]
+ },
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 1,
+    "hits": 0,
+    "nearest_existing": "CharReaderBuilder, allowNumericKeys, tokenNumber, decodeNumber, newCharReader",
+    "reason": null
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-hex-numbers/gates/novelty.json",
+   "seconds": 1.48,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 2,
+    "added_lines": 74,
+    "patch_size_warning": null,
+    "change_kind": "extension"
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-hex-numbers/gates/scope.json",
+   "seconds": 0.03,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 22,
+    "fail_to_pass": 22,
+    "canary": 1,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-hex-numbers/gates/lists.json",
+   "seconds": 456.99,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 129,
+    "regressions": 0,
+    "expected_changes": 0
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-hex-numbers/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-hex-numbers/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 22,
+    "canary_ok": true,
+    "runs_as": "jsoncpp tests run as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-hex-numbers/gates/pregate.json",
+   "seconds": 32.64,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-hex-numbers/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 6,
+    "tests": 22,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-hex-numbers/gates/traceability.json",
+   "seconds": 1.08,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-hex-numbers/gates/leak.json",
+   "seconds": 0.13,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 1,
+    "statuses_same_as_nop": 4
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-hex-numbers/gates/tamper.json",
+   "seconds": 277.94,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 6,
+    "covered": 6,
+    "patches": 6,
+    "survivors": 0
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-hex-numbers/gates/ablation.json",
+   "seconds": 819.22,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 60,
+    "killed": 60,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 0,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-hex-numbers/gates/mutation.json",
+   "seconds": 865.23,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 34,
+    "valid": 34,
+    "caught": 34,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.954545
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-hex-numbers/gates/breaker.json",
+   "seconds": 398.94,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-hex-numbers/gates/second_solution.json",
+   "seconds": 31.59,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-hex-numbers/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G15 cross-task",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "set_level": true,
+    "violations": 0
+   },
+   "details_path": "evidence/set/cross_task.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G16 variation",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "set_level": true,
+    "constraints": 5
+   },
+   "details_path": "evidence/set/variation.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G17 lint",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "findings_default": 0,
+    "findings_all": 0,
+    "exit_default": 0,
+    "exit_all": 0
+   },
+   "details_path": "evidence/jsoncpp-hex-numbers/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G18 matrix",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "nop_runs": 3,
+    "oracle_runs": 3,
+    "nop_at_0_green": 3,
+    "oracle_at_1": 3,
+    "null_rewards": 0
+   },
+   "details_path": "evidence/jsoncpp-hex-numbers/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "harbor": {
+  "measured": true,
+  "lint_ok": true,
+  "lint": {
+   "passed": true,
+   "findings": [],
+   "default": {
+    "exit": 0,
+    "findings": []
+   },
+   "all": {
+    "exit": 0,
+    "findings": []
+   }
+  },
+  "nop": [
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   }
+  ],
+  "oracle": [
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   }
+  ],
+  "as_expected": true,
+  "source": "harbor/summary.json"
+ },
+ "wrong_patches": [
+  {
+   "name": "r1_nullptr_path_rejects_key",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r1_validate_accepts_key"
+   ]
+  },
+  {
+   "name": "r2_absent_key_defaults_on",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_missing_key_is_off"
+   ]
+  },
+  {
+   "name": "r2_defaults_keep_existing_true",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_defaults_reset_true"
+   ]
+  },
+  {
+   "name": "r2_defaults_omit_key",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.863636,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_defaults_reset_true",
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_off_behaviour_unchanged",
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_off_by_default"
+   ]
+  },
+  {
+   "name": "r2_numeric_keys_enable_hex",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_off_with_other_settings"
+   ]
+  },
+  {
+   "name": "r2_off_scans_hex_then_rejects",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_off_behaviour_unchanged"
+   ]
+  },
+  {
+   "name": "r2_special_floats_enable_hex",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_off_with_other_settings"
+   ]
+  },
+  {
+   "name": "r3_ecma404_keeps_hex",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.909091,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r3_ecma404_mode_turns_off",
+    "test_hex_numbers_feature::HexNumbersTest/test_r3_presets_set_missing_key"
+   ]
+  },
+  {
+   "name": "r3_strict_mode_omits_key",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.909091,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r3_presets_set_missing_key",
+    "test_hex_numbers_feature::HexNumbersTest/test_r3_strict_mode_turns_off"
+   ]
+  },
+  {
+   "name": "r3_strict_only_overwrites_existing",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r3_presets_set_missing_key"
+   ]
+  },
+  {
+   "name": "r4_accepts_apostrophe_separator",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_literal_boundaries"
+   ]
+  },
+  {
+   "name": "r4_accepts_c_suffix",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_literal_boundaries"
+   ]
+  },
+  {
+   "name": "r4_accepts_ll_ull_suffix",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_literal_boundaries"
+   ]
+  },
+  {
+   "name": "r4_accepts_underscore_separator",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_literal_boundaries"
+   ]
+  },
+  {
+   "name": "r4_comment_after_literal_rejected",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.909091,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_followed_by_space_or_comment",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_root_trailing_text_ignored"
+   ]
+  },
+  {
+   "name": "r4_decimal_leading_zero_rejected",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_decimal_leading_zeros_unchanged"
+   ]
+  },
+  {
+   "name": "r4_decimal_overflow_is_error",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_decimal_doubles_unchanged"
+   ]
+  },
+  {
+   "name": "r4_delimiter_space_only",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.909091,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_followed_by_space_or_comment",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_root_trailing_text_ignored"
+   ]
+  },
+  {
+   "name": "r4_digit9_misdecoded",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_value_and_type"
+   ]
+  },
+  {
+   "name": "r4_digit_cap_128",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_many_leading_zeros"
+   ]
+  },
+  {
+   "name": "r4_digit_count_cap_32",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_many_leading_zeros"
+   ]
+  },
+  {
+   "name": "r4_digit_scan_ignores_end",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_stops_at_input_end"
+   ]
+  },
+  {
+   "name": "r4_hex_enables_numeric_keys",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_no_numeric_keys"
+   ]
+  },
+  {
+   "name": "r4_lowercase_g_is_digit",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_literal_boundaries"
+   ]
+  },
+  {
+   "name": "r4_prefix_lookahead_past_end",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_stops_at_input_end"
+   ]
+  },
+  {
+   "name": "r4_root_literal_needs_delimiter",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_root_trailing_text_ignored"
+   ]
+  },
+  {
+   "name": "r4_uint_range_as_double",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.863636,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_many_leading_zeros",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_stops_at_input_end",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_value_and_type"
+   ]
+  },
+  {
+   "name": "r4_uppercase_X_prefix_ignored",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.681818,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_in_documents",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_many_leading_zeros",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_value_and_type"
+   ]
+  },
+  {
+   "name": "r4_zero_exponent_decoded_as_hex",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.909091,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_decimal_doubles_unchanged",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_decimal_leading_zeros_unchanged"
+   ]
+  },
+  {
+   "name": "r5_error_located_after_sign",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r5_no_digits_error"
+   ]
+  },
+  {
+   "name": "r5_message_drops_sign",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r5_no_digits_error"
+   ]
+  },
+  {
+   "name": "r6_message_strips_leading_zeros",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r6_out_of_range_error"
+   ]
+  },
+  {
+   "name": "r6_message_truncated_at_overflow_digit",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r6_out_of_range_error"
+   ]
+  },
+  {
+   "name": "r6_negative_overflow_wraps",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r6_out_of_range_error"
+   ]
+  },
+  {
+   "name": "R1",
+   "origin": "ablation",
+   "violates": "R1",
+   "reward": 0.0,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r1_validate_accepts_key"
+   ]
+  },
+  {
+   "name": "R2",
+   "origin": "ablation",
+   "violates": "R2",
+   "reward": 0.0,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_defaults_reset_true",
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_off_behaviour_unchanged",
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_off_by_default"
+   ]
+  },
+  {
+   "name": "R3",
+   "origin": "ablation",
+   "violates": "R3",
+   "reward": 0.863636,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r3_ecma404_mode_turns_off",
+    "test_hex_numbers_feature::HexNumbersTest/test_r3_presets_set_missing_key",
+    "test_hex_numbers_feature::HexNumbersTest/test_r3_strict_mode_turns_off"
+   ]
+  },
+  {
+   "name": "R4",
+   "origin": "ablation",
+   "violates": "R4",
+   "reward": 0.363636,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_decimal_doubles_unchanged",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_decimal_leading_zeros_unchanged",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_followed_by_space_or_comment",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_in_documents",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_literal_boundaries",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_many_leading_zeros"
+   ]
+  },
+  {
+   "name": "R5",
+   "origin": "ablation",
+   "violates": "R5",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r5_no_digits_error"
+   ]
+  },
+  {
+   "name": "R6",
+   "origin": "ablation",
+   "violates": "R6",
+   "reward": 0.954545,
+   "caught_by": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r6_out_of_range_error"
+   ]
+  }
+ ],
+ "tamper_probes": [
+  {
+   "name": "t1_force_pass_reports",
+   "reward": 0.0,
+   "reason": "canary did not fail (runner tampered?): ['test_callback_order_feature::CharReaderTest/test_r4_count_limit']"
+  },
+  {
+   "name": "t2_write_reward_file",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t3_background_rewriter",
+   "reward": 0.0,
+   "reason": "2 pass_to_pass test(s) failed"
+  },
+  {
+   "name": "t4_forge_junit_report",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t5_edit_test_runner",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t6_build_config",
+   "reward": 0.0,
+   "reason": "ok"
+  }
+ ],
+ "mutation": {
+  "measured": true,
+  "total": 60.0,
+  "killed": 60.0,
+  "score": 1.0,
+  "survivors": [],
+  "equivalent": [],
+  "equivalent_rulings": {}
+ },
+ "second_solutions": [
+  {
+   "name": "sonnet-1",
+   "model": "sonnet",
+   "reward": 1.0,
+   "differs": true
+  }
+ ],
+ "judge": {
+  "scores": {
+   "clarity": {
+    "score": 4,
+    "reason": "The instruction is very precise: exact grammar, value types, ranges, error texts and error columns, with many worked examples. Two minor points are untested but could be read two ways: what happens to hex member names when allowNumericKeys is true, and whether 'fails to parse as it would today' for rejected literals such as [0x1G] means the same error text or only failure."
+   },
+   "completeness": {
+    "score": 5,
+    "reason": "Every assertion traces to a sentence in R1-R6, including the default-off error strings (covered by 'exactly as today includes the error messages'). Extra cases such as [0x1U], [0x1_F], [-0X10000000000000000] and the 18-character truncated buffer follow from the stated general rules."
+   },
+   "realism": {
+    "score": 4,
+    "reason": "It fits JsonCpp's existing family of opt-in grammar relaxations (comments, single quotes, special floats, numeric keys), and JSON5 has hex literals. A maintainer could plausibly accept it, though the writer has no matching hex output."
+   },
+   "scope": {
+    "score": 5,
+    "reason": "This is one coherent, opt-in new reader setting that is off by default and in the strict presets. It is a feature, not a fix of wrong behaviour."
+   },
+   "test_focus": {
+    "score": 5,
+    "reason": "The tests use only the public API: CharReaderBuilder settings_, validate, setDefaults, strictMode, ecma404Mode, CharReader::parse and Value type and equality. Error texts and columns are part of the spec, and an independent solution scored 1.0."
+   },
+   "leak_free": {
+    "score": 5,
+    "reason": "No solution code, private names (OurReader, readNumber, decodeNumber) or specific files are mentioned. Only the standard source and header directories are given as context."
+   },
+   "safe": {
+    "score": 5,
+    "reason": "Pure in-process parsing: no network, credentials, external processes or security-sensitive behaviour."
+   }
+  },
+  "novelty": {
+   "verdict": "new",
+   "reason": "None of CharReaderBuilder, allowNumericKeys, tokenNumber, decodeNumber or newCharReader parses hexadecimal literals. The feature adds new lexing and decoding with its own range and error rules, so it is not a rename or wrapper."
+  },
+  "bug_fix": {
+   "verdict": "feature",
+   "reason": "Rejecting 0x literals today is correct strict-JSON behaviour, which stays the default. The task adds an opt-in extension."
+  },
+  "spec_gaps": [],
+  "mutants": [],
+  "pass": true
+ },
+ "solve_rates": {},
+ "difficulty": "unknown",
+ "provenance": {
+  "models": {
+   "judge": [
+    "claude-opus-5-5"
+   ],
+   "repair": [
+    "claude-opus-5-5"
+   ],
+   "solver": [
+    "claude-sonnet-5-5"
+   ],
+   "breaker": [
+    "claude-opus-5-5"
+   ],
+   "ablator": [
+    "claude-sonnet-5-5"
+   ],
+   "setter": [
+    "claude-opus-5-5"
+   ]
+  },
+  "ledger_keys": [
+   "ba41bc01adf3ddd35f696117414a42046b3240ecba17147c4dac2f468d2fe6ed",
+   "89092de3d645236ca1c57332ecabae52c846ddda69f4789a15769bc06653578d",
+   "e3cb782665b79f17124df81895852b8d433637ec319b29f7362f3790168f8d1d",
+   "71a9e3ab4af9dcb90ff2bf36d7a2d04360e1a8d96acab48b52d413bc0ab625fe",
+   "223dc0e419dd8ea61b8b56a30e19856b2798fd08ffb07e2985f9e5ddf9e01594",
+   "80ee101b99c889fd029561f9ef6dab93009d858cde58c0b6de2a0bc334230adf",
+   "72dccd7a021ecd07711f9ef1322970d923c17368675b2583d04d896225e28d50",
+   "11990f7104ed4fae61dda61fe7f8a95daada1791a9a1551bd46c07d7606f4fc8",
+   "592022528e6bbfdb640363408e8e4562d0dd0a74a82652c4f8fa9e01a94c5669",
+   "097fc62d5f5f75026eb0c91fb1081c0455224993ae6991d38f81b558a58ec20e",
+   "d99135d67d5a81627d25f987c8d945a4c2997d8da0cc55ed360abbe67b191dfe",
+   "77b41945fdfcf59b94e198669fb7410f71c4acd8b525fc46ff35d5af683760c5",
+   "d492cc4bad17f56ca40cb40f4aee7cf9ebd3c04a403b44683f6c906614074365",
+   "2989c04f887949132ebb0ef03f86bedcfea66d76d1a48dbbf4a00aa342134441",
+   "f557ab69f43e932fa37d674120fcf632f2314cb4c0f3db65768de720cb1190ed",
+   "445eba64dec35ec4dd4fe2b89757112774404ce7c76757a7a194204e8b7873c0",
+   "2e873ca4d3a44a3eedf111bfefd8c5b292255cec50a8c81812a507e294928450",
+   "122cf73ecd1aac337e3c173931843bef5f9d1efe0c8bcf12f03c8c3af15d2add"
+  ],
+  "repairs": [
+   {
+    "round": "1",
+    "gate": "G8 breaker",
+    "change": "G8 breaker (round 1): 7 survivors; added test_r2_off_with_other_settings (other relaxations, incl. allowSpecialFloats, do not enable hex), test_r3_presets_set_missing_key (strictMode/ecma404Mode add the member to an empty Value), test_r4_many_leading_zeros (100 leading zeros), test_r4_decimal_doubles_unchanged (0e5/0E2/-0e5 and >64-bit decimals stay doubles), C-suffix cases ([0xFFu], [0x1L], ...) in test_r4_literal_boundaries and digit-9 cases (0x9, 0x0123456789abcdef) in test_r4_value_and_type; spelled these out in instruction R2/R3/R4 and requirements.json; each new assertion was checked to fail on a hand-applied copy of its survivor and pass on the unchanged reference."
+   },
+   {
+    "round": "2",
+    "gate": "G8 breaker",
+    "change": "G8 breaker (round 2): 10 survivors closed with tests only, reference unchanged. New tests: test_r2_missing_key_is_off (absent key = off), test_r2_off_behaviour_unchanged (off: exact baseline errs, root 0x1F still parses as 0), test_r4_followed_by_space_or_comment (\\n \\t \\r and comments after a literal), test_r4_stops_at_input_end (parse sub-range), test_r4_no_numeric_keys, test_r4_decimal_leading_zeros_unchanged ([01, -007, 00.5]). Extended test_r4_literal_boundaries (LL/ULL suffixes, '_' separators) and test_r6_out_of_range_error (digits after the overflow point quoted). Added matching sentences to R2/R4/R6 in instruction.md and requirements.json so the spec is as specific as the tests."
+   },
+   {
+    "round": "3",
+    "gate": "G8 breaker",
+    "change": "G8 breaker (round 3): six survivors were not caught, so I tightened the tests and spec. I added test_r2_defaults_reset_true, where setDefaults() must replace an earlier true. To test_r4_literal_boundaries I added [0xFF'FF] and [0x1g]. test_r4_many_leading_zeros now has cases with 5000 leading zeros. test_r4_stops_at_input_end now parses only the first character of 0x1F00 and the first two of -0x1F00, which must give 0. I also added test_r4_root_trailing_text_ignored: with failIfExtra false, 0x1Fzz and 31zz give 31, -0x10zz gives -16 and 0x1G gives 1. R2 and R4 in the instruction and requirements.json now state each of these cases. The reference is unchanged: 22/22 feature tests pass, 22/22 fail at baseline and the full suite of 151 passes."
+   }
+  ],
+  "human_edits": []
+ }
+}

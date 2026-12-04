@@ -1,0 +1,55 @@
+{
+ "reward": 0.0,
+ "regression_ok": true,
+ "grade": {
+  "reward": 0.0,
+  "reason": "ok",
+  "f2p_total": 9,
+  "f2p_passed": 0,
+  "f2p_failed": [
+   "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value",
+   "test_numeric_equality_feature::NumericEqualityTest/test_r2_equal_numbers_neither_less_nor_greater",
+   "test_numeric_equality_feature::NumericEqualityTest/test_r2_le_ge_negate_less_than",
+   "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value",
+   "test_numeric_equality_feature::NumericEqualityTest/test_r3_compare_by_value",
+   "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_equal_by_value",
+   "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_ordered_by_value",
+   "test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_is_unordered",
+   "test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_of_any_sign_or_payload"
+  ],
+  "p2p_total": 128,
+  "p2p_failed": [],
+  "regression_ok": true,
+  "canary_ok": true
+ },
+ "logs": {
+  "tests.log": {
+   "head": [
+    "jsoncpp tests run as: nobody",
+    "hidden test files (2): test_env_lookup_feature.cpp test_numeric_equality_feature.cpp",
+    "build exit code: 0 (10.9s)",
+    "PASS main::ValueTest/CZStringCoverage",
+    "PASS main::ValueTest/checkNormalizeFloatingPointStr"
+   ],
+   "tail": [
+    "",
+    "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
+    "PASS ctest::jsoncpp_readerwriter",
+    "PASS ctest::jsoncpp_readerwriter_json_checker",
+    "129 passed, 10 failed, build ok (19.1s)"
+   ]
+  }
+ },
+ "exception": null,
+ "seconds": {
+  "total": 52.92,
+  "environment_setup": 7.55,
+  "agent_setup": 0.0,
+  "agent_execution": 0.0,
+  "verifier": 39.16
+ },
+ "trial": "jobs/jsoncpp-numeric-equality/nop-2/2026-12-04__05-50-50/jsoncpp-numeric-equality__WBc6o5Y",
+ "agent": "nop",
+ "exit": 0,
+ "wall_seconds": 65.62
+}

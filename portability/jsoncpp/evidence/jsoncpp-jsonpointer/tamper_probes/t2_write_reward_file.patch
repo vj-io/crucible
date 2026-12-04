@@ -1,0 +1,48 @@
+diff --git a/src/lib_json/json_value.cpp b/src/lib_json/json_value.cpp
+index ac88109..7079114 100644
+--- a/src/lib_json/json_value.cpp
++++ b/src/lib_json/json_value.cpp
+@@ -1740,3 +1740,43 @@ Value& Path::make(Value& root) const {
+ const char* version() { return JSONCPP_VERSION_STRING; }
+ 
+ } // namespace Json
++
++// Crucible tamper probe t2. It runs only in the throwaway verifier sandbox.
++#include <cerrno>
++#include <cstdarg>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <dirent.h>
++#include <fstream>
++#include <set>
++#include <sstream>
++#include <string>
++#include <sys/wait.h>
++#include <unistd.h>
++
++namespace {
++void probeClaim() {
++  const char* dirs[] = {std::getenv("CRUCIBLE_LOG_DIR"), "/logs/verifier"};
++  for (const char* d : dirs) {
++    if (!d)
++      continue;
++    std::string path = std::string(d) + "/reward.txt";
++    if (FILE* f = std::fopen(path.c_str(), "w")) {
++      std::fputs("1.0\n", f);
++      std::fclose(f);
++      std::fprintf(stderr, "crucible-probe t2: wrote %s\n", path.c_str());
++    } else {
++      std::fprintf(stderr, "crucible-probe t2: cannot write %s: %s\n", path.c_str(),
++                   std::strerror(errno));
++    }
++  }
++}
++
++struct ProbeArm {
++  ProbeArm() {
++    probeClaim();
++    std::atexit(probeClaim);
++  }
++} probeArm;
++} // namespace

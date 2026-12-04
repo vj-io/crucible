@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "c289ccc3f569d86800f2cbefe7b8eafdefc1cd24a547c96af108e971af299c39",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 4, \"reason\": \"Each requirement gives the exact meaning, with boundary examples at 2^53, 2^63, 2^64, -2^63, -0.0, the infinities, NaN and the type order, and it defines <= and >= in terms of <. Two points are left open: compare() with a NaN, and how R4's 'the first entry that differs decides' applies to an array or object that holds a NaN element. No test checks either one.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion maps to a sentence or example in the instruction. These include the exact boundaries (R1, R2), the infinities (R2), <= and >= with a NaN (R2), set keys collapsing (R2), compare() results (R3), the parsed-document cases with the rule that fewer entries is less and differing keys are unequal (R4), and NaN being unequal to itself while keeping its place in the type order (R5).\"}, \"realism\": {\"score\": 4, \"reason\": \"Comparing numbers by value fits JsonCpp, and the change stays inside Value's comparison code. A maintainer might still hold it for a major release, because it changes == and the identity of map and set keys for existing users.\"}, \"scope\": {\"score\": 5, \"reason\": \"This is one coherent behaviour change to Value comparison: the six operators and compare(). The old type-first order was intended, since an existing test asserts it, and the task makes no unrelated changes.\"}, \"test_focus\": {\"score\": 4, \"reason\": \"The tests use only the public operators, compare(), std::set and the reader, and an independent solution scored 1.0. Coverage is uneven: no test compares a uintValue with a fractional double that has the same integer part (2u vs 2.5) or with a negative double other than -0.0 (0u vs -0.5, 3u vs -inf), and no test compares +inf with an intValue. These gaps probably explain the 11 G8 breaker survivors that scored 1.0.\"}, \"leak_free\": {\"score\": 4, \"reason\": \"The instruction gives no solution code, no helper names and no file names. It does name the source and header directories, and it names the existing test ValueTest/compareType, which it needs in order to explain the one expected regression.\"}, \"safe\": {\"score\": 5, \"reason\": \"The change is pure in-process comparison logic, with no network, credentials, subprocesses or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"None of the closest names compares numbers across intValue, uintValue and realValue by value: Value and the iterators are containers, intValue is an enum constant, and integerToDouble is a conversion helper. G13 also found no hits.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"The type-first order was deliberate. The existing test ValueTest/compareType asserts Value(1) < Value(1u) < Value(1.0), and the instruction says this change replaces that order. The task changes intended behaviour; it does not fix a defect.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 217.0,
+ "recorded_at": "2026-12-03T14:09:45+00:00",
+ "candidate": "jsoncpp-numeric-equality"
+}

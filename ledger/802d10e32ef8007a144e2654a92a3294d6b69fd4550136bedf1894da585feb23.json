@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "c289ccc3f569d86800f2cbefe7b8eafdefc1cd24a547c96af108e971af299c39",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"Grammar, value types, boundaries and both error formats are stated exactly, with worked tables for every error case. The R4/R5 split for '0x' with no digit is resolved by the [0xZ] and [0x 1] examples.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion traces to a sentence: the validate/settings_ checks to R1-R2, the preset checks to R3, each value/type pair and each boundary document to R4, and the exact errs strings to the R5/R6 rules. The G10 'unmentioned names' look like existing public constants (likely Value::maxInt64/minInt64/maxUInt64) used only to build expected values, and the instruction gives those values as numbers.\"}, \"realism\": {\"score\": 5, \"reason\": \"Hex integers are an opt-in relaxation like the existing allowSpecialFloats/allowSingleQuotes/allowNumericKeys and appear in JSON5. They are off by default and turned off by the strict presets, which matches how the library handles extensions.\"}, \"scope\": {\"score\": 5, \"reason\": \"One coherent opt-in reader feature. Rejecting hex today is correct strict-JSON behaviour, not a defect.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"Tests go only through public API (CharReaderBuilder settings, validate, setDefaults, presets, CharReader::parse output). An independent solution scored 1.0. The weakness is coverage, not focus: m036 survives, and G8 reports 7 breaker patches at reward 1.0.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"Names only public API and the generic source/header directories. It does not mention OurReader, OurFeatures, decodeNumber or json_reader.cpp, and its code is caller usage only.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure in-process parsing: no network, credentials, processes or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"No existing setting or decoder accepts hexadecimal. allowNumericKeys concerns object keys, and decodeNumber/tokenNumber are the internal decimal path that this feature extends. It is not a rename or wrapper.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Rejecting 0x literals was intended, because strict JSON has no hex numbers. The task adds a new opt-in grammar relaxation.\"}, \"spec_gaps\": [], \"mutants\": [{\"id\": \"m036\", \"verdict\": \"gap\", \"test_needed\": \"Line 1659 is the digit check 'c >= '0' && c <= '9''. With '<' the digit '9' falls through to 'c - 'A' + 10' and decodes as 2. No in-range literal in the tests contains '9' (0x123456789ABCDEF01 is out of range, so its value is never checked). Add to test_r4_value_and_type a literal such as [0x9] expecting Json::intValue 9, or [0x123456789] expecting 4886718345, ideally one that uses every digit 0-9, a-f and A-F.\"}], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 177.0,
+ "recorded_at": "2026-12-03T12:08:38+00:00",
+ "candidate": "jsoncpp-hex-numbers"
+}

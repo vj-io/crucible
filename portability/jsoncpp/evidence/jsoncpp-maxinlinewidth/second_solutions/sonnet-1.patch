@@ -1,0 +1,146 @@
+diff --git a/src/lib_json/json_writer.cpp b/src/lib_json/json_writer.cpp
+index ac14eb1..17e085c 100644
+--- a/src/lib_json/json_writer.cpp
++++ b/src/lib_json/json_writer.cpp
+@@ -822,13 +822,15 @@ struct BuiltStyledStreamWriter : public StreamWriter {
+                           String colonSymbol, String nullSymbol,
+                           String endingLineFeedSymbol, bool useSpecialFloats,
+                           bool emitUTF8, unsigned int precision,
+-                          PrecisionType precisionType);
++                          PrecisionType precisionType,
++                          LargestUInt maxInlineWidth);
+   int write(Value const& root, OStream* sout) override;
+ 
+ private:
+   void writeValue(Value const& value);
+   void writeArrayValue(Value const& value);
+   bool isMultilineArray(Value const& value);
++  bool fitsInlineWidth(Value const& value);
+   void pushValue(String const& value);
+   void writeIndent();
+   void writeWithIndent(String const& value);
+@@ -854,17 +856,20 @@ private:
+   bool emitUTF8_ : 1;
+   unsigned int precision_;
+   PrecisionType precisionType_;
++  LargestUInt maxInlineWidth_;
+ };
+ BuiltStyledStreamWriter::BuiltStyledStreamWriter(
+     String indentation, CommentStyle::Enum cs, String colonSymbol,
+     String nullSymbol, String endingLineFeedSymbol, bool useSpecialFloats,
+-    bool emitUTF8, unsigned int precision, PrecisionType precisionType)
++    bool emitUTF8, unsigned int precision, PrecisionType precisionType,
++    LargestUInt maxInlineWidth)
+     : rightMargin_(74), indentation_(std::move(indentation)), cs_(cs),
+       colonSymbol_(std::move(colonSymbol)), nullSymbol_(std::move(nullSymbol)),
+       endingLineFeedSymbol_(std::move(endingLineFeedSymbol)),
+       addChildValues_(false), indented_(false),
+       useSpecialFloats_(useSpecialFloats), emitUTF8_(emitUTF8),
+-      precision_(precision), precisionType_(precisionType) {}
++      precision_(precision), precisionType_(precisionType),
++      maxInlineWidth_(maxInlineWidth) {}
+ int BuiltStyledStreamWriter::write(Value const& root, OStream* sout) {
+   sout_ = sout;
+   addChildValues_ = false;
+@@ -948,7 +953,15 @@ void BuiltStyledStreamWriter::writeArrayValue(Value const& value) {
+   if (size == 0)
+     pushValue("[]");
+   else {
+-    bool isMultiLine = (cs_ == CommentStyle::All) || isMultilineArray(value);
++    const bool useWidth = maxInlineWidth_ > 0 && !indentation_.empty();
++    bool isMultiLine;
++    if (useWidth) {
++      isMultiLine = !fitsInlineWidth(value);
++      if (isMultiLine)
++        childValues_.clear();
++    } else {
++      isMultiLine = (cs_ == CommentStyle::All) || isMultilineArray(value);
++    }
+     if (isMultiLine) {
+       writeWithIndent("[");
+       indent();
+@@ -989,10 +1002,33 @@ void BuiltStyledStreamWriter::writeArrayValue(Value const& value) {
+       if (!indentation_.empty())
+         *sout_ << " ";
+       *sout_ << "]";
++      if (useWidth)
++        childValues_.clear();
+     }
+   }
+ }
+ 
++bool BuiltStyledStreamWriter::fitsInlineWidth(Value const& value) {
++  ArrayIndex const size = value.size();
++  childValues_.clear();
++  for (ArrayIndex index = 0; index < size; ++index) {
++    Value const& childValue = value[index];
++    if ((childValue.isArray() || childValue.isObject()) && !childValue.empty())
++      return false;
++    if (cs_ == CommentStyle::All && hasCommentForValue(childValue))
++      return false;
++  }
++  childValues_.reserve(size);
++  addChildValues_ = true;
++  LargestUInt lineLength = 4 + (size - 1) * 2; // '[ ' + ', '*n + ' ]'
++  for (ArrayIndex index = 0; index < size; ++index) {
++    writeValue(value[index]);
++    lineLength += childValues_[index].length();
++  }
++  addChildValues_ = false;
++  return lineLength <= maxInlineWidth_;
++}
++
+ bool BuiltStyledStreamWriter::isMultilineArray(Value const& value) {
+   ArrayIndex const size = value.size();
+   bool isMultiLine = size * 3 >= rightMargin_;
+@@ -1110,6 +1146,15 @@ StreamWriter* StreamWriterBuilder::newStreamWriter() const {
+   const bool usf = settings_["useSpecialFloats"].asBool();
+   const bool emitUTF8 = settings_["emitUTF8"].asBool();
+   unsigned int pre = settings_["precision"].asUInt();
++  const Value& miw = settings_["maxInlineWidth"];
++  LargestUInt maxInlineWidth = 0;
++  if (miw.isNull()) {
++  } else if (miw.type() == uintValue ||
++             (miw.type() == intValue && miw.asLargestInt() >= 0)) {
++    maxInlineWidth = miw.asLargestUInt();
++  } else {
++    throwRuntimeError("maxInlineWidth must be a non-negative integer");
++  }
+   CommentStyle::Enum cs = CommentStyle::All;
+   if (cs_str == "All") {
+     cs = CommentStyle::All;
+@@ -1141,7 +1186,7 @@ StreamWriter* StreamWriterBuilder::newStreamWriter() const {
+   String endingLineFeedSymbol;
+   return new BuiltStyledStreamWriter(indentation, cs, colonSymbol, nullSymbol,
+                                      endingLineFeedSymbol, usf, emitUTF8, pre,
+-                                     precisionType);
++                                     precisionType, maxInlineWidth);
+ }
+ 
+ bool StreamWriterBuilder::validate(Json::Value* invalid) const {
+@@ -1154,9 +1199,17 @@ bool StreamWriterBuilder::validate(Json::Value* invalid) const {
+       "emitUTF8",
+       "precision",
+       "precisionType",
++      "maxInlineWidth",
+   };
+   for (auto si = settings_.begin(); si != settings_.end(); ++si) {
+     auto key = si.name();
++    if (key == "maxInlineWidth" && !si->isNull() && si->type() != uintValue &&
++        !(si->type() == intValue && si->asLargestInt() >= 0)) {
++      if (!invalid)
++        return false;
++      (*invalid)[key] = *si;
++      continue;
++    }
+     if (valid_keys.count(key))
+       continue;
+     if (invalid)
+@@ -1181,6 +1234,7 @@ void StreamWriterBuilder::setDefaults(Json::Value* settings) {
+   (*settings)["emitUTF8"] = false;
+   (*settings)["precision"] = 17;
+   (*settings)["precisionType"] = "significant";
++  (*settings)["maxInlineWidth"] = 0;
+   //! [StreamWriterBuilderDefaults]
+ }
+ 

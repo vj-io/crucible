@@ -1,0 +1,119 @@
+diff --git a/src/lib_json/json_value.cpp b/src/lib_json/json_value.cpp
+index ac88109..eb2e88b 100644
+--- a/src/lib_json/json_value.cpp
++++ b/src/lib_json/json_value.cpp
+@@ -524,6 +524,73 @@ ValueType Value::type() const {
+   return static_cast<ValueType>(bits_.value_type_);
+ }
+ 
++namespace {
++bool isNumType(ValueType t) {
++  return t == intValue || t == uintValue || t == realValue;
++}
++int typeRank(ValueType t) { return isNumType(t) ? intValue : t; }
++int cmp3(double a, double b) { return a < b ? -1 : (a > b ? 1 : 0); }
++// Exact three-way comparison of an integer (sign given) with a double.
++// d is not NaN. Returns sign of (d - integer) negated, i.e. integer vs d.
++int cmpIntReal(Int64 i, double d) {
++  if (d >= 9223372036854775808.0)
++    return -1;
++  if (d < -9223372036854775808.0)
++    return 1;
++  Int64 t = static_cast<Int64>(d);
++  if (i != t)
++    return i < t ? -1 : 1;
++  double frac = d - static_cast<double>(t);
++  return frac > 0 ? -1 : (frac < 0 ? 1 : 0);
++}
++int cmpUIntReal(UInt64 u, double d) {
++  if (d >= 18446744073709551616.0)
++    return -1;
++  if (d < 0)
++    return 1;
++  UInt64 t = static_cast<UInt64>(d);
++  if (u != t)
++    return u < t ? -1 : 1;
++  double frac = d - static_cast<double>(t);
++  return frac > 0 ? -1 : 0;
++}
++int cmpIntUInt(Int64 i, UInt64 u) {
++  if (i < 0)
++    return -1;
++  UInt64 a = static_cast<UInt64>(i);
++  return a < u ? -1 : (a > u ? 1 : 0);
++}
++// Compares two numbers by exact value; 2 means unordered (NaN).
++template <class Holder>
++int numCompare(const Holder& a, ValueType ta, const Holder& b, ValueType tb) {
++  if (ta == realValue && std::isnan(a.real_))
++    return 2;
++  if (tb == realValue && std::isnan(b.real_))
++    return 2;
++  if (ta == tb) {
++    switch (ta) {
++    case intValue:
++      return a.int_ < b.int_ ? -1 : (a.int_ > b.int_ ? 1 : 0);
++    case uintValue:
++      return a.uint_ < b.uint_ ? -1 : (a.uint_ > b.uint_ ? 1 : 0);
++    default:
++      return cmp3(a.real_, b.real_);
++    }
++  }
++  if (ta == intValue && tb == uintValue)
++    return cmpIntUInt(a.int_, b.uint_);
++  if (ta == uintValue && tb == intValue)
++    return -cmpIntUInt(b.int_, a.uint_);
++  if (ta == intValue)
++    return cmpIntReal(a.int_, b.real_);
++  if (ta == uintValue)
++    return cmpUIntReal(a.uint_, b.real_);
++  if (tb == intValue)
++    return -cmpIntReal(b.int_, a.real_);
++  return -cmpUIntReal(b.uint_, a.real_);
++}
++} // namespace
++
+ int Value::compare(const Value& other) const {
+   if (*this < other)
+     return -1;
+@@ -533,18 +600,16 @@ int Value::compare(const Value& other) const {
+ }
+ 
+ bool Value::operator<(const Value& other) const {
+-  int typeDelta = type() - other.type();
++  int typeDelta = typeRank(type()) - typeRank(other.type());
+   if (typeDelta)
+     return typeDelta < 0;
+   switch (type()) {
+   case nullValue:
+     return false;
+   case intValue:
+-    return value_.int_ < other.value_.int_;
+   case uintValue:
+-    return value_.uint_ < other.value_.uint_;
+   case realValue:
+-    return value_.real_ < other.value_.real_;
++    return numCompare(value_, type(), other.value_, other.type()) == -1;
+   case booleanValue:
+     return value_.bool_ < other.value_.bool_;
+   case stringValue: {
+@@ -589,17 +654,13 @@ bool Value::operator>=(const Value& other) const { return !(*this < other); }
+ bool Value::operator>(const Value& other) const { return other < *this; }
+ 
+ bool Value::operator==(const Value& other) const {
++  if (isNumType(type()) && isNumType(other.type()))
++    return numCompare(value_, type(), other.value_, other.type()) == 0;
+   if (type() != other.type())
+     return false;
+   switch (type()) {
+   case nullValue:
+     return true;
+-  case intValue:
+-    return value_.int_ == other.value_.int_;
+-  case uintValue:
+-    return value_.uint_ == other.value_.uint_;
+-  case realValue:
+-    return value_.real_ == other.value_.real_;
+   case booleanValue:
+     return value_.bool_ == other.value_.bool_;
+   case stringValue: {

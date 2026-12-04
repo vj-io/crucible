@@ -1,0 +1,376 @@
+{
+ "id": "jsoncpp-hex-numbers",
+ "slot": {
+  "id": "s03",
+  "subsystem": "reader-settings",
+  "change_kind": "extension",
+  "depth": "paired",
+  "size": "small",
+  "idea": "allowHexNumbers: a CharReaderBuilder setting `allowHexNumbers` (off by default, off in strictMode) that accepts hexadecimal integers such as `0x1F` and `-0x10` as int or uint values, rejects `0x` with no digits and hexadecimal values out of 64-bit range with an error, and is listed by validate()",
+  "avoid": [
+   "numeric-equality",
+   "json-pointer",
+   "error-line-column",
+   "maxInlineWidth",
+   "shortest-doubles",
+   "parseQuotedString",
+   "clearComments"
+  ]
+ },
+ "title": "allowHexNumbers reader setting",
+ "summary": "Add an off-by-default CharReaderBuilder setting \"allowHexNumbers\" that parses hexadecimal integer literals such as 0x1F and -0x10 into 64-bit int or uint values, rejects literals with no digits or outside the 64-bit range with exact errors, is accepted by validate(), and is turned off by strictMode() and ecma404Mode().",
+ "category": "reader-settings",
+ "change_kind": "extension",
+ "requirements": [
+  {
+   "id": "R1",
+   "name": "Valid setting key",
+   "text": "\"allowHexNumbers\" is a recognized CharReaderBuilder setting: CharReaderBuilder::validate() returns true for settings that contain it with the value true or false, whether called with an `invalid` pointer (which stays empty) or with nullptr."
+  },
+  {
+   "id": "R2",
+   "name": "Off by default",
+   "text": "CharReaderBuilder::setDefaults() sets \"allowHexNumbers\" to the boolean false, replacing an earlier true, so a newly constructed CharReaderBuilder has that member set to false. While the setting is false the reader behaves as before, whatever the other settings are (for example allowSpecialFloats or allowComments true): documents such as [0x1F], [-0x10], [0X0] and {\"a\": 0xA} fail to parse. Settings that lack the member behave as if it were false. Behaving as before includes error messages and documents that parse today: the number ends at the 0 before the x, so [0x1F] fails with the same errs as today (Missing ',' or ']' in array declaration at column 3), and with the default failIfExtra false the root document 0x1F parses as the integer 0."
+  },
+  {
+   "id": "R3",
+   "name": "Strict presets turn it off",
+   "text": "CharReaderBuilder::strictMode() and CharReaderBuilder::ecma404Mode() set \"allowHexNumbers\" to the boolean false, adding the member when the settings lack it (for example on an empty Json::Value) and replacing an earlier true. Setting it to true after a preset enables hexadecimal literals while the preset's other settings (for example strictRoot) still apply."
+  },
+  {
+   "id": "R4",
+   "name": "Hexadecimal literals",
+   "text": "With \"allowHexNumbers\" true, wherever a JSON number may appear the reader accepts an optional '-', then a single '0', then 'x' or 'X', then one or more hexadecimal digits (0-9, a-f, A-F, any case), with nothing in between; the literal ends at its last hexadecimal digit and never extends past the end of the input given to parse() (the first 4 characters of the buffer 0x1F00 give 31, its first character gives 0, and the first 2 characters of -0x1F00 give 0). Whatever may follow a decimal number may follow a literal: JSON whitespace (space, tab, CR, LF), ',', ']', '}', the end of input, and a comment when allowComments is on ([0x1F/*c*/] parses); with failIfExtra false, text after a root literal is ignored as after a root decimal number (root 0x1Fzz and 31zz parse as 31, -0x10zz as -16, 0x1G as 1). Its value is the digits read in base 16 (leading zeros allowed, any number of them, thousands included), negated when '-' is present. A non-negative value up to 9223372036854775807 is a Json::intValue, a value from 9223372036854775808 to 18446744073709551615 is a Json::uintValue, and a literal with '-' is a Json::intValue; never a double. A leading '+', more than one leading '0', a space after '-', and fraction, exponent, integer (u, U, l, L) or other suffixes are not part of a literal, so [+0x1F], [00x1], [- 0x1], [0x1.8], [0x1p4], [0x1E+5], [0x1G], [0x1g], [0xFFu], [0x1L], [0x1UL], [0x1LL], [0xFFULL], [0xFFFF_0000] and [0xFF'FF] (no digit separators) fail to parse ('e' and 'E' are digits: 0x1e5 is 485). The setting does not change object member names: with allowNumericKeys false, {0x1F: 1} and {1: 2} still fail. Decimal numbers parse exactly as before: 0e5, 0E2 and -0e5 are doubles equal to 0, decimal integers too large for 64 bits (18446744073709551616, -9223372036854775809) are doubles, not errors, and decimals with leading zeros [01, -007, 00.5] give 1, -7 and 0.5."
+  },
+  {
+   "id": "R5",
+   "name": "Missing digits",
+   "text": "With \"allowHexNumbers\" true, a '0x' or '0X' prefix (optionally after '-') not followed by a hexadecimal digit makes parse() return false with the single error message '<text>' is not a number. where <text> is the sign and prefix as written (for [0xZ] it is '0x'), located at the literal's first character (the '-' when present)."
+  },
+  {
+   "id": "R6",
+   "name": "Out of range",
+   "text": "With \"allowHexNumbers\" true, a literal whose value is greater than 18446744073709551615, or a '-' literal whose digits exceed 9223372036854775808, makes parse() return false with the single error message '<text>' is out of range for a 64-bit integer. where <text> is the whole literal as written (sign, prefix and every digit including leading zeros and any digits after the point where the range is exceeded, as in [0x100000000000000000]), located at the literal's first character."
+  }
+ ],
+ "changed_symbols": [
+  "CharReaderBuilder::settings_",
+  "CharReaderBuilder::newCharReader",
+  "CharReaderBuilder::validate",
+  "CharReaderBuilder::setDefaults",
+  "CharReaderBuilder::strictMode",
+  "CharReaderBuilder::ecma404Mode"
+ ],
+ "novelty_probes": [
+  "allowHexNumbers"
+ ],
+ "expected_changes": [],
+ "feature_test_file": "test_hex_numbers_feature.cpp",
+ "canary_nonce": "f44763",
+ "fail_to_pass": [
+  "test_hex_numbers_feature::HexNumbersTest/test_r1_validate_accepts_key",
+  "test_hex_numbers_feature::HexNumbersTest/test_r2_defaults_reset_true",
+  "test_hex_numbers_feature::HexNumbersTest/test_r2_missing_key_is_off",
+  "test_hex_numbers_feature::HexNumbersTest/test_r2_off_behaviour_unchanged",
+  "test_hex_numbers_feature::HexNumbersTest/test_r2_off_by_default",
+  "test_hex_numbers_feature::HexNumbersTest/test_r2_off_with_other_settings",
+  "test_hex_numbers_feature::HexNumbersTest/test_r3_ecma404_mode_turns_off",
+  "test_hex_numbers_feature::HexNumbersTest/test_r3_enable_after_strict_mode",
+  "test_hex_numbers_feature::HexNumbersTest/test_r3_presets_set_missing_key",
+  "test_hex_numbers_feature::HexNumbersTest/test_r3_strict_mode_turns_off",
+  "test_hex_numbers_feature::HexNumbersTest/test_r4_decimal_doubles_unchanged",
+  "test_hex_numbers_feature::HexNumbersTest/test_r4_decimal_leading_zeros_unchanged",
+  "test_hex_numbers_feature::HexNumbersTest/test_r4_followed_by_space_or_comment",
+  "test_hex_numbers_feature::HexNumbersTest/test_r4_in_documents",
+  "test_hex_numbers_feature::HexNumbersTest/test_r4_literal_boundaries",
+  "test_hex_numbers_feature::HexNumbersTest/test_r4_many_leading_zeros",
+  "test_hex_numbers_feature::HexNumbersTest/test_r4_no_numeric_keys",
+  "test_hex_numbers_feature::HexNumbersTest/test_r4_root_trailing_text_ignored",
+  "test_hex_numbers_feature::HexNumbersTest/test_r4_stops_at_input_end",
+  "test_hex_numbers_feature::HexNumbersTest/test_r4_value_and_type",
+  "test_hex_numbers_feature::HexNumbersTest/test_r5_no_digits_error",
+  "test_hex_numbers_feature::HexNumbersTest/test_r6_out_of_range_error"
+ ],
+ "pass_to_pass_count": 129,
+ "canary": [
+  "test_callback_order_feature::CharReaderTest/test_r4_count_limit"
+ ],
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 1,
+    "hits": 0,
+    "nearest_existing": "CharReaderBuilder, allowNumericKeys, tokenNumber, decodeNumber, newCharReader",
+    "reason": null
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-hex-numbers/gates/novelty.json",
+   "seconds": 1.48,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 2,
+    "added_lines": 74,
+    "patch_size_warning": null,
+    "change_kind": "extension"
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-hex-numbers/gates/scope.json",
+   "seconds": 0.03,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 22,
+    "fail_to_pass": 22,
+    "canary": 1,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-hex-numbers/gates/lists.json",
+   "seconds": 456.99,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 129,
+    "regressions": 0,
+    "expected_changes": 0
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-hex-numbers/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-hex-numbers/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 22,
+    "canary_ok": true,
+    "runs_as": "jsoncpp tests run as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-hex-numbers/gates/pregate.json",
+   "seconds": 32.64,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-hex-numbers/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 6,
+    "tests": 22,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-hex-numbers/gates/traceability.json",
+   "seconds": 1.08,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-hex-numbers/gates/leak.json",
+   "seconds": 0.13,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 1,
+    "statuses_same_as_nop": 4
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-hex-numbers/gates/tamper.json",
+   "seconds": 277.94,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 6,
+    "covered": 6,
+    "patches": 6,
+    "survivors": 0
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-hex-numbers/gates/ablation.json",
+   "seconds": 819.22,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 60,
+    "killed": 60,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 0,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-hex-numbers/gates/mutation.json",
+   "seconds": 865.23,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 34,
+    "valid": 34,
+    "caught": 34,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.954545
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-hex-numbers/gates/breaker.json",
+   "seconds": 398.94,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-hex-numbers/gates/second_solution.json",
+   "seconds": 31.59,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-hex-numbers/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "repairs": [
+  {
+   "round": "1",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 1): 7 survivors; added test_r2_off_with_other_settings (other relaxations, incl. allowSpecialFloats, do not enable hex), test_r3_presets_set_missing_key (strictMode/ecma404Mode add the member to an empty Value), test_r4_many_leading_zeros (100 leading zeros), test_r4_decimal_doubles_unchanged (0e5/0E2/-0e5 and >64-bit decimals stay doubles), C-suffix cases ([0xFFu], [0x1L], ...) in test_r4_literal_boundaries and digit-9 cases (0x9, 0x0123456789abcdef) in test_r4_value_and_type; spelled these out in instruction R2/R3/R4 and requirements.json; each new assertion was checked to fail on a hand-applied copy of its survivor and pass on the unchanged reference."
+  },
+  {
+   "round": "2",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 2): 10 survivors closed with tests only, reference unchanged. New tests: test_r2_missing_key_is_off (absent key = off), test_r2_off_behaviour_unchanged (off: exact baseline errs, root 0x1F still parses as 0), test_r4_followed_by_space_or_comment (\\n \\t \\r and comments after a literal), test_r4_stops_at_input_end (parse sub-range), test_r4_no_numeric_keys, test_r4_decimal_leading_zeros_unchanged ([01, -007, 00.5]). Extended test_r4_literal_boundaries (LL/ULL suffixes, '_' separators) and test_r6_out_of_range_error (digits after the overflow point quoted). Added matching sentences to R2/R4/R6 in instruction.md and requirements.json so the spec is as specific as the tests."
+  },
+  {
+   "round": "3",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 3): six survivors were not caught, so I tightened the tests and spec. I added test_r2_defaults_reset_true, where setDefaults() must replace an earlier true. To test_r4_literal_boundaries I added [0xFF'FF] and [0x1g]. test_r4_many_leading_zeros now has cases with 5000 leading zeros. test_r4_stops_at_input_end now parses only the first character of 0x1F00 and the first two of -0x1F00, which must give 0. I also added test_r4_root_trailing_text_ignored: with failIfExtra false, 0x1Fzz and 31zz give 31, -0x10zz gives -16 and 0x1G gives 1. R2 and R4 in the instruction and requirements.json now state each of these cases. The reference is unchanged: 22/22 feature tests pass, 22/22 fail at baseline and the full suite of 151 passes."
+  }
+ ],
+ "ledger_keys": [
+  "ba41bc01adf3ddd35f696117414a42046b3240ecba17147c4dac2f468d2fe6ed",
+  "89092de3d645236ca1c57332ecabae52c846ddda69f4789a15769bc06653578d",
+  "e3cb782665b79f17124df81895852b8d433637ec319b29f7362f3790168f8d1d",
+  "71a9e3ab4af9dcb90ff2bf36d7a2d04360e1a8d96acab48b52d413bc0ab625fe",
+  "223dc0e419dd8ea61b8b56a30e19856b2798fd08ffb07e2985f9e5ddf9e01594",
+  "80ee101b99c889fd029561f9ef6dab93009d858cde58c0b6de2a0bc334230adf",
+  "72dccd7a021ecd07711f9ef1322970d923c17368675b2583d04d896225e28d50",
+  "11990f7104ed4fae61dda61fe7f8a95daada1791a9a1551bd46c07d7606f4fc8",
+  "592022528e6bbfdb640363408e8e4562d0dd0a74a82652c4f8fa9e01a94c5669",
+  "097fc62d5f5f75026eb0c91fb1081c0455224993ae6991d38f81b558a58ec20e",
+  "d99135d67d5a81627d25f987c8d945a4c2997d8da0cc55ed360abbe67b191dfe",
+  "77b41945fdfcf59b94e198669fb7410f71c4acd8b525fc46ff35d5af683760c5",
+  "d492cc4bad17f56ca40cb40f4aee7cf9ebd3c04a403b44683f6c906614074365",
+  "2989c04f887949132ebb0ef03f86bedcfea66d76d1a48dbbf4a00aa342134441",
+  "f557ab69f43e932fa37d674120fcf632f2314cb4c0f3db65768de720cb1190ed",
+  "445eba64dec35ec4dd4fe2b89757112774404ce7c76757a7a194204e8b7873c0",
+  "2e873ca4d3a44a3eedf111bfefd8c5b292255cec50a8c81812a507e294928450",
+  "122cf73ecd1aac337e3c173931843bef5f9d1efe0c8bcf12f03c8c3af15d2add"
+ ],
+ "status": "shipped",
+ "reject_gate": null,
+ "reject_reason": null
+}

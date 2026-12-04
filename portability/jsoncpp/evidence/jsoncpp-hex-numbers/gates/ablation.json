@@ -1,0 +1,101 @@
+{
+ "patches": [
+  {
+   "name": "R1",
+   "violates": "R1",
+   "description": "allowHexNumbers removed from the valid settings key list, so validate() rejects it",
+   "reward": 0.0,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r1_validate_accepts_key"
+   ],
+   "p2p_failed_count": 1,
+   "reason": "1 pass_to_pass test(s) failed"
+  },
+  {
+   "name": "R2",
+   "violates": "R2",
+   "description": "setDefaults() sets allowHexNumbers to true, so hex literals are on by default",
+   "reward": 0.0,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_defaults_reset_true",
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_off_behaviour_unchanged",
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_off_by_default"
+   ],
+   "p2p_failed_count": 1,
+   "reason": "1 pass_to_pass test(s) failed"
+  },
+  {
+   "name": "R3",
+   "violates": "R3",
+   "description": "strictMode() and ecma404Mode() no longer set allowHexNumbers",
+   "reward": 0.863636,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r3_ecma404_mode_turns_off",
+    "test_hex_numbers_feature::HexNumbersTest/test_r3_presets_set_missing_key",
+    "test_hex_numbers_feature::HexNumbersTest/test_r3_strict_mode_turns_off"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R4",
+   "violates": "R4",
+   "description": "well-formed hex literals are rejected as 'not a number' instead of decoded; missing-digit and out-of-range errors kept",
+   "reward": 0.363636,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_missing_key_is_off",
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_off_with_other_settings",
+    "test_hex_numbers_feature::HexNumbersTest/test_r3_enable_after_strict_mode",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_decimal_doubles_unchanged",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_decimal_leading_zeros_unchanged",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_followed_by_space_or_comment",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_in_documents",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_literal_boundaries",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_many_leading_zeros",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_no_numeric_keys",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_root_trailing_text_ignored",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_stops_at_input_end",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_value_and_type",
+    "test_hex_numbers_feature::HexNumbersTest/test_r6_out_of_range_error"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R5",
+   "violates": "R5",
+   "description": "0x with no hex digits no longer errors; the missing-digits check is gone and it decodes as 0",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r5_no_digits_error"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R6",
+   "violates": "R6",
+   "description": "range checks removed: oversized hex literals wrap silently instead of failing with out-of-range",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r6_out_of_range_error"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "survivors": [],
+ "uncovered": []
+}

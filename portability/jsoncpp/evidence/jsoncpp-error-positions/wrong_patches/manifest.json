@@ -1,0 +1,705 @@
+{
+ "r10_errors_reversed.patch": {
+  "name": "r10_errors_reversed",
+  "origin": "breaker",
+  "violates": "R10",
+  "description": "getStructuredErrors returns the errors most-recent-first, so with several errors their order no longer matches the formatted messages",
+  "reward": 0.821429,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r10_agrees_with_formatted_messages_two_errors"
+  ],
+  "caught_by_tagged": true
+ },
+ "r10_formatted_column_changed_at_lf_of_crlf.patch": {
+  "name": "r10_formatted_column_changed_at_lf_of_crlf",
+  "origin": "breaker",
+  "violates": "R10",
+  "description": "Both line counters (shared by the formatted messages) stop stepping over the LF of a CR LF pair when that LF is the location itself, so the formatted messages change: [\"\\u1<CR><LF>23\"] now says See Line 2, Column 1 for detail instead of Column 0 (structured errors agree with the changed text)",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r10_formatted_messages_unchanged_at_lf_of_crlf"
+  ],
+  "caught_by_tagged": true
+ },
+ "r10_formatted_detail_at_text_start_omitted.patch": {
+  "name": "r10_formatted_detail_at_text_start_omitted",
+  "origin": "breaker",
+  "violates": "R10",
+  "description": "Reader::getFormattedErrorMessages is rebuilt from the structured errors and prints the 'See ... for detail.' line only when offset_detail > 0, so a pushError detail at offset 0 disappears from the formatted messages",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r10_agrees_with_formatted_messages_detail_at_start"
+  ],
+  "caught_by_tagged": true
+ },
+ "r10_offset_at_lf_of_crlf_on_previous_line.patch": {
+  "name": "r10_offset_at_lf_of_crlf_on_previous_line",
+  "origin": "breaker",
+  "violates": "R10",
+  "description": "Structured positions use their own line counter that lets the LF of a CR LF pair end the line, so an offset pointing at that LF (detail after a CR, e.g. [\"\\u1<CR><LF>23\"] detail at offset 6) is (line 1, column 7) while the formatted message says See Line 2, Column 0",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r10_formatted_messages_unchanged_at_lf_of_crlf"
+  ],
+  "caught_by_tagged": true
+ },
+ "r11_bom_counted_in_positions.patch": {
+  "name": "r11_bom_counted_in_positions",
+  "origin": "breaker",
+  "violates": "R11",
+  "description": "Skipping the BOM advances the read position but not the start of the text, so offsets, lines and columns all count the 3 BOM bytes",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r11_counted_after_bom"
+  ],
+  "caught_by_tagged": true
+ },
+ "r11_bom_skipped_even_when_kept.patch": {
+  "name": "r11_bom_skipped_even_when_kept",
+  "origin": "breaker",
+  "violates": "R11",
+  "description": "CharReader line/column counting skips a leading BOM even with skipBom=false, where the BOM is part of the text (an error at the BOM gets column -2 instead of 1,1)",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r11_kept_bom_is_part_of_text"
+  ],
+  "caught_by_tagged": true
+ },
+ "r12_detail_at_error_start_dropped.patch": {
+  "name": "r12_detail_at_error_start_dropped",
+  "origin": "breaker",
+  "violates": "R12",
+  "description": "Reader drops the detail location (offset_detail -1, line/column 0) when pushError's extra starts where the error value starts, e.g. pushError(v, msg, v)",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r12_push_error_detail_at_value_start"
+  ],
+  "caught_by_tagged": true
+ },
+ "r12_detail_at_offset_zero_dropped.patch": {
+  "name": "r12_detail_at_offset_zero_dropped",
+  "origin": "breaker",
+  "violates": "R12",
+  "description": "A detail location at offset 0 is treated as 'no detail' (offset_detail -1, line/column 0), e.g. pushError(root[\"a\"], msg, root) on a document whose root starts at byte 0",
+  "reward": 0.928571,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r12_push_error_detail_anywhere_in_text"
+  ],
+  "caught_by_tagged": true
+ },
+ "r12_detail_dropped_outside_value.patch": {
+  "name": "r12_detail_dropped_outside_value",
+  "origin": "breaker",
+  "violates": "R12",
+  "description": "Reader drops the detail location (offset_detail -1) when pushError's extra value lies outside the error value's range, e.g. pushError(root[\"a\"], msg, root[\"b\"])",
+  "reward": 0.857143,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r12_push_error_detail_anywhere_in_text"
+  ],
+  "caught_by_tagged": true
+ },
+ "r1_columns_16bit_bitfields.patch": {
+  "name": "r1_columns_16bit_bitfields",
+  "origin": "breaker",
+  "violates": "R1",
+  "description": "CharReader::StructuredError declares column_start, column_limit and column_detail as 16-bit int bit-fields to keep the struct small, so they are not full int members: a column above 32767 (a long minified line, or a ten-value brace-initializer with 40000) wraps to a negative number",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r1_char_reader_large_positions"
+  ],
+  "caught_by_tagged": true
+ },
+ "r1_extra_has_detail_member.patch": {
+  "name": "r1_extra_has_detail_member",
+  "origin": "breaker",
+  "violates": "R1",
+  "description": "CharReader::StructuredError gets an eighth new public member (bool has_detail) after column_detail, so it no longer has exactly the seven new members and an eleven-value brace-initializer compiles",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r1_char_reader_members"
+  ],
+  "caught_by_tagged": true
+ },
+ "r1_limit_members_swapped.patch": {
+  "name": "r1_limit_members_swapped",
+  "origin": "breaker",
+  "violates": "R1",
+  "description": "CharReader::StructuredError declares column_limit before line_limit, so ten-value brace-initialization fills them in the wrong order",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r1_char_reader_members"
+  ],
+  "caught_by_tagged": true
+ },
+ "r2_detail_members_swapped.patch": {
+  "name": "r2_detail_members_swapped",
+  "origin": "breaker",
+  "violates": "R2",
+  "description": "Reader::StructuredError declares column_detail before line_detail, so its member order differs from CharReader::StructuredError",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r2_reader_members"
+  ],
+  "caught_by_tagged": true
+ },
+ "r2_reader_extra_has_detail_member.patch": {
+  "name": "r2_reader_extra_has_detail_member",
+  "origin": "breaker",
+  "violates": "R2",
+  "description": "Reader::StructuredError gets an extra public member (bool has_detail) after column_detail that CharReader::StructuredError lacks, so the two structs no longer have the same members",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r2_reader_members"
+  ],
+  "caught_by_tagged": true
+ },
+ "r2_reader_lines_16bit_bitfields.patch": {
+  "name": "r2_reader_lines_16bit_bitfields",
+  "origin": "breaker",
+  "violates": "R2",
+  "description": "Reader::StructuredError declares line_start, line_limit and line_detail as 16-bit int bit-fields while CharReader::StructuredError has plain int members, so a Reader error past line 32767 (a large pretty-printed file, or a ten-value brace-initializer with 40000) wraps to a negative line",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r2_reader_large_positions"
+  ],
+  "caught_by_tagged": true
+ },
+ "r3_default_member_initializers.patch": {
+  "name": "r3_default_member_initializers",
+  "origin": "breaker",
+  "violates": "R3",
+  "description": "New members get '= 0' default member initializers, which makes both StructuredError structs non-aggregates under C++11 so three-value brace-initialization no longer compiles as C++11",
+  "reward": 1.0,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [],
+  "caught_by_tagged": false
+ },
+ "r3_offset_detail_defaults_minus_one.patch": {
+  "name": "r3_offset_detail_defaults_minus_one",
+  "origin": "breaker",
+  "violates": "R3",
+  "description": "offset_detail gets a '= -1' default member initializer, so a three-value brace-initialization leaves it -1 instead of 0",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r3_three_value_initializer_zeroes_new_members"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_line_table_kept_across_parses.patch": {
+  "name": "r4_line_table_kept_across_parses",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "CharReader builds a table of line breaks on the first getStructuredErrors call and parse() never clears it, so a reused CharReader reports lines and columns of the earlier text (e.g. parse [1,<LF> x] then [1, x]: the second error gets line 2, column 1 instead of line 1, column 5)",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r4_start_position_reused_reader"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_nul_byte_stops_line_count.patch": {
+  "name": "r4_nul_byte_stops_line_count",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "Structured positions are counted by a helper that stops at a NUL byte as if the text ended there, so line breaks after a NUL are not counted (e.g. CharReader or Reader on [1,/*<NUL>*/<LF> x] gives line 1, column 11 instead of line 2, column 2)",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r4_nul_byte_in_text"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_reader_columns_skip_bom.patch": {
+  "name": "r4_reader_columns_skip_bom",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "Legacy Reader subtracts a leading UTF-8 byte order mark from first-line columns as CharReader does, although the Reader keeps the mark in its text (offsets count it), e.g. Reader on <BOM>[1 2] reports its error at offset 0 as line 1, column -2 instead of column 1",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r4_reader_keeps_bom_in_text"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_reader_counts_in_stored_copy.patch": {
+  "name": "r4_reader_counts_in_stored_copy",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "Reader counts lines and columns in its stored document_ copy instead of the parsed range, so after Reader::parse(beginDoc, endDoc, root) positions come from an empty or stale string (wrong line/column for multi-line text)",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r4_start_position_pointer_range_parse"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_zero_based_start_column.patch": {
+  "name": "r4_zero_based_start_column",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "column_start is reported 0-based (byte offset within the line) instead of 1-based",
+  "reward": 0.25,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r4_nul_byte_in_text",
+   "test_error_positions_feature::ErrorPositionsTest/test_r4_reader_keeps_bom_in_text",
+   "test_error_positions_feature::ErrorPositionsTest/test_r4_start_position",
+   "test_error_positions_feature::ErrorPositionsTest/test_r4_start_position_pointer_range_parse",
+   "test_error_positions_feature::ErrorPositionsTest/test_r4_start_position_reused_reader"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_limit_inclusive_last_byte.patch": {
+  "name": "r5_limit_inclusive_last_byte",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "line_limit/column_limit are the position of the error's last byte (inclusive) instead of the position of offset_limit",
+  "reward": 0.607143,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r5_limit_after_one_byte_line_break",
+   "test_error_positions_feature::ErrorPositionsTest/test_r5_limit_position",
+   "test_error_positions_feature::ErrorPositionsTest/test_r5_limit_position_whole_document_range"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_limit_steps_over_lf_only.patch": {
+  "name": "r5_limit_steps_over_lf_only",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "Limit is the last byte's position plus one column, moving to the next line only when that byte is LF, so a range ending in a lone CR or a CR LF pair (e.g. strict-root error on text ending in CR) gets the wrong limit",
+  "reward": 0.928571,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r5_limit_after_one_byte_line_break",
+   "test_error_positions_feature::ErrorPositionsTest/test_r5_limit_position"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_one_byte_range_stays_on_start_line.patch": {
+  "name": "r5_one_byte_range_stays_on_start_line",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "Limit of a range of at most one byte is taken as start column plus length on the start line, so a one-byte range that is itself a line break gets the wrong limit (e.g. strict-root error on the text <LF>: limit line 1, column 2 instead of line 2, column 1)",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r5_limit_after_one_byte_line_break"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_detail_walk_crlf_counted_twice.patch": {
+  "name": "r6_detail_walk_crlf_counted_twice",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "Detail position is found by walking forward from the error start and counting every CR and every LF as a line break, so a CR LF pair between the error start and its detail counts twice (e.g. Reader pushError(root[\"a\"], msg, root[\"b\"]) on {\"a\": 1,<CR><LF> \"b\": 2} gives line 3, or CharReader [\"\\u1<CR><LF>23\"] gives column 1 instead of 0)",
+  "reward": 0.928571,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r6_crlf_between_start_and_detail"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_form_feed_vtab_line_breaks.patch": {
+  "name": "r6_form_feed_vtab_line_breaks",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "Line counting also treats form feed (\\f) and vertical tab (\\v) as line breaks, e.g. in a comment or before a control-character error's limit",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r6_line_breaks"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_lf_cr_counted_once.patch": {
+  "name": "r6_lf_cr_counted_once",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "Line counting treats LF followed by CR as a single line break, so a LF CR sequence counts as one break instead of two",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r6_line_breaks"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_limit_fast_path_ignores_lone_cr.patch": {
+  "name": "r6_limit_fast_path_ignores_lone_cr",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "Limit takes a same-line fast path (column_start + range length) whenever the range has no LF byte, so a range containing a lone CR (e.g. unterminated string with a CR) keeps the start line",
+  "reward": 0.892857,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r6_line_breaks"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_nel_counted_as_line_break.patch": {
+  "name": "r6_nel_counted_as_line_break",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "Line counting also treats UTF-8 U+0085 NEL (C2 85) as a line break, so an error after a NEL inside a string gets a later line and a smaller column",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r6_line_breaks"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_unicode_line_separators.patch": {
+  "name": "r6_unicode_line_separators",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "Line counting also treats UTF-8 U+2028 and U+2029 as line breaks, so an error after such a character in a string gets a later line and a smaller column",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r6_line_breaks"
+  ],
+  "caught_by_tagged": true
+ },
+ "r7_control_bytes_zero_width.patch": {
+  "name": "r7_control_bytes_zero_width",
+  "origin": "breaker",
+  "violates": "R7",
+  "description": "Columns skip control bytes other than tab (zero width), so e.g. the limit of a control-character-in-string error, or an error after a control byte in a comment, gets a smaller column",
+  "reward": 0.928571,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r7_columns_count_bytes"
+  ],
+  "caught_by_tagged": true
+ },
+ "r7_detail_column_counts_characters.patch": {
+  "name": "r7_detail_column_counts_characters",
+  "origin": "breaker",
+  "violates": "R7",
+  "description": "CharReader's column_detail counts UTF-8 characters instead of bytes (continuation bytes before the detail on its line are not counted), e.g. [\"\\u00e9-literal-then-\\q\"] with a raw multi-byte character before a bad escape",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r7_columns_count_bytes"
+  ],
+  "caught_by_tagged": true
+ },
+ "r7_detail_column_expands_tabs.patch": {
+  "name": "r7_detail_column_expands_tabs",
+  "origin": "breaker",
+  "violates": "R7",
+  "description": "column_detail expands each tab before the detail on its line to the next multiple-of-8 tab stop (editor display column) instead of counting it as one byte, e.g. [<TAB>\"\\q\"] gives detail column 12 instead of 6 (start and limit columns still count bytes)",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r7_columns_count_bytes"
+  ],
+  "caught_by_tagged": true
+ },
+ "r7_start_column_counts_characters.patch": {
+  "name": "r7_start_column_counts_characters",
+  "origin": "breaker",
+  "violates": "R7",
+  "description": "column_start counts UTF-8 characters instead of bytes (continuation bytes are skipped)",
+  "reward": 0.892857,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r7_columns_count_bytes"
+  ],
+  "caught_by_tagged": true
+ },
+ "r8_detail_assumed_on_start_line.patch": {
+  "name": "r8_detail_assumed_on_start_line",
+  "origin": "breaker",
+  "violates": "R8",
+  "description": "CharReader puts the detail on the error's start line at column_start + (offset_detail - offset_start), wrong when a raw line break inside the string precedes the detail (e.g. [\"\\u1<LF>23\"] or [\"\\ud801<LF>xxxxxx\"])",
+  "reward": 0.928571,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r8_detail_location"
+  ],
+  "caught_by_tagged": true
+ },
+ "r8_detail_offset_relative_to_token.patch": {
+  "name": "r8_detail_offset_relative_to_token",
+  "origin": "breaker",
+  "violates": "R8",
+  "description": "offset_detail is measured from the start of the error token instead of from the start of the text",
+  "reward": 0.678571,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r8_detail_location"
+  ],
+  "caught_by_tagged": true
+ },
+ "r8_detail_walk_ignores_lone_cr.patch": {
+  "name": "r8_detail_walk_ignores_lone_cr",
+  "origin": "breaker",
+  "violates": "R8",
+  "description": "CharReader computes the detail position by walking forward from the error start and treats only LF as a line break, so a raw lone CR inside the string before the detail keeps it on the start line (e.g. [\"\\u1<CR>23\"])",
+  "reward": 0.928571,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r8_detail_location"
+  ],
+  "caught_by_tagged": true
+ },
+ "r8_detail_walk_includes_detail_byte.patch": {
+  "name": "r8_detail_walk_includes_detail_byte",
+  "origin": "breaker",
+  "violates": "R8",
+  "description": "Detail position walks from the error start up to and including the detail byte, so when the detail location is itself a line break (control character LF or CR in a string, e.g. [\"a<LF>b\"] detail at offset 3) it is reported on the next line at column 0 instead of line 1, column 4",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r8_detail_location"
+  ],
+  "caught_by_tagged": true
+ },
+ "r9_no_detail_line_column_minus_one.patch": {
+  "name": "r9_no_detail_line_column_minus_one",
+  "origin": "breaker",
+  "violates": "R9",
+  "description": "Errors without a detail location report line_detail and column_detail as -1 instead of 0",
+  "reward": 0.892857,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r9_no_detail_after_error_with_detail",
+   "test_error_positions_feature::ErrorPositionsTest/test_r9_no_detail_location"
+  ],
+  "caught_by_tagged": true
+ },
+ "r9_stale_detail_after_detailed_error.patch": {
+  "name": "r9_stale_detail_after_detailed_error",
+  "origin": "breaker",
+  "violates": "R9",
+  "description": "The StructuredError is hoisted out of the loop and only offset_detail is reset, so an error without detail that follows one with detail keeps the previous line_detail/column_detail instead of 0 (e.g. bad escape then strict-root error, or pushError with extra then without)",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r9_no_detail_after_error_with_detail"
+  ],
+  "caught_by_tagged": true
+ },
+ "R1.patch": {
+  "name": "R1",
+  "origin": "ablation",
+  "violates": "R1",
+  "description": "CharReader::StructuredError declares column_start before line_start, so the brace-init order is wrong",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r1_char_reader_members"
+  ],
+  "caught_by_tagged": true
+ },
+ "R10.patch": {
+  "name": "R10",
+  "origin": "ablation",
+  "violates": "R10",
+  "description": "formatted messages omit the 'See ... for detail' line for a detail location at offset 0, disagreeing with offset_detail != -1",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r10_agrees_with_formatted_messages_detail_at_start"
+  ],
+  "caught_by_tagged": true
+ },
+ "R11.patch": {
+  "name": "R11",
+  "origin": "ablation",
+  "violates": "R11",
+  "description": "a skipped BOM stays inside the counted text: offsets and positions start at the mark, not after it",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r11_counted_after_bom"
+  ],
+  "caught_by_tagged": true
+ },
+ "R12.patch": {
+  "name": "R12",
+  "origin": "ablation",
+  "violates": "R12",
+  "description": "pushError sets the error limit to the value's start instead of value.getOffsetLimit(), so the limit position is wrong",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r12_push_error_positions"
+  ],
+  "caught_by_tagged": true
+ },
+ "R2.patch": {
+  "name": "R2",
+  "origin": "ablation",
+  "violates": "R2",
+  "description": "Reader::StructuredError declares column_limit before line_limit, so the member order differs from CharReader's",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r2_reader_members"
+  ],
+  "caught_by_tagged": true
+ },
+ "R3.patch": {
+  "name": "R3",
+  "origin": "ablation",
+  "violates": "R3",
+  "description": "offset_detail has a default member initializer of -1, so a 3-value brace-init no longer leaves it 0",
+  "reward": 0.964286,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r3_three_value_initializer_zeroes_new_members"
+  ],
+  "caught_by_tagged": true
+ },
+ "R4.patch": {
+  "name": "R4",
+  "origin": "ablation",
+  "violates": "R4",
+  "description": "line_start/column_start are never computed (always 0) in both readers",
+  "reward": 0.25,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r4_nul_byte_in_text",
+   "test_error_positions_feature::ErrorPositionsTest/test_r4_reader_keeps_bom_in_text",
+   "test_error_positions_feature::ErrorPositionsTest/test_r4_start_position",
+   "test_error_positions_feature::ErrorPositionsTest/test_r4_start_position_pointer_range_parse",
+   "test_error_positions_feature::ErrorPositionsTest/test_r4_start_position_reused_reader"
+  ],
+  "caught_by_tagged": true
+ },
+ "R5.patch": {
+  "name": "R5",
+  "origin": "ablation",
+  "violates": "R5",
+  "description": "line_limit/column_limit copy the start position instead of locating offset_limit",
+  "reward": 0.607143,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r5_limit_after_one_byte_line_break",
+   "test_error_positions_feature::ErrorPositionsTest/test_r5_limit_position",
+   "test_error_positions_feature::ErrorPositionsTest/test_r5_limit_position_whole_document_range"
+  ],
+  "caught_by_tagged": true
+ },
+ "R6.patch": {
+  "name": "R6",
+  "origin": "ablation",
+  "violates": "R6",
+  "description": "CR LF is no longer one line break (CR and LF counted separately) in both readers' line/column computation",
+  "reward": 0.821429,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r6_crlf_between_start_and_detail",
+   "test_error_positions_feature::ErrorPositionsTest/test_r6_line_breaks"
+  ],
+  "caught_by_tagged": true
+ },
+ "R7.patch": {
+  "name": "R7",
+  "origin": "ablation",
+  "violates": "R7",
+  "description": "structured start/limit/detail columns count UTF-8 characters instead of bytes (formatted messages unchanged)",
+  "reward": 0.892857,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r7_columns_count_bytes"
+  ],
+  "caught_by_tagged": true
+ },
+ "R8.patch": {
+  "name": "R8",
+  "origin": "ablation",
+  "violates": "R8",
+  "description": "a detail location is never reported in the structured errors (offset_detail stays -1, line/column_detail 0)",
+  "reward": 0.535714,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r8_detail_location"
+  ],
+  "caught_by_tagged": true
+ },
+ "R9.patch": {
+  "name": "R9",
+  "origin": "ablation",
+  "violates": "R9",
+  "description": "errors without a detail location report offset_detail 0 instead of -1",
+  "reward": 0.821429,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r9_no_detail_after_error_with_detail",
+   "test_error_positions_feature::ErrorPositionsTest/test_r9_no_detail_location"
+  ],
+  "caught_by_tagged": true
+ }
+}

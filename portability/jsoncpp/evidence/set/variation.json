@@ -1,0 +1,129 @@
+{
+ "slot_coverage": {
+  "subsystems": [
+   "reader-errors",
+   "reader-settings",
+   "value-access",
+   "value-model",
+   "writer-layout"
+  ],
+  "change_kinds": [
+   "behaviour-change",
+   "extension",
+   "new-public-api"
+  ],
+  "depths": [
+   "cross-cutting",
+   "paired"
+  ]
+ },
+ "pairs": [
+  {
+   "a": "jsoncpp-numeric-equality",
+   "b": "jsoncpp-jsonpointer",
+   "files": 1.0,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.3043
+  },
+  {
+   "a": "jsoncpp-numeric-equality",
+   "b": "jsoncpp-hex-numbers",
+   "files": 0.0,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.2511
+  },
+  {
+   "a": "jsoncpp-numeric-equality",
+   "b": "jsoncpp-error-positions",
+   "files": 0.0,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.2337
+  },
+  {
+   "a": "jsoncpp-numeric-equality",
+   "b": "jsoncpp-maxinlinewidth",
+   "files": 0.0,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.2926
+  },
+  {
+   "a": "jsoncpp-jsonpointer",
+   "b": "jsoncpp-hex-numbers",
+   "files": 0.0,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.2739
+  },
+  {
+   "a": "jsoncpp-jsonpointer",
+   "b": "jsoncpp-error-positions",
+   "files": 0.0,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.2465
+  },
+  {
+   "a": "jsoncpp-jsonpointer",
+   "b": "jsoncpp-maxinlinewidth",
+   "files": 0.0,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.2667
+  },
+  {
+   "a": "jsoncpp-hex-numbers",
+   "b": "jsoncpp-error-positions",
+   "files": 1.0,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.2689
+  },
+  {
+   "a": "jsoncpp-hex-numbers",
+   "b": "jsoncpp-maxinlinewidth",
+   "files": 0.0,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.2793
+  },
+  {
+   "a": "jsoncpp-error-positions",
+   "b": "jsoncpp-maxinlinewidth",
+   "files": 0.0,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.2561
+  }
+ ],
+ "max": {
+  "files": 1.0,
+  "symbols": 0.0,
+  "instruction": 0.3043
+ },
+ "constraints": {
+  "distinct_subsystems": {
+   "passed": true,
+   "detail": "tasks per subsystem: {'value-model': 1, 'value-access': 1, 'reader-settings': 1, 'reader-errors': 1, 'writer-layout': 1}"
+  },
+  "all_change_kinds": {
+   "passed": true,
+   "detail": "kinds present: ['behaviour-change', 'extension', 'new-public-api']"
+  },
+  "interacting_tasks": {
+   "passed": true,
+   "detail": "5 paired or cross-cutting, need 2"
+  },
+  "no_shared_symbol": {
+   "passed": true,
+   "detail": "shared: []"
+  },
+  "requirement_counts": {
+   "passed": true,
+   "detail": "requirement counts: [5, 6, 6, 12, 12]"
+  }
+ }
+}

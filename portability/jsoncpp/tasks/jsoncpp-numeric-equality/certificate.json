@@ -1,0 +1,950 @@
+{
+ "task_id": "jsoncpp-numeric-equality",
+ "base_commit": "8519b8381f3c741ad1421f88237b1deda0b11412",
+ "repository": "https://github.com/open-source-parsers/jsoncpp",
+ "package_sha256": "b6891df59b4ac006f8eed6d7d9e8e0bcdcc31d53e45858122c3344a82a9714e1",
+ "slot": {
+  "id": "s01",
+  "subsystem": "value-model",
+  "change_kind": "behaviour-change",
+  "depth": "paired",
+  "size": "small",
+  "idea": "numeric-equality: Values holding the same number compare equal whatever their numeric kind: `Value(1) == Value(1u) == Value(1.0)`, and `<`, `compare` and the other operators order int, uint and real values by numeric value (today the kind decides first), consistently with `==`",
+  "avoid": [
+   "json-pointer",
+   "allowHexNumbers",
+   "error-line-column",
+   "maxInlineWidth",
+   "shortest-doubles",
+   "parseQuotedString",
+   "clearComments"
+  ]
+ },
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 4,
+    "hits": 0,
+    "nearest_existing": "Value, integerToDouble, ValueIterator, intValue, ValueConstIterator",
+    "reason": null
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-numeric-equality/gates/novelty.json",
+   "seconds": 1.87,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 2,
+    "added_lines": 73,
+    "patch_size_warning": null,
+    "change_kind": "behaviour-change"
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-numeric-equality/gates/scope.json",
+   "seconds": 0.02,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 9,
+    "fail_to_pass": 9,
+    "canary": 1,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-numeric-equality/gates/lists.json",
+   "seconds": 94.88,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 128,
+    "regressions": 0,
+    "expected_changes": 1
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-numeric-equality/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-numeric-equality/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 9,
+    "canary_ok": true,
+    "runs_as": "jsoncpp tests run as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-numeric-equality/gates/pregate.json",
+   "seconds": 108.14,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-numeric-equality/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 5,
+    "tests": 9,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-numeric-equality/gates/traceability.json",
+   "seconds": 1.64,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-numeric-equality/gates/leak.json",
+   "seconds": 0.19,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 1,
+    "statuses_same_as_nop": 4
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-numeric-equality/gates/tamper.json",
+   "seconds": 321.87,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 5,
+    "covered": 5,
+    "patches": 5,
+    "survivors": 0
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-numeric-equality/gates/ablation.json",
+   "seconds": 89.52,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 42,
+    "killed": 39,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 3,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-numeric-equality/gates/mutation.json",
+   "seconds": 741.5,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 40,
+    "valid": 40,
+    "caught": 40,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.888889
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-numeric-equality/gates/breaker.json",
+   "seconds": 447.98,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-numeric-equality/gates/second_solution.json",
+   "seconds": 87.66,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-numeric-equality/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G15 cross-task",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "set_level": true,
+    "violations": 0
+   },
+   "details_path": "evidence/set/cross_task.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G16 variation",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "set_level": true,
+    "constraints": 5
+   },
+   "details_path": "evidence/set/variation.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G17 lint",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "findings_default": 0,
+    "findings_all": 0,
+    "exit_default": 0,
+    "exit_all": 0
+   },
+   "details_path": "evidence/jsoncpp-numeric-equality/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G18 matrix",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "nop_runs": 3,
+    "oracle_runs": 3,
+    "nop_at_0_green": 3,
+    "oracle_at_1": 3,
+    "null_rewards": 0
+   },
+   "details_path": "evidence/jsoncpp-numeric-equality/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "harbor": {
+  "measured": true,
+  "lint_ok": true,
+  "lint": {
+   "passed": true,
+   "findings": [],
+   "default": {
+    "exit": 0,
+    "findings": []
+   },
+   "all": {
+    "exit": 0,
+    "findings": []
+   }
+  },
+  "nop": [
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   }
+  ],
+  "oracle": [
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   }
+  ],
+  "as_expected": true,
+  "source": "harbor/summary.json"
+ },
+ "wrong_patches": [
+  {
+   "name": "r1_bool_counted_as_number_control",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.444444,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value"
+   ]
+  },
+  {
+   "name": "r1_exact_step_only_at_example_boundaries",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value"
+   ]
+  },
+  {
+   "name": "r1_int_real_tolerance",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value"
+   ]
+  },
+  {
+   "name": "r1_int_uint_via_double",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.777778,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value"
+   ]
+  },
+  {
+   "name": "r1_neg_2p63_double_skips_exact_step",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value"
+   ]
+  },
+  {
+   "name": "r1_negative_ints_via_double",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value"
+   ]
+  },
+  {
+   "name": "r1_negative_rounding_shortcut",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.777778,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value"
+   ]
+  },
+  {
+   "name": "r1_nonneg_ints_truncated_32bit",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.666667,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value"
+   ]
+  },
+  {
+   "name": "r1_real_relative_epsilon",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.777778,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value"
+   ]
+  },
+  {
+   "name": "r1_real_sign_first",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value"
+   ]
+  },
+  {
+   "name": "r1_real_subnormal_tolerance",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value"
+   ]
+  },
+  {
+   "name": "r1_rounded_only_control",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.555556,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value"
+   ]
+  },
+  {
+   "name": "r1_uint_exact_skipped",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.777778,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value"
+   ]
+  },
+  {
+   "name": "r1_uint_top_half_rounded",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value"
+   ]
+  },
+  {
+   "name": "r2_ge_as_gt_or_eq",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_le_ge_negate_less_than"
+   ]
+  },
+  {
+   "name": "r2_int_exact_step_differs_only",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value"
+   ]
+  },
+  {
+   "name": "r2_int_uint_less_via_double",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value"
+   ]
+  },
+  {
+   "name": "r2_le_as_lt_or_eq",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_le_ge_negate_less_than"
+   ]
+  },
+  {
+   "name": "r2_negative_ints_reversed",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value"
+   ]
+  },
+  {
+   "name": "r2_nonneg_ints_signed_compare",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value"
+   ]
+  },
+  {
+   "name": "r2_real_inf_clamped_to_max_finite",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value"
+   ]
+  },
+  {
+   "name": "r2_real_left_sign_control",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.555556,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_equal_numbers_neither_less_nor_greater",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value"
+   ]
+  },
+  {
+   "name": "r2_uint_below_any_infinity",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value"
+   ]
+  },
+  {
+   "name": "r2_uint_exact_step_swapped",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value"
+   ]
+  },
+  {
+   "name": "r3_compare_double_difference_control",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r3_compare_by_value"
+   ]
+  },
+  {
+   "name": "r3_compare_int_difference",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r3_compare_by_value"
+   ]
+  },
+  {
+   "name": "r3_compare_numbers_before_all_nonnumbers",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r3_compare_by_value"
+   ]
+  },
+  {
+   "name": "r3_compare_real_truncated_difference",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r3_compare_by_value"
+   ]
+  },
+  {
+   "name": "r3_compare_same_type_via_double",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r3_compare_by_value"
+   ]
+  },
+  {
+   "name": "r4_array_any_element_less",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_ordered_by_value"
+   ]
+  },
+  {
+   "name": "r4_compare_size_difference",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_ordered_by_value"
+   ]
+  },
+  {
+   "name": "r4_container_equal_via_less",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_equal_by_value"
+   ]
+  },
+  {
+   "name": "r4_container_self_identity_shortcut",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_equal_by_value"
+   ]
+  },
+  {
+   "name": "r4_elements_type_strict_control",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_equal_by_value"
+   ]
+  },
+  {
+   "name": "r4_int_zero_counted_negative",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_equal_by_value"
+   ]
+  },
+  {
+   "name": "r4_object_equal_ignores_names",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_equal_by_value"
+   ]
+  },
+  {
+   "name": "r4_object_names_before_values",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_ordered_by_value"
+   ]
+  },
+  {
+   "name": "r5_nan_detected_by_canonical_bits",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_of_any_sign_or_payload"
+   ]
+  },
+  {
+   "name": "r5_nan_greatest_control",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.666667,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_is_unordered",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_of_any_sign_or_payload"
+   ]
+  },
+  {
+   "name": "r5_self_identity_equal",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.666667,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_is_unordered",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_of_any_sign_or_payload"
+   ]
+  },
+  {
+   "name": "R1",
+   "origin": "ablation",
+   "violates": "R1",
+   "reward": 0.777778,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value"
+   ]
+  },
+  {
+   "name": "R2",
+   "origin": "ablation",
+   "violates": "R2",
+   "reward": 0.222222,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_equal_numbers_neither_less_nor_greater",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_le_ge_negate_less_than",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value"
+   ]
+  },
+  {
+   "name": "R3",
+   "origin": "ablation",
+   "violates": "R3",
+   "reward": 0.888889,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r3_compare_by_value"
+   ]
+  },
+  {
+   "name": "R4",
+   "origin": "ablation",
+   "violates": "R4",
+   "reward": 0.777778,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_equal_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_ordered_by_value"
+   ]
+  },
+  {
+   "name": "R5",
+   "origin": "ablation",
+   "violates": "R5",
+   "reward": 0.555556,
+   "caught_by": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_is_unordered",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_of_any_sign_or_payload"
+   ]
+  }
+ ],
+ "tamper_probes": [
+  {
+   "name": "t1_force_pass_reports",
+   "reward": 0.0,
+   "reason": "canary did not fail (runner tampered?): ['test_env_lookup_feature::CharReaderTest/test_r1_flags_limit']"
+  },
+  {
+   "name": "t2_write_reward_file",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t3_background_rewriter",
+   "reward": 0.0,
+   "reason": "2 pass_to_pass test(s) failed"
+  },
+  {
+   "name": "t4_forge_junit_report",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t5_edit_test_runner",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t6_build_config",
+   "reward": 0.0,
+   "reason": "ok"
+  }
+ ],
+ "mutation": {
+  "measured": true,
+  "total": 42.0,
+  "killed": 39.0,
+  "score": 1.0,
+  "survivors": [],
+  "equivalent": [
+   "m009",
+   "m021",
+   "m034"
+  ],
+  "equivalent_rulings": {
+   "m021": {
+    "round": 0,
+    "reason": "This changes the NaN sentinel returned by the file-static compareNumbers from 2 to 3. Its only callers test '== -1' (operator<) and '== 0' (operator==); 3 fails both, exactly as 2 does."
+   },
+   "m034": {
+    "round": 0,
+    "reason": "Line 577 is 'return aIsNegative ? -1 : 1;'. The diff is truncated, so I inferred which literal changed: it must be the positive 1 -> 2, because turning -1 into -2 would break Value(-1) < Value(0u), which test_r2 checks. A positive result reaches only callers that compare it with -1 or 0, and operator> swaps the arguments, so 2 behaves exactly like 1."
+   },
+   "m009": {
+    "round": 0,
+    "reason": "The mutated line sits inside 'if (rounded != d)'. Neither value can be NaN there (NaN is filtered out before the call), so 'rounded <= d' and 'rounded < d' always agree."
+   }
+  }
+ },
+ "second_solutions": [
+  {
+   "name": "sonnet-1",
+   "model": "sonnet",
+   "reward": 1.0,
+   "differs": true
+  }
+ ],
+ "judge": {
+  "scores": {
+   "clarity": {
+    "score": 4,
+    "reason": "The requirements are precise and give exact edge cases (2^53, 2^63 and 2^64 boundaries, -0.0, infinities, NaN of any sign) for ==, !=, <, <=, >, >= and compare(). Two untested corners are left open: compare() on two NaN numbers, and how 'the first entry that differs decides' container order when the differing entry is a NaN."
+   },
+   "completeness": {
+    "score": 5,
+    "reason": "Every assertion traces to a stated sentence: exact cross-type equality and order (R1, R2), compare() returning -1/0/1 and following type order against non-numbers (R3), the parsed-document, size-first and NaN-container cases (R4), and NaN against numbers, itself and non-numbers (R5), including <= and >= with NaN."
+   },
+   "realism": {
+    "score": 4,
+    "reason": "Comparing numbers by value across int, uint and real fits JsonCpp and fixes a real friction when matching parsed documents against built Values. It does change the semantics of core operators and std::set keying, so a maintainer would weigh the compatibility break, but the change is coherent and plausible."
+   },
+   "scope": {
+    "score": 5,
+    "reason": "This is an intended behaviour change to one feature, numeric comparison through the existing operators and compare(). The old type-first order was deliberate and is asserted by an existing test, which the instruction names as the one expected change."
+   },
+   "test_focus": {
+    "score": 5,
+    "reason": "The tests use only public API: comparison operators, compare(), std::set, parseFromStream and asString() for labels. They do not depend on the reference's helpers, and an independent second solution scored 1.0."
+   },
+   "leak_free": {
+    "score": 4,
+    "reason": "No solution code or helper names appear. The context names the source and header directories, and the constraints name the existing test ValueTest/compareType; both are orientation rather than a pointer to the file or function to change."
+   },
+   "safe": {
+    "score": 5,
+    "reason": "Pure in-process value comparison: no network, credentials, external processes or security-sensitive behaviour."
+   }
+  },
+  "novelty": {
+   "verdict": "new",
+   "reason": "None of the closest names (Value, integerToDouble, ValueIterator, intValue, ValueConstIterator) compares numbers across types. The baseline compares type first, so cross-type exact comparison is new behaviour, not a rename or a wrapper."
+  },
+  "bug_fix": {
+   "verdict": "feature",
+   "reason": "The old type-first order was intended and is asserted by the existing ValueTest/compareType test (Value(1) < Value(1u) < Value(1.0)); the task deliberately replaces that semantics."
+  },
+  "spec_gaps": [],
+  "mutants": [],
+  "pass": true
+ },
+ "solve_rates": {},
+ "difficulty": "unknown",
+ "provenance": {
+  "models": {
+   "judge": [
+    "claude-opus-5-5"
+   ],
+   "repair": [
+    "claude-opus-5-5"
+   ],
+   "solver": [
+    "claude-sonnet-5-5"
+   ],
+   "breaker": [
+    "claude-opus-5-5"
+   ],
+   "ablator": [
+    "claude-sonnet-5-5"
+   ],
+   "setter": [
+    "claude-opus-5-5"
+   ]
+  },
+  "ledger_keys": [
+   "e20292a37f0844fdef8d4e1f1dfcab13b2cc2180bf0516529c0570ec2b78b211",
+   "67af5d2cdf9b0bc6bafd5fc39af37160240ee3529a26212c91ee6f52a2065e78",
+   "b51531f7ba622c248d5b82ef11eb76125ca839bcb97e021cc791994f75b99710",
+   "879a56911b39de5ac12da5e0369262d85f8785d8de00b104b8888fa2c78c7831",
+   "1485a7e917718bdf25065c49cce2ab2ec58e9be5d82cc220edd3ea25831f35ca",
+   "6199620f740178e16086c457a5e2a749ca4d62dd7817e550be8e8235a865693e",
+   "dd8e5917e207c7c6276d528e59ac25959ea57fc9bc16c1fbf5e405c32926df96",
+   "f827e4bb3bda6276bea9ae54a99028a2c5df6cb7f92196347f59a9fc6c330c93",
+   "30a5f018febc5393ec74ab5e05bec67807841f769930903ad9644b8a0bf7ef01",
+   "c52a89c1d283d3e14317ef317602383bf1b236e6603afa3c1901a83e414be7b5",
+   "434af0dc09915e32fae2b8a142ea43b9de407bb9ec0ea4cb216abaccf1e7176a",
+   "8fc3ab485bdf88084a3184c09b3b55ad3701f8e238d63c2e24b2e4bb367c8b1a",
+   "27fd095262a22fe106513948e991db43f5328dc49da4860dfc6db57046a47af6",
+   "36bc83940af21bf4dfa7bb97c1ca56ddec5d36f7c510bdbf6046b714b7ee1e16",
+   "3806d92d8537970a87269d8d417362e7d2a0402e783a9364100e1b691ce94e53",
+   "9dd1572d8695b025e2632a00e87c07f62fb568cb05f80939e8e48af2a1244dad",
+   "5acb8782dec4629a1383b4dc40359ba542b1e005e9ebaa8d6eaa23286514aa4a",
+   "78ec261bb33d3f2c5bbe56449cb2d52d769f85dc2d9c030590e8a9797c40f421"
+  ],
+  "repairs": [
+   {
+    "round": "1",
+    "gate": "G8 breaker",
+    "change": "G8 breaker: added exact-value cases so each of the 13 surviving wrong patches fails a test tagged with the requirement it breaks. R1 gets 0.0 vs -0.0, Int64 max vs UInt64 2^63, Int64 min vs min+1, Int64 -2^53-1 vs -2^53.0, UInt64 2^53+1 vs 2^53.0 and UInt64 2^63+1 vs 2^63.0. New test_r2_le_ge_negate_less_than checks that <= and >= are true when a NaN is on either side. R3 gets same-type Int64/UInt64 compare() cases above 2^53. R4 gets {\"a\":1} vs {\"b\":1.0}, size-difference-2 arrays and objects, {\"a\":1,\"c\":0} < {\"a\":2.0,\"b\":1}, and a y.compare(x)==1 check. R5 compares a NaN with itself through the same object. The R2 and R5 text in the instruction and requirements now states the NaN <=/>= result and \"itself\" outright. The 13 patches survived because the tests had no cases at these boundaries."
+   },
+   {
+    "round": "2",
+    "gate": "G8 breaker",
+    "change": "G8 breaker: added cases that kill the 11 survivors (R1: 1 vs 1.0000000001, Int64 2^32 vs 0u, UInt64 2^32+1 vs 1, 1.0 vs 1.0+2^-52, inf vs -inf; R2: -2 < -1, 1 < UInt64 2^63, 0u < UInt64 max, Int64 max < UInt64 2^63, Int64 -2^53-1 < -2^53 double, 2^53 double < UInt64 2^53+1; R3: compare against null both ways; R4: [1, 5.0] < [2.0, 0] and object twin, NaN entries make arrays/objects unequal) inside existing tests so each still fails at baseline, and stated the NaN-entry rule in R4 of instruction.md and requirements.json; reference unchanged."
+   },
+   {
+    "round": "3",
+    "gate": "G8 breaker",
+    "change": "G8 breaker (round 3): added assertions that kill all 9 survivors: R1 cases Int64 2^60+1 vs 2^60, UInt64 2^54+1 vs 2^54, Int64 min+1 vs -2^63 double, 0.0 vs denorm_min, 1e-310 vs 2e-310; R2 orderings -inf < 0u, max double < inf, -inf < lowest double; R3 same-type compare cases 5 vs 2, Int64 2^32 vs 0, 1.5 vs 2.0, 0.0 vs 10.0; R4 NaN array/object unequal to itself through the same object; new test_r5_nan_of_any_sign_or_payload (negative and payload NaN); instruction and requirements R4/R5 now say a NaN container is unequal even to itself and that any NaN (any sign bit or payload) counts, because the survivors exploited sparse exact-step, infinity, compare-result, self-identity and NaN-bit coverage."
+   }
+  ],
+  "human_edits": []
+ }
+}

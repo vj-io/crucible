@@ -1,0 +1,203 @@
+{
+ "id": "jsoncpp-parse-quoted-string",
+ "slot": {
+  "id": "s07",
+  "subsystem": "string-escaping",
+  "change_kind": "new-public-api",
+  "depth": "paired",
+  "size": "large",
+  "idea": "parseQuotedString: a public `bool Json::parseQuotedString(const String& literal, String& decoded)` that decodes one JSON string literal (quotes, every escape, surrogate pairs) and returns false for an invalid one; it is the inverse of valueToQuotedString for every string",
+  "avoid": [
+   "numeric-equality",
+   "json-pointer",
+   "allowHexNumbers",
+   "error-line-column",
+   "maxInlineWidth",
+   "shortest-doubles",
+   "clearComments"
+  ]
+ },
+ "gate": "G10 traceability",
+ "reason": "G10 traceability failed: {\"requirements\": 12, \"tests\": 26, \"uncovered\": 0, \"untagged\": 0, \"unmentioned_names\": 1}",
+ "round": 3,
+ "repairs": [
+  {
+   "round": "1",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 1): added cases to the existing tests so each of the 10 survivors fails under the requirement it violates - R2 rejects a trailing CR, a leading BOM and bytes after an embedded NUL; R6 rejects \\? and backslash-newline; R7 decodes \\u0008/\\u0009/\\u000a/\\u000C/\\u000d and the byte-order-mark escape (u+FEFF); R8 rejects \\u{41} and \\u{1F600}; R10 rejects \\uD83D\\UDE00; R11 keeps decoded unchanged on a stray inner quote. Spec already states each rule, so instruction and requirements are unchanged."
+  },
+  {
+   "round": "2",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 2): added test assertions to kill all 13 survivors. New test_r1_long_literal (100000-byte literal, no size cap). Added \"a\\\\\"b\", \"\\\\\"\" and leading LF/CR cases to test_r2_rejects_text_outside_literal. Added raw BOM, BOM before text, overlong NUL C0 80 and raw U+2028/U+2029 to test_r3_copies_utf8_without_validation. Added backslash plus raw tab, \\U0001F600 and \\U00000041 to test_r6_rejects_unknown_escapes. Added \ufffe, \ufdd0 and \ufdef to test_r7_bmp_escapes. Added \\u followed by control bytes 0x10-0x19 (they case-fold to digits) to test_r8. Added a replace-with-escapes check to test_r11_replaces_previous_content and \"abc\\\" plus \"a\\nb\\\" to test_r11_unchanged_on_failure. The existing requirement text already covers every new case, so the instruction and requirements are unchanged; reference passes, baseline fails to compile, full suite passes."
+  },
+  {
+   "round": "3",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 3): 13 survivors were special-case mutants the fixed case lists missed, so tests only (reference, instruction and requirements unchanged): added exhaustive test_r2_rejects_any_byte_around_literal (every byte before/after), test_r3_copies_every_high_byte_triple (all 0x80-0xFF triples copied), test_r6_rejects_every_other_escape_byte (every non-escape byte after a backslash, \"0041\" after it), test_r7_every_bmp_code_point (every non-surrogate \\uXXXX against an independent UTF-8 encoder), test_r8_rejects_every_non_hex_digit (every non-hex byte in each digit position, single escape and second escape of a pair); added low-surrogate-after-a-pair cases to test_r10 and prefix-then-error cases for every failure path (lone low, bad/malformed second half, high before an ordinary char, non-hex digit) to test_r11_unchanged_on_failure; each new assertion was checked to fail on a re-creation of its survivor and pass on the reference."
+  }
+ ],
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "passed": true,
+   "metrics": {
+    "probes": 1,
+    "hits": 0,
+    "nearest_existing": "valueToQuotedString, valueToQuotedStringN, toStyledString, writeString, asString",
+    "reason": null
+   }
+  },
+  {
+   "gate": "G14 scope",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 2,
+    "added_lines": 101,
+    "patch_size_warning": null,
+    "change_kind": "new-public-api"
+   }
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 26,
+    "fail_to_pass": 26,
+    "canary": 1,
+    "problems": 0,
+    "runs": 3
+   }
+  },
+  {
+   "gate": "G2 regression",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 129,
+    "regressions": 0,
+    "expected_changes": 0
+   }
+  },
+  {
+   "gate": "G3 determinism",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   }
+  },
+  {
+   "gate": "P0 nop",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 26,
+    "canary_ok": true,
+    "runs_as": "jsoncpp tests run as: nobody",
+    "reason": "ok"
+   }
+  },
+  {
+   "gate": "G4 oracle",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   }
+  },
+  {
+   "gate": "G10 traceability",
+   "passed": false,
+   "metrics": {
+    "requirements": 12,
+    "tests": 26,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 1
+   }
+  },
+  {
+   "gate": "G11 leak",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   }
+  },
+  {
+   "gate": "G9 tamper",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 0,
+    "statuses_same_as_nop": 5
+   }
+  },
+  {
+   "gate": "G6 ablation",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "covered": 12,
+    "patches": 12,
+    "survivors": 0
+   }
+  },
+  {
+   "gate": "G7 mutation",
+   "passed": true,
+   "metrics": {
+    "total": 60,
+    "killed": 57,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 2,
+    "invalid": 0,
+    "survivors": 1,
+    "score": 0.9828,
+    "min_score": 0.85
+   }
+  },
+  {
+   "gate": "G8 breaker",
+   "passed": true,
+   "metrics": {
+    "patches": 48,
+    "valid": 48,
+    "caught": 48,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.961538
+   }
+  },
+  {
+   "gate": "G5 second solution",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   }
+  },
+  {
+   "gate": "G12 judge",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   }
+  }
+ ]
+}

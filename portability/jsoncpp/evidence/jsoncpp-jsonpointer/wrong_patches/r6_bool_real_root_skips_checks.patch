@@ -1,0 +1,100 @@
+diff --git a/include/json/value.h b/include/json/value.h
+index f14a71c..a0ebcd0 100644
+--- a/include/json/value.h
++++ b/include/json/value.h
+@@ -593,6 +593,23 @@ public:
+   Value const* findArray(const String& key) const;
+   Value const* findObject(const String& key) const;
+ 
++  /** \brief Look up a value by RFC 6901 JSON Pointer.
++   *
++   * The empty pointer refers to this value. Any other pointer is a sequence
++   * of reference tokens, each preceded by '/'. Inside a token, "~1" stands for
++   * '/' and "~0" for '~'. A token names a member of an object, or, for an
++   * array, the index of an element written in decimal without leading zeros.
++   * Example: "/store/books/0/title".
++   *
++   * The lookup never creates members or elements.
++   * \return the addressed value inside this one, or nullptr if no value
++   * exists at that location.
++   * \throw LogicError if the pointer is neither empty nor starts with '/', or
++   * if a '~' is not followed by '0' or '1'. The whole pointer is checked
++   * before the lookup starts.
++   */
++  Value const* resolvePointer(const String& pointer) const;
++
+   /// Most general and efficient version of object-mutators.
+   /// \note As stated elsewhere, behavior is undefined if (end-begin) >= 2^30
+   /// \return non-zero, but JSON_ASSERT if this is neither object nor nullValue.
+diff --git a/src/lib_json/json_value.cpp b/src/lib_json/json_value.cpp
+index ac88109..54a3cba 100644
+--- a/src/lib_json/json_value.cpp
++++ b/src/lib_json/json_value.cpp
+@@ -1187,6 +1187,67 @@ Value const* Value::findObject(const String& key) const {
+   return findValue<Value, &Value::isObject>(key);
+ }
+ 
++// Returns the element of 'array' addressed by a JSON Pointer token, or nullptr
++// when the token is not a decimal index without leading zeros or is out of
++// range.
++static Value const* pointerElement(Value const& array, const String& token) {
++  if (token.empty() || (token[0] == '0' && token.size() > 1))
++    return nullptr;
++  ArrayIndex index = 0;
++  for (char c : token) {
++    if (c < '0' || c > '9')
++      return nullptr;
++    ArrayIndex digit = ArrayIndex(c - '0');
++    if (index > (Value::maxUInt - digit) / 10)
++      return nullptr; // larger than any array can be
++    index = index * 10 + digit;
++  }
++  return array.isValidIndex(index) ? &array[index] : nullptr;
++}
++
++Value const* Value::resolvePointer(const String& pointer) const {
++  // Booleans and reals have no children: nothing to look up.
++  if (!pointer.empty() && (type() == booleanValue || type() == realValue))
++    return nullptr;
++  // Check the whole pointer first, so that a malformed pointer is reported
++  // even when an earlier token does not resolve.
++  JSON_ASSERT_MESSAGE(pointer.empty() || pointer[0] == '/',
++                      "in Json::Value::resolvePointer(): pointer must be "
++                      "empty or start with '/'");
++  for (size_t i = 0; i < pointer.size(); ++i) {
++    if (pointer[i] != '~')
++      continue;
++    ++i;
++    JSON_ASSERT_MESSAGE(i < pointer.size() &&
++                            (pointer[i] == '0' || pointer[i] == '1'),
++                        "in Json::Value::resolvePointer(): '~' must be "
++                        "followed by '0' or '1'");
++  }
++
++  Value const* node = this;
++  size_t pos = 0;
++  while (node && pos != pointer.size()) {
++    size_t end = pointer.find('/', pos + 1);
++    if (end == String::npos)
++      end = pointer.size();
++    String token;
++    for (size_t i = pos + 1; i < end; ++i) {
++      if (pointer[i] == '~')
++        token += (pointer[++i] == '1') ? '/' : '~';
++      else
++        token += pointer[i];
++    }
++    pos = end;
++    if (node->isObject())
++      node = node->find(token);
++    else if (node->isArray())
++      node = pointerElement(*node, token);
++    else
++      node = nullptr;
++  }
++  return node;
++}
++
+ Value* Value::demand(char const* begin, char const* end) {
+   JSON_ASSERT_MESSAGE(type() == nullValue || type() == objectValue,
+                       "in Json::Value::demand(begin, end): requires "

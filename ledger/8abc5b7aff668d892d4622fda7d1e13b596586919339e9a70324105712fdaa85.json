@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "c289ccc3f569d86800f2cbefe7b8eafdefc1cd24a547c96af108e971af299c39",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"Every behaviour the tests check is stated outright: the empty pointer, empty, numeric and NUL-containing member names, how escapes are decoded (~01, ~10), the index grammar, overflow and sparse arrays, scalars, and both exact error strings with which check comes first. I could find no requirement that can be read two ways; for example, any reading of the '~' rule rejects '/~~0'.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Each feature assertion maps to a sentence in R1-R6, including NUL tokens, '~0' and '~1' used as array tokens, '/nested/' and '/nested//deep', and the order of the two errors. The rest are setup checks of existing library behaviour (size()==maxUInt, which R4 states as 4294967295; type()==uintValue; asUInt; find != nullptr; Path::resolve). They hold on the baseline. One of these is likely the single unmentioned name G10 reports, and none of them asks anything of the solver.\"}, \"realism\": {\"score\": 5, \"reason\": \"RFC 6901 lookup is a commonly requested companion to the experimental Json::Path. It returns a `Value const*` the same way find, findArray and findObject do, and its error messages follow jsoncpp's 'in Json::Value::x(): ...' convention. A maintainer could plausibly accept it.\"}, \"scope\": {\"score\": 5, \"reason\": \"One new read-only public member function plus its declaration. It is a single coherent feature and does not change existing behaviour.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"The tests check only public results: returned addresses, which the instruction specifies as the same object that operator[] const, find and Path::resolve reach; nullptr; the exception type and its exact what(); and that the document is left unchanged. An independent solution scored 1.0, and nothing depends on how the reference is written.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"The only code given is the required public signature and usage examples. The instruction names the source and header directories as context but no file, function or private helper. G11 found no private names and no named source paths.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure in-memory lookup with no I/O, network, credentials or processes.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"Path::resolve uses a different syntax (.a[0]), has no ~0/~1 escapes, returns nullSingleton instead of nullptr and never throws on malformed input. resolveReference is a private method that creates missing members. removeIndex, 'pointer' and const_pointer are unrelated. resolvePointer is a new lookup language, not a rename or a thin wrapper.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"No JSON Pointer support existed, so no earlier behaviour is being corrected. The task adds a new public API.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 92.0,
+ "recorded_at": "2026-12-03T15:36:20+00:00",
+ "candidate": "jsoncpp-jsonpointer"
+}

@@ -1,0 +1,64 @@
+# Harbor task config. Schema verified against harbor==0.25.0
+# (`harbor init --task` output and harbor/models/task/config.py).
+schema_version = "1.4"
+
+# Carried from the agent container into the separate verifier container.
+# Only the library source crosses over (src/lib_json, include/json); the
+# tests, the CMake files and the build used for grading are the verifier
+# image's pristine copies, and tests/test.sh restores the one CMake file
+# inside src/lib_json.
+artifacts = ["/app/src/lib_json", "/app/include/json"]
+
+[task]
+name = "crucible/jsoncpp-numeric-equality"
+version = "1.0.0"
+description = "Json::Value comparison operators and compare() treat intValue, uintValue and realValue as one numeric kind and compare them by exact mathematical value, so Value(1) == Value(1u) == Value(1.0) and parsed documents differing only in number spelling compare equal."
+authors = [{ name = "Crucible task factory" }]
+keywords = ["jsoncpp", "cpp", "feature", "value-model"]
+
+# [metadata] is free-form in Harbor (dict[str, Any]). The official guide says
+# to record the 40-character hash "in task.toml under base_commit", plus
+# repository details and licensing. See docs/HARBOR_TASK_SPEC.md.
+[metadata]
+author_name = "Crucible task factory"
+author_email = "unknown"
+difficulty = "unknown"
+category = "value-model"
+tags = ["jsoncpp", "cpp", "feature-development", "value-model"]
+task_type = "feature"
+change_kind = "behaviour-change"
+subsystem = "value-model"
+depth = "paired"
+repository = "https://github.com/open-source-parsers/jsoncpp"
+base_commit = "8519b8381f3c741ad1421f88237b1deda0b11412"
+base_version = "1.9.8"
+license = "MIT"
+language = "cpp"
+generator = "crucible 0.1.0"
+difficulty_source = "not calibrated yet: set by measured agent solve rates"
+expert_time_estimate_min = "unknown"
+junior_time_estimate_min = "unknown"
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+network_mode = "no-network"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 1800.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 2
+memory_mb = 4096
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

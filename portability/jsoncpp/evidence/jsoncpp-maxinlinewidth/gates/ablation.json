@@ -1,0 +1,189 @@
+{
+ "patches": [
+  {
+   "name": "R1",
+   "violates": "R1",
+   "description": "setDefaults no longer sets maxInlineWidth, so the default settings_ entry is absent (null) instead of intValue 0",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r1_default_is_integer_zero"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R10",
+   "violates": "R10",
+   "description": "with empty indentation and positive maxInlineWidth the one-line array gets spaces ([ 1, 2, 3 ]) instead of the compact form",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r10_empty_indentation_unchanged"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R11",
+   "violates": "R11",
+   "description": "validate() only checks that the maxInlineWidth key is known and accepts any value for it",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r11_validate"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R12",
+   "violates": "R12",
+   "description": "newStreamWriter() no longer throws for an invalid maxInlineWidth; it silently uses 0",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r12_writer_rejects_invalid"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R2",
+   "violates": "R2",
+   "description": "with maxInlineWidth 0 the legacy 25-element and 74-character limits for commentStyle None are no longer applied",
+   "reward": 0.0,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r2_zero_null_or_absent_keep_layout"
+   ],
+   "p2p_failed_count": 1,
+   "reason": "1 pass_to_pass test(s) failed"
+  },
+  {
+   "name": "R3",
+   "violates": "R3",
+   "description": "a positive maxInlineWidth never produces the one-line form; every array is written one element per line",
+   "reward": 0.266667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r10_empty_indentation_unchanged",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r2_zero_null_or_absent_keep_layout",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_inline_when_it_fits",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_replaces_builtin_limit",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_excludes_indentation_name_and_comma",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_long_one_line_form",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_width_counts_written_text",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r6_container_elements",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r7_each_array_decided_alone",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r8_element_comments_force_one_per_line",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r9_comment_style_none_ignores_comments"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R4",
+   "violates": "R4",
+   "description": "with positive maxInlineWidth, a multi-line array is opened with '[' on the member's line instead of the default line break and indentation before '['",
+   "reward": 0.666667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r10_empty_indentation_unchanged",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r4_too_wide_is_one_per_line",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_excludes_indentation_name_and_comma",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r7_each_array_decided_alone",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r8_element_comments_force_one_per_line"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R5",
+   "violates": "R5",
+   "description": "the measured one-line width omits the '[ ' and ' ]' characters (4) when maxInlineWidth is positive",
+   "reward": 0.666667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r4_too_wide_is_one_per_line",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_long_one_line_form",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_width_counts_written_text",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r6_container_elements",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r9_comment_style_none_ignores_comments"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R6",
+   "violates": "R6",
+   "description": "with positive maxInlineWidth, arrays containing non-empty arrays or objects are no longer forced onto several lines; the containers are written compactly inside the one-line form",
+   "reward": 0.733333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r10_empty_indentation_unchanged",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_excludes_indentation_name_and_comma",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r6_container_elements",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r7_each_array_decided_alone"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R7",
+   "violates": "R7",
+   "description": "with positive maxInlineWidth only the outermost array is decided; arrays nested in objects or arrays are always written one element per line",
+   "reward": 0.6,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r10_empty_indentation_unchanged",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r2_zero_null_or_absent_keep_layout",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_excludes_indentation_name_and_comma",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r6_container_elements",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r7_each_array_decided_alone",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r8_element_comments_force_one_per_line"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R8",
+   "violates": "R8",
+   "description": "with positive maxInlineWidth and commentStyle All, element comments no longer force the multi-line layout (comments are dropped in the one-line form)",
+   "reward": 0.866667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r10_empty_indentation_unchanged",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r8_element_comments_force_one_per_line"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R9",
+   "violates": "R9",
+   "description": "with commentStyle None, element comments again force the multi-line layout for positive maxInlineWidth although they are not written",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r9_comment_style_none_ignores_comments"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "survivors": [],
+ "uncovered": []
+}

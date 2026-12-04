@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "c289ccc3f569d86800f2cbefe7b8eafdefc1cd24a547c96af108e971af299c39",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 4, \"reason\": \"The grammar, value and type rules, error texts and error columns are exact, and the independent solver scored 1.0. One case can be read two ways: the parenthetical '(the root value, an array element, an object member value)' does not say whether a hex object key is accepted when allowNumericKeys is also on. No test covers that case.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion maps to a sentence in the instruction. That includes the boolean false default, both presets, each type boundary, the leading-zero handling, every rejected form, and the exact errs strings and columns. The extra R6 cases (17 F's, -0X1 followed by 16 zeros) follow from the stated rule.\"}, \"realism\": {\"score\": 5, \"reason\": \"This is an opt-in grammar relaxation in the same family as allowComments, allowSingleQuotes and allowSpecialFloats. Its errors reuse the reader's existing \\\"'<text>' is not a number.\\\" style, and its intValue/uintValue split mirrors decimal decoding.\"}, \"scope\": {\"score\": 5, \"reason\": \"It is one coherent new reader setting, with its default, its presets, the literal grammar and two error cases. It is not a fix to existing behaviour.\"}, \"test_focus\": {\"score\": 4, \"reason\": \"The tests use only public API (settings_, validate, setDefaults, the presets, CharReader::parse, the formatted errs), and an independent second solution passed. Coverage has holes, though. No accepted literal contains the digit 9, decimal parsing with the flag on is only spot-checked, and nothing checks that Json::Reader stays unchanged. The G8 breaker result (7 of 13 wrong patches survived, highest wrong reward 1.0) fits this.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"The instruction contains no solution code and names no private identifiers or source files. It names only public API, the public settings_ member, and the user-visible error strings.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure in-process parsing: no network, credentials, external processes or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"No existing setting or decoder accepts hexadecimal literals. allowNumericKeys concerns object keys, and tokenNumber and decodeNumber are the decimal machinery that this feature extends, not something it renames or wraps.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Rejecting 0x literals is intended strict-JSON behaviour, and it stays the default. The task adds an opt-in relaxation.\"}, \"spec_gaps\": [], \"mutants\": [{\"id\": \"m036\", \"verdict\": \"gap\", \"test_needed\": \"Line 1659 is the digit check `c >= '0' && c <= '9'`. Changing it to `c < '9'` sends '9' into the uppercase branch, where it decodes as '9'-'A'+10 = 2. No accepted literal in the tests contains a 9; the only 9 is in 0x123456789ABCDEF01, which overflows either way. Add a value case such as `[0x9]` expecting intValue 9, or `[0x89ABCDEF]` expecting intValue 2309737967.\"}], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 191.0,
+ "recorded_at": "2026-12-03T16:19:14+00:00",
+ "candidate": "jsoncpp-hex-numbers"
+}

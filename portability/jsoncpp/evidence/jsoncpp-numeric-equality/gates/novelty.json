@@ -1,0 +1,60 @@
+{
+ "probes": [
+  {
+   "probe": "\\bcompareNumbers\\b",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "\\bcompareIntegerToDouble\\b",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "Value\\(1\\) == Value\\(1\\.0\\)",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "Value\\(1\\) == Value\\(1u\\)",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  }
+ ],
+ "nearest_existing": [
+  "Value",
+  "integerToDouble",
+  "ValueIterator",
+  "intValue",
+  "ValueConstIterator"
+ ],
+ "refs": {
+  "baseline": "8519b8381f3c741ad1421f88237b1deda0b11412",
+  "upstream_head": "HEAD"
+ },
+ "error": ""
+}

@@ -1,0 +1,1589 @@
+{
+ "calls": [
+  {
+   "key": "08f35a0bbd85cd79f26932fd351c7e06c3d09677684aec904a6daa76eacf86fd",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-jsonpointer",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 80.0
+  },
+  {
+   "key": "097fc62d5f5f75026eb0c91fb1081c0455224993ae6991d38f81b558a58ec20e",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 169.0
+  },
+  {
+   "key": "099e3bd8438e135409b147a278c1aa8e109a21b29e676a42f63c8652a063d8e6",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-shortest-doubles",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 292.0
+  },
+  {
+   "key": "0a4823d48399f16be821ad1946de5ae2835a9e13b8e810c2bb08f2e383eb4ac6",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-clear-comments",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 132.0
+  },
+  {
+   "key": "0dc9a7e164ba7f01a8fe5e2ece0b4dd6b0588401a4535e53d683bf3e83639df1",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-shortest-doubles",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 122.0
+  },
+  {
+   "key": "118ea62ad8524ec26f2e102946a3dc312ee87631b2057050740af71e36579c54",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-clear-comments",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 943.0
+  },
+  {
+   "key": "11990f7104ed4fae61dda61fe7f8a95daada1791a9a1551bd46c07d7606f4fc8",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 1152.0
+  },
+  {
+   "key": "122cf73ecd1aac337e3c173931843bef5f9d1efe0c8bcf12f03c8c3af15d2add",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 178.0
+  },
+  {
+   "key": "1485a7e917718bdf25065c49cce2ab2ec58e9be5d82cc220edd3ea25831f35ca",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-numeric-equality",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 207.0
+  },
+  {
+   "key": "16d495ae9ebe37682c89ad5a7e5e3f1f90eafff76d368a52c4adcfa26cb75432",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-error-positions",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 511.0
+  },
+  {
+   "key": "171a2e19e84b609dd1cb385afa05af2004a792e2bb7314a7e2057e5c3db735e7",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-jsonpointer",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 286.0
+  },
+  {
+   "key": "1866eac430f9175c446c2eca1e35df4c3ad5b7547a5519d557d8ec04e34bbff3",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-error-positions",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 490.0
+  },
+  {
+   "key": "18f989a8929fffd60b1bf8fa779513cbd761922a8e6d6a39eb12fe313cefd2d2",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-jsonpointer",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 331.0
+  },
+  {
+   "key": "1b73167fb8fb9734b5bfa7ab6e4b6cd90960f91e6f4fe0ec9088af165f5e3f93",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-shortest-doubles",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 352.0
+  },
+  {
+   "key": "1c090b55ce1d555562767a86a431ef404935a8ab4fa14e8541f45112959260c8",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-clear-comments",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 71.0
+  },
+  {
+   "key": "1ca681bb1b7682c586c836e04611553d389c475a1c16c534bb91666f530fb030",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-error-positions",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 640.0
+  },
+  {
+   "key": "1ce18efe5b9c4c5c30abac2286221faa711442c120a951402f75461d74878ae6",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-parse-quoted-string",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 721.0
+  },
+  {
+   "key": "1ddbcaae5d21abafeb697f78cc3d61047a4f2996f0a3d15a86a1de57de2677a1",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-parse-quoted-string",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 995.0
+  },
+  {
+   "key": "1f929ff6e92b33c4a38b8ccfbb925aec211a86d9e46a1f16b15c9ede45cb9290",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-maxinlinewidth",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 259.0
+  },
+  {
+   "key": "207dd72865519342dfccde5494defad0ba93289ed2b55a518591b6e779e62cf6",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-shortest-doubles",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 84.0
+  },
+  {
+   "key": "21e784fdf610a9a75b7452ab52e7237787447096e1384674b2a22ea8d896ca8d",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 337.0
+  },
+  {
+   "key": "223dc0e419dd8ea61b8b56a30e19856b2798fd08ffb07e2985f9e5ddf9e01594",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 183.0
+  },
+  {
+   "key": "233845d8458dabdaec9a919fabc08f2ccb72706862dc12d7d5e57879e93e46dd",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 191.0
+  },
+  {
+   "key": "249809053776617a1978d0f5b4c325752ed3820b0c49f45f1e9dbf8fedf5ec54",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-jsonpointer",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 82.0
+  },
+  {
+   "key": "24a4f7e27e03f38eceaa31a293b39e416f66ee2a76042a45bc20042cdec0a500",
+   "agent": "setter",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-jsonpointer",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 498.0
+  },
+  {
+   "key": "27fd095262a22fe106513948e991db43f5328dc49da4860dfc6db57046a47af6",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-numeric-equality",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 953.0
+  },
+  {
+   "key": "2989c04f887949132ebb0ef03f86bedcfea66d76d1a48dbbf4a00aa342134441",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 133.0
+  },
+  {
+   "key": "2d400b25e3e83f109e9d28802a69e564e706339f20bb58181e7d3b3cecba3977",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-clear-comments",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 189.0
+  },
+  {
+   "key": "2e873ca4d3a44a3eedf111bfefd8c5b292255cec50a8c81812a507e294928450",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 155.0
+  },
+  {
+   "key": "30a5f018febc5393ec74ab5e05bec67807841f769930903ad9644b8a0bf7ef01",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-numeric-equality",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 95.0
+  },
+  {
+   "key": "3251b44825282d8f6be7de124c62d02a46c83e18d5df364bf8d4e10a89fb302f",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-error-positions",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 67.0
+  },
+  {
+   "key": "36bc83940af21bf4dfa7bb97c1ca56ddec5d36f7c510bdbf6046b714b7ee1e16",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-numeric-equality",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 89.0
+  },
+  {
+   "key": "370f2d6828e2c99961d38ee9dbb48c04ef2ad1b2d74b8d31511583dc5fbf3cc9",
+   "agent": "setter",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-shortest-doubles",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 888.0
+  },
+  {
+   "key": "3806d92d8537970a87269d8d417362e7d2a0402e783a9364100e1b691ce94e53",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-numeric-equality",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 137.0
+  },
+  {
+   "key": "38fa3d874b2bba2b3f1fe8647198e764b150353351c28511a18fcf39ba91cb0a",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 250.0
+  },
+  {
+   "key": "3afb3a0c523341c8bcf473fe367ad3e4cfe72b9b05f40b2e20b20d70949a3d63",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-maxinlinewidth",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 340.0
+  },
+  {
+   "key": "3ca776a3053b0a342fcc978a62560353a5e55331ba060c7dda2ae28d32245ffd",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-parse-quoted-string",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 222.0
+  },
+  {
+   "key": "3d82dbd3e389984e32b6b05a3ccc1e76f40b7126bfe36f99710b9ba0485434b7",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-shortest-doubles",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 1292.0
+  },
+  {
+   "key": "3f986dcecb9603c67e7cd5160aaa694a50dd97992b35142fbc0455ea5415a8ad",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-clear-comments",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 177.0
+  },
+  {
+   "key": "434af0dc09915e32fae2b8a142ea43b9de407bb9ec0ea4cb216abaccf1e7176a",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-numeric-equality",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 249.0
+  },
+  {
+   "key": "445eba64dec35ec4dd4fe2b89757112774404ce7c76757a7a194204e8b7873c0",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 309.0
+  },
+  {
+   "key": "47c8f577a31b56f880baabaf0d616d8e1455426568498c72c392be3a3e63a52f",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-clear-comments",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 492.0
+  },
+  {
+   "key": "49a46face19528a06c1d8f7bb473b049ccdcc1c67955160483b83b6d925d1338",
+   "agent": "setter",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-error-positions",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 727.0
+  },
+  {
+   "key": "4e6f02d5dc8d6fd6fba23d438b88564468a3b8a35fea1c05b97bcd6e7bc7b84c",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-jsonpointer",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 112.0
+  },
+  {
+   "key": "4fe8147e1d52ac42e9d23a5ee078025608fc8f4e4c06aa8ac3ed6dab03370513",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-parse-quoted-string",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 691.0
+  },
+  {
+   "key": "560ef1f611c7a8c601143a7cc79dfbca6ca1255ee00237b8cbdb36e56133b843",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-maxinlinewidth",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 407.0
+  },
+  {
+   "key": "586a5042f7357f21abf9b9409fbf004c5171e5298a0b0b7908a4dbe6cd69b693",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 123.0
+  },
+  {
+   "key": "592022528e6bbfdb640363408e8e4562d0dd0a74a82652c4f8fa9e01a94c5669",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 123.0
+  },
+  {
+   "key": "5acb8782dec4629a1383b4dc40359ba542b1e005e9ebaa8d6eaa23286514aa4a",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-numeric-equality",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 238.0
+  },
+  {
+   "key": "5bf9c7073b7dcc7f85baf6b710e7f09f77f9ae3efb4a55951259a928cd922858",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 996.0
+  },
+  {
+   "key": "6015b22ad4122dba9466f3ed7fc66c223c3d6cfa7e769edb959bbf2200d12797",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-jsonpointer",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 65.0
+  },
+  {
+   "key": "6114f7c6fa8aadbabf4e1921cd5edf906045150fb435a4cbb5bf58b4119c53e1",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-parse-quoted-string",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 133.0
+  },
+  {
+   "key": "6199620f740178e16086c457a5e2a749ca4d62dd7817e550be8e8235a865693e",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-numeric-equality",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 209.0
+  },
+  {
+   "key": "63062b7e17e0ce15eec07bb40556e407e6830e50adeab6474a46a0c6896fb9bf",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-shortest-doubles",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 252.0
+  },
+  {
+   "key": "64687107a7f0daac92db4bb1cee210d8243fec58c9bddcef0ab1d59cb26078e1",
+   "agent": "setter",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-maxinlinewidth",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 821.0
+  },
+  {
+   "key": "67845fd7f17b1da7861cb39cd6d2539345d4220342ee89cfbe5f45a7f0f7d0fe",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-error-positions",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 564.0
+  },
+  {
+   "key": "678ad4259a0f074e0ecda593e8e1d9aee917871db44739a1cf82c0fe9b7f75fd",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-shortest-doubles",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 92.0
+  },
+  {
+   "key": "67af5d2cdf9b0bc6bafd5fc39af37160240ee3529a26212c91ee6f52a2065e78",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-numeric-equality",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 191.0
+  },
+  {
+   "key": "68ffd2551f95d1a049d97e254391160e38c9c1fdef0d91f96c0f1e46fda51103",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-parse-quoted-string",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 238.0
+  },
+  {
+   "key": "691eae7613f008c6d3de03a2a8c596d1cdb3320c85a2ea156ae29ea3c87fb331",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-parse-quoted-string",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 110.0
+  },
+  {
+   "key": "6e7f22a79f111e740fe937202493c0e75a8c5296803132344069bc3833a830a8",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-maxinlinewidth",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 1017.0
+  },
+  {
+   "key": "71a9e3ab4af9dcb90ff2bf36d7a2d04360e1a8d96acab48b52d413bc0ab625fe",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 91.0
+  },
+  {
+   "key": "7295b187891f93e1f1fc62770d72abc2a9648805df726e4c6f07dfdc6e0a2aa2",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-clear-comments",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 360.0
+  },
+  {
+   "key": "72dccd7a021ecd07711f9ef1322970d923c17368675b2583d04d896225e28d50",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 79.0
+  },
+  {
+   "key": "73a0595d063086118c3e3ab10bb934a9537d1dd69e804958bd9cf5fa43bf3f05",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-clear-comments",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 339.0
+  },
+  {
+   "key": "75d481ee53986b3a86d09ac80c11e9618f7fd58cd5879ec446992b945c59bf2a",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-error-positions",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 183.0
+  },
+  {
+   "key": "76e5fc4a3e9b6e5d86ed708823fc7277cbf665b7a53e42fd6514e1b2cab3e46b",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-error-positions",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 496.0
+  },
+  {
+   "key": "77b41945fdfcf59b94e198669fb7410f71c4acd8b525fc46ff35d5af683760c5",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 149.0
+  },
+  {
+   "key": "78ec261bb33d3f2c5bbe56449cb2d52d769f85dc2d9c030590e8a9797c40f421",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-numeric-equality",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 94.0
+  },
+  {
+   "key": "7a4d8eb3d654e904b2b3ceffdaef50cdc98adbf4b22468c06a743e74a5e6582e",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-error-positions",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 204.0
+  },
+  {
+   "key": "7af998b2725a694ccf8adbf997f87e3e3a5c93d129d24ba9e7df644ab59dd0c5",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-jsonpointer",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 789.0
+  },
+  {
+   "key": "802d10e32ef8007a144e2654a92a3294d6b69fd4550136bedf1894da585feb23",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 177.0
+  },
+  {
+   "key": "80ee101b99c889fd029561f9ef6dab93009d858cde58c0b6de2a0bc334230adf",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 447.0
+  },
+  {
+   "key": "8151531805b270d05fbddc2f0bb49985c15a0e8411b79a1e20511d0d4107ebbc",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-maxinlinewidth",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 368.0
+  },
+  {
+   "key": "8211226af58a2f9008e619f137a13cb265d25ff2caf2e291589be075aa20e07b",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-jsonpointer",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 83.0
+  },
+  {
+   "key": "834a37b6fb087ff2b98679dd94ef837d340c133f3f48c0669a052738f7d03f2c",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-maxinlinewidth",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 92.0
+  },
+  {
+   "key": "8477e7c3350fa594bf0de7e3f71fe2c06571abb176393cb58dfa955186961aa0",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-clear-comments",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 86.0
+  },
+  {
+   "key": "861d091c0dac0b5be8253cb020d1d34c68741a764e168da467cea1f3c08d5438",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-maxinlinewidth",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 190.0
+  },
+  {
+   "key": "866f6211d95a76c3ce152fda0fc14e3c23a30e7d2a9eb44c89220b772f03f99e",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-error-positions",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 88.0
+  },
+  {
+   "key": "879a56911b39de5ac12da5e0369262d85f8785d8de00b104b8888fa2c78c7831",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-numeric-equality",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 94.0
+  },
+  {
+   "key": "89092de3d645236ca1c57332ecabae52c846ddda69f4789a15769bc06653578d",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 182.0
+  },
+  {
+   "key": "8abc5b7aff668d892d4622fda7d1e13b596586919339e9a70324105712fdaa85",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-jsonpointer",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 92.0
+  },
+  {
+   "key": "8bb9a8b103d04fbf94d485ad7f6f3c8c411c6541c89ae9e3256da19592a9d64b",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-maxinlinewidth",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 308.0
+  },
+  {
+   "key": "8f26676f2d3170d6f95c69ada15c5b8e28a8aa09b4334183ec9e87c1b70c441c",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 1196.0
+  },
+  {
+   "key": "8fc3ab485bdf88084a3184c09b3b55ad3701f8e238d63c2e24b2e4bb367c8b1a",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-numeric-equality",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 260.0
+  },
+  {
+   "key": "92def0c77ab2d71a4e63afc936ad9d72e5eceb33a17093afc95ff23bbd6cf131",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-shortest-doubles",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 1018.0
+  },
+  {
+   "key": "94a8976c8690cba9d89cdab61ac3d81f35a05298f0045088086b5b281978d574",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-jsonpointer",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 129.0
+  },
+  {
+   "key": "94d8adb7557d62db20ba3cc32958abb96b0c6f3c3825241c9b2b72abcf3b4829",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-shortest-doubles",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 1133.0
+  },
+  {
+   "key": "96826a2780d24ff7ffd61dc0dd528b203cfcc0adb077de6f974ade9c9e40c958",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-jsonpointer",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 390.0
+  },
+  {
+   "key": "988835e5f76b5e63e715fc45ea22519fe23b0a11d037719d0cd566dd55ba8614",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-shortest-doubles",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 226.0
+  },
+  {
+   "key": "9bc4dc29373a88da361b7d89afffad06615fef513504e8eeedc9935dd933fa7a",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-error-positions",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 1304.0
+  },
+  {
+   "key": "9dd1572d8695b025e2632a00e87c07f62fb568cb05f80939e8e48af2a1244dad",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-numeric-equality",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 183.0
+  },
+  {
+   "key": "9f1594f3ea60a4687aef454e92bfb78a8ca6e5a60722f198ff5286ce3b29383f",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-maxinlinewidth",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 94.0
+  },
+  {
+   "key": "9fbdd4ac4db33faf837ec53d88933464ef65ef39a3ee1b99701f7a321d6e0c2b",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-error-positions",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 74.0
+  },
+  {
+   "key": "a1315e4d17b4ebb868f8b22f58f464cb3764a600f31325c52cd102b9c4f9185d",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 133.0
+  },
+  {
+   "key": "a21b66ef0a84751b1d2ead1343895b9011afb52ddfb2423184caa7103381f369",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-maxinlinewidth",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 205.0
+  },
+  {
+   "key": "a3c36461025f65ed66b784edd8335329bca0d9f5c31bb73518872aec2a9a442d",
+   "agent": "setter",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-clear-comments",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 472.0
+  },
+  {
+   "key": "a841bb025e8caa0b70ff93c14792adec69ac826611ad31668f39fac8204ace57",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 89.0
+  },
+  {
+   "key": "acdac9b7051be624d453b129b4da7fc6fa78b297709c59f2d446fdc279b9b77d",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 135.0
+  },
+  {
+   "key": "ad13eb027b9fcabe8191677fe956cd012efd63e6736446b20c14ff7b5d750480",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-error-positions",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 970.0
+  },
+  {
+   "key": "b17e9f2e0367b01d5720987d95b2d487e02a29a8ed47f86c6ec26512912ae4e8",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-shortest-doubles",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 391.0
+  },
+  {
+   "key": "b46714796613395540cd970299a199390d713c18137284eee4597b25235dddc6",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-clear-comments",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 740.0
+  },
+  {
+   "key": "b51531f7ba622c248d5b82ef11eb76125ca839bcb97e021cc791994f75b99710",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-numeric-equality",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 1137.0
+  },
+  {
+   "key": "b60a8afc7c93975c1c79145207342cf286696eac9a25df00b2da4e9414e79859",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-numeric-equality",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 176.0
+  },
+  {
+   "key": "b644cd6d4def1f0fb43895372c4341e74332f0fb1d6d2852e840fff6e4bbc588",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 371.0
+  },
+  {
+   "key": "b88e530f85c1f3c8373ddcc0245ab5a2f106c83ee5b7091e20fe3470dc34ae5e",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-jsonpointer",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 123.0
+  },
+  {
+   "key": "b8bbd1391521aac372054be101a639331cfbdac9c216fa26b8f51979f8fc6741",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 324.0
+  },
+  {
+   "key": "b9befc3d0b88ae07ba67faa9961a212205996c7d6b6a1989f0b4282a3e5d137e",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-shortest-doubles",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 233.0
+  },
+  {
+   "key": "ba41bc01adf3ddd35f696117414a42046b3240ecba17147c4dac2f468d2fe6ed",
+   "agent": "setter",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 578.0
+  },
+  {
+   "key": "bac9493043cb5aab39d8ead78621c665fe3bd9e52f93f835c63c62e07953cd03",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-clear-comments",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 187.0
+  },
+  {
+   "key": "bae0bf63bd9e7fb543dbd073bdc2ffcdad0403be3ba0efd494724d8e53bcaa01",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-shortest-doubles",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 140.0
+  },
+  {
+   "key": "bb1fec6044d2c840159b1475774421e2ea03c104c13ecac3c72e250696b59db0",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-maxinlinewidth",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 472.0
+  },
+  {
+   "key": "bbae529337c6bfbd0d0f512b5c2f1ba05c1cced13ca34887e35025bb8e4edb7f",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-shortest-doubles",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 256.0
+  },
+  {
+   "key": "bbff96ffd825eb63b5bad7e0b85e62c31970d100715c7b844ef05c781da2ff75",
+   "agent": "setter",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-parse-quoted-string",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 506.0
+  },
+  {
+   "key": "bd430ba0c5e499b4001b7c73012bf602ca09c46c405e11eca538257526d497d0",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-jsonpointer",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 134.0
+  },
+  {
+   "key": "bfc26db1a0926c83c7b4cc1c9d3fdc750befaac8c65b95dd854a260484022ea1",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-parse-quoted-string",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 123.0
+  },
+  {
+   "key": "c491865427ae13fe4301b59ca5aeaa47a593f691e42da508e2a103ccf8f3250d",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-maxinlinewidth",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 939.0
+  },
+  {
+   "key": "c52a89c1d283d3e14317ef317602383bf1b236e6603afa3c1901a83e414be7b5",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-numeric-equality",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 217.0
+  },
+  {
+   "key": "c97b95503bb5ea9842bb8fd5c66c2e5e50c8d410de4f568cc5846e0a1d54cf04",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-shortest-doubles",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 417.0
+  },
+  {
+   "key": "d40d78ba0b94a9958e16d0d387a0659bc52acafbd6a7525d5a9736782dedc545",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-parse-quoted-string",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 651.0
+  },
+  {
+   "key": "d492cc4bad17f56ca40cb40f4aee7cf9ebd3c04a403b44683f6c906614074365",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 1102.0
+  },
+  {
+   "key": "d5bba585d26a5383d555320d481f18ba72712f23f885e29acd22513db0be562d",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-error-positions",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 1137.0
+  },
+  {
+   "key": "d8be0a9469c7558a6dd4d4d3ad1acc6e2afef6dfbf2059b853d075dc0d601fdb",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-shortest-doubles",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 208.0
+  },
+  {
+   "key": "d8da715a79c8601e03c9e9cf871dd91f3abcacc36ba7310fb8f600867661189d",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-error-positions",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 185.0
+  },
+  {
+   "key": "d921a81823711bbf0eb7ff84a3334b258efc127eb457e2928a9576e1c8812788",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-jsonpointer",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 81.0
+  },
+  {
+   "key": "d99135d67d5a81627d25f987c8d945a4c2997d8da0cc55ed360abbe67b191dfe",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 521.0
+  },
+  {
+   "key": "dc9c1ccfaf5ad640d51316153e0343966dbb98cfd882fc2f883fa47ab3f0aad2",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 245.0
+  },
+  {
+   "key": "dd8e5917e207c7c6276d528e59ac25959ea57fc9bc16c1fbf5e405c32926df96",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-numeric-equality",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 226.0
+  },
+  {
+   "key": "decee055997373e44d1f85c1c48cdc4e23575c99bd44cea359781cd0478262e7",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-jsonpointer",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 180.0
+  },
+  {
+   "key": "e01d742724fa01fcb4454425952a9071715c19cc766958ad0d578393d3d8f0b2",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-error-positions",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 222.0
+  },
+  {
+   "key": "e20292a37f0844fdef8d4e1f1dfcab13b2cc2180bf0516529c0570ec2b78b211",
+   "agent": "setter",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-numeric-equality",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 674.0
+  },
+  {
+   "key": "e3cb782665b79f17124df81895852b8d433637ec319b29f7362f3790168f8d1d",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 980.0
+  },
+  {
+   "key": "e56703952ae12c9fdf54aa2ed7995abe0a3fe66970af6d1035a10a6fcd0080c7",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-jsonpointer",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 75.0
+  },
+  {
+   "key": "e7fea508ae470436756b063f512b94a139279fa601a670ae461414eea3f0ed32",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-parse-quoted-string",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 415.0
+  },
+  {
+   "key": "e8ca4aca38381818ace8be3d11e407ff4d29760894febae5586a5ba9ea887a2e",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-parse-quoted-string",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 177.0
+  },
+  {
+   "key": "e98f09b758cdd7b9b3d394590d3ee0310959eed2392da1179fba085c9d7ae47e",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-maxinlinewidth",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 243.0
+  },
+  {
+   "key": "eda09142c93516f9b006b24d17731df4431ed12565c3721658846448887bbb94",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-jsonpointer",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 805.0
+  },
+  {
+   "key": "f557ab69f43e932fa37d674120fcf632f2314cb4c0f3db65768de720cb1190ed",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 156.0
+  },
+  {
+   "key": "f66d4b48200873aac9095c24a9a7901a5f0f8c7fe9d4c34bfb19397672e3d58a",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-error-positions",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 533.0
+  },
+  {
+   "key": "f827e4bb3bda6276bea9ae54a99028a2c5df6cb7f92196347f59a9fc6c330c93",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-numeric-equality",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 884.0
+  },
+  {
+   "key": "f8971833b39a3bcbcf406084cf6b4c030c7a424e086f7516afedfbe5656b5fec",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-hex-numbers",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 299.0
+  },
+  {
+   "key": "fa0e5ea3b4a44f8005df26a2574288d141765ea0ab17b55eb4a18782cf53ef38",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-parse-quoted-string",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 162.0
+  },
+  {
+   "key": "fda6f99b416b399b359eef11fd413de2ebee0491c34208379a1a7d11db546e62",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "jsoncpp-error-positions",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 530.0
+  },
+  {
+   "key": "fdcea552bc19a13912c7a1f4f86feef93634ee38a4afa046ff447c5965e3a6d2",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-maxinlinewidth",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 1267.0
+  },
+  {
+   "key": "fe4343e3f95361a1dab41f6ce59e22a8b44d0682c18f8922c1fb1785fcf86524",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-jsonpointer",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 889.0
+  },
+  {
+   "key": "fee02f49eeca5626e33a984e45748901102dacf9444ed5e0f7b37c608f095ab9",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "jsoncpp-error-positions",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 189.0
+  }
+ ],
+ "totals": {
+  "calls": 146,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null,
+  "seconds": 55954.0
+ },
+ "per_agent": {
+  "ablator": {
+   "calls": 29,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 8213.0
+  },
+  "breaker": {
+   "calls": 25,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 24980.0
+  },
+  "judge": {
+   "calls": 36,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 6141.0
+  },
+  "repair": {
+   "calls": 26,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 9407.0
+  },
+  "setter": {
+   "calls": 8,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 5164.0
+  },
+  "solver": {
+   "calls": 22,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 2049.0
+  }
+ },
+ "per_model": {
+  "claude-opus-5-5": {
+   "calls": 95,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 45692.0
+  },
+  "claude-sonnet-5-5": {
+   "calls": 51,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 10262.0
+  }
+ },
+ "per_shipped_task": {
+  "jsoncpp-error-positions": {
+   "calls": 19,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 9114.0
+  },
+  "jsoncpp-hex-numbers": {
+   "calls": 32,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 11553.0
+  },
+  "jsoncpp-jsonpointer": {
+   "calls": 19,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 5224.0
+  },
+  "jsoncpp-maxinlinewidth": {
+   "calls": 15,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 7022.0
+  },
+  "jsoncpp-numeric-equality": {
+   "calls": 19,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 6313.0
+  }
+ },
+ "rejected_candidates": {
+  "calls": 13,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null,
+  "seconds": 5144.0
+ },
+ "unattributed": {
+  "calls": 29,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null,
+  "seconds": 11584.0
+ },
+ "all_in_per_shipped_task": {
+  "calls": 29.2,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null,
+  "seconds": 11190.8
+ }
+}

@@ -1,0 +1,463 @@
+{
+ "patches": [
+  {
+   "name": "r1_nullptr_path_rejects_key",
+   "violates": "R1",
+   "description": "allowHexNumbers is only tolerated on the invalid-collecting path; validate(nullptr) returns false for it (control)",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r1_validate_accepts_key"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_absent_key_defaults_on",
+   "violates": "R2",
+   "description": "newCharReader reads the setting with get(allowHexNumbers, true), so a builder whose settings lack the key (e.g. settings_ replaced by a hand-built Value or the key removed) accepts hex literals instead of being off by default",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_missing_key_is_off"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_defaults_keep_existing_true",
+   "violates": "R2",
+   "description": "setDefaults() writes allowHexNumbers only when the member is missing, so calling it on settings that already hold true leaves hex numbers on instead of resetting the member to false",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_defaults_reset_true"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_defaults_omit_key",
+   "violates": "R2",
+   "description": "setDefaults() does not write allowHexNumbers, so a new builder has no such member (control)",
+   "reward": 0.863636,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_defaults_reset_true",
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_off_behaviour_unchanged",
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_off_by_default"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_numeric_keys_enable_hex",
+   "violates": "R2",
+   "description": "newCharReader ORs allowNumericKeys into the hex flag (copy-paste from the neighbouring numeric setting), so allowNumericKeys true with allowHexNumbers false accepts hex literals (control)",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_off_with_other_settings"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_off_scans_hex_then_rejects",
+   "violates": "R2",
+   "description": "with allowHexNumbers false the scanner still consumes 0x literals and the decoder rejects them with a new hex error, so error messages change and a root 0x1F under default settings (failIfExtra false) now fails instead of parsing as 0 as before",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_off_behaviour_unchanged"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_special_floats_enable_hex",
+   "violates": "R2",
+   "description": "allowHexNumbers=false still accepts hex literals whenever allowSpecialFloats is true (feature flag ORed with allowSpecialFloats)",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_off_with_other_settings"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_ecma404_keeps_hex",
+   "violates": "R3",
+   "description": "ecma404Mode() does not reset allowHexNumbers, so an earlier true survives the preset (control)",
+   "reward": 0.909091,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r3_ecma404_mode_turns_off",
+    "test_hex_numbers_feature::HexNumbersTest/test_r3_presets_set_missing_key"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_strict_mode_omits_key",
+   "violates": "R3",
+   "description": "strictMode() never writes allowHexNumbers, so it neither adds the member to empty settings nor turns off an earlier true (control)",
+   "reward": 0.909091,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r3_presets_set_missing_key",
+    "test_hex_numbers_feature::HexNumbersTest/test_r3_strict_mode_turns_off"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_strict_only_overwrites_existing",
+   "violates": "R3",
+   "description": "strictMode() sets allowHexNumbers to false only when the key is already present, so strictMode on a fresh settings Value leaves it out",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r3_presets_set_missing_key"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_accepts_apostrophe_separator",
+   "violates": "R4",
+   "description": "C++14 apostrophe digit separators between hex digits are scanned and skipped, so [0xFF'FF] parses as 65535 instead of failing",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_literal_boundaries"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_accepts_c_suffix",
+   "violates": "R4",
+   "description": "C integer suffixes u/U/l/L after the hex digits are swallowed into the literal, so [0xFFu] and [0x1L] parse instead of failing",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_literal_boundaries"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_accepts_ll_ull_suffix",
+   "violates": "R4",
+   "description": "the C 64-bit suffixes LL/ll and ULL/ull after the hex digits are swallowed and ignored, so [0x1LL] and [0xFFULL] parse (single u/U/l/L and UL are still rejected)",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_literal_boundaries"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_accepts_underscore_separator",
+   "violates": "R4",
+   "description": "underscores between hex digits are accepted as digit-group separators and skipped, so [0xFFFF_0000] parses as 4294901760 instead of failing",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_literal_boundaries"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_comment_after_literal_rejected",
+   "violates": "R4",
+   "description": "the hex literal must be followed by whitespace, a separator or end of input, so with allowComments a comment directly after the literal ([0x1F/*c*/] or [0x1F// c]) fails although the same decimal document parses",
+   "reward": 0.909091,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_followed_by_space_or_comment",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_root_trailing_text_ignored"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_decimal_leading_zero_rejected",
+   "violates": "R4",
+   "description": "with allowHexNumbers on, the single-leading-0 rule is applied to decimals too: a decimal with a leading zero followed by digits ([01], [-007], [00.5]) is cut after the 0 and fails, although it parses as before (as 1, -7, 0.5) when the setting is off",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_decimal_leading_zeros_unchanged"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_decimal_overflow_is_error",
+   "violates": "R4",
+   "description": "with the setting on, a decimal integer beyond 64 bits (e.g. [18446744073709551616]) is rejected as out of range instead of decoding as a double as before",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_decimal_doubles_unchanged"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_delimiter_space_only",
+   "violates": "R4",
+   "description": "a hex literal must be followed by a space, comma, bracket, brace or end of input, so a newline, tab or CR right after the literal (any multi-line document such as {\"a\": 0x1F\\n}) is rejected",
+   "reward": 0.909091,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_followed_by_space_or_comment",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_root_trailing_text_ignored"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_digit9_misdecoded",
+   "violates": "R4",
+   "description": "decimal-digit branch uses c < '9', so hex digit 9 is decoded through the letter branch as 2 (0x9 parses as 2)",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_value_and_type"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_digit_cap_128",
+   "violates": "R4",
+   "description": "literals with more than 128 hex digits are rejected as out of range up front, even when the extra digits are leading zeros (0x plus 128 zeros then 1 fails instead of giving 1)",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_many_leading_zeros"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_digit_count_cap_32",
+   "violates": "R4",
+   "description": "literals with more than 32 digits are rejected as out of range even when the extra digits are leading zeros (e.g. 0x plus 33 zeros then 1)",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_many_leading_zeros"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_digit_scan_ignores_end",
+   "violates": "R4",
+   "description": "the hex digit scan has no end-of-input bound, so when parse(begin, end) is given a sub-range of a larger buffer the literal runs past end into following hex characters (parsing the first 4 bytes of \"0x1F00\" gives 7936, not 31)",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_stops_at_input_end"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_hex_enables_numeric_keys",
+   "violates": "R4",
+   "description": "allowHexNumbers is ORed into the numeric-key check in readObject, so with the setting on and allowNumericKeys off, documents with number keys such as {0x1F: 1} or {1: 2} parse instead of failing as they do today",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_no_numeric_keys"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_lowercase_g_is_digit",
+   "violates": "R4",
+   "description": "hand-written hex digit check uses 'a'..'g' (inclusive off by one), so a lowercase g is scanned into the literal and [0x1g] parses instead of failing",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_literal_boundaries"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_prefix_lookahead_past_end",
+   "violates": "R4",
+   "description": "the 0x prefix lookahead has no end-of-input bound, so when parse() is given a range ending at a 0 (or a '-') the scanner reads an x and hex digits beyond end (first byte of 0x1F parses as 31 instead of 0)",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_stops_at_input_end"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_root_literal_needs_delimiter",
+   "violates": "R4",
+   "description": "a literal must be followed by whitespace, a separator, a comment or end of input, so with failIfExtra false a root 0x1Fzz is rejected with a not-a-number error although the same decimal root (31zz) parses",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_root_trailing_text_ignored"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_uint_range_as_double",
+   "violates": "R4",
+   "description": "values from 0x8000000000000000 to 0xFFFFFFFFFFFFFFFF are stored as a double instead of a Json::uintValue (control)",
+   "reward": 0.863636,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_many_leading_zeros",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_stops_at_input_end",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_value_and_type"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_uppercase_X_prefix_ignored",
+   "violates": "R4",
+   "description": "the scanner only recognises a lowercase 0x prefix, so 0X0 and 0XaBc are rejected (control)",
+   "reward": 0.681818,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_missing_key_is_off",
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_off_with_other_settings",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_in_documents",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_many_leading_zeros",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_value_and_type",
+    "test_hex_numbers_feature::HexNumbersTest/test_r5_no_digits_error",
+    "test_hex_numbers_feature::HexNumbersTest/test_r6_out_of_range_error"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_zero_exponent_decoded_as_hex",
+   "violates": "R4",
+   "description": "with the setting on, any number token starting 0 and not followed by '.' goes to the hex decoder, so decimal [0e5] becomes integer 5 instead of double 0.0",
+   "reward": 0.909091,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_decimal_doubles_unchanged",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_decimal_leading_zeros_unchanged"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_error_located_after_sign",
+   "violates": "R5",
+   "description": "the missing-digits error is located at the 0x prefix instead of the literal's first character, so for -0x the column points one past the '-' (control)",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r5_no_digits_error"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_message_drops_sign",
+   "violates": "R5",
+   "description": "the missing-digits message quotes only the 0x prefix and drops the '-' sign, e.g. '0x' instead of '-0x' (control)",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r5_no_digits_error"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_message_strips_leading_zeros",
+   "violates": "R6",
+   "description": "the out-of-range message quotes the literal with its leading zeros removed (0x0000...1000... is reported as 0x1000...) instead of exactly as written (control)",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r6_out_of_range_error"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_message_truncated_at_overflow_digit",
+   "violates": "R6",
+   "description": "the out-of-range message quotes the literal only up to the digit where overflow was detected, so a literal with more digits after that point ([0x100000000000000000]) is quoted truncated instead of whole",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r6_out_of_range_error"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_negative_overflow_wraps",
+   "violates": "R6",
+   "description": "a '-' literal whose digits exceed 0x8000000000000000 wraps to a two's-complement int instead of being rejected as out of range (control)",
+   "reward": 0.954545,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r6_out_of_range_error"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "invalid": [],
+ "survivors": []
+}

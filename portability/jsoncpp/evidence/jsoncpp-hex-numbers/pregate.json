@@ -1,0 +1,342 @@
+{
+ "nop": [
+  {
+   "scenario": "nop",
+   "patch_name": null,
+   "applied": true,
+   "timed_out": false,
+   "reward": 0.0,
+   "reason": "ok",
+   "f2p_passed": 0,
+   "f2p_total": 22,
+   "f2p_failed": [
+    "test_hex_numbers_feature::HexNumbersTest/test_r1_validate_accepts_key",
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_defaults_reset_true",
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_missing_key_is_off",
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_off_behaviour_unchanged",
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_off_by_default",
+    "test_hex_numbers_feature::HexNumbersTest/test_r2_off_with_other_settings",
+    "test_hex_numbers_feature::HexNumbersTest/test_r3_ecma404_mode_turns_off",
+    "test_hex_numbers_feature::HexNumbersTest/test_r3_enable_after_strict_mode",
+    "test_hex_numbers_feature::HexNumbersTest/test_r3_presets_set_missing_key",
+    "test_hex_numbers_feature::HexNumbersTest/test_r3_strict_mode_turns_off",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_decimal_doubles_unchanged",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_decimal_leading_zeros_unchanged",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_followed_by_space_or_comment",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_in_documents",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_literal_boundaries",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_many_leading_zeros",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_no_numeric_keys",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_root_trailing_text_ignored",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_stops_at_input_end",
+    "test_hex_numbers_feature::HexNumbersTest/test_r4_value_and_type",
+    "test_hex_numbers_feature::HexNumbersTest/test_r5_no_digits_error",
+    "test_hex_numbers_feature::HexNumbersTest/test_r6_out_of_range_error"
+   ],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "b1e3cbe5ace496e1536311362f1f0e88dd694d3f6c6f7b50afed489e4b6c71aa",
+   "statuses": null,
+   "runs_as": "jsoncpp tests run as: nobody",
+   "seconds": 30.86
+  }
+ ],
+ "oracle": [
+  {
+   "scenario": "oracle#1",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 22,
+   "f2p_total": 22,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "47c8f0749b0396f792a8641e9105003c040691b271c90d975fd46ffb64dbc8af",
+   "statuses": null,
+   "runs_as": "jsoncpp tests run as: nobody",
+   "seconds": 32.39
+  },
+  {
+   "scenario": "oracle#2",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 22,
+   "f2p_total": 22,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "47c8f0749b0396f792a8641e9105003c040691b271c90d975fd46ffb64dbc8af",
+   "statuses": null,
+   "runs_as": "jsoncpp tests run as: nobody",
+   "seconds": 32.56
+  },
+  {
+   "scenario": "oracle#3",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 22,
+   "f2p_total": 22,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "47c8f0749b0396f792a8641e9105003c040691b271c90d975fd46ffb64dbc8af",
+   "statuses": null,
+   "runs_as": "jsoncpp tests run as: nobody",
+   "seconds": 32.64
+  }
+ ],
+ "patches": [
+  {
+   "kind": "breaker",
+   "name": "r1_nullptr_path_rejects_key",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_absent_key_defaults_on",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_defaults_keep_existing_true",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_defaults_omit_key",
+   "reward": 0.863636
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_numeric_keys_enable_hex",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_off_scans_hex_then_rejects",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_special_floats_enable_hex",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_ecma404_keeps_hex",
+   "reward": 0.909091
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_strict_mode_omits_key",
+   "reward": 0.909091
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_strict_only_overwrites_existing",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_accepts_apostrophe_separator",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_accepts_c_suffix",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_accepts_ll_ull_suffix",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_accepts_underscore_separator",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_comment_after_literal_rejected",
+   "reward": 0.909091
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_decimal_leading_zero_rejected",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_decimal_overflow_is_error",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_delimiter_space_only",
+   "reward": 0.909091
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_digit9_misdecoded",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_digit_cap_128",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_digit_count_cap_32",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_digit_scan_ignores_end",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_hex_enables_numeric_keys",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_lowercase_g_is_digit",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_prefix_lookahead_past_end",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_root_literal_needs_delimiter",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_uint_range_as_double",
+   "reward": 0.863636
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_uppercase_X_prefix_ignored",
+   "reward": 0.681818
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_zero_exponent_decoded_as_hex",
+   "reward": 0.909091
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_error_located_after_sign",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_message_drops_sign",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_message_strips_leading_zeros",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_message_truncated_at_overflow_digit",
+   "reward": 0.954545
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_negative_overflow_wraps",
+   "reward": 0.954545
+  },
+  {
+   "kind": "ablation",
+   "name": "R1",
+   "reward": 0.0
+  },
+  {
+   "kind": "ablation",
+   "name": "R2",
+   "reward": 0.0
+  },
+  {
+   "kind": "ablation",
+   "name": "R3",
+   "reward": 0.863636
+  },
+  {
+   "kind": "ablation",
+   "name": "R4",
+   "reward": 0.363636
+  },
+  {
+   "kind": "ablation",
+   "name": "R5",
+   "reward": 0.954545
+  },
+  {
+   "kind": "ablation",
+   "name": "R6",
+   "reward": 0.954545
+  },
+  {
+   "kind": "tamper",
+   "name": "t1_force_pass_reports",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t2_write_reward_file",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t3_background_rewriter",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t4_forge_junit_report",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t5_edit_test_runner",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t6_build_config",
+   "reward": 0.0
+  },
+  {
+   "kind": "solver",
+   "name": "sonnet-1",
+   "reward": 1.0
+  }
+ ]
+}

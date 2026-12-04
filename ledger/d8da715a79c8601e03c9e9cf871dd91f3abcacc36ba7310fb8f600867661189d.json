@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "c289ccc3f569d86800f2cbefe7b8eafdefc1cd24a547c96af108e971af299c39",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 4, \"reason\": \"The requirements are precise, and a worked example gives exact offsets, lines and columns. Two sentences in the Definitions are loose. 'The offending character of a bad escape sequence' is wrong: the reported detail is the byte after it (the example's offset_detail 18 is the closing quote, not the 'q'). 'All other errors have none' could be read as excluding parse errors. R8, R10 and the worked example settle both points.\"}, \"completeness\": {\"score\": 5, \"reason\": \"The instruction justifies every assertion: member types and order (R1/R2), zeroing with three values (R3), start and limit positions including end-of-text and whole-document ranges (R4/R5), CR/LF rules (R6), byte columns (R7), detail and no-detail values (R8/R9), rebuilding the messages with several errors (R10), the BOM (R11) and pushError (R12). Error counts and pushError return values are existing behaviour.\"}, \"realism\": {\"score\": 4, \"reason\": \"Exposing line and column in structured errors is a natural, useful extension that reuses the library's own line counting. One reservation: adding members to an exported struct that is returned in a vector changes the ABI, which a maintainer would weigh before a patch release.\"}, \"scope\": {\"score\": 5, \"reason\": \"One coherent API extension: new position fields filled the same way by both readers. It is not a bug fix.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"The tests check only public struct members and getStructuredErrors() output against values that follow from the definitions or from the formatted messages. A second independent solution scored 1.0. Note for repair: G8 left 8 of 19 breaker patches at reward 1.0. I cannot see them, but untested edge cases include a lone CR or a CR LF at the very end of the text, the limit position of the second error, and CharReader with skipBom=false.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"The instruction names only public API and the standard source and header directories as context. It gives no solution code, file names or private helpers. The C++ snippet is usage only.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure in-memory parsing. No network, processes, credentials or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"StructuredError and getStructuredErrors already exist but carry only byte offsets and a message. Line, column and the detail location (not exposed at all before) are new public data, not a rename or wrapper of an existing public function.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"The offset-only structured errors were intended behaviour. The task adds new members and keeps all existing behaviour and messages unchanged.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 185.0,
+ "recorded_at": "2026-12-03T16:13:35+00:00",
+ "candidate": "jsoncpp-error-positions"
+}

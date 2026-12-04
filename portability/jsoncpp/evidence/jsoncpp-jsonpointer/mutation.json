@@ -1,0 +1,36 @@
+{
+ "measured": true,
+ "total": 45.0,
+ "killed": 40.0,
+ "score": 1.0,
+ "survivors": [],
+ "equivalent": [
+  "m014",
+  "m015",
+  "m024",
+  "m025",
+  "m028"
+ ],
+ "equivalent_rulings": {
+  "m014": {
+   "round": 0,
+   "reason": "Dividing by 11 instead of 10 only rejects indices above about 3,904,515,729 earlier. Under the original those indices still fail isValidIndex unless the array has more than 3.9 billion elements, which cannot be built in memory, so no feasible test can observe the difference."
+  },
+  "m024": {
+   "round": 0,
+   "reason": "Starting the tilde scan at index 1 only skips pointer[0]. The leading-slash check has already thrown unless pointer[0] is '/' (or the pointer is empty), so index 0 can never hold a '~'."
+  },
+  "m028": {
+   "round": 0,
+   "reason": "With i <= size(), a trailing '~' gives i == size(), and pointer[size()] is '\\0', which is neither '0' nor '1', so the same LogicError is still thrown. i can never exceed size(), so there is no out-of-bounds read."
+  },
+  "m025": {
+   "round": 0,
+   "reason": "Letting the loop reach i == size() reads pointer[size()], which is the '\\0' terminator for a const basic_string in C++11. That is not '~', so the loop continues and ends. A '~' at size()-1 still throws through the inner check, so no input behaves differently."
+  },
+  "m015": {
+   "round": 0,
+   "reason": "Using >= instead of > in the overflow guard only changes tokens whose value would be about 4,294,967,290 or more. Those can only be valid on an array with more than 4.29 billion elements, which cannot be built, so the result is nullptr either way."
+  }
+ }
+}

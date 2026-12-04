@@ -1,0 +1,126 @@
+{
+ "task": "jsoncpp-jsonpointer",
+ "lint": {
+  "passed": true,
+  "findings": [],
+  "default": {
+   "exit": 0,
+   "findings": []
+  },
+  "all": {
+   "exit": 0,
+   "findings": []
+  }
+ },
+ "nop": [
+  {
+   "reward": 0.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 57.76,
+    "environment_setup": 8.25,
+    "agent_setup": 0.0,
+    "agent_execution": 0.0,
+    "verifier": 42.38
+   }
+  },
+  {
+   "reward": 0.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 53.12,
+    "environment_setup": 6.22,
+    "agent_setup": 0.0,
+    "agent_execution": 0.0,
+    "verifier": 40.48
+   }
+  },
+  {
+   "reward": 0.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 51.14,
+    "environment_setup": 6.13,
+    "agent_setup": 0.0,
+    "agent_execution": 0.0,
+    "verifier": 38.78
+   }
+  }
+ ],
+ "oracle": [
+  {
+   "reward": 1.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 59.06,
+    "environment_setup": 7.81,
+    "agent_setup": 0.0,
+    "agent_execution": 1.16,
+    "verifier": 43.51
+   }
+  },
+  {
+   "reward": 1.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 60.37,
+    "environment_setup": 6.38,
+    "agent_setup": 0.0,
+    "agent_execution": 1.15,
+    "verifier": 46.76
+   }
+  },
+  {
+   "reward": 1.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 65.2,
+    "environment_setup": 6.54,
+    "agent_setup": 0.0,
+    "agent_execution": 1.39,
+    "verifier": 50.22
+   }
+  }
+ ],
+ "runs": 3,
+ "gates": [
+  {
+   "gate": "G17 lint",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "findings_default": 0,
+    "findings_all": 0,
+    "exit_default": 0,
+    "exit_all": 0
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-jsonpointer/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G18 matrix",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "nop_runs": 3,
+    "oracle_runs": 3,
+    "nop_at_0_green": 3,
+    "oracle_at_1": 3,
+    "null_rewards": 0
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-jsonpointer/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ]
+}

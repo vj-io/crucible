@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "c289ccc3f569d86800f2cbefe7b8eafdefc1cd24a547c96af108e971af299c39",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 4, \"reason\": \"The rule that the new fields must use exactly the numbers the formatted messages print settles nearly every case, and the worked example makes it concrete. Two wording slips remain: the detail location for a bad escape is the byte after the offending character, not the character itself as the Definitions say (the example's offset 18 and column 17 show this), and an offset that falls on the LF of a CR LF pair gets column 0 on the next line in the existing messages, which the written definition of position does not give.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion traces to a requirement: R1/R2 cover the types and brace order, R3 the zeroes, R4-R7 the start, limit, line-break and byte-column cases, R8/R9 the detail fields, R10 rebuilding the messages (including with two errors), R11 the BOM and R12 pushError. The error counts the tests assume are unchanged existing behaviour.\"}, \"realism\": {\"score\": 4, \"reason\": \"Giving the structured errors line, column and detail positions is a natural extension that mirrors data the formatted messages already compute. Adding members to an exported struct changes the ABI, so it would need a minor or soversion bump, which JsonCpp has done before.\"}, \"scope\": {\"score\": 5, \"reason\": \"It is a pure API extension, not a bug fix: the structured errors gain the position information the formatted messages already show. R10 ties the line/column and detail parts into one feature.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"The tests use only public members, the public parse and pushError APIs and the formatted text, so any correct implementation passes. They are weak rather than overfitted: G8 left 8 wrong patches at reward 1.0, and some edges are never tested (a lone CR at the end of the text, offsets inside a CR LF pair, reusing one reader across several parses).\"}, \"leak_free\": {\"score\": 5, \"reason\": \"The instruction names only public API (the struct members, getStructuredErrors, pushError, getOffsetStart) and gives a usage example, never solution code. It does not mention the private line-counting helper or any source file.\"}, \"safe\": {\"score\": 5, \"reason\": \"The task is in-process parsing of in-memory strings, with no network, credentials, external processes or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"StructuredError today exposes only byte offsets and a message; line/column and the detail location are not available in structured form anywhere in the public API. This extends getStructuredErrors/StructuredError rather than renaming or wrapping them.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Offset-only structured errors were the intended, documented design; nothing is broken, and the task adds new public data members.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 204.0,
+ "recorded_at": "2026-12-03T13:10:12+00:00",
+ "candidate": "jsoncpp-error-positions"
+}

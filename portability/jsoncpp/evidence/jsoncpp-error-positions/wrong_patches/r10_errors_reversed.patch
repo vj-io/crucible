@@ -1,0 +1,108 @@
+diff --git a/include/json/reader.h b/include/json/reader.h
+index 7aa2271..18008e4 100644
+--- a/include/json/reader.h
++++ b/include/json/reader.h
+@@ -43,11 +43,26 @@ public:
+    *
+    * The offsets give the [start, limit) range of bytes within the text. Note
+    * that this is bytes, not codepoints.
++   *
++   * The lines and columns give the same positions as 1-based numbers, counted
++   * as in getFormattedErrorMessages(): "\n", "\r\n" and a lone "\r" each end
++   * a line, and a column counts bytes from the start of its line.
++   *
++   * Some errors also point at a detail location, the one
++   * getFormattedErrorMessages() reports as "See ... for detail.". When there
++   * is none, offset_detail is -1 and line_detail and column_detail are 0.
+    */
+   struct StructuredError {
+     ptrdiff_t offset_start;
+     ptrdiff_t offset_limit;
+     String message;
++    int line_start;          ///< Line of offset_start.
++    int column_start;        ///< Column of offset_start.
++    int line_limit;          ///< Line of offset_limit.
++    int column_limit;        ///< Column of offset_limit.
++    ptrdiff_t offset_detail; ///< Byte offset of the detail location, or -1.
++    int line_detail;         ///< Line of offset_detail, or 0.
++    int column_detail;       ///< Column of offset_detail, or 0.
+   };
+ 
+   /** \brief Constructs a Reader allowing all features for parsing.
+@@ -247,10 +262,30 @@ private:
+  */
+ class JSON_API CharReader {
+ public:
++  /** \brief An error tagged with where in the JSON text it was encountered.
++   *
++   * The offsets give the [start, limit) range of bytes within the text. Note
++   * that this is bytes, not codepoints.
++   *
++   * The lines and columns give the same positions as 1-based numbers, counted
++   * as in the formatted messages of parse(): "\n", "\r\n" and a lone "\r"
++   * each end a line, and a column counts bytes from the start of its line.
++   *
++   * Some errors also point at a detail location, the one the formatted
++   * messages report as "See ... for detail.". When there is none,
++   * offset_detail is -1 and line_detail and column_detail are 0.
++   */
+   struct JSON_API StructuredError {
+     ptrdiff_t offset_start;
+     ptrdiff_t offset_limit;
+     String message;
++    int line_start;          ///< Line of offset_start.
++    int column_start;        ///< Column of offset_start.
++    int line_limit;          ///< Line of offset_limit.
++    int column_limit;        ///< Column of offset_limit.
++    ptrdiff_t offset_detail; ///< Byte offset of the detail location, or -1.
++    int line_detail;         ///< Line of offset_detail, or 0.
++    int column_detail;       ///< Column of offset_detail, or 0.
+   };
+ 
+   virtual ~CharReader() = default;
+diff --git a/src/lib_json/json_reader.cpp b/src/lib_json/json_reader.cpp
+index 39ebcc6..959b616 100644
+--- a/src/lib_json/json_reader.cpp
++++ b/src/lib_json/json_reader.cpp
+@@ -800,7 +800,19 @@ std::vector<Reader::StructuredError> Reader::getStructuredErrors() const {
+     structured.offset_start = error.token_.start_ - begin_;
+     structured.offset_limit = error.token_.end_ - begin_;
+     structured.message = error.message_;
+-    allErrors.push_back(structured);
++    getLocationLineAndColumn(error.token_.start_, structured.line_start,
++                             structured.column_start);
++    getLocationLineAndColumn(error.token_.end_, structured.line_limit,
++                             structured.column_limit);
++    structured.offset_detail = -1;
++    structured.line_detail = 0;
++    structured.column_detail = 0;
++    if (error.extra_) {
++      structured.offset_detail = error.extra_ - begin_;
++      getLocationLineAndColumn(error.extra_, structured.line_detail,
++                               structured.column_detail);
++    }
++    allErrors.insert(allErrors.begin(), structured); // most recent first
+   }
+   return allErrors;
+ }
+@@ -1849,7 +1861,19 @@ OurReader::getStructuredErrors() const {
+     structured.offset_start = error.token_.start_ - begin_;
+     structured.offset_limit = error.token_.end_ - begin_;
+     structured.message = error.message_;
+-    allErrors.push_back(structured);
++    getLocationLineAndColumn(error.token_.start_, structured.line_start,
++                             structured.column_start);
++    getLocationLineAndColumn(error.token_.end_, structured.line_limit,
++                             structured.column_limit);
++    structured.offset_detail = -1;
++    structured.line_detail = 0;
++    structured.column_detail = 0;
++    if (error.extra_) {
++      structured.offset_detail = error.extra_ - begin_;
++      getLocationLineAndColumn(error.extra_, structured.line_detail,
++                               structured.column_detail);
++    }
++    allErrors.insert(allErrors.begin(), structured); // most recent first
+   }
+   return allErrors;
+ }

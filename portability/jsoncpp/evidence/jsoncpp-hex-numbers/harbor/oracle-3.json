@@ -1,0 +1,45 @@
+{
+ "reward": 1.0,
+ "regression_ok": true,
+ "grade": {
+  "reward": 1.0,
+  "reason": "ok",
+  "f2p_total": 22,
+  "f2p_passed": 22,
+  "f2p_failed": [],
+  "p2p_total": 129,
+  "p2p_failed": [],
+  "regression_ok": true,
+  "canary_ok": true
+ },
+ "logs": {
+  "tests.log": {
+   "head": [
+    "jsoncpp tests run as: nobody",
+    "changed source (2): include/json/reader.h src/lib_json/json_reader.cpp",
+    "hidden test files (2): test_callback_order_feature.cpp test_hex_numbers_feature.cpp",
+    "build exit code: 0 (13.7s)",
+    "PASS main::ValueTest/CZStringCoverage"
+   ],
+   "tail": [
+    "PASS test_hex_numbers_feature::HexNumbersTest/test_r6_out_of_range_error",
+    "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
+    "PASS ctest::jsoncpp_readerwriter",
+    "PASS ctest::jsoncpp_readerwriter_json_checker",
+    "151 passed, 1 failed, build ok (24.7s)"
+   ]
+  }
+ },
+ "exception": null,
+ "seconds": {
+  "total": 63.48,
+  "environment_setup": 8.06,
+  "agent_setup": 0.0,
+  "agent_execution": 1.32,
+  "verifier": 47.12
+ },
+ "trial": "jobs/jsoncpp-hex-numbers/oracle-3/2026-12-04__05-41-29/jsoncpp-hex-numbers__zEj7Gox",
+ "agent": "oracle",
+ "exit": 0,
+ "wall_seconds": 75.72
+}

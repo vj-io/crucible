@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "c289ccc3f569d86800f2cbefe7b8eafdefc1cd24a547c96af108e971af299c39",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 4, \"reason\": \"The grammar, value types, ranges, error texts and error positions are all stated exactly, with worked tables. One small two-way reading: the list of number positions (root, array element, member value) leaves unclear whether hex object keys work under allowNumericKeys. No test depends on that.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion traces to R1-R6, including settings_ membership, the preset behaviour, value types, the boundary documents and the exact errs strings. The empty-errs checks on success follow from the existing CharReader contract.\"}, \"realism\": {\"score\": 5, \"reason\": \"It fits JsonCpp's existing family of opt-in grammar relaxations (comments, single quotes, special floats), and JSON5 accepts hex too. The reference is a small, self-contained change to the reader.\"}, \"scope\": {\"score\": 5, \"reason\": \"One coherent new opt-in feature: a setting key, its defaults and presets, and its parsing. Nothing in it corrects a defect.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"The tests use only the public CharReaderBuilder/CharReader API, the public settings_ member and the specified error strings, and an independent solution scored 1.0. G8 breaker survivors (11 of 25, highest wrong reward 1.0) show some stated behaviour is not asserted, for example ecma404Mode followed by true, an unchanged Json::Reader, and the error text for [0x 1]. That is a test-strength gap, not over-fitting.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"No solution code and no private names (OurReader, readNumber, decodeNumber, OurFeatures). It names only public API and the general source and header directories.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure in-memory parsing. No network, credentials, processes or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"JsonCpp has no hex number support today. allowNumericKeys only allows numbers as object keys, and decodeNumber/tokenNumber are internal decimal parsing, so this is neither a rename nor a wrapper.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Rejecting 0x literals is intended strict-JSON behaviour and stays the default. The task adds an opt-in extension.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 135.0,
+ "recorded_at": "2026-12-03T14:06:37+00:00",
+ "candidate": "jsoncpp-hex-numbers"
+}

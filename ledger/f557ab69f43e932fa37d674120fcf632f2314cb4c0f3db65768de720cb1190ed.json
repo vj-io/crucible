@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "c289ccc3f569d86800f2cbefe7b8eafdefc1cd24a547c96af108e971af299c39",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 4, \"reason\": \"The instruction is exact on syntax, value ranges, types, error text and error locations, so an engineer can build it without guessing. One point is open: 'The setting does not change object member names' is only illustrated with allowNumericKeys false. With allowNumericKeys true it can be read two ways (keep rejecting {0x1F: 1} as today, or accept it as key \\\"31\\\" as the reference does). No test covers that case.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion traces to a sentence. The unchanged error strings for [-0x10] and {\\\"a\\\": 0xA} with the setting off follow from 'exactly as today ... includes the error messages'. {-0x1: 1} failing follows from the member-name rule. The suffix, underscore and boundary cases fall under the listed forms and 'anything else is not a hexadecimal literal'.\"}, \"realism\": {\"score\": 4, \"reason\": \"Opt-in hex integers (as in JSON5) belong with the existing CharReaderBuilder relaxations such as allowSpecialFloats and allowSingleQuotes, and the patch is small and local. The error wording is invented but plausible.\"}, \"scope\": {\"score\": 5, \"reason\": \"This is one coherent opt-in feature: a new setting, wired into the defaults and presets, plus a decoder. Rejecting hex before was correct strict-JSON behaviour, so this is not a bug fix.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"The tests go only through public API (CharReaderBuilder settings_, validate, the presets, CharReader::parse) and check values, types and errs strings that the instruction states. The independent solver scored 1.0. Note: the breaker gate (G8) still let 6 wrong patches through, which points to untested corners such as special floats or numeric keys with the setting on, and the deprecated Reader staying unchanged. That is a coverage gap, not a test-focus fault.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"There is no solution code. The example is usage only. All named identifiers are public API, and the only paths are the checkout's top-level directories, given as context.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure in-memory parsing: no network, credentials, external processes or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"JsonCpp has no hexadecimal number support. The closest names (allowNumericKeys, decodeNumber, tokenNumber) are generic number and key handling, so this is not a rename or a wrapper of any of them.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Strict JSON has no hex literals, so rejecting 0x1F was intended. This adds an opt-in grammar relaxation that is off by default.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 156.0,
+ "recorded_at": "2026-12-03T20:23:24+00:00",
+ "candidate": "jsoncpp-hex-numbers"
+}
