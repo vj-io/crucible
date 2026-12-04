@@ -306,6 +306,43 @@ def test_bridge_round_trip_with_fake_host(isolated, adapter, monkeypatch):
     assert not list((root / "responses").iterdir())
 
 
+def test_bridge_wait_notice_is_one_stderr_line_and_changes_no_record(
+    isolated, adapter, monkeypatch, capsys
+):
+    monkeypatch.setenv("CRUCIBLE_RUNNER", "bridge")
+    runs = []
+    for notice in (0.0, 1e9):
+        d = isolated / f"notice-{notice:g}"
+        monkeypatch.setattr(runner, "WAIT_NOTICE_SEC", notice)
+        monkeypatch.setattr(runner, "BRIDGE_DIR", d / "bridge")
+        monkeypatch.setattr(ledger, "LEDGER_DIR", d / "ledger")
+        stop = threading.Event()
+
+        def slow_host(root=d / "bridge", stop=stop):
+            # Let the request wait several polls before anyone answers it.
+            while not stop.is_set() and not list(root.glob("requests/*.json")):
+                time.sleep(0.02)
+            time.sleep(0.3)
+            _fake_host(root, [], stop)
+
+        host = threading.Thread(target=slow_host, daemon=True)
+        host.start()
+        try:
+            rec = _invoke(adapter, d / "agents" / "c1" / "solver-1")
+        finally:
+            stop.set()
+            host.join(5)
+        stored = json.loads(ledger.path_for(rec["key"]).read_text())
+        stored.pop("recorded_at")
+        notes = [ln for ln in capsys.readouterr().err.splitlines() if "bridge:" in ln]
+        runs.append((rec["key"], stored, notes, d))
+    (key_on, rec_on, notes_on, d_on), (key_off, rec_off, notes_off, _) = runs
+    (line,) = notes_on
+    assert str(d_on / "bridge" / "requests") in line and "TECHNICAL.md" in line
+    assert notes_off == []
+    assert rec_on["ok"] and key_on == key_off and rec_on == rec_off
+
+
 def test_bridge_timeout_is_a_failure(isolated, adapter, monkeypatch):
     monkeypatch.setenv("CRUCIBLE_RUNNER", "bridge")
     cfg = load_config().model_copy(deep=True)

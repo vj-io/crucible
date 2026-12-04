@@ -85,6 +85,11 @@ def _full(root: Path) -> None:
                 "depth": "paired",
             },
             "wrong_patches": [{"reward": 0.5}, {"reward": 0.9}],
+            "second_solutions": [
+                {"name": "sonnet-1", "model": "sonnet", "reward": 0.5},
+                {"name": "sonnet-2", "model": "sonnet", "reward": 1.0},
+            ],
+            "provenance": {"human_edits": []},
         },
     )
     _w(t / "instruction.md", "# Fallback title\n")
@@ -109,17 +114,17 @@ def test_fixture_summary_fills_blocks(tree: Path):
     assert "| Model calls | 77 |" in readme
     assert "G13 novelty (1)" in readme
     assert (
-        "| `click-x` | X type | param-types | extension | paired | 3 | 2 | 0.90 |"
-        in readme
+        "| `click-x` | X type | param-types | extension | paired | 3 | 2 | 0.90"
+        " | 1.00 (sonnet) |" in readme
     )
     tech = (tree / "TECHNICAL.md").read_text()
     assert "| setter | 3 | 10 | 20 | 9 |" in tech
     assert "| Pinned commit | `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` |" in tech
-    # a value the fixture lacks stays unmeasured, not invented
-    assert (
-        "| Cost" not in readme
-        and "| Model cost per shipped task | not measured yet |" in readme
-    )
+    # a value the fixture lacks is not invented: it leaves the headline table
+    # and is named in the limits text instead
+    assert "| Model cost per shipped task" not in readme
+    (line,) = [ln for ln in readme.splitlines() if ln.startswith("Not measured")]
+    assert "Model cost per shipped task" in line and "Tasks shipped" not in line
 
 
 def test_portability_rows_come_from_each_output_root(tree: Path):
@@ -142,15 +147,20 @@ def test_portability_rows_come_from_each_output_root(tree: Path):
         tree / "evidence" / "baseline-jsoncpp" / "summary.json",
         {"stable_pass_count": 7},
     )
+    (tree / "portability" / "zod" / "report").mkdir(parents=True)
+    (tree / "portability" / "zod" / "report" / "index.html").write_text("<html>")
     assert sync.main(["--root", str(tree)]) == 0
     readme = (tree / "README.md").read_text()
-    row = "| zod | typescript | 3 of 8 planned | not measured yet | 3 of 3 | `portability/zod/` |"
-    assert row in readme
-    assert (
-        "| jsoncpp | cpp | not measured yet | not measured yet | not measured yet |"
-        in readme
-    )
-    assert "| click |" not in readme.split("Output root")[1].split("\n\n")[0]
+    # one column per output root, the root with most shipped tasks first
+    assert "| Measure | zod | jsoncpp |" in readme
+    assert "| Tasks shipped | 3 of 8 planned | not measured yet |" in readme
+    assert "| Candidates rejected | not measured yet | not measured yet |" in readme
+    assert "| Language | typescript | cpp |" in readme
+    # a dashboard link only where the dashboard exists
+    dash = "| Dashboard | [zod dashboard](portability/zod/report/index.html) | not measured yet |"
+    assert dash in readme
+    block = readme.split("| Measure | zod | jsoncpp |")[1].split("<!--")[0]
+    assert "click" not in block
     tech = (tree / "TECHNICAL.md").read_text()
     assert "| 2645 |" in tech and "| 9 |" not in tech
     assert "| 7 |" in tech  # no output-root baseline yet: the root one is used
@@ -165,14 +175,102 @@ def test_check_detects_stale_block_then_sync_fixes_it(tree: Path):
 
 
 def test_hand_edit_inside_block_is_stale(tree: Path):
+    _full(tree)
     sync.main(["--root", str(tree)])
     f = tree / "README.md"
+    text = f.read_text()
+    assert "| Tasks shipped | 5 of 8 planned |" in text
     f.write_text(
-        f.read_text().replace(
-            "| Tasks shipped | not measured yet |", "| Tasks shipped | 99 |"
-        )
+        text.replace("| Tasks shipped | 5 of 8 planned |", "| Tasks shipped | 99 |")
     )
     assert sync.main(["--root", str(tree), "--check"]) == 1
+
+
+def test_new_headline_rows_and_unmeasured_rows_leave_the_table(tree: Path):
+    item = lambda d: {"value": 1, "display": d, "source": []}  # noqa: E731
+    _w(
+        tree / "evidence" / "summary.json",
+        {
+            "headline": {
+                "wrong_patches_at_1_0": item("0 of 350"),
+                "tamper_probes_blocked": item("36 of 36"),
+                "tamper_probes_blocked_verify": item("54 of 54 (9 per task)"),
+                "replay_identical": item("6 of 6 packages"),
+                "model_call_hours_per_shipped_task": item("1.9 h"),
+                "agent_solve_rate": item("not measured"),
+            }
+        },
+    )
+    sync.main(["--root", str(tree)])
+    readme = (tree / "README.md").read_text()
+    for row in (
+        "| Wrong patches scoring 1.0 (same set, not held out) | 0 of 350 |",
+        "| Tamper probes blocked, forge gate G9 | 36 of 36 |",
+        "| Tamper probes blocked, `make verify` | 54 of 54 (9 per task) |",
+        "| Packages rebuilt byte-identical from the ledger, `make replay` | 6 of 6 packages |",
+        "| Model-call time per shipped task, summed over parallel calls | 1.9 h |",
+    ):
+        assert row in readme, row
+    assert "| Agent solve rate" not in readme
+    assert "Not measured in this run: Tasks shipped;" in readme
+    assert "Agent solve rate (calibration)" in readme
+
+
+def test_declared_failures_of_the_output_roots(tree: Path):
+    t = tree / "portability" / "jsoncpp" / "tasks"
+    _w(
+        t / "jsoncpp-a" / "certificate.json",
+        {
+            "gates": [
+                {
+                    "gate": "G8 breaker",
+                    "priority": "should",
+                    "passed": False,
+                    "metrics": {"patches": 4, "survivors": 1},
+                },
+                {"gate": "G7 mutation", "priority": "must", "passed": True},
+            ],
+            "wrong_patches": [
+                {"name": "r3_survivor", "reward": 1.0},
+                {"name": "r1_caught", "reward": 0.5},
+            ],
+        },
+    )
+    _w(
+        t / "jsoncpp-b" / "certificate.json",
+        {"gates": [{"gate": "G8 breaker", "priority": "should", "passed": True}]},
+    )
+    sync.main(["--root", str(tree)])
+    readme = (tree / "README.md").read_text()
+    row = "| `jsoncpp-a` | G8 breaker | patches 4, survivors 1; scoring 1.0: `r3_survivor` |"
+    assert row in readme
+    assert "jsoncpp-b" not in readme and "r1_caught" not in readme
+    # the click block still reads only tasks/
+    assert "No shipped task failed a Should gate." in readme
+
+
+def test_criteria_rows_use_the_rubric_and_link_their_sections(tree: Path):
+    _full(tree)
+    (tree / "docs").mkdir()
+    shutil.copy(ROOT / "docs" / "OFFICIAL_REQUIREMENTS.md", tree / "docs")
+    sync.main(["--root", str(tree)])
+    readme = (tree / "README.md").read_text()
+    block = readme.split("<!-- crucible:numbers:start criteria -->")[1].split(
+        "<!-- crucible:numbers:end -->"
+    )[0]
+    rubric = sync._rubric(ROOT)
+    assert len(rubric) == 5  # the check examined the real rubric table
+    rows = [ln for ln in block.splitlines() if ln.startswith("| [")]
+    assert len(rows) == len(rubric)
+    heads = {
+        re.sub(r"[^\w\- ]", "", h.lower()).strip().replace(" ", "-")
+        for h in re.findall(r"^#+\s+(.+)$", readme, re.M)
+    }
+    for (name, weight), row in zip(rubric, rows, strict=True):
+        anchor = re.search(r"\]\(#([^)]+)\)", row).group(1)
+        assert row.startswith(f"| [{name}](#") and f"| {weight} |" in row
+        assert anchor in heads, anchor  # README has "### <name> (<weight>)"
+    assert "Tasks shipped: 5 of 8 planned, manual edits: 0." in block
 
 
 def test_unknown_block_and_unbalanced_markers_fail(tree: Path):
@@ -212,3 +310,20 @@ def test_relative_links_resolve(doc: str):
                 for h in re.findall(r"^#+\s+(.+)$", md, re.M)
             }
             assert anchor in heads, f"{doc}: anchor {link}"
+
+
+@pytest.mark.parametrize("rerun, word", [(False, "no"), (True, "yes")])
+def test_verify_block_says_whether_harbor_was_rerun(tree: Path, rerun, word):
+    cell = {"passed": True, "cell": "9/9"}
+    _w(
+        tree / "evidence" / "verify.json",
+        {
+            "passed": True,
+            "harbor_matrix_rerun": rerun,
+            "tasks": {"click-x": {"checks": {"tamper": cell}}},
+        },
+    )
+    sync.main(["--root", str(tree)])
+    readme = (tree / "README.md").read_text()
+    assert "| `click-x` | 9/9 |" in readme
+    assert f"(`ARGS=--harbor`): {word}." in readme

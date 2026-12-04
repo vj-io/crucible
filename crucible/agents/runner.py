@@ -36,6 +36,7 @@ from crucible.gates._scoring import included_paths
 AGENTS_CACHE = ROOT / ".cache" / "agents"
 BRIDGE_DIR = ROOT / ".cache" / "bridge"
 POLL_SEC = 2.0
+WAIT_NOTICE_SEC = 60.0  # one stderr line when a request has no answer by then
 
 EDIT_TOOLS = ["Read", "Edit", "Write", "Glob", "Grep", "Bash"]
 DENIED_TOOLS = ["WebFetch", "WebSearch", "Task", "Agent"]
@@ -354,8 +355,22 @@ def run_bridge(
         },
     )
     start = time.monotonic()
+    noticed = False
     while not resp.exists():
-        if time.monotonic() - start > timeout:
+        waited = time.monotonic() - start
+        if not noticed and waited >= WAIT_NOTICE_SEC:
+            # Nothing answers a bridge request by itself; without this line a
+            # run with no host session looks hung until the timeout.
+            noticed = True
+            print(
+                f"bridge: no answer yet to {req} after {waited:.0f}s; a host"
+                " session must answer it (TECHNICAL.md section 5, `python"
+                " tools/bridge.py pending`), or set agents.runner: claude-cli."
+                f" Giving up after {timeout}s.",
+                file=sys.stderr,
+                flush=True,
+            )
+        if waited > timeout:
             for p in (req, bridge_prompt):
                 os.replace(p, done / p.name)
             return RunResult(

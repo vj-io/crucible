@@ -21,16 +21,17 @@ and what a new repository must provide. `get_adapter(name)` in
   byte-identical to the base commit `f879449`.
 - **New repository** is what zod (TypeScript, pnpm, vitest) and jsoncpp
   (C++, CMake, ctest) must supply.
-- **Stub**: `BaselineOnlyAdapter` (`crucible/adapters/baseline_only.py`,
-  the base class of the zod and jsoncpp adapters) implements the members the
-  baseline stage needs. Every other member raises
+- **Stub**: `BaselineOnlyAdapter` (`crucible/adapters/baseline_only.py`)
+  implements the members the baseline stage needs. Every other member raises
   `NotImplementedError("baseline stage only")`. Overriding all of them is the
   definition of done for a full adapter; `tests_crucible/test_adapter_hooks.py`
-  lists them (`BASELINE` is the set that must not raise). A full adapter
-  need not derive from it: the hook tests check every registered adapter
-  that is not a `BaselineOnlyAdapter` for every member and signature, and
-  the stub tests run on `BaselineOnlyAdapter` itself plus the adapters that
-  still derive from it.
+  lists them (`BASELINE` is the set that must not raise). zod and jsoncpp
+  are both full adapters now: `ZodAdapter` does not derive from the stub, and
+  `JsoncppAdapter` derives from it only to reuse the baseline-stage members
+  and overrides every other one. The hook tests count an adapter as full
+  when it inherits no later-stage member from the stub, check every full
+  adapter for every member and signature, and run the stub tests on
+  `BaselineOnlyAdapter` itself and on any adapter that still inherits a stub.
 
 Signatures are frozen. An adapter's methods must keep the parameter names of
 the protocol (the hook tests compare `inspect.signature`).
@@ -529,9 +530,12 @@ the verifier container, from Harbor or from the sandbox (which sets
    It never imports the project.
 7. **Offline.** No network and no installs at verify time.
 
-The zod and jsoncpp `test.sh` files written for the baseline stage do 1, 3
-(without `chmod 700` and without hidden files), 5 and 6; they must add 2, 4
-and the `chmod 700` before task generation.
+The zod and jsoncpp `test.sh` files (`templates/zod/tests/test.sh`,
+`templates/jsoncpp/tests/test.sh`) do all seven, each in its runner's own
+way, including `nobody`, the `chmod 700` and the hidden feature files; the
+comment at the top of each says how. jsoncpp, for example, writes the JUnit
+report as root from each test process's exit code and `OK` line instead of
+copying a report the runner wrote.
 
 ## Output roots
 
