@@ -1,0 +1,44 @@
+{
+ "a": "portability/jsoncpp/tasks",
+ "b": "dist/replay/jsoncpp/tasks",
+ "identical": true,
+ "tasks": [
+  {
+   "task": "jsoncpp-clear-comments",
+   "a": "149e63664ae35a5ab6da76ba8c1f1b6e2143cb474ccd9edacfab47a9d8ea7dfb",
+   "b": "149e63664ae35a5ab6da76ba8c1f1b6e2143cb474ccd9edacfab47a9d8ea7dfb",
+   "status": "match"
+  },
+  {
+   "task": "jsoncpp-error-positions",
+   "a": "2a49a1aca9da1d6b212c27dc43e207261f73e120a2ffce3c5301f951ee0c46ea",
+   "b": "2a49a1aca9da1d6b212c27dc43e207261f73e120a2ffce3c5301f951ee0c46ea",
+   "status": "match"
+  },
+  {
+   "task": "jsoncpp-hex-numbers",
+   "a": "828a2fa2f5ce50c76a7e1bf4661ab29ac7056d375e8e3816cab0d465d8ccd485",
+   "b": "828a2fa2f5ce50c76a7e1bf4661ab29ac7056d375e8e3816cab0d465d8ccd485",
+   "status": "match"
+  },
+  {
+   "task": "jsoncpp-jsonpointer",
+   "a": "010fe4c9d17c89596c5fac7eea9bde7f4da32a46d74e2e007522bd72e01f147b",
+   "b": "010fe4c9d17c89596c5fac7eea9bde7f4da32a46d74e2e007522bd72e01f147b",
+   "status": "match"
+  },
+  {
+   "task": "jsoncpp-maxinlinewidth",
+   "a": "899a6a1a7cecc7b7fddf200579728fd79f7d8a0ddc66023cca58ccc77ad25bc6",
+   "b": "899a6a1a7cecc7b7fddf200579728fd79f7d8a0ddc66023cca58ccc77ad25bc6",
+   "status": "match"
+  },
+  {
+   "task": "jsoncpp-numeric-equality",
+   "a": "b6891df59b4ac006f8eed6d7d9e8e0bcdcc31d53e45858122c3344a82a9714e1",
+   "b": "b6891df59b4ac006f8eed6d7d9e8e0bcdcc31d53e45858122c3344a82a9714e1",
+   "status": "match"
+  }
+ ],
+ "rule": "sha256 over sorted relative paths and bytes, certificate.json excluded"
+}
