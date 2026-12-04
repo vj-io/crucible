@@ -23,7 +23,6 @@ NEEDS = {
     "calibrate": ["crucible.stages.calibrate"],
     "report": ["crucible.stages.report"],
     "verify": ["crucible.stages.verify"],
-    "audit": ["crucible.stages.audit"],
     "all": [
         "crucible.stages.baseline",
         "crucible.stages.plan",
@@ -75,7 +74,6 @@ def _parser() -> argparse.ArgumentParser:
     )
     s = sub.add_parser("verify", parents=[common], help="re-run every gate on tasks/")
     s.add_argument("--harbor", action="store_true", help="also run the Harbor matrix")
-    sub.add_parser("audit", parents=[common], help="novelty against upstream HEAD")
     s = sub.add_parser("all", parents=[common], help="the whole pipeline")
     s.add_argument("--count", type=int, help="tasks to ship (default: config count)")
     s.add_argument("--no-harbor", action="store_true", help="skip the Harbor matrix")
@@ -206,9 +204,6 @@ def main(argv: list[str] | None = None) -> int:
                 return 2
             _stage("harbor").run(dirs, None, cfg.harbor.runs)
         _print(_stage("report").report(dirs, cfg))
-    else:  # audit: the stage exists but has no CLI wiring yet
-        print(f"crucible {args.cmd}: not built yet")
-        return 2
     return 0
 
 
