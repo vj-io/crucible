@@ -379,6 +379,21 @@ step). Results on 2026-12-03:
     changed were asked again. Both earlier runs' ledger entries are
     committed; the gates, lists and rejections are run 3's alone.
 
+## Known limits
+
+- **G13's name probe matches any identifier, local variables included.**
+  `novelty_probes` turns a bare name into `\b<name>\b` over the source
+  pathspecs. zod-flatten-full-path's setter listed `fullPath` (an option
+  key), and `\bfullPath\b` matched the local variable `const fullPath =
+  [...path, ...]` in `packages/zod/src/v3/helpers/parseUtil.ts:13-22`: 4 hits
+  at the pin and 8 at upstream HEAD, while its other 3 probes found none.
+  The candidate was rejected at G13 in the third forge run. The probe errs
+  strict (a coincidental identifier blocks a new name; it never lets an
+  existing feature through), and the gate was not changed during the run:
+  that would loosen it mid-run and change results the replay must
+  reproduce. Planned fix, after the run: match only declarations or
+  exported names.
+
 ## Reported to the core (not changed here)
 
 - Fixed on `adapter-core` d057513 after this adapter reported them:
