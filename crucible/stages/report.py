@@ -775,6 +775,44 @@ def build_summary(
             "evidence/ledger_index.json",
         ),
     }
+    at_one = sum(r >= 1.0 for r in rewards)
+    s["wrong_patches_at_1_0"] = item(
+        at_one if rewards else None,
+        f"{at_one} of {len(rewards)}" if rewards else nm,
+        "evidence/<task>/wrong_patches/manifest.json",
+    )
+    # `make verify` runs every probe on every package; the forge's G9 (above)
+    # runs a subset, so the two counts differ by design.
+    verify = _json(dirs.evidence / "verify.json") or {}
+    vt = [
+        ((r.get("checks") or {}).get("tamper") or {}).get("metrics") or {}
+        for r in (verify.get("tasks") or {}).values()
+    ]
+    vt = [m for m in vt if isinstance(m.get("probes"), int)]
+    probes, blocked = sum(m["probes"] for m in vt), sum(m.get("blocked", 0) for m in vt)
+    per_task = {m["probes"] for m in vt}
+    s["tamper_probes_blocked_verify"] = item(
+        [blocked, probes] if vt else None,
+        f"{blocked} of {probes}"
+        + (f" ({per_task.pop()} per task)" if len(per_task) == 1 else "")
+        if vt
+        else nm,
+        "evidence/verify.json",
+    )
+    replay = _json(dirs.evidence / "replay.json") or {}
+    pk = [t for t in replay.get("tasks") or [] if isinstance(t, dict)]
+    same = sum(t.get("status") == "match" for t in pk)
+    s["replay_identical"] = item(
+        [same, len(pk)] if pk else None,
+        f"{same} of {len(pk)} packages" if pk else nm,
+        "evidence/replay.json",
+    )
+    hours = None if allin["seconds"] is None else allin["seconds"] / 3600
+    s["model_call_hours_per_shipped_task"] = item(
+        None if hours is None else round(hours, 2),
+        f"{hours:.1f} h" if hours is not None else nm,
+        "evidence/ledger_index.json",
+    )
     return s
 
 

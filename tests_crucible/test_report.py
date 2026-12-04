@@ -293,11 +293,53 @@ def test_a_surviving_wrong_patch_shows_in_the_headline(tmp_path):
     f.write_text(json.dumps(rows))
     s = report(dirs, _cfg(), tmp_path / "ledger")
     assert s["highest_wrong_patch_reward"]["value"] == 1.0
+    assert s["wrong_patches_at_1_0"]["display"] == "1 of 50"
     man = json.loads(
         (dirs.evidence / REAL / "wrong_patches" / "manifest.json").read_text()
     )
     entry = man["r10_custom_metavar.patch"]
     assert entry["reward"] == 1.0 and entry["caught_by_tagged"] is False
+
+
+def test_added_headline_rows_come_from_verify_replay_and_ledger(tmp_path):
+    dirs = build_tree(tmp_path)
+    s = report(dirs, _cfg(), tmp_path / "ledger")
+    # No verify.json or replay.json yet: unmeasured, not guessed.
+    assert s["tamper_probes_blocked_verify"]["display"] == "not measured"
+    assert s["replay_identical"]["display"] == "not measured"
+    assert s["wrong_patches_at_1_0"]["display"] == "0 of 50"
+    seconds = s["model_call_seconds_per_shipped_task"]["value"]
+    assert s["model_call_hours_per_shipped_task"]["display"] == (
+        f"{seconds / 3600:.1f} h"
+    )
+
+    def tamper(blocked, probes):
+        return {
+            "checks": {"tamper": {"metrics": {"probes": probes, "blocked": blocked}}}
+        }
+
+    (dirs.evidence / "verify.json").write_text(
+        json.dumps({"tasks": {REAL: tamper(9, 9), SYNTH: tamper(8, 9)}})
+    )
+    (dirs.evidence / "replay.json").write_text(
+        json.dumps(
+            {
+                "tasks": [
+                    {"task": REAL, "status": "match"},
+                    {"task": SYNTH, "status": "differ"},
+                ]
+            }
+        )
+    )
+    s2 = report(dirs, _cfg(), tmp_path / "ledger")
+    assert s2["tamper_probes_blocked_verify"]["value"] == [17, 18]
+    assert s2["tamper_probes_blocked_verify"]["display"] == "17 of 18 (9 per task)"
+    assert s2["replay_identical"]["display"] == "1 of 2 packages"
+    # The new evidence moves only the rows that read it.
+    moved = {"tamper_probes_blocked_verify", "replay_identical"}
+    assert {k: v for k, v in s2.items() if k not in moved} == {
+        k: v for k, v in s.items() if k not in moved
+    }
 
 
 def test_dashboard_embeds_data_and_makes_no_network_reference(tmp_path):

@@ -36,18 +36,32 @@ BLOCK = re.compile(
     re.S,
 )
 
+# A row whose value is not measured leaves the headline table and is named
+# in the `unmeasured` block (the limits text) instead.
 HEADLINE_LABELS = [
     ("tasks_shipped", "Tasks shipped"),
     ("candidates_rejected", "Candidates rejected"),
     ("harbor_as_expected", "Tasks with nop 0.0 and oracle 1.0 in all Harbor runs"),
     ("wrong_patches_tried", "Wrong patches tried (repairs saw them; not held out)"),
-    ("highest_wrong_patch_reward", "Highest reward of any wrong patch"),
+    ("wrong_patches_at_1_0", "Wrong patches scoring 1.0 (same set, not held out)"),
+    (
+        "highest_wrong_patch_reward",
+        "Highest reward of any wrong patch (below 1.0: a feature test failed)",
+    ),
     ("mutation_score_range", "Mutation score"),
-    ("tamper_probes_blocked", "Tamper probes blocked"),
+    ("tamper_probes_blocked", "Tamper probes blocked, forge gate G9"),
+    ("tamper_probes_blocked_verify", "Tamper probes blocked, `make verify`"),
     ("second_solutions_at_1_0", "Independent second solutions at reward 1.0"),
+    (
+        "replay_identical",
+        "Packages rebuilt byte-identical from the ledger, `make replay`",
+    ),
     ("agent_solve_rate", "Agent solve rate (calibration)"),
     ("model_calls", "Model calls"),
-    ("model_call_seconds_per_shipped_task", "Model-call time per shipped task"),
+    (
+        "model_call_hours_per_shipped_task",
+        "Model-call time per shipped task, summed over parallel calls",
+    ),
     ("cost_usd_per_shipped_task", "Model cost per shipped task"),
 ]
 
@@ -82,13 +96,24 @@ def _config(root: Path) -> dict:
 # ------------------------------------------------------------------- blocks
 
 
+def _headline(root: Path) -> dict:
+    return (_json(root / "evidence" / "summary.json") or {}).get("headline") or {}
+
+
+def _shown(item) -> str | None:
+    """The display text of a summary item, or None when it is not measured."""
+    disp = (item or {}).get("display")
+    return None if disp in (None, "", "not measured") else disp
+
+
 def headline(root: Path) -> str:
-    s = (_json(root / "evidence" / "summary.json") or {}).get("headline") or {}
-    rows = []
-    for key, label in HEADLINE_LABELS:
-        disp = (s.get(key) or {}).get("display")
-        rows.append([label, NM if disp in (None, "", "not measured") else disp])
-    out = _table(["Measure", "Value"], rows)
+    s = _headline(root)
+    rows = [
+        [label, _shown(s.get(key))]
+        for key, label in HEADLINE_LABELS
+        if _shown(s.get(key))
+    ]
+    out = _table(["Measure", "Value"], rows) if rows else f"Headline values: {NM}.\n"
     funnel = _json(root / "evidence" / "set" / "funnel.json")
     if isinstance(funnel, dict):
         per_gate = funnel.get("rejected_per_gate") or {}
@@ -99,6 +124,15 @@ def headline(root: Path) -> str:
     else:
         out += f"\nRejected candidates by gate: {NM}.\n"
     return out
+
+
+def unmeasured(root: Path) -> str:
+    """The headline measures with no value in evidence/summary.json."""
+    s = _headline(root)
+    missing = [label for key, label in HEADLINE_LABELS if not _shown(s.get(key))]
+    if not missing:
+        return "Every headline measure has a value.\n"
+    return "Not measured in this run: " + "; ".join(missing) + ".\n"
 
 
 def _first_heading(path: Path) -> str | None:
@@ -126,6 +160,13 @@ def tasks(root: Path) -> str:
             if isinstance(w.get("reward"), int | float)
         ]
         reqs = cand.get("requirements")
+        # G5: the blind solver's best attempt, the one difficulty data point.
+        solved = [
+            s
+            for s in cert.get("second_solutions") or []
+            if isinstance(s.get("reward"), int | float)
+        ]
+        best = max(solved, key=lambda s: s["reward"]) if solved else None
         rows.append(
             [
                 f"`{d.name}`",
@@ -136,6 +177,7 @@ def tasks(root: Path) -> str:
                 len(reqs) if reqs is not None else None,
                 len(f2p) if f2p is not None else None,
                 f"{max(rewards):.2f}" if rewards else None,
+                f"{best['reward']:.2f} ({best.get('model')})" if best else None,
             ]
         )
     head = [
@@ -147,6 +189,7 @@ def tasks(root: Path) -> str:
         "Requirements",
         "Fail-to-pass tests",
         "Highest wrong-patch reward",
+        "Blind solver reward, G5 (one solver, not a calibration)",
     ]
     return _table(head, rows) if rows else f"No tasks yet: {NM}.\n"
 
@@ -235,33 +278,58 @@ def baselines(root: Path) -> str:
     )
 
 
-def portability(root: Path) -> str:
-    """One row per repository that runs into its own output root
-    (`portability/<name>/`), from that root's report summary."""
+PORTABILITY_ROWS = [
+    ("tasks_shipped", "Tasks shipped"),
+    ("candidates_rejected", "Candidates rejected"),
+    ("harbor_as_expected", "Tasks with nop 0.0 and oracle 1.0 in all Harbor runs"),
+    ("wrong_patches_tried", "Wrong patches tried"),
+    ("highest_wrong_patch_reward", "Highest wrong-patch reward"),
+    ("tamper_probes_blocked", "Tamper probes blocked, G9"),
+    ("second_solutions_at_1_0", "Second solutions at 1.0"),
+]
+
+
+def _other_repos(root: Path) -> list[tuple[str, dict, dict]]:
+    """(name, config block, headline) per repository with its own output root
+    (`portability/<name>/`), the one with most shipped tasks first."""
     cfg = _config(root)
-    rows = []
+    out = []
     for name, repo in (cfg.get("repos") or {}).items():
         if name == cfg.get("repo"):
             continue
         h = (
             _json(root / "portability" / name / "evidence" / "summary.json") or {}
         ).get("headline") or {}
-        cells = []
-        for key in ("tasks_shipped", "candidates_rejected", "harbor_as_expected"):
-            disp = (h.get(key) or {}).get("display")
-            cells.append(NM if disp in (None, "", "not measured") else disp)
-        rows.append([name, repo.get("language"), *cells, f"`portability/{name}/`"])
-    return _table(
+        out.append((name, repo, h))
+    shipped = lambda r: (r[2].get("tasks_shipped") or {}).get("value") or 0  # noqa: E731
+    return sorted(out, key=shipped, reverse=True)
+
+
+def portability(root: Path) -> str:
+    """One column per repository that runs into its own output root, from
+    that root's report summary, with a link to its dashboard."""
+    repos = _other_repos(root)
+    if not repos:
+        return f"Other repositories: {NM}.\n"
+    dash = {n: Path("portability") / n / "report" / "index.html" for n, _, _ in repos}
+    rows = [["Language", *(r.get("language") for _, r, _ in repos)]]
+    rows += [
+        [label, *(_shown(h.get(key)) for _, _, h in repos)]
+        for key, label in PORTABILITY_ROWS
+    ]
+    rows.append(
         [
-            "Repository",
-            "Language",
-            "Tasks shipped",
-            "Candidates rejected",
-            "Tasks with nop 0.0 and oracle 1.0 in all Harbor runs",
-            "Output root",
-        ],
-        rows,
+            "Dashboard",
+            *(
+                f"[{n} dashboard]({dash[n].as_posix()})"
+                if (root / dash[n]).is_file()
+                else None
+                for n, _, _ in repos
+            ),
+        ]
     )
+    rows.append(["Output root", *(f"`portability/{n}/`" for n, _, _ in repos)])
+    return _table(["Measure", *(n for n, _, _ in repos)], rows)
 
 
 def ledger(root: Path) -> str:
@@ -290,10 +358,10 @@ def ledger(root: Path) -> str:
     return out.rstrip("\n") + "\n"
 
 
-def declared(root: Path) -> str:
+def _declared_rows(tasks_dir: Path) -> list[list]:
     """Should gates a shipped task failed, as its certificate records them."""
     rows = []
-    for d in sorted((root / "tasks").glob("*/")) if (root / "tasks").is_dir() else []:
+    for d in sorted(tasks_dir.glob("*/")) if tasks_dir.is_dir() else []:
         cert = _json(d / "certificate.json")
         if not isinstance(cert, dict):
             continue
@@ -303,9 +371,35 @@ def declared(root: Path) -> str:
                 detail = m.get("reasons") or ", ".join(
                     f"{k} {v}" for k, v in m.items() if isinstance(v, int | float)
                 )
+                if str(g.get("gate")).startswith("G8"):  # name the survivors
+                    names = [
+                        f"`{w.get('name')}`"
+                        for w in cert.get("wrong_patches") or []
+                        if isinstance(w.get("reward"), int | float)
+                        and w["reward"] >= 1.0
+                    ]
+                    if names:
+                        detail += "; scoring 1.0: " + ", ".join(names)
                 rows.append([f"`{d.name}`", g.get("gate"), detail])
+    return rows
+
+
+def declared(root: Path) -> str:
+    rows = _declared_rows(root / "tasks")
     if not rows:
         return "No shipped task failed a Should gate.\n"
+    return _table(["Task", "Should gate failed", "Recorded result"], rows)
+
+
+def declared_portability(root: Path) -> str:
+    """The same, for the tasks in each `portability/<name>/tasks/`."""
+    rows = [
+        r
+        for name, _, _ in _other_repos(root)
+        for r in _declared_rows(root / "portability" / name / "tasks")
+    ]
+    if not rows:
+        return "No task in an output root failed a Should gate.\n"
     return _table(["Task", "Should gate failed", "Recorded result"], rows)
 
 
@@ -325,10 +419,116 @@ def verify_block(root: Path) -> str:
         f"\nSet: {sets or NM}. Result: {'PASS' if rec.get('passed') else 'FAIL'}"
         f" ({rec.get('generated_at', NM)}).\n"
     )
+    rerun = rec.get("harbor_matrix_rerun")
+    if rerun is not None:
+        out += (
+            "Official Harbor runs re-run in this run (`ARGS=--harbor`): "
+            + ("yes" if rerun else "no")
+            + ".\n"
+        )
     return out
 
 
+def _rubric(root: Path) -> list[tuple[str, str]]:
+    """(criterion, weight) from the Judging table of OFFICIAL_REQUIREMENTS.md."""
+    try:
+        text = (root / "docs" / "OFFICIAL_REQUIREMENTS.md").read_text()
+    except OSError:
+        return []
+    section = text.partition("\n## Judging")[2].partition("\n## ")[0]
+    return re.findall(r"^\| ([^|]+?) \| (\d+%) \|", section, re.M)
+
+
+def _anchor(heading: str) -> str:
+    """GitHub's anchor for a heading."""
+    return re.sub(r"[^\w\- ]", "", heading.lower()).strip().replace(" ", "-")
+
+
+def criteria(root: Path) -> str:
+    """One row per judging criterion: the claim with its numbers, the evidence
+    and the command that re-checks it. The name links to README's longer
+    section for it, headed "<criterion> (<weight>)"."""
+    s = _headline(root)
+    v = lambda key: _shown(s.get(key)) or NM  # noqa: E731
+    certs = [
+        c
+        for d in sorted((root / "tasks").glob("*/"))
+        if isinstance(c := _json(d / "certificate.json"), dict)
+    ]
+    edits = sum(
+        len((c.get("provenance") or {}).get("human_edits") or []) for c in certs
+    )
+    var = _json(root / "evidence" / "set" / "variation.json") or {}
+    cov = var.get("slot_coverage") or {}
+    cross = (
+        (_json(root / "evidence" / "verify.json") or {})
+        .get("set", {})
+        .get("cross-task")
+        or {}
+    ).get("metrics") or {}
+    others = "; ".join(
+        f"{name} {_shown(h.get('tasks_shipped')) or NM}"
+        for name, _, h in _other_repos(root)
+    )
+    claims = {
+        "Working Implementation": (
+            f"Tasks shipped: {v('tasks_shipped')}, manual edits: "
+            f"{edits if certs else NM}. Tasks with nop 0.0 and oracle 1.0 in all"
+            f" Harbor runs: {v('harbor_as_expected')}",
+            "`evidence/<task>/harbor/summary.json`, `evidence/verify.json`",
+            "`make verify ARGS=--harbor`",
+        ),
+        "Accuracy & Validation": (
+            f"Wrong patches scoring 1.0: {v('wrong_patches_at_1_0')} (repairs saw"
+            f" them). Mutation score {v('mutation_score_range')}. Tamper probes"
+            f" blocked in `make verify`: {v('tamper_probes_blocked_verify')}",
+            "`evidence/<task>/wrong_patches/`, `mutation.json`, `tamper_probes/`",
+            "`make verify`",
+        ),
+        "Meaningful Variation": (
+            f"Subsystems: {len(cov.get('subsystems') or []) or NM}, change kinds:"
+            f" {len(cov.get('change_kinds') or []) or NM}. Solutions passing another"
+            f" task's feature tests: {cross.get('violations', NM)} of"
+            f" {cross.get('pairs', NM)} pairings",
+            "`evidence/set/variation.json`, `evidence/set/cross_task.json`",
+            "`make verify` (cross-task check)",
+        ),
+        "Originality & Engineering": (
+            "The factory attacks its own tasks: requirement ablation, mutants, a"
+            " breaker agent, tamper probes, a blind solver. Packages rebuilt"
+            f" byte-identical from the ledger: {v('replay_identical')}",
+            "`evidence/replay.json`, `evidence/<task>/`",
+            "`make replay`",
+        ),
+        "Practical Impact & Clarity": (
+            f"The same gates on other repositories, tasks shipped: {others or NM}."
+            " Run numbers in this file are generated from `evidence/`, and CI"
+            " checks that they match",
+            "`portability/<repo>/evidence/summary.json`",
+            "`python tools/sync_docs.py --check`",
+        ),
+    }
+    rows = []
+    for name, weight in _rubric(root):
+        claim, evidence, command = claims.get(name, (None, None, None))
+        rows.append(
+            [
+                f"[{name}](#{_anchor(f'{name} ({weight})')})",
+                weight,
+                claim,
+                evidence,
+                command,
+            ]
+        )
+    if not rows:
+        return f"Judging criteria: {NM}.\n"
+    return _table(["Criterion", "Weight", "Claim", "Evidence", "Re-check"], rows)
+
+
 BLOCKS = {
+    "criteria": criteria,
+    "unmeasured": unmeasured,
+    "declared_portability": declared_portability,
     "headline": headline,
     "verify": verify_block,
     "tasks": tasks,

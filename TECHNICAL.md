@@ -223,24 +223,38 @@ requires. Models are set in `config/crucible.yaml` under `agents.models`.
 The `bridge` runner backend ran every call (`crucible/agents/runner.py`,
 `tools/bridge.py`). Each agent call becomes a request file under
 `.cache/bridge/requests/`: agent, model, work directory, and a prompt file.
-Every request was executed by a Claude Code subagent of the named model,
-started by the orchestrating Claude Code session. The subagent got the
-request's prompt file as its whole instruction and the request's work
-directory as its only workspace. The orchestrator answered through
-`tools/bridge.py respond`.
+The orchestrating Claude Code session started one fresh Claude Code
+subagent of the named model per request, and that subagent served that
+request only. Its whole instruction was the request's prompt file, plus a
+fixed execution note that confines it to the request's work directory and
+forbids skills, web tools and sub-agents. When it finished, the pipeline
+itself read the agent's output files from the work directory and stored
+them in the ledger as it found them (`invoke` in
+`crucible/agents/runner.py`). Only the subagent's final message (for the
+judge, its JSON verdict), seconds and token total went back through the
+orchestrator, as arguments to `tools/bridge.py respond`; the runner stores
+that text in the ledger unchanged. No request or answer was written or
+edited by hand, and `provenance.human_edits` is empty in every certificate.
+
+While a request waits, the runner prints one line to stderr after a minute
+with no answer, naming the request file and this section, so a run with no
+host session does not look hung until `agents.timeout_sec`. The line changes
+no ledger key and no recorded output.
 
 Why: the build machine had no headless `claude` CLI login and no API key.
 The `claude-cli` backend (`claude -p --safe-mode ...`, with a stripped
 environment and denied web and sub-agent tools) is implemented for anyone
 who has a login, and selected with `agents.runner: claude-cli` or
-`CRUCIBLE_RUNNER`.
+`CRUCIBLE_RUNNER`. It is tested against a fake `claude` binary
+(`tests_crucible/test_runner.py`) but has not run live: no call in this run
+went through it.
 
 What this means, stated plainly:
 
 - The pipeline's orchestration, gates, repair decisions and packaging ran
   unattended, from `crucible forge` and `crucible all`.
-- The model calls were served by a Claude Code session, not by headless
-  processes started by the pipeline.
+- The model calls were served by Claude Code subagents started by a Claude
+  Code session, not by headless processes started by the pipeline.
 - The solver's confinement to its directory was enforced by instruction in
   bridge mode (the prompt's work-directory rules). In CLI mode it is enforced
   by the working directory and `--safe-mode`. A bridge solver could in
@@ -281,8 +295,9 @@ Sonnet 5.5 build subagents. The commit log records the stages.
 
 ### Runtime tools
 
-Python 3.12, Docker, Harbor 0.25.0, pytest 9.2.0, git, Jinja2, PyYAML,
-Pydantic, ruff. No API key was used or stored (CLAUDE.md rule 8).
+Python 3.12, Docker, Harbor 0.25.0, pytest 9.2.0, git, Jinja2 3.1.6, PyYAML
+6.0.4, Pydantic 2.14.4, ruff 0.17.6 (exact pins in `pyproject.toml` and
+`make setup`). No API key was used or stored (CLAUDE.md rule 8).
 
 ## 6. Reused components
 
@@ -414,14 +429,24 @@ rules ship tasks from one repository. Baselines (click from
 Tasks (from `portability/<repo>/evidence/summary.json`):
 
 <!-- crucible:numbers:start portability -->
-| Repository | Language | Tasks shipped | Candidates rejected | Tasks with nop 0.0 and oracle 1.0 in all Harbor runs | Output root |
-| --- | --- | --- | --- | --- | --- |
-| zod | typescript | 0 of 8 planned | 0 | not measured yet | `portability/zod/` |
-| jsoncpp | cpp | 5 of 8 planned | 1 | 5 of 5 tasks | `portability/jsoncpp/` |
+| Measure | jsoncpp | zod |
+| --- | --- | --- |
+| Language | cpp | typescript |
+| Tasks shipped | 5 of 8 planned | 0 of 8 planned |
+| Candidates rejected | 1 | 0 |
+| Tasks with nop 0.0 and oracle 1.0 in all Harbor runs | 5 of 5 tasks | not measured yet |
+| Wrong patches tried | 234 | not measured yet |
+| Highest wrong-patch reward | 1.00 | not measured yet |
+| Tamper probes blocked, G9 | 30 of 30 | not measured yet |
+| Second solutions at 1.0 | 5 (in 5 of 5 tasks) | 0 |
+| Dashboard | [jsoncpp dashboard](portability/jsoncpp/report/index.html) | [zod dashboard](portability/zod/report/index.html) |
+| Output root | `portability/jsoncpp/` | `portability/zod/` |
 <!-- crucible:numbers:end -->
 
-Re-run a root with `make all REPO=zod OUT=portability/zod`, and rebuild it
-from the ledger with `make replay REPO=zod OUT=portability/zod`.
+Clone the repository with `make setup REPO=zod`, re-run a root with
+`make all REPO=zod OUT=portability/zod`, and rebuild it from the ledger with
+`make replay REPO=zod OUT=portability/zod`. Each root's dashboard is linked
+in the table; the README lists the Should gates its tasks failed.
 
 What this does and does not show:
 
@@ -438,6 +463,12 @@ What this does and does not show:
 - jsoncpp's hidden tests are `#include`d into its test runner's `main.cpp`,
   because test registration there is private to that file. Every test runs
   in its own process, and a test with no `OK` line counts as failed.
+- One jsoncpp task ships with a wrong patch at reward 1.0, declared as a
+  failed Should gate (G8) in its certificate: in jsoncpp-error-positions,
+  `r3_default_member_initializers` breaks aggregate initialization only
+  under C++11, and the tests compile as C++17. The repair agent's reason is
+  in that task's `candidate.json` (`repairs`); the README's Practical Impact
+  section lists it from the certificate.
 - The root `evidence/baseline-zod/` and `evidence/baseline-jsoncpp/` are the
   earlier baseline-only runs, kept as evidence. The zod one was measured
   before the verifier sized node's heap to the container, so its typecheck
@@ -463,8 +494,9 @@ What this does and does not show:
 ## 10. Limits and what is not measured
 
 - **Difficulty calibration.** `task.toml` says `difficulty = "unknown"`
-  unless `make calibrate` ran. The headline block shows the solve rate, or
-  `not measured yet`.
+  unless `make calibrate` ran. The one data point is the blind solver's
+  best reward per task (G5), in the README's shipped-task table: one solver
+  model, not a calibration over agents.
 - **Selective in-process forgery** (section 3) is a stated limit; no gate
   detects it.
 - **Bridge confinement** (section 5) rests on instruction, not on an
@@ -477,3 +509,9 @@ What this does and does not show:
   for that solver, not for every solver.
 - **One repository.** The wrong-patch reward, mutation score and similar
   numbers say how strict these tests are on click, not on any other project.
+
+Headline measures with no value in `evidence/summary.json`, generated:
+
+<!-- crucible:numbers:start unmeasured -->
+Not measured in this run: Wrong patches scoring 1.0 (same set, not held out); Tamper probes blocked, `make verify`; Packages rebuilt byte-identical from the ledger, `make replay`; Agent solve rate (calibration); Model-call time per shipped task, summed over parallel calls; Model cost per shipped task.
+<!-- crucible:numbers:end -->
