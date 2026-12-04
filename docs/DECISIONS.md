@@ -245,7 +245,9 @@ reviewer is most likely to question:
   pinned commit after Harbor copies the artifacts, because in both
   repositories tests sit inside the copied source trees.
 - **Clones carry full upstream history.** `repos/zod` and `repos/jsoncpp` were
-  one-commit clones, so G13's upstream-HEAD search and `make audit` searched
-  only the pin. Both now have full history with `HEAD` at the upstream tip
-  (zod `9758cb66f47e`, 2026-12-02; jsoncpp `93acc7b15504`, 2026-10-26), as
-  `repos/click` already had.
+  one-commit clones, so G13's upstream-HEAD search saw only the pin. Both
+  now have full history with `HEAD` at the upstream tip (zod
+  `9758cb66f47e`, 2026-12-02; jsoncpp `93acc7b15504`, 2026-10-26), as
+  `repos/click` already had. `make setup REPO=<name>` makes such a clone
+  from the URL in `config/crucible.yaml` and checks that the pinned commit
+  is in it.

@@ -40,8 +40,9 @@ READMEs on one day; assume the strongest entries are not public yet.
   rejected valid solutions. Crucible's second-solution and traceability
   gates aim at the same two faults.
 - **LiveCodeBench**: problems collected continuously so models cannot have
-  seen them in training. The speaker cited it. Crucible's novelty gate and
-  upstream audit serve the same purpose for generated tasks.
+  seen them in training. The speaker cited it. Crucible's novelty gate,
+  which also searches upstream HEAD, serves the same purpose for generated
+  tasks.
 - **SWE-smith**: large-scale synthesis of bug-fix tasks. Bug fixes are out
   of scope here, but its environment-first approach (build the image once,
   generate many tasks against it) is the model for the baseline stage.

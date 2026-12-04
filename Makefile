@@ -13,7 +13,7 @@ EXAMPLE  = examples/tasks/click-bytesize-type
 EVIDENCE = examples/evidence/click-bytesize-type
 
 .PHONY: help setup example baseline plan forge package harbor calibrate \
-        report all verify replay audit lint clean
+        report all verify replay lint clean
 
 help:
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/'
@@ -69,9 +69,6 @@ verify: ## re-run the executable gates on tasks/ with Docker only; no model call
 replay: ## rebuild tasks/ from the ledger into dist/replay (dist/replay/<REPO> with OUT) and compare hashes
 	CRUCIBLE_MODE=replay $(CRUCIBLE) all --repo $(REPO) --out $(REPLAY) --no-harbor
 	$(CRUCIBLE) report --compare $(TASKS) $(REPLAY)/tasks
-
-audit: ## novelty of the shipped tasks re-checked against upstream HEAD
-	$(CRUCIBLE) audit --repo $(REPO) $(OUTARG)
 
 lint: ## ruff, and harbor lint on every task
 	.venv/bin/ruff check crucible tools

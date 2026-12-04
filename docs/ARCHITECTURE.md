@@ -226,7 +226,6 @@ crucible harbor    [--task ID] --runs 3
 crucible calibrate [--task ID] --models M1,M2 --attempts 3
 crucible report
 crucible verify    # gates only, on tasks/, no model calls
-crucible audit     # novelty re-check against upstream HEAD
 crucible all       --repo click --count 5
 ```
 
