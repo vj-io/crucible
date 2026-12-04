@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "c289ccc3f569d86800f2cbefe7b8eafdefc1cd24a547c96af108e971af299c39",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"Signatures, constness, default arguments, what counts as one comment (per placement, empty string = none, bare delimiter = one), the return value and the effects on nested values are all stated exactly. R9 and R10 settle the edge cases (second call, clear(true) after clear(false), scalars, empty containers), so nothing can be read two ways.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion traces to a sentence: the NUL member name test to R5, the >255 and 1200-deep tests to R9 and R5's 'any nesting depth', offsets to R11, collectComments true vs false writer output to R12. The precondition checks (hasComment after setComment(\\\"//\\\"), comments visible before clearing) rest on existing library behaviour that the Why section describes.\"}, \"realism\": {\"score\": 4, \"reason\": \"A small, coherent addition to Json::Value that a maintainer could accept, and countComments has no existing equivalent. The Why overstates the gap a little: StreamWriterBuilder's \\\"commentStyle\\\": \\\"None\\\" and parsing with collectComments=false already cover much of the strip-before-write use case, so a maintainer might push back on clearComments.\"}, \"scope\": {\"score\": 5, \"reason\": \"New public API, not a correction of wrong behaviour. Count and clear are two halves of one comment-management feature on a single class.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"Tests use only the public Value API, the writer and the reader. The pointer-to-member and SFINAE probes check the declared signature that R1 and R2 require, and any correct declaration (default argument, overloads or noexcept) passes them. One caveat outside this rubric line: G8 reports 10 of 44 breaker patches at reward 1.0. R11's payload check covers only makeTree's types (int, string, null, containers), not reals, unsigned or negative ints, or bools outside R12, and offsets are checked on only four shallow nodes. Those are likely places where breakers survived.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"No solution code. The usage snippet shows only calls to the new API. Only top-level source and header directories are named as context, with no files and no private names (Comments, comments_) mentioned.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure in-memory library code with no network, credentials, processes or security-sensitive behaviour. The 1200-deep recursion stays well within normal stack limits.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"None of collectComments, Comments, collectComments_, readComment or tokenComment counts comments or removes them from a Value tree. They are reader settings or internals. The writer's commentStyle=None only hides comments in output and neither mutates the value nor counts.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"The old behaviour (no count or clear API, removal only one placement at a time via setComment) was intended. Nothing incorrect is being fixed.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 145.0,
+ "recorded_at": "2026-12-04T07:55:47+00:00",
+ "candidate": "jsoncpp-clear-comments"
+}

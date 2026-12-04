@@ -1,0 +1,92 @@
+{
+ "reward": 0.0,
+ "regression_ok": true,
+ "grade": {
+  "reward": 0.0,
+  "reason": "ok",
+  "f2p_total": 46,
+  "f2p_passed": 0,
+  "f2p_failed": [
+   "test_clear_comments_feature::ClearCommentsTest/test_r10_empty_containers",
+   "test_clear_comments_feature::ClearCommentsTest/test_r10_scalars_ignore_recursive",
+   "test_clear_comments_feature::ClearCommentsTest/test_r11_empty_containers_keep_type",
+   "test_clear_comments_feature::ClearCommentsTest/test_r11_null_and_empty_keep_offsets",
+   "test_clear_comments_feature::ClearCommentsTest/test_r11_offsets_unchanged",
+   "test_clear_comments_feature::ClearCommentsTest/test_r11_payload_unchanged",
+   "test_clear_comments_feature::ClearCommentsTest/test_r12_written_like_comment_free",
+   "test_clear_comments_feature::ClearCommentsTest/test_r12_written_like_uncommented",
+   "test_clear_comments_feature::ClearCommentsTest/test_r1_count_default_not_recursive",
+   "test_clear_comments_feature::ClearCommentsTest/test_r1_count_returns_size_t",
+   "test_clear_comments_feature::ClearCommentsTest/test_r1_count_takes_bool",
+   "test_clear_comments_feature::ClearCommentsTest/test_r2_clear_default_not_recursive",
+   "test_clear_comments_feature::ClearCommentsTest/test_r2_clear_not_callable_on_const",
+   "test_clear_comments_feature::ClearCommentsTest/test_r2_clear_returns_size_t",
+   "test_clear_comments_feature::ClearCommentsTest/test_r2_clear_takes_bool",
+   "test_clear_comments_feature::ClearCommentsTest/test_r2_no_argument_same_as_false",
+   "test_clear_comments_feature::ClearCommentsTest/test_r3_bare_delimiter_counts",
+   "test_clear_comments_feature::ClearCommentsTest/test_r3_each_placement_counts_once",
+   "test_clear_comments_feature::ClearCommentsTest/test_r3_empty_block_comment_counts",
+   "test_clear_comments_feature::ClearCommentsTest/test_r3_empty_comment_not_counted",
+   "test_clear_comments_feature::ClearCommentsTest/test_r3_identical_text_counts_each",
+   "test_clear_comments_feature::ClearCommentsTest/test_r3_multiline_comment_counts_once",
+   "test_clear_comments_feature::ClearCommentsTest/test_r4_count_ignores_descendants",
+   "test_clear_comments_feature::ClearCommentsTest/test_r5_count_array_elements",
+   "test_clear_comments_feature::ClearCommentsTest/test_r5_count_at_every_depth",
+   "test_clear_comments_feature::ClearCommentsTest/test_r5_count_deep_nesting",
+   "test_clear_comments_feature::ClearCommentsTest/test_r5_count_empty_child_containers",
+   "test_clear_comments_feature::ClearCommentsTest/test_r5_count_member_name_with_nul",
+   "test_clear_comments_feature::ClearCommentsTest/test_r5_count_object_members",
+   "test_clear_comments_feature::ClearCommentsTest/test_r5_count_over_65535",
+   "test_clear_comments_feature::ClearCommentsTest/test_r6_clears_own_on_every_type",
+   "test_clear_comments_feature::ClearCommentsTest/test_r6_non_recursive_clears_own",
+   "test_clear_comments_feature::ClearCommentsTest/test_r6_recursive_clears_own",
+   "test_clear_comments_feature::ClearCommentsTest/test_r7_array_keeps_element_comments",
+   "test_clear_comments_feature::ClearCommentsTest/test_r7_first_child_before_kept",
+   "test_clear_comments_feature::ClearCommentsTest/test_r7_keeps_empty_child_comments",
+   "test_clear_comments_feature::ClearCommentsTest/test_r7_last_child_same_line_kept",
+   "test_clear_comments_feature::ClearCommentsTest/test_r7_non_recursive_keeps_descendants",
+   "test_clear_comments_feature::ClearCommentsTest/test_r8_clears_deep_nesting",
+   "test_clear_comments_feature::ClearCommentsTest/test_r8_clears_empty_child_containers",
+   "test_clear_comments_feature::ClearCommentsTest/test_r8_clears_member_name_with_nul",
+   "test_clear_comments_feature::ClearCommentsTest/test_r8_recursive_clears_all",
+   "test_clear_comments_feature::ClearCommentsTest/test_r9_counts_empty_child_containers",
+   "test_clear_comments_feature::ClearCommentsTest/test_r9_returns_more_than_255",
+   "test_clear_comments_feature::ClearCommentsTest/test_r9_returns_number_removed",
+   "test_clear_comments_feature::ClearCommentsTest/test_r9_second_call_returns_zero"
+  ],
+  "p2p_total": 129,
+  "p2p_failed": [],
+  "regression_ok": true,
+  "canary_ok": true
+ },
+ "logs": {
+  "tests.log": {
+   "head": [
+    "jsoncpp tests run as: nobody",
+    "hidden test files (2): test_clear_comments_feature.cpp test_option_groups_feature.cpp",
+    "build exit code: 1 (5.0s)",
+    "  528 |   chain.clearComments(true);",
+    "      |         ^~~~~~~~~~~~~"
+   ],
+   "tail": [
+    "PASS main::VersionTest/RuntimeVersionString",
+    "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
+    "PASS ctest::jsoncpp_readerwriter",
+    "PASS ctest::jsoncpp_readerwriter_json_checker",
+    "129 passed, 47 failed, build ok, hidden tests not compiled (25.9s)"
+   ]
+  }
+ },
+ "exception": null,
+ "seconds": {
+  "total": 66.2,
+  "environment_setup": 8.41,
+  "agent_setup": 0.0,
+  "agent_execution": 0.0,
+  "verifier": 50.51
+ },
+ "trial": "jobs/jsoncpp-clear-comments/nop-2/2026-12-04__14-19-18/jsoncpp-clear-comments__EdY95Xg",
+ "agent": "nop",
+ "exit": 0,
+ "wall_seconds": 80.42
+}

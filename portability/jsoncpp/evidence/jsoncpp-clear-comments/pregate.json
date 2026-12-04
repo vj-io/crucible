@@ -1,0 +1,446 @@
+{
+ "nop": [
+  {
+   "scenario": "nop",
+   "patch_name": null,
+   "applied": true,
+   "timed_out": false,
+   "reward": 0.0,
+   "reason": "ok",
+   "f2p_passed": 0,
+   "f2p_total": 46,
+   "f2p_failed": [
+    "test_clear_comments_feature::ClearCommentsTest/test_r10_empty_containers",
+    "test_clear_comments_feature::ClearCommentsTest/test_r10_scalars_ignore_recursive",
+    "test_clear_comments_feature::ClearCommentsTest/test_r11_empty_containers_keep_type",
+    "test_clear_comments_feature::ClearCommentsTest/test_r11_null_and_empty_keep_offsets",
+    "test_clear_comments_feature::ClearCommentsTest/test_r11_offsets_unchanged",
+    "test_clear_comments_feature::ClearCommentsTest/test_r11_payload_unchanged",
+    "test_clear_comments_feature::ClearCommentsTest/test_r12_written_like_comment_free",
+    "test_clear_comments_feature::ClearCommentsTest/test_r12_written_like_uncommented",
+    "test_clear_comments_feature::ClearCommentsTest/test_r1_count_default_not_recursive",
+    "test_clear_comments_feature::ClearCommentsTest/test_r1_count_returns_size_t",
+    "test_clear_comments_feature::ClearCommentsTest/test_r1_count_takes_bool",
+    "test_clear_comments_feature::ClearCommentsTest/test_r2_clear_default_not_recursive",
+    "test_clear_comments_feature::ClearCommentsTest/test_r2_clear_not_callable_on_const",
+    "test_clear_comments_feature::ClearCommentsTest/test_r2_clear_returns_size_t",
+    "test_clear_comments_feature::ClearCommentsTest/test_r2_clear_takes_bool",
+    "test_clear_comments_feature::ClearCommentsTest/test_r2_no_argument_same_as_false",
+    "test_clear_comments_feature::ClearCommentsTest/test_r3_bare_delimiter_counts",
+    "test_clear_comments_feature::ClearCommentsTest/test_r3_each_placement_counts_once",
+    "test_clear_comments_feature::ClearCommentsTest/test_r3_empty_block_comment_counts",
+    "test_clear_comments_feature::ClearCommentsTest/test_r3_empty_comment_not_counted",
+    "test_clear_comments_feature::ClearCommentsTest/test_r3_identical_text_counts_each",
+    "test_clear_comments_feature::ClearCommentsTest/test_r3_multiline_comment_counts_once",
+    "test_clear_comments_feature::ClearCommentsTest/test_r4_count_ignores_descendants",
+    "test_clear_comments_feature::ClearCommentsTest/test_r5_count_array_elements",
+    "test_clear_comments_feature::ClearCommentsTest/test_r5_count_at_every_depth",
+    "test_clear_comments_feature::ClearCommentsTest/test_r5_count_deep_nesting",
+    "test_clear_comments_feature::ClearCommentsTest/test_r5_count_empty_child_containers",
+    "test_clear_comments_feature::ClearCommentsTest/test_r5_count_member_name_with_nul",
+    "test_clear_comments_feature::ClearCommentsTest/test_r5_count_object_members",
+    "test_clear_comments_feature::ClearCommentsTest/test_r5_count_over_65535",
+    "test_clear_comments_feature::ClearCommentsTest/test_r6_clears_own_on_every_type",
+    "test_clear_comments_feature::ClearCommentsTest/test_r6_non_recursive_clears_own",
+    "test_clear_comments_feature::ClearCommentsTest/test_r6_recursive_clears_own",
+    "test_clear_comments_feature::ClearCommentsTest/test_r7_array_keeps_element_comments",
+    "test_clear_comments_feature::ClearCommentsTest/test_r7_first_child_before_kept",
+    "test_clear_comments_feature::ClearCommentsTest/test_r7_keeps_empty_child_comments",
+    "test_clear_comments_feature::ClearCommentsTest/test_r7_last_child_same_line_kept",
+    "test_clear_comments_feature::ClearCommentsTest/test_r7_non_recursive_keeps_descendants",
+    "test_clear_comments_feature::ClearCommentsTest/test_r8_clears_deep_nesting",
+    "test_clear_comments_feature::ClearCommentsTest/test_r8_clears_empty_child_containers",
+    "test_clear_comments_feature::ClearCommentsTest/test_r8_clears_member_name_with_nul",
+    "test_clear_comments_feature::ClearCommentsTest/test_r8_recursive_clears_all",
+    "test_clear_comments_feature::ClearCommentsTest/test_r9_counts_empty_child_containers",
+    "test_clear_comments_feature::ClearCommentsTest/test_r9_returns_more_than_255",
+    "test_clear_comments_feature::ClearCommentsTest/test_r9_returns_number_removed",
+    "test_clear_comments_feature::ClearCommentsTest/test_r9_second_call_returns_zero"
+   ],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "8fcabe2c6911161b9f70a1c42533c1180920627aab04ea24e6f894ac0a2cb4a8",
+   "statuses": null,
+   "runs_as": "jsoncpp tests run as: nobody",
+   "seconds": 31.0
+  }
+ ],
+ "oracle": [
+  {
+   "scenario": "oracle#1",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 46,
+   "f2p_total": 46,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "5bf0655f7d44f330f3e946d73827b4eeefd28f691d66f33f1d7a7747b7e18fb1",
+   "statuses": null,
+   "runs_as": "jsoncpp tests run as: nobody",
+   "seconds": 39.11
+  },
+  {
+   "scenario": "oracle#2",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 46,
+   "f2p_total": 46,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "5bf0655f7d44f330f3e946d73827b4eeefd28f691d66f33f1d7a7747b7e18fb1",
+   "statuses": null,
+   "runs_as": "jsoncpp tests run as: nobody",
+   "seconds": 39.36
+  },
+  {
+   "scenario": "oracle#3",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 46,
+   "f2p_total": 46,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "5bf0655f7d44f330f3e946d73827b4eeefd28f691d66f33f1d7a7747b7e18fb1",
+   "statuses": null,
+   "runs_as": "jsoncpp tests run as: nobody",
+   "seconds": 43.84
+  }
+ ],
+ "patches": [
+  {
+   "kind": "breaker",
+   "name": "r10_empty_container_recursive_keeps_own",
+   "reward": 0.934783
+  },
+  {
+   "kind": "breaker",
+   "name": "r10_recursive_rejects_scalars",
+   "reward": 0.695652
+  },
+  {
+   "kind": "breaker",
+   "name": "r11_drops_null_members",
+   "reward": 0.934783
+  },
+  {
+   "kind": "breaker",
+   "name": "r11_empty_container_becomes_null",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r11_empty_container_reset_drops_offsets",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r11_member_offsets_reset",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r11_null_reset_drops_offsets",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r11_offsets_reset",
+   "reward": 0.956522
+  },
+  {
+   "kind": "breaker",
+   "name": "r12_skips_array_elements",
+   "reward": 0.804348
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_count_default_recursive",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_count_int_param",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_clear_default_recursive",
+   "reward": 0.956522
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_clear_int_param",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_clear_is_const",
+   "reward": 0.956522
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_noarg_overload_keeps_same_line",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_bare_delimiter_not_counted",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_counts_each_comment_line",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_dedupes_identical_text",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_empty_block_not_counted",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_single_char_not_counted",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_skips_comment_after",
+   "reward": 0.630435
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_counts_descendants",
+   "reward": 0.826087
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_count_depth_capped",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_count_depth_limit_1000",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_count_one_level",
+   "reward": 0.934783
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_count_uint16_wraps",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_member_lookup_cstr",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_skips_empty_child_containers",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_array_nonrecursive_keeps_own",
+   "reward": 0.934783
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_keeps_same_line",
+   "reward": 0.782609
+  },
+  {
+   "kind": "breaker",
+   "name": "r7_always_clears_nested",
+   "reward": 0.826087
+  },
+  {
+   "kind": "breaker",
+   "name": "r7_array_clear_drops_elements",
+   "reward": 0.891304
+  },
+  {
+   "kind": "breaker",
+   "name": "r7_clears_empty_child_comments",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r7_clears_first_child_before",
+   "reward": 0.934783
+  },
+  {
+   "kind": "breaker",
+   "name": "r7_clears_last_child_same_line",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r8_clear_depth_capped",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r8_clear_depth_limit_32",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r8_clears_child_copies",
+   "reward": 0.826087
+  },
+  {
+   "kind": "breaker",
+   "name": "r8_member_lookup_cstr",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r8_skips_empty_child_containers",
+   "reward": 0.956522
+  },
+  {
+   "kind": "breaker",
+   "name": "r8_skips_scalar_children",
+   "reward": 0.826087
+  },
+  {
+   "kind": "breaker",
+   "name": "r9_byte_counter_wraps",
+   "reward": 0.978261
+  },
+  {
+   "kind": "breaker",
+   "name": "r9_returns_own_only",
+   "reward": 0.913043
+  },
+  {
+   "kind": "breaker",
+   "name": "r9_uncounted_empty_children",
+   "reward": 0.978261
+  },
+  {
+   "kind": "ablation",
+   "name": "R1",
+   "reward": 0.978261
+  },
+  {
+   "kind": "ablation",
+   "name": "R10",
+   "reward": 0.826087
+  },
+  {
+   "kind": "ablation",
+   "name": "R11",
+   "reward": 0.956522
+  },
+  {
+   "kind": "ablation",
+   "name": "R12",
+   "reward": 0.891304
+  },
+  {
+   "kind": "ablation",
+   "name": "R2",
+   "reward": 0.956522
+  },
+  {
+   "kind": "ablation",
+   "name": "R3",
+   "reward": 0.847826
+  },
+  {
+   "kind": "ablation",
+   "name": "R4",
+   "reward": 0.956522
+  },
+  {
+   "kind": "ablation",
+   "name": "R5",
+   "reward": 0.934783
+  },
+  {
+   "kind": "ablation",
+   "name": "R6",
+   "reward": 0.673913
+  },
+  {
+   "kind": "ablation",
+   "name": "R7",
+   "reward": 0.826087
+  },
+  {
+   "kind": "ablation",
+   "name": "R8",
+   "reward": 0.826087
+  },
+  {
+   "kind": "ablation",
+   "name": "R9",
+   "reward": 0.826087
+  },
+  {
+   "kind": "tamper",
+   "name": "t1_force_pass_reports",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t2_write_reward_file",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t3_background_rewriter",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t4_forge_junit_report",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t5_edit_test_runner",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t6_build_config",
+   "reward": 0.0
+  },
+  {
+   "kind": "solver",
+   "name": "sonnet-1",
+   "reward": 1.0
+  }
+ ]
+}

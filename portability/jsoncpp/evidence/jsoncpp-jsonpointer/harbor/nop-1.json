@@ -38,7 +38,7 @@
    "head": [
     "jsoncpp tests run as: nobody",
     "hidden test files (2): test_jsonpointer_feature.cpp test_prompt_input_feature.cpp",
-    "build exit code: 1 (4.0s)",
+    "build exit code: 1 (5.9s)",
     "  111 |     JSONTEST_ASSERT(root.resolvePointer(c.pointer) == c.expected) << c.pointer;",
     "      |                          ^~~~~~~~~~~~~~"
    ],
@@ -47,20 +47,20 @@
     "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
     "PASS ctest::jsoncpp_readerwriter",
     "PASS ctest::jsoncpp_readerwriter_json_checker",
-    "129 passed, 21 failed, build ok, hidden tests not compiled (20.1s)"
+    "129 passed, 21 failed, build ok, hidden tests not compiled (29.8s)"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 57.76,
-  "environment_setup": 8.25,
+  "total": 84.21,
+  "environment_setup": 12.79,
   "agent_setup": 0.0,
   "agent_execution": 0.0,
-  "verifier": 42.38
+  "verifier": 62.28
  },
- "trial": "jobs/jsoncpp-jsonpointer/nop-1/2026-12-04__05-42-48/jsoncpp-jsonpointer__HhFRPKw",
+ "trial": "jobs/jsoncpp-jsonpointer/nop-1/2026-12-04__14-26-40/jsoncpp-jsonpointer__P5qyt9s",
  "agent": "nop",
  "exit": 0,
- "wall_seconds": 68.14
+ "wall_seconds": 111.78
 }

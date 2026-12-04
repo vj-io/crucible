@@ -27,7 +27,7 @@
    "head": [
     "jsoncpp tests run as: nobody",
     "hidden test files (2): test_env_lookup_feature.cpp test_numeric_equality_feature.cpp",
-    "build exit code: 0 (8.7s)",
+    "build exit code: 0 (15.5s)",
     "PASS main::ValueTest/CZStringCoverage",
     "PASS main::ValueTest/checkNormalizeFloatingPointStr"
    ],
@@ -36,20 +36,20 @@
     "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
     "PASS ctest::jsoncpp_readerwriter",
     "PASS ctest::jsoncpp_readerwriter_json_checker",
-    "129 passed, 10 failed, build ok (19.7s)"
+    "129 passed, 10 failed, build ok (33.5s)"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 55.64,
-  "environment_setup": 6.66,
+  "total": 89.37,
+  "environment_setup": 13.3,
   "agent_setup": 0.0,
   "agent_execution": 0.0,
-  "verifier": 42.45
+  "verifier": 66.34
  },
- "trial": "jobs/jsoncpp-numeric-equality/nop-3/2026-12-04__05-51-56/jsoncpp-numeric-equality__vemp4na",
+ "trial": "jobs/jsoncpp-numeric-equality/nop-3/2026-12-04__14-41-32/jsoncpp-numeric-equality__kvvMD3d",
  "agent": "nop",
  "exit": 0,
- "wall_seconds": 68.27
+ "wall_seconds": 117.11
 }

@@ -4,7 +4,8 @@
   "jsoncpp-jsonpointer",
   "jsoncpp-hex-numbers",
   "jsoncpp-error-positions",
-  "jsoncpp-maxinlinewidth"
+  "jsoncpp-maxinlinewidth",
+  "jsoncpp-clear-comments"
  ],
  "matrix": {
   "jsoncpp-numeric-equality": {
@@ -26,6 +27,11 @@
    "jsoncpp-maxinlinewidth": {
     "f2p_passed": 0,
     "f2p_total": 15,
+    "reward": 0.0
+   },
+   "jsoncpp-clear-comments": {
+    "f2p_passed": 0,
+    "f2p_total": 46,
     "reward": 0.0
    }
   },
@@ -49,6 +55,11 @@
     "f2p_passed": 0,
     "f2p_total": 15,
     "reward": 0.0
+   },
+   "jsoncpp-clear-comments": {
+    "f2p_passed": 0,
+    "f2p_total": 46,
+    "reward": 0.0
    }
   },
   "jsoncpp-hex-numbers": {
@@ -70,6 +81,11 @@
    "jsoncpp-maxinlinewidth": {
     "f2p_passed": 0,
     "f2p_total": 15,
+    "reward": 0.0
+   },
+   "jsoncpp-clear-comments": {
+    "f2p_passed": 0,
+    "f2p_total": 46,
     "reward": 0.0
    }
   },
@@ -93,6 +109,11 @@
     "f2p_passed": 0,
     "f2p_total": 15,
     "reward": 0.0
+   },
+   "jsoncpp-clear-comments": {
+    "f2p_passed": 0,
+    "f2p_total": 46,
+    "reward": 0.0
    }
   },
   "jsoncpp-maxinlinewidth": {
@@ -114,6 +135,38 @@
    "jsoncpp-error-positions": {
     "f2p_passed": 0,
     "f2p_total": 28,
+    "reward": 0.0
+   },
+   "jsoncpp-clear-comments": {
+    "f2p_passed": 0,
+    "f2p_total": 46,
+    "reward": 0.0
+   }
+  },
+  "jsoncpp-clear-comments": {
+   "jsoncpp-numeric-equality": {
+    "f2p_passed": 0,
+    "f2p_total": 9,
+    "reward": 0.0
+   },
+   "jsoncpp-jsonpointer": {
+    "f2p_passed": 0,
+    "f2p_total": 20,
+    "reward": 0.0
+   },
+   "jsoncpp-hex-numbers": {
+    "f2p_passed": 0,
+    "f2p_total": 22,
+    "reward": 0.0
+   },
+   "jsoncpp-error-positions": {
+    "f2p_passed": 0,
+    "f2p_total": 28,
+    "reward": 0.0
+   },
+   "jsoncpp-maxinlinewidth": {
+    "f2p_passed": 0,
+    "f2p_total": 15,
     "reward": 0.0
    }
   }

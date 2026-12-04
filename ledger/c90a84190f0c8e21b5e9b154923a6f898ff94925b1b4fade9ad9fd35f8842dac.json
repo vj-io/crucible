@@ -1,0 +1,19 @@
+{
+ "agent": "solver",
+ "model": "sonnet",
+ "model_resolved": "claude-sonnet-5-5",
+ "inputs_digest": "5b365c37eac2f9c5cd2106526f21dcd272b0d96f561a0a2724b9b767555644c0",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added Json::Value::countComments(bool recursive=false) const and clearComments(bool recursive=false) in include/json/value.h and src/lib_json/json_value.cpp; existing suite passes (129/129). I wrote no new tests, so the new functions are untested. No ambiguities, so no AMBIGUITIES.md.\n",
+  "files": {
+   "solution.patch": "diff --git a/include/json/value.h b/include/json/value.h\nindex f14a71c..7bdefb1 100644\n--- a/include/json/value.h\n+++ b/include/json/value.h\n@@ -673,6 +673,11 @@ public:\n   bool hasComment(CommentPlacement placement) const;\n   /// Include delimiters and embedded newlines.\n   String getComment(CommentPlacement placement) const;\n+  /// Number of comments held (0..3 per value); \\a recursive includes all\n+  /// nested array elements and object member values.\n+  std::size_t countComments(bool recursive = false) const;\n+  /// Removes comments; returns how many were removed.\n+  std::size_t clearComments(bool recursive = false);\n \n   String toStyledString() const;\n \ndiff --git a/src/lib_json/json_value.cpp b/src/lib_json/json_value.cpp\nindex ac88109..4507dfb 100644\n--- a/src/lib_json/json_value.cpp\n+++ b/src/lib_json/json_value.cpp\n@@ -1531,6 +1531,25 @@ String Value::getComment(CommentPlacement placement) const {\n   return comments_.get(placement);\n }\n \n+std::size_t Value::countComments(bool recursive) const {\n+  std::size_t n = 0;\n+  for (int p = 0; p < numberOfCommentPlacement; ++p)\n+    n += comments_.has(static_cast<CommentPlacement>(p)) ? 1 : 0;\n+  if (recursive && (type() == arrayValue || type() == objectValue) && value_.map_)\n+    for (const auto& kv : *value_.map_)\n+      n += kv.second.countComments(true);\n+  return n;\n+}\n+\n+std::size_t Value::clearComments(bool recursive) {\n+  std::size_t n = countComments(false);\n+  comments_ = Comments{};\n+  if (recursive && (type() == arrayValue || type() == objectValue) && value_.map_)\n+    for (auto& kv : *value_.map_)\n+      n += kv.second.clearComments(true);\n+  return n;\n+}\n+\n void Value::setOffsetStart(ptrdiff_t start) { start_ = start; }\n \n void Value::setOffsetLimit(ptrdiff_t limit) { limit_ = limit; }\n"
+  }
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 89.0,
+ "recorded_at": "2026-12-04T07:52:16+00:00",
+ "candidate": "jsoncpp-clear-comments"
+}

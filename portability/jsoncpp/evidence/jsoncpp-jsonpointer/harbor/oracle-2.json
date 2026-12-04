@@ -18,7 +18,7 @@
     "jsoncpp tests run as: nobody",
     "changed source (2): include/json/value.h src/lib_json/json_value.cpp",
     "hidden test files (2): test_jsonpointer_feature.cpp test_prompt_input_feature.cpp",
-    "build exit code: 0 (17.2s)",
+    "build exit code: 0 (30.5s)",
     "PASS main::ValueTest/CZStringCoverage"
    ],
    "tail": [
@@ -26,20 +26,20 @@
     "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
     "PASS ctest::jsoncpp_readerwriter",
     "PASS ctest::jsoncpp_readerwriter_json_checker",
-    "149 passed, 1 failed, build ok (27.0s)"
+    "149 passed, 1 failed, build ok (49.6s)"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 60.37,
-  "environment_setup": 6.38,
+  "total": 103.61,
+  "environment_setup": 10.43,
   "agent_setup": 0.0,
-  "agent_execution": 1.15,
-  "verifier": 46.76
+  "agent_execution": 2.57,
+  "verifier": 81.31
  },
- "trial": "jobs/jsoncpp-jsonpointer/oracle-2/2026-12-04__05-47-12/jsoncpp-jsonpointer__grPLAoy",
+ "trial": "jobs/jsoncpp-jsonpointer/oracle-2/2026-12-04__14-33-48/jsoncpp-jsonpointer__ShJr4xb",
  "agent": "oracle",
  "exit": 0,
- "wall_seconds": 73.66
+ "wall_seconds": 127.94
 }

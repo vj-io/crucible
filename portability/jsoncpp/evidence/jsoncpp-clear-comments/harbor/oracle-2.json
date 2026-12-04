@@ -1,0 +1,45 @@
+{
+ "reward": 1.0,
+ "regression_ok": true,
+ "grade": {
+  "reward": 1.0,
+  "reason": "ok",
+  "f2p_total": 46,
+  "f2p_passed": 46,
+  "f2p_failed": [],
+  "p2p_total": 129,
+  "p2p_failed": [],
+  "regression_ok": true,
+  "canary_ok": true
+ },
+ "logs": {
+  "tests.log": {
+   "head": [
+    "jsoncpp tests run as: nobody",
+    "changed source (2): include/json/value.h src/lib_json/json_value.cpp",
+    "hidden test files (2): test_clear_comments_feature.cpp test_option_groups_feature.cpp",
+    "build exit code: 0 (20.3s)",
+    "PASS main::ValueTest/CZStringCoverage"
+   ],
+   "tail": [
+    "",
+    "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
+    "PASS ctest::jsoncpp_readerwriter",
+    "PASS ctest::jsoncpp_readerwriter_json_checker",
+    "175 passed, 1 failed, build ok (32.0s)"
+   ]
+  }
+ },
+ "exception": null,
+ "seconds": {
+  "total": 74.06,
+  "environment_setup": 7.95,
+  "agent_setup": 0.0,
+  "agent_execution": 1.63,
+  "verifier": 56.42
+ },
+ "trial": "jobs/jsoncpp-clear-comments/oracle-2/2026-12-04__14-23-32/jsoncpp-clear-comments__XzhQSwW",
+ "agent": "oracle",
+ "exit": 0,
+ "wall_seconds": 90.87
+}

@@ -1,0 +1,73 @@
+diff --git a/include/json/value.h b/include/json/value.h
+index f14a71c..702ba67 100644
+--- a/include/json/value.h
++++ b/include/json/value.h
+@@ -674,6 +674,29 @@ public:
+   /// Include delimiters and embedded newlines.
+   String getComment(CommentPlacement placement) const;
+ 
++  /** \brief Return the number of comments held by this value.
++   *
++   * Each placement for which hasComment() is true counts as one comment.
++   * \param recursive If true, also count the comments of every array element
++   *                  and object member value, at any depth.
++   */
++  size_t countComments(bool recursive = false) const;
++  /** \brief Remove the comments held by this value.
++   *
++   * The payload and the source offsets are left in place, so this is the way
++   * to drop the comments of a parsed document before writing it again.
++   * Example of use:
++   *   \code
++   *   Json::Value root; // parsed with "collectComments" enabled
++   *   root.clearComments(true);
++   *   \endcode
++   * \param recursive If true, also remove the comments of every array element
++   *                  and object member value, at any depth.
++   * \return The number of comments removed, as countComments(recursive) would
++   *         have returned before the call.
++   */
++  size_t clearComments(bool recursive = false);
++
+   String toStyledString() const;
+ 
+   const_iterator begin() const;
+diff --git a/src/lib_json/json_value.cpp b/src/lib_json/json_value.cpp
+index ac88109..eb8d345 100644
+--- a/src/lib_json/json_value.cpp
++++ b/src/lib_json/json_value.cpp
+@@ -1531,6 +1531,34 @@ String Value::getComment(CommentPlacement placement) const {
+   return comments_.get(placement);
+ }
+ 
++size_t Value::countComments(bool recursive) const {
++  size_t count = 0;
++  for (int slot = commentBefore; slot != numberOfCommentPlacement; ++slot) {
++    if (hasComment(static_cast<CommentPlacement>(slot)))
++      ++count;
++  }
++  if (recursive) {
++    // Scalars have an empty range, so only arrays and objects recurse.
++    for (const Value& child : *this)
++      count += child.countComments(true);
++  }
++  return count;
++}
++
++size_t Value::clearComments(bool recursive) {
++  size_t removed = countComments(false);
++  // Leave an array untouched unless asked to recurse, so the comments
++  // around its elements stay where they are.
++  if (!recursive && isArray())
++    return removed;
++  comments_ = Comments{};
++  if (recursive) {
++    for (Value& child : *this)
++      removed += child.clearComments(true);
++  }
++  return removed;
++}
++
+ void Value::setOffsetStart(ptrdiff_t start) { start_ = start; }
+ 
+ void Value::setOffsetLimit(ptrdiff_t limit) { limit_ = limit; }

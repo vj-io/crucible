@@ -18,7 +18,7 @@
     "jsoncpp tests run as: nobody",
     "changed source (2): include/json/reader.h src/lib_json/json_reader.cpp",
     "hidden test files (2): test_callback_order_feature.cpp test_hex_numbers_feature.cpp",
-    "build exit code: 0 (14.2s)",
+    "build exit code: 0 (28.1s)",
     "PASS main::ValueTest/CZStringCoverage"
    ],
    "tail": [
@@ -26,20 +26,20 @@
     "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
     "PASS ctest::jsoncpp_readerwriter",
     "PASS ctest::jsoncpp_readerwriter_json_checker",
-    "151 passed, 1 failed, build ok (25.9s)"
+    "151 passed, 1 failed, build ok (45.6s)"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 64.95,
-  "environment_setup": 9.03,
+  "total": 97.21,
+  "environment_setup": 10.44,
   "agent_setup": 0.0,
-  "agent_execution": 1.21,
-  "verifier": 47.46
+  "agent_execution": 2.41,
+  "verifier": 76.2
  },
- "trial": "jobs/jsoncpp-hex-numbers/oracle-2/2026-12-04__05-40-11/jsoncpp-hex-numbers__mDDKtRP",
+ "trial": "jobs/jsoncpp-hex-numbers/oracle-2/2026-12-04__14-33-12/jsoncpp-hex-numbers__ku5XVNM",
  "agent": "oracle",
  "exit": 0,
- "wall_seconds": 77.65
+ "wall_seconds": 117.81
 }

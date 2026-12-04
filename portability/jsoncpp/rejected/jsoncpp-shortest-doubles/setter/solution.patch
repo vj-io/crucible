@@ -1,0 +1,202 @@
+diff --git a/include/json/writer.h b/include/json/writer.h
+index 7c56a21..dc3fca8 100644
+--- a/include/json/writer.h
++++ b/include/json/writer.h
+@@ -109,8 +109,12 @@ public:
+    *  infinity as "-Infinity".
+    *  - "precision": int
+    *  - Number of precision digits for formatting of real values.
++   *  - If absent or null (the default), each real value is written with the
++   *    fewest significant digits that read back as the same double, as
++   *    valueToString(double) does, and "precisionType" has no effect.
+    *  - "precisionType": "significant"(default) or "decimal"
+-   *  - Type of precision for formatting of real values.
++   *  - Type of precision for formatting of real values when "precision" is
++   *    set.
+    *  - "emitUTF8": false or true
+    *  - If true, outputs raw UTF8 strings instead of escaping them.
+ 
+@@ -346,8 +350,16 @@ String JSON_API valueToString(UInt value);
+ #endif // if defined(JSON_HAS_INT64)
+ String JSON_API valueToString(LargestInt value);
+ String JSON_API valueToString(LargestUInt value);
++/** \brief Write a double with the fewest significant digits (at most 17) that
++ * read back as the same double, e.g. 0.1 as "0.1". Decimal exponents -4 to 16
++ * use fixed notation ("100.0", "0.0001"), others exponent notation ("1e-05").
++ */
++String JSON_API valueToString(double value);
++/** \brief Write a double with a fixed number of significant digits or
++ * decimal places.
++ */
+ String JSON_API valueToString(
+-    double value, unsigned int precision = Value::defaultRealPrecision,
++    double value, unsigned int precision,
+     PrecisionType precisionType = PrecisionType::significantDigits);
+ String JSON_API valueToString(bool value);
+ String JSON_API valueToQuotedString(const char* value);
+diff --git a/src/lib_json/json_writer.cpp b/src/lib_json/json_writer.cpp
+index ac14eb1..984b57f 100644
+--- a/src/lib_json/json_writer.cpp
++++ b/src/lib_json/json_writer.cpp
+@@ -12,6 +12,7 @@
+ #include <cctype>
+ #include <cmath>
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+ #include <iomanip>
+ #include <memory>
+@@ -61,7 +62,54 @@ String valueToString(UInt value) { return valueToString(LargestUInt(value)); }
+ #endif // # if defined(JSON_HAS_INT64)
+ 
+ namespace {
+-String valueToString(double value, bool useSpecialFloats,
++// Writes a finite double with the fewest significant digits (at most 17)
++// whose rounded value reads back as the same double. Fixed notation is used
++// for decimal exponents -4 to 16, as "%.17g" does; otherwise the exponent
++// form of "%g" (e.g. "1e-05", "1.5e+300").
++String valueToShortestString(double value) {
++  char buffer[32];
++  int digits = 0;
++  do {
++    ++digits;
++    jsoncpp_snprintf(buffer, sizeof(buffer), "%.*e", digits - 1, value);
++  } while (digits < 17 && std::strtod(buffer, nullptr) != value);
++
++  // buffer is "[-]d[.ddd]e(+|-)dd"; the decimal point depends on the locale.
++  const char* exponentStart = std::strchr(buffer, 'e');
++  const int exponent = std::atoi(exponentStart + 1);
++  String significand;
++  for (const char* c = buffer; c != exponentStart; ++c) {
++    if (*c >= '0' && *c <= '9')
++      significand += *c;
++  }
++  while (significand.size() > 1 && significand[significand.size() - 1] == '0')
++    significand.erase(significand.size() - 1);
++
++  String result = buffer[0] == '-' ? "-" : "";
++  if (exponent < -4 || exponent >= 17) {
++    result += significand[0];
++    if (significand.size() > 1)
++      result += "." + significand.substr(1);
++    char exponentText[8];
++    jsoncpp_snprintf(exponentText, sizeof(exponentText), "e%c%02d",
++                     exponent < 0 ? '-' : '+', std::abs(exponent));
++    result += exponentText;
++  } else if (exponent < 0) {
++    result += "0." + String(size_t(-exponent - 1), '0') + significand;
++  } else {
++    const size_t integerDigits = size_t(exponent) + 1;
++    if (significand.size() <= integerDigits) {
++      result += significand + String(integerDigits - significand.size(), '0');
++      result += ".0";
++    } else {
++      result += significand.substr(0, integerDigits) + "." +
++                significand.substr(integerDigits);
++    }
++  }
++  return result;
++}
++
++String valueToString(double value, bool useSpecialFloats, bool shortest,
+                      unsigned int precision, PrecisionType precisionType) {
+   // Print into the buffer. We need not request the alternative representation
+   // that always has a decimal point because JSON doesn't distinguish the
+@@ -73,6 +121,8 @@ String valueToString(double value, bool useSpecialFloats,
+       return useSpecialFloats ? "-Infinity" : "-1e+9999";
+     return useSpecialFloats ? "Infinity" : "1e+9999";
+   }
++  if (shortest)
++    return valueToShortestString(value);
+ 
+   String buffer(size_t(36), '\0');
+   while (true) {
+@@ -108,9 +158,13 @@ String valueToString(double value, bool useSpecialFloats,
+ }
+ } // namespace
+ 
++String valueToString(double value) {
++  return valueToString(value, false, true, 0, PrecisionType::significantDigits);
++}
++
+ String valueToString(double value, unsigned int precision,
+                      PrecisionType precisionType) {
+-  return valueToString(value, false, precision, precisionType);
++  return valueToString(value, false, false, precision, precisionType);
+ }
+ 
+ String valueToString(bool value) { return value ? "true" : "false"; }
+@@ -821,8 +875,8 @@ struct BuiltStyledStreamWriter : public StreamWriter {
+   BuiltStyledStreamWriter(String indentation, CommentStyle::Enum cs,
+                           String colonSymbol, String nullSymbol,
+                           String endingLineFeedSymbol, bool useSpecialFloats,
+-                          bool emitUTF8, unsigned int precision,
+-                          PrecisionType precisionType);
++                          bool emitUTF8, bool shortestReals,
++                          unsigned int precision, PrecisionType precisionType);
+   int write(Value const& root, OStream* sout) override;
+ 
+ private:
+@@ -852,19 +906,22 @@ private:
+   bool indented_ : 1;
+   bool useSpecialFloats_ : 1;
+   bool emitUTF8_ : 1;
++  bool shortestReals_ : 1;
+   unsigned int precision_;
+   PrecisionType precisionType_;
+ };
+ BuiltStyledStreamWriter::BuiltStyledStreamWriter(
+     String indentation, CommentStyle::Enum cs, String colonSymbol,
+     String nullSymbol, String endingLineFeedSymbol, bool useSpecialFloats,
+-    bool emitUTF8, unsigned int precision, PrecisionType precisionType)
++    bool emitUTF8, bool shortestReals, unsigned int precision,
++    PrecisionType precisionType)
+     : rightMargin_(74), indentation_(std::move(indentation)), cs_(cs),
+       colonSymbol_(std::move(colonSymbol)), nullSymbol_(std::move(nullSymbol)),
+       endingLineFeedSymbol_(std::move(endingLineFeedSymbol)),
+       addChildValues_(false), indented_(false),
+       useSpecialFloats_(useSpecialFloats), emitUTF8_(emitUTF8),
+-      precision_(precision), precisionType_(precisionType) {}
++      shortestReals_(shortestReals), precision_(precision),
++      precisionType_(precisionType) {}
+ int BuiltStyledStreamWriter::write(Value const& root, OStream* sout) {
+   sout_ = sout;
+   addChildValues_ = false;
+@@ -892,8 +949,8 @@ void BuiltStyledStreamWriter::writeValue(Value const& value) {
+     pushValue(valueToString(value.asLargestUInt()));
+     break;
+   case realValue:
+-    pushValue(valueToString(value.asDouble(), useSpecialFloats_, precision_,
+-                            precisionType_));
++    pushValue(valueToString(value.asDouble(), useSpecialFloats_,
++                            shortestReals_, precision_, precisionType_));
+     break;
+   case stringValue: {
+     // Is NULL is possible for value.string_? No.
+@@ -1109,6 +1166,7 @@ StreamWriter* StreamWriterBuilder::newStreamWriter() const {
+   const bool dnp = settings_["dropNullPlaceholders"].asBool();
+   const bool usf = settings_["useSpecialFloats"].asBool();
+   const bool emitUTF8 = settings_["emitUTF8"].asBool();
++  const bool shortestReals = settings_["precision"].isNull();
+   unsigned int pre = settings_["precision"].asUInt();
+   CommentStyle::Enum cs = CommentStyle::All;
+   if (cs_str == "All") {
+@@ -1140,8 +1198,8 @@ StreamWriter* StreamWriterBuilder::newStreamWriter() const {
+     pre = 17;
+   String endingLineFeedSymbol;
+   return new BuiltStyledStreamWriter(indentation, cs, colonSymbol, nullSymbol,
+-                                     endingLineFeedSymbol, usf, emitUTF8, pre,
+-                                     precisionType);
++                                     endingLineFeedSymbol, usf, emitUTF8,
++                                     shortestReals, pre, precisionType);
+ }
+ 
+ bool StreamWriterBuilder::validate(Json::Value* invalid) const {
+@@ -1179,7 +1237,6 @@ void StreamWriterBuilder::setDefaults(Json::Value* settings) {
+   (*settings)["dropNullPlaceholders"] = false;
+   (*settings)["useSpecialFloats"] = false;
+   (*settings)["emitUTF8"] = false;
+-  (*settings)["precision"] = 17;
+   (*settings)["precisionType"] = "significant";
+   //! [StreamWriterBuilderDefaults]
+ }

@@ -18,7 +18,7 @@
     "jsoncpp tests run as: nobody",
     "changed source (2): include/json/value.h src/lib_json/json_value.cpp",
     "hidden test files (2): test_env_lookup_feature.cpp test_numeric_equality_feature.cpp",
-    "build exit code: 0 (27.4s)",
+    "build exit code: 0 (34.1s)",
     "PASS main::ValueTest/CZStringCoverage"
    ],
    "tail": [
@@ -26,20 +26,20 @@
     "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
     "PASS ctest::jsoncpp_readerwriter",
     "PASS ctest::jsoncpp_readerwriter_json_checker",
-    "137 passed, 2 failed, build ok (42.2s)"
+    "137 passed, 2 failed, build ok (57.1s)"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 81.11,
-  "environment_setup": 7.34,
+  "total": 109.33,
+  "environment_setup": 9.26,
   "agent_setup": 0.0,
-  "agent_execution": 1.15,
-  "verifier": 65.63
+  "agent_execution": 2.43,
+  "verifier": 87.96
  },
- "trial": "jobs/jsoncpp-numeric-equality/oracle-1/2026-12-04__05-53-04/jsoncpp-numeric-equality__zHqJYzW",
+ "trial": "jobs/jsoncpp-numeric-equality/oracle-1/2026-12-04__14-43-27/jsoncpp-numeric-equality__T7Uvsqw",
  "agent": "oracle",
  "exit": 0,
- "wall_seconds": 98.18
+ "wall_seconds": 130.92
 }

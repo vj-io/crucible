@@ -1,0 +1,115 @@
+{
+ "tests_per_requirement": {
+  "R11": [
+   "test_r11_empty_containers_keep_type",
+   "test_r11_null_and_empty_keep_offsets",
+   "test_r11_offsets_unchanged",
+   "test_r11_payload_unchanged"
+  ],
+  "R5": [
+   "test_r5_count_array_elements",
+   "test_r5_count_at_every_depth",
+   "test_r5_count_deep_nesting",
+   "test_r5_count_empty_child_containers",
+   "test_r5_count_member_name_with_nul",
+   "test_r5_count_object_members",
+   "test_r5_count_over_65535"
+  ],
+  "R3": [
+   "test_r3_bare_delimiter_counts",
+   "test_r3_each_placement_counts_once",
+   "test_r3_empty_block_comment_counts",
+   "test_r3_empty_comment_not_counted",
+   "test_r3_identical_text_counts_each",
+   "test_r3_multiline_comment_counts_once"
+  ],
+  "R6": [
+   "test_r6_clears_own_on_every_type",
+   "test_r6_non_recursive_clears_own",
+   "test_r6_recursive_clears_own"
+  ],
+  "R2": [
+   "test_r2_clear_default_not_recursive",
+   "test_r2_clear_not_callable_on_const",
+   "test_r2_clear_returns_size_t",
+   "test_r2_clear_takes_bool",
+   "test_r2_no_argument_same_as_false"
+  ],
+  "R1": [
+   "test_r1_count_default_not_recursive",
+   "test_r1_count_returns_size_t",
+   "test_r1_count_takes_bool"
+  ],
+  "R8": [
+   "test_r8_clears_deep_nesting",
+   "test_r8_clears_empty_child_containers",
+   "test_r8_clears_member_name_with_nul",
+   "test_r8_recursive_clears_all"
+  ],
+  "R10": [
+   "test_r10_empty_containers",
+   "test_r10_scalars_ignore_recursive"
+  ],
+  "R12": [
+   "test_r12_written_like_comment_free",
+   "test_r12_written_like_uncommented"
+  ],
+  "R4": [
+   "test_r4_count_ignores_descendants"
+  ],
+  "R7": [
+   "test_r7_array_keeps_element_comments",
+   "test_r7_first_child_before_kept",
+   "test_r7_keeps_empty_child_comments",
+   "test_r7_last_child_same_line_kept",
+   "test_r7_non_recursive_keeps_descendants"
+  ],
+  "R9": [
+   "test_r9_counts_empty_child_containers",
+   "test_r9_returns_more_than_255",
+   "test_r9_returns_number_removed",
+   "test_r9_second_call_returns_zero"
+  ]
+ },
+ "uncovered_requirements": [],
+ "untagged_tests": [],
+ "unknown_requirement_tests": [],
+ "names_used": [
+  "ArrayIndex",
+  "CharReader",
+  "CharReaderBuilder",
+  "CommentPlacement",
+  "StreamWriterBuilder",
+  "String",
+  "Value",
+  "ValueType",
+  "append",
+  "arrayValue",
+  "asInt",
+  "asString",
+  "clearComments",
+  "commentAfter",
+  "commentAfterOnSameLine",
+  "commentBefore",
+  "countComments",
+  "getComment",
+  "getMemberNames",
+  "getOffsetLimit",
+  "getOffsetStart",
+  "hasComment",
+  "isArray",
+  "isNull",
+  "isObject",
+  "newCharReader",
+  "nullValue",
+  "objectValue",
+  "parse",
+  "setComment",
+  "setOffsetLimit",
+  "setOffsetStart",
+  "toStyledString",
+  "type",
+  "writeString"
+ ],
+ "names_not_in_instruction": []
+}
