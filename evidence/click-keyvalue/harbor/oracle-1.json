@@ -25,21 +25,21 @@
     "tests/test_option_groups_feature.py:5: AssertionError",
     "=========================== short test summary info ============================",
     "FAILED tests/test_option_groups_feature.py::test_r2_source_order - AssertionE...",
-    "1 failed, 2466 passed, 24 skipped, 31000 deselected, 1 xfailed in 25.63s",
+    "1 failed, 2466 passed, 24 skipped, 31000 deselected, 1 xfailed in 21.94s",
     "pytest exit code: 1"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 67.22,
-  "environment_setup": 6.45,
+  "total": 68.16,
+  "environment_setup": 9.2,
   "agent_setup": 0.0,
-  "agent_execution": 1.13,
-  "verifier": 53.74
+  "agent_execution": 1.69,
+  "verifier": 50.09
  },
- "trial": "jobs/click-keyvalue/oracle-1/2026-12-04__12-58-17/click-keyvalue__hNvB7CQ",
+ "trial": "jobs/click-keyvalue/oracle-1/2026-12-04__14-00-40/click-keyvalue__GCvVupZ",
  "agent": "oracle",
  "exit": 0,
- "wall_seconds": 80.59
+ "wall_seconds": 85.33
 }

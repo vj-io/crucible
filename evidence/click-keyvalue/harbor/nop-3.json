@@ -58,21 +58,21 @@
     "FAILED tests/test_keyvalue_feature.py::test_r11_single_option_pair_default - ...",
     "FAILED tests/test_keyvalue_feature.py::test_r12_help_metavar - AttributeError...",
     "FAILED tests/test_option_groups_feature.py::test_r2_source_order - AssertionE...",
-    "33 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 21.99s",
+    "33 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 26.01s",
     "pytest exit code: 1"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 61.47,
-  "environment_setup": 7.82,
+  "total": 71.84,
+  "environment_setup": 8.7,
   "agent_setup": 0.0,
   "agent_execution": 0.0,
-  "verifier": 47.19
+  "verifier": 56.97
  },
- "trial": "jobs/click-keyvalue/nop-3/2026-12-04__12-57-03/click-keyvalue__RewhxDU",
+ "trial": "jobs/click-keyvalue/nop-3/2026-12-04__13-59-13/click-keyvalue__Mhinc2t",
  "agent": "nop",
  "exit": 0,
- "wall_seconds": 74.43
+ "wall_seconds": 87.29
 }

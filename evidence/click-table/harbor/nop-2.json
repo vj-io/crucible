@@ -98,21 +98,21 @@
     "FAILED tests/test_table_feature.py::test_r6_file_wins_over_err - AttributeErr...",
     "FAILED tests/test_table_feature.py::test_r6_context_color_honoured - Attribut...",
     "FAILED tests/test_table_feature.py::test_r6_err_checks_stderr_for_terminal - ...",
-    "73 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 28.11s",
+    "73 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 26.12s",
     "pytest exit code: 1"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 68.88,
-  "environment_setup": 7.88,
+  "total": 69.23,
+  "environment_setup": 7.45,
   "agent_setup": 0.0,
   "agent_execution": 0.0,
-  "verifier": 54.69
+  "verifier": 54.32
  },
- "trial": "jobs/click-table/nop-2/2026-12-04__13-03-57/click-table__4bTTeYH",
+ "trial": "jobs/click-table/nop-2/2026-12-04__14-07-10/click-table__p3FGUgY",
  "agent": "nop",
  "exit": 0,
- "wall_seconds": 86.7
+ "wall_seconds": 87.21
 }

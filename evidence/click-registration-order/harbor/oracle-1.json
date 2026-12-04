@@ -25,21 +25,21 @@
     "FAILED tests/test_commands.py::test_auto_shorthelp - AssertionError: assert N...",
     "FAILED tests/test_param_source_feature.py::test_r6_values_names - AssertionEr...",
     "FAILED tests/test_shell_completion.py::test_chained - AssertionError: assert ...",
-    "3 failed, 2498 passed, 24 skipped, 31000 deselected, 1 xfailed in 17.87s",
+    "3 failed, 2498 passed, 24 skipped, 31000 deselected, 1 xfailed in 25.41s",
     "pytest exit code: 1"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 63.57,
-  "environment_setup": 9.06,
+  "total": 69.83,
+  "environment_setup": 8.52,
   "agent_setup": 0.0,
-  "agent_execution": 1.8,
-  "verifier": 45.87
+  "agent_execution": 1.69,
+  "verifier": 53.53
  },
- "trial": "jobs/click-registration-order/oracle-1/2026-12-04__12-58-34/click-registration-order__39SmQk6",
+ "trial": "jobs/click-registration-order/oracle-1/2026-12-04__14-01-15/click-registration-order__TN3cK4c",
  "agent": "oracle",
  "exit": 0,
- "wall_seconds": 80.45
+ "wall_seconds": 88.41
 }

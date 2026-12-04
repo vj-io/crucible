@@ -18,11 +18,11 @@
    "regression_ok": true,
    "exit": 0,
    "seconds": {
-    "total": 66.52,
-    "environment_setup": 7.63,
+    "total": 71.8,
+    "environment_setup": 8.42,
     "agent_setup": 0.0,
     "agent_execution": 0.0,
-    "verifier": 52.5
+    "verifier": 56.33
    }
   },
   {
@@ -30,11 +30,11 @@
    "regression_ok": true,
    "exit": 0,
    "seconds": {
-    "total": 65.96,
-    "environment_setup": 9.93,
+    "total": 73.51,
+    "environment_setup": 7.25,
     "agent_setup": 0.0,
     "agent_execution": 0.0,
-    "verifier": 49.23
+    "verifier": 59.2
    }
   },
   {
@@ -42,11 +42,11 @@
    "regression_ok": true,
    "exit": 0,
    "seconds": {
-    "total": 61.47,
-    "environment_setup": 7.82,
+    "total": 71.84,
+    "environment_setup": 8.7,
     "agent_setup": 0.0,
     "agent_execution": 0.0,
-    "verifier": 47.19
+    "verifier": 56.97
    }
   }
  ],
@@ -56,11 +56,11 @@
    "regression_ok": true,
    "exit": 0,
    "seconds": {
-    "total": 67.22,
-    "environment_setup": 6.45,
+    "total": 68.16,
+    "environment_setup": 9.2,
     "agent_setup": 0.0,
-    "agent_execution": 1.13,
-    "verifier": 53.74
+    "agent_execution": 1.69,
+    "verifier": 50.09
    }
   },
   {
@@ -68,11 +68,11 @@
    "regression_ok": true,
    "exit": 0,
    "seconds": {
-    "total": 65.61,
-    "environment_setup": 8.08,
+    "total": 75.77,
+    "environment_setup": 8.31,
     "agent_setup": 0.0,
-    "agent_execution": 1.31,
-    "verifier": 50.34
+    "agent_execution": 1.5,
+    "verifier": 58.7
    }
   },
   {
@@ -80,11 +80,11 @@
    "regression_ok": true,
    "exit": 0,
    "seconds": {
-    "total": 71.59,
-    "environment_setup": 9.02,
+    "total": 76.9,
+    "environment_setup": 8.31,
     "agent_setup": 0.0,
-    "agent_execution": 1.61,
-    "verifier": 54.13
+    "agent_execution": 1.51,
+    "verifier": 60.46
    }
   }
  ],

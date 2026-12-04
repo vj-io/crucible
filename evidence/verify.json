@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-02T20:50:20+00:00",
+ "generated_at": "2026-12-04T11:14:55+00:00",
  "passed": true,
- "harbor_matrix_rerun": false,
+ "harbor_matrix_rerun": true,
  "tasks": {
   "click-check-exit": {
    "passed": true,
@@ -9,7 +9,7 @@
     "hash": {
      "passed": true,
      "cell": "match",
-     "recorded": "d97168bf9faf030c968b1044706e35fdbe4bacb77e4d04138244649800c65253"
+     "recorded": "e63a30fd576f2adf219d49f3c844db6da8aeeba8a0fa0946d6d53312bc406c26"
     },
     "lint": {
      "passed": true,
@@ -94,6 +94,56 @@
       "independent": 1,
       "best_reward": 1.0
      }
+    },
+    "harbor": {
+     "passed": true,
+     "cell": "nop 0 / oracle 1",
+     "summary": {
+      "measured": true,
+      "lint_ok": true,
+      "lint": {
+       "passed": true,
+       "findings": [],
+       "default": {
+        "exit": 0,
+        "findings": []
+       },
+       "all": {
+        "exit": 0,
+        "findings": []
+       }
+      },
+      "nop": [
+       {
+        "reward": 0.0,
+        "regression_ok": true
+       },
+       {
+        "reward": 0.0,
+        "regression_ok": true
+       },
+       {
+        "reward": 0.0,
+        "regression_ok": true
+       }
+      ],
+      "oracle": [
+       {
+        "reward": 1.0,
+        "regression_ok": true
+       },
+       {
+        "reward": 1.0,
+        "regression_ok": true
+       },
+       {
+        "reward": 1.0,
+        "regression_ok": true
+       }
+      ],
+      "as_expected": true,
+      "source": "harbor/summary.json"
+     }
     }
    }
   },
@@ -103,7 +153,7 @@
     "hash": {
      "passed": true,
      "cell": "match",
-     "recorded": "7f7404ba1090eb1ea334315877a826c66c128345cde0b10aa16e993c89541153"
+     "recorded": "643dbd94215e7edb6658c2c28ce5b0e0ac3ead5305b0e4b78c819f5d4220da66"
     },
     "lint": {
      "passed": true,
@@ -188,6 +238,56 @@
       "independent": 1,
       "best_reward": 1.0
      }
+    },
+    "harbor": {
+     "passed": true,
+     "cell": "nop 0 / oracle 1",
+     "summary": {
+      "measured": true,
+      "lint_ok": true,
+      "lint": {
+       "passed": true,
+       "findings": [],
+       "default": {
+        "exit": 0,
+        "findings": []
+       },
+       "all": {
+        "exit": 0,
+        "findings": []
+       }
+      },
+      "nop": [
+       {
+        "reward": 0.0,
+        "regression_ok": true
+       },
+       {
+        "reward": 0.0,
+        "regression_ok": true
+       },
+       {
+        "reward": 0.0,
+        "regression_ok": true
+       }
+      ],
+      "oracle": [
+       {
+        "reward": 1.0,
+        "regression_ok": true
+       },
+       {
+        "reward": 1.0,
+        "regression_ok": true
+       },
+       {
+        "reward": 1.0,
+        "regression_ok": true
+       }
+      ],
+      "as_expected": true,
+      "source": "harbor/summary.json"
+     }
     }
    }
   },
@@ -197,7 +297,7 @@
     "hash": {
      "passed": true,
      "cell": "match",
-     "recorded": "ec8fe1cc903d4e641a9168e40adf4ef2d5f136427935f4a2a2405ba709821dc4"
+     "recorded": "a299f4515f40556bb2b666c54e3e0240cab6e0cc8c11bedc1ba7d6abc0f3769a"
     },
     "lint": {
      "passed": true,
@@ -282,6 +382,56 @@
       "independent": 1,
       "best_reward": 1.0
      }
+    },
+    "harbor": {
+     "passed": true,
+     "cell": "nop 0 / oracle 1",
+     "summary": {
+      "measured": true,
+      "lint_ok": true,
+      "lint": {
+       "passed": true,
+       "findings": [],
+       "default": {
+        "exit": 0,
+        "findings": []
+       },
+       "all": {
+        "exit": 0,
+        "findings": []
+       }
+      },
+      "nop": [
+       {
+        "reward": 0.0,
+        "regression_ok": true
+       },
+       {
+        "reward": 0.0,
+        "regression_ok": true
+       },
+       {
+        "reward": 0.0,
+        "regression_ok": true
+       }
+      ],
+      "oracle": [
+       {
+        "reward": 1.0,
+        "regression_ok": true
+       },
+       {
+        "reward": 1.0,
+        "regression_ok": true
+       },
+       {
+        "reward": 1.0,
+        "regression_ok": true
+       }
+      ],
+      "as_expected": true,
+      "source": "harbor/summary.json"
+     }
     }
    }
   },
@@ -291,7 +441,7 @@
     "hash": {
      "passed": true,
      "cell": "match",
-     "recorded": "4a2136c0f462482fff3a28ad0c7c9f10b387c57f99df3220b671e15e1dc6e9a7"
+     "recorded": "fa5031f1d7cd32c5df176ba095a0c292ebb3a798c1c831d43eeb2f0004c7c6d1"
     },
     "lint": {
      "passed": true,
@@ -376,6 +526,56 @@
       "independent": 1,
       "best_reward": 1.0
      }
+    },
+    "harbor": {
+     "passed": true,
+     "cell": "nop 0 / oracle 1",
+     "summary": {
+      "measured": true,
+      "lint_ok": true,
+      "lint": {
+       "passed": true,
+       "findings": [],
+       "default": {
+        "exit": 0,
+        "findings": []
+       },
+       "all": {
+        "exit": 0,
+        "findings": []
+       }
+      },
+      "nop": [
+       {
+        "reward": 0.0,
+        "regression_ok": true
+       },
+       {
+        "reward": 0.0,
+        "regression_ok": true
+       },
+       {
+        "reward": 0.0,
+        "regression_ok": true
+       }
+      ],
+      "oracle": [
+       {
+        "reward": 1.0,
+        "regression_ok": true
+       },
+       {
+        "reward": 1.0,
+        "regression_ok": true
+       },
+       {
+        "reward": 1.0,
+        "regression_ok": true
+       }
+      ],
+      "as_expected": true,
+      "source": "harbor/summary.json"
+     }
     }
    }
   },
@@ -385,7 +585,7 @@
     "hash": {
      "passed": true,
      "cell": "match",
-     "recorded": "cec9c8fcdf513b35d6c9bf84a92ebaf60b9d33f8e8768f8323ff94dd7f3b9726"
+     "recorded": "73928ef427b8eebdf1bbf64a9ab53d57d3a0e96814a8cc85275730c4acc8253c"
     },
     "lint": {
      "passed": true,
@@ -470,6 +670,56 @@
       "independent": 1,
       "best_reward": 1.0
      }
+    },
+    "harbor": {
+     "passed": true,
+     "cell": "nop 0 / oracle 1",
+     "summary": {
+      "measured": true,
+      "lint_ok": true,
+      "lint": {
+       "passed": true,
+       "findings": [],
+       "default": {
+        "exit": 0,
+        "findings": []
+       },
+       "all": {
+        "exit": 0,
+        "findings": []
+       }
+      },
+      "nop": [
+       {
+        "reward": 0.0,
+        "regression_ok": true
+       },
+       {
+        "reward": 0.0,
+        "regression_ok": true
+       },
+       {
+        "reward": 0.0,
+        "regression_ok": true
+       }
+      ],
+      "oracle": [
+       {
+        "reward": 1.0,
+        "regression_ok": true
+       },
+       {
+        "reward": 1.0,
+        "regression_ok": true
+       },
+       {
+        "reward": 1.0,
+        "regression_ok": true
+       }
+      ],
+      "as_expected": true,
+      "source": "harbor/summary.json"
+     }
     }
    }
   },
@@ -479,7 +729,7 @@
     "hash": {
      "passed": true,
      "cell": "match",
-     "recorded": "f2750c3ae46f835ed75d7dcce91688787e9258e536a68488e7151af1cb204cab"
+     "recorded": "969223008562723f3dfe7b285d81eecb8a613eb25ca13429458000f7ca5bacad"
     },
     "lint": {
      "passed": true,
@@ -563,6 +813,56 @@
       "patches": 1,
       "independent": 0,
       "best_reward": 0.976744
+     }
+    },
+    "harbor": {
+     "passed": true,
+     "cell": "nop 0 / oracle 1",
+     "summary": {
+      "measured": true,
+      "lint_ok": true,
+      "lint": {
+       "passed": true,
+       "findings": [],
+       "default": {
+        "exit": 0,
+        "findings": []
+       },
+       "all": {
+        "exit": 0,
+        "findings": []
+       }
+      },
+      "nop": [
+       {
+        "reward": 0.0,
+        "regression_ok": true
+       },
+       {
+        "reward": 0.0,
+        "regression_ok": true
+       },
+       {
+        "reward": 0.0,
+        "regression_ok": true
+       }
+      ],
+      "oracle": [
+       {
+        "reward": 1.0,
+        "regression_ok": true
+       },
+       {
+        "reward": 1.0,
+        "regression_ok": true
+       },
+       {
+        "reward": 1.0,
+        "regression_ok": true
+       }
+      ],
+      "as_expected": true,
+      "source": "harbor/summary.json"
      }
     }
    }

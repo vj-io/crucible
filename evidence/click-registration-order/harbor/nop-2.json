@@ -92,21 +92,21 @@
     "FAILED tests/test_registration_order_feature.py::test_r12_collection_sorted_by_code_point",
     "FAILED tests/test_registration_order_feature.py::test_r12_collection_sorted_includes_hidden",
     "FAILED tests/test_registration_order_feature.py::test_r12_collection_without_sources_sorted",
-    "67 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 21.44s",
+    "67 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 26.56s",
     "pytest exit code: 1"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 61.04,
-  "environment_setup": 8.8,
+  "total": 70.58,
+  "environment_setup": 7.78,
   "agent_setup": 0.0,
   "agent_execution": 0.0,
-  "verifier": 46.03
+  "verifier": 55.76
  },
- "trial": "jobs/click-registration-order/nop-2/2026-12-04__12-56-05/click-registration-order__SMW9Eyo",
+ "trial": "jobs/click-registration-order/nop-2/2026-12-04__13-58-10/click-registration-order__VuN48Cd",
  "agent": "nop",
  "exit": 0,
- "wall_seconds": 75.98
+ "wall_seconds": 85.82
 }

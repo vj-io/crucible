@@ -25,21 +25,21 @@
     "tests/test_callback_order_feature.py:5: AssertionError",
     "=========================== short test summary info ============================",
     "FAILED tests/test_callback_order_feature.py::test_r4_count_source - Assertion...",
-    "1 failed, 2506 passed, 24 skipped, 31000 deselected, 1 xfailed in 24.45s",
+    "1 failed, 2506 passed, 24 skipped, 31000 deselected, 1 xfailed in 25.45s",
     "pytest exit code: 1"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 68.34,
-  "environment_setup": 6.86,
+  "total": 83.73,
+  "environment_setup": 10.8,
   "agent_setup": 0.0,
-  "agent_execution": 1.14,
-  "verifier": 54.62
+  "agent_execution": 1.93,
+  "verifier": 64.07
  },
- "trial": "jobs/click-table/oracle-2/2026-12-04__13-08-16/click-table__krxYteA",
+ "trial": "jobs/click-table/oracle-2/2026-12-04__14-12-26/click-table__QHqzzHw",
  "agent": "oracle",
  "exit": 0,
- "wall_seconds": 80.77
+ "wall_seconds": 98.2
 }
