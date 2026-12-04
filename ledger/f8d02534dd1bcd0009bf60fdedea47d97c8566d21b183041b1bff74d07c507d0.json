@@ -1,0 +1,22 @@
+{
+ "agent": "calibration",
+ "model": "claude-haiku-5-5",
+ "model_resolved": "claude-haiku-5-5",
+ "inputs_digest": "b672bc0893fb67f24d4dc9d18cf0267fc15160e1d1906a63a34ec8b9599aeaba",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Implemented unique on click.Option in src/click/core.py; ./crucible-test 2433 passed. One ambiguity in AMBIGUITIES.md (R2 flag example vs R3).\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..8f65c92 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2932,6 +2932,8 @@ class Option(Parameter):\n                                context.\n     :param help: the help string.\n     :param hidden: hide this option from help outputs.\n+    :param unique: reject a repeated value of a ``multiple`` option with a\n+        usage error. Requires ``multiple=True``.\n     :param attrs: Other command arguments described in :class:`Parameter`.\n \n     .. versionchanged:: 8.4.0\n@@ -2979,6 +2981,7 @@ class Option(Parameter):\n     show_default: bool | str | None\n     show_choices: bool\n     show_envvar: bool\n+    unique: bool\n \n     def __init__(\n         self,\n@@ -2999,6 +3002,7 @@ class Option(Parameter):\n         show_choices: bool = True,\n         show_envvar: bool = False,\n         deprecated: bool | str = False,\n+        unique: bool = False,\n         **attrs: t.Any,\n     ) -> None:\n         super().__init__(\n@@ -3053,6 +3057,7 @@ class Option(Parameter):\n         self.show_default = show_default\n         self.show_choices = show_choices\n         self.show_envvar = show_envvar\n+        self.unique = unique\n \n         # Phase 5: validate. Raises on illegal kwarg combinations.\n         self._validate(prompt, deprecated)\n@@ -3191,6 +3196,8 @@ class Option(Parameter):\n             raise TypeError(\"Secondary flag is not valid for non-boolean flag.\")\n         if self.is_bool_flag and self.hide_input and self.prompt is not None:\n             raise TypeError(\"'prompt' with 'hide_input' is not valid for boolean flag.\")\n+        if self.unique and not self.multiple:\n+            raise TypeError(\"'unique' is only valid with 'multiple'.\")\n         if self.count:\n             if self.multiple:\n                 raise TypeError(\"'count' is not valid with 'multiple'.\")\n@@ -3680,6 +3687,33 @@ class Option(Parameter):\n \n         return value, source\n \n+    def type_cast_value(self, ctx: Context, value: t.Any) -> t.Any:\n+        # Checked here rather than in process_value so that defaults filled in by\n+        # Context.invoke, which calls type_cast_value directly, are checked too.\n+        converted = super().type_cast_value(ctx, value)\n+\n+        if self.unique:\n+            self._check_unique(ctx, converted)\n+\n+        return converted\n+\n+    def _check_unique(self, ctx: Context, values: tuple[t.Any, ...]) -> None:\n+        seen: list[t.Any] = []\n+\n+        for value in values:\n+            # Compare with ``==`` rather than a set: converted values need not be\n+            # hashable, and ``nan`` must not match itself.\n+            if any(value == previous for previous in seen):\n+                raise BadParameter(\n+                    _(\"Value {value} was given more than once.\").format(\n+                        value=repr(value)\n+                    ),\n+                    ctx=ctx,\n+                    param=self,\n+                )\n+\n+            seen.append(value)\n+\n     def process_value(self, ctx: Context, value: t.Any) -> t.Any:\n         # process_value has to be overridden on Options in order to capture\n         # `value == UNSET` cases before `type_cast_value()` gets called.\n",
+   "AMBIGUITIES.md": "- R2: \"a flag (is_flag=True, multiple=True, where `--v --v` reports `True`)\" is read as creation-only (the option is accepted); the repeated `True` values then trip R3 and are rejected, rather than reporting `True`. Chose R3 as the general rule.\n"
+  }
+ },
+ "usage": {
+  "total_tokens": 126591
+ },
+ "cost_usd": null,
+ "seconds": 150.36,
+ "recorded_at": "2026-12-04T06:39:33+00:00",
+ "candidate": "click-unique"
+}

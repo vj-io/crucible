@@ -1,0 +1,21 @@
+{
+ "agent": "calibration",
+ "model": "claude-sonnet-5-5",
+ "model_resolved": "claude-sonnet-5-5",
+ "inputs_digest": "9368d4f68b97ea460063f5b3781431738bfcdf010bcd5f50c4a0f7f3c186827c",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added unique to click.Option in src/click/core.py; ./crucible-test 2433 passed. No AMBIGUITIES.md.\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..9a574e5 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2615,10 +2615,44 @@ class Parameter(ABC):\n                 return tuple(self.type(x, self, ctx) for x in value)\n \n         if self.multiple:\n-            return tuple(convert(x) for x in check_iter(value))\n+            rv = tuple(convert(x) for x in check_iter(value))\n+\n+            if getattr(self, \"unique\", False):\n+                self._check_unique(ctx, rv)\n+\n+            return rv\n \n         return convert(value)\n \n+    def _check_unique(self, ctx: Context, values: tuple[t.Any, ...]) -> None:\n+        # Hashable values go through a set for speed; ``v != v`` (nan) is never\n+        # equal to anything, so it is skipped to keep ``==`` semantics.\n+        hashable: set[t.Any] = set()\n+        unhashable: list[t.Any] = []\n+\n+        for v in values:\n+            try:\n+                if v != v:\n+                    continue\n+                if v in hashable:\n+                    duplicate = True\n+                else:\n+                    hashable.add(v)\n+                    duplicate = False\n+            except TypeError:\n+                duplicate = v in unhashable\n+                if not duplicate:\n+                    unhashable.append(v)\n+\n+            if duplicate:\n+                raise BadParameter(\n+                    _(\"Value {value} was given more than once.\").format(\n+                        value=repr(v)\n+                    ),\n+                    ctx=ctx,\n+                    param=self,\n+                )\n+\n     def value_is_missing(self, value: t.Any) -> bool:\n         \"\"\"A value is considered missing if:\n \n@@ -2999,8 +3033,14 @@ class Option(Parameter):\n         show_choices: bool = True,\n         show_envvar: bool = False,\n         deprecated: bool | str = False,\n+        unique: bool = False,\n         **attrs: t.Any,\n     ) -> None:\n+        if unique and not multiple:\n+            raise TypeError(\"'unique' is only valid with 'multiple'.\")\n+\n+        self.unique = bool(unique)\n+\n         super().__init__(\n             param_decls,\n             type=type,\n"
+  }
+ },
+ "usage": {
+  "total_tokens": 98633
+ },
+ "cost_usd": null,
+ "seconds": 141.97,
+ "recorded_at": "2026-12-04T06:47:26+00:00",
+ "candidate": "click-unique"
+}

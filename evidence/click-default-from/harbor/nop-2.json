@@ -91,21 +91,21 @@
     "FAILED tests/test_default_from_feature.py::test_r12_flag_confirm_offers_derived_default",
     "FAILED tests/test_default_from_feature.py::test_r12_flag_confirm_own_default_when_reference_is_none",
     "FAILED tests/test_help_layout_feature.py::test_r2_names_values - AssertionErr...",
-    "66 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 15.15s",
+    "66 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 80.32s (0:01:20)",
     "pytest exit code: 1"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 40.6,
-  "environment_setup": 4.07,
+  "total": 155.4,
+  "environment_setup": 15.84,
   "agent_setup": 0.0,
   "agent_execution": 0.0,
-  "verifier": 31.47
+  "verifier": 129.29
  },
- "trial": "jobs/click-default-from/nop-2/2026-12-03__00-36-31/click-default-from__tNqVkqA",
+ "trial": "jobs/click-default-from/nop-2/2026-12-04__13-47-02/click-default-from__aDkopy5",
  "agent": "nop",
  "exit": 0,
- "wall_seconds": 49.91
+ "wall_seconds": 184.87
 }

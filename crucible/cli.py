@@ -23,11 +23,11 @@ NEEDS = {
     "calibrate": ["crucible.stages.calibrate"],
     "report": ["crucible.stages.report"],
     "verify": ["crucible.stages.verify"],
-    "audit": ["crucible.stages.audit"],
     "all": [
         "crucible.stages.baseline",
         "crucible.stages.plan",
         "crucible.stages.forge",
+        "crucible.stages.calibrate",
         "crucible.stages.package",
         "crucible.stages.report",
     ],
@@ -74,7 +74,6 @@ def _parser() -> argparse.ArgumentParser:
     )
     s = sub.add_parser("verify", parents=[common], help="re-run every gate on tasks/")
     s.add_argument("--harbor", action="store_true", help="also run the Harbor matrix")
-    sub.add_parser("audit", parents=[common], help="novelty against upstream HEAD")
     s = sub.add_parser("all", parents=[common], help="the whole pipeline")
     s.add_argument("--count", type=int, help="tasks to ship (default: config count)")
     s.add_argument("--no-harbor", action="store_true", help="skip the Harbor matrix")
@@ -113,6 +112,16 @@ def _forge(adapter, cfg: Config, dirs: Dirs, only: str | None) -> int:
             f"{c.id:<40} {c.status:<9} repairs={len(c.repairs)} calls={len(c.ledger_keys)}{why}"
         )
     return 0
+
+
+def _calibrate(adapter, cfg: Config, dirs: Dirs) -> None:
+    summary = _stage("calibrate").calibrate(adapter, cfg, dirs)
+    for tid, t in summary["tasks"].items():
+        per = " ".join(f"{m}={v['rate']}" for m, v in t["per_model"].items())
+        print(
+            f"{tid:<40} {t['overall']['rate']:<6} {t['difficulty']:<8} {per}"
+            + (f" excluded={t['excluded']}" if t["excluded"] else "")
+        )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -165,6 +174,8 @@ def main(argv: list[str] | None = None) -> int:
                 t, " ".join(f"{g.gate}={'pass' if g.passed else 'FAIL'}" for g in gates)
             )
         return 1 if bad else 0
+    elif args.cmd == "calibrate":
+        _calibrate(adapter(), cfg, dirs)
     elif args.cmd == "report":
         if args.compare:
             from crucible.stages.replay_compare import replay_compare
@@ -181,6 +192,8 @@ def main(argv: list[str] | None = None) -> int:
         _plan(a, cfg, dirs, None)
         if _forge(a, cfg, dirs, None):
             return 1
+        if cfg.calibration.enabled:  # after forge, before package writes it
+            _calibrate(a, cfg, dirs)
         for p in _stage("package").package(a, cfg, dirs, None):
             print(p)
         for g in _stage("package").set_gates(a, cfg, dirs):
@@ -191,9 +204,6 @@ def main(argv: list[str] | None = None) -> int:
                 return 2
             _stage("harbor").run(dirs, None, cfg.harbor.runs)
         _print(_stage("report").report(dirs, cfg))
-    else:  # calibrate, audit: the stage exists but has no CLI wiring yet
-        print(f"crucible {args.cmd}: not built yet")
-        return 2
     return 0
 
 

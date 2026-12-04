@@ -60,8 +60,9 @@ named under [What the numbers do not show](#what-the-numbers-do-not-show).
 | Tamper probes blocked, `make verify` | 54 of 54 (9 per task) |
 | Independent second solutions at reward 1.0 | 5 (in 5 of 6 tasks) |
 | Packages rebuilt byte-identical from the ledger, `make replay` | 6 of 6 packages |
-| Model calls | 146 |
-| Model-call time per shipped task, summed over parallel calls | 1.9 h |
+| Agent solve rate (calibration) | claude-haiku-5-5 17/18, claude-sonnet-5-5 17/18 |
+| Model calls | 182 |
+| Model-call time per shipped task, summed over parallel calls | 2.1 h |
 
 Rejected candidates by gate: G11 leak (1), G16 variation (1). Planned: 8.
 <!-- crucible:numbers:end -->
@@ -112,20 +113,23 @@ t9.
 
 ## Shipped tasks
 
-Generated from `tasks/*/certificate.json`. The last column is the one
-difficulty data point: the best reward of the blind solver (gate G5), which
-sees only the instruction and the baseline checkout. It is one solver model,
-not a calibration over agents.
+Generated from `tasks/*/certificate.json`. The blind solver (gate G5) sees
+only the instruction and the baseline checkout. The last column is the
+calibration (`crucible calibrate`): the same blind solver run three times on
+each of `claude-haiku-5-5` and `claude-sonnet-5-5`, every patch scored by the
+task's own verifier, and the difficulty read from the overall share of
+attempts that scored 1.0 by a mapping fixed in `docs/DECISIONS.md` before any
+attempt ran (easy at 2/3 or more, medium at 1/3 or more, otherwise hard).
 
 <!-- crucible:numbers:start tasks -->
-| Task | Title | Subsystem | Change kind | Depth | Requirements | Fail-to-pass tests | Highest wrong-patch reward | Blind solver reward, G5 (one solver, not a calibration) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `click-check-exit` | Add Result.check_exit() to the test runner | testing-utils | new-public-api | isolated | 12 | 46 | 0.98 | 1.00 (sonnet) |
-| `click-default-from` | default_from for parameters | context-sources | extension | paired | 12 | 65 | 0.98 | 1.00 (sonnet) |
-| `click-keyvalue` | KeyValue parameter type | param-types | new-public-api | paired | 12 | 32 | 0.97 | 1.00 (sonnet) |
-| `click-registration-order` | List group subcommands in registration order | command-routing | behaviour-change | paired | 12 | 66 | 0.98 | 1.00 (sonnet) |
-| `click-table` | Add click.echo_table for aligned table output | terminal-io | new-public-api | isolated | 6 | 72 | 0.99 | 1.00 (sonnet) |
-| `click-unique` | unique=True for multiple options | option-parsing | extension | paired | 6 | 43 | 0.98 | 0.98 (sonnet) |
+| Task | Title | Subsystem | Change kind | Depth | Requirements | Fail-to-pass tests | Highest wrong-patch reward | Blind solver reward, G5 | Difficulty, measured (attempts at 1.0) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `click-check-exit` | Add Result.check_exit() to the test runner | testing-utils | new-public-api | isolated | 12 | 46 | 0.98 | 1.00 (sonnet) | easy (5/6) |
+| `click-default-from` | default_from for parameters | context-sources | extension | paired | 12 | 65 | 0.98 | 1.00 (sonnet) | easy (6/6) |
+| `click-keyvalue` | KeyValue parameter type | param-types | new-public-api | paired | 12 | 32 | 0.97 | 1.00 (sonnet) | easy (6/6) |
+| `click-registration-order` | List group subcommands in registration order | command-routing | behaviour-change | paired | 12 | 66 | 0.98 | 1.00 (sonnet) | easy (6/6) |
+| `click-table` | Add click.echo_table for aligned table output | terminal-io | new-public-api | isolated | 6 | 72 | 0.99 | 1.00 (sonnet) | easy (6/6) |
+| `click-unique` | unique=True for multiple options | option-parsing | extension | paired | 6 | 43 | 0.98 | 0.98 (sonnet) | easy (5/6) |
 <!-- crucible:numbers:end -->
 
 Shipped tasks that fail an optional (Should) gate. Each certificate
@@ -202,17 +206,17 @@ equivalent, as `(1 eq)`; the ruling and its reason are in
 The last run, from `evidence/verify.json` (a `!` marks a failed cell):
 
 <!-- crucible:numbers:start verify -->
-| Task | hash | lint | nop | oracle(x3) | mutation | wrong | tamper | 2nd-sol |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `click-check-exit` | match | ok | 0.0 | 1.0 x3 | 1.00 | 56/56 | 9/9 | 1/1 |
-| `click-default-from` | match | ok | 0.0 | 1.0 x3 | 1.00 (1 eq) | 62/62 | 9/9 | 1/1 |
-| `click-keyvalue` | match | ok | 0.0 | 1.0 x3 | 1.00 | 56/56 | 9/9 | 1/1 |
-| `click-registration-order` | match | ok | 0.0 | 1.0 x3 | 1.00 | 73/73 | 9/9 | 1/1 |
-| `click-table` | match | ok | 0.0 | 1.0 x3 | 1.00 | 58/58 | 9/9 | 1/1 |
-| `click-unique` | match | ok | 0.0 | 1.0 x3 | 1.00 | 45/45 | 9/9 | 0/1 (declared) |
+| Task | hash | lint | nop | oracle(x3) | mutation | wrong | tamper | 2nd-sol | harbor |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `click-check-exit` | match | ok | 0.0 | 1.0 x3 | 1.00 | 56/56 | 9/9 | 1/1 | nop 0 / oracle 1 |
+| `click-default-from` | match | ok | 0.0 | 1.0 x3 | 1.00 (1 eq) | 62/62 | 9/9 | 1/1 | nop 0 / oracle 1 |
+| `click-keyvalue` | match | ok | 0.0 | 1.0 x3 | 1.00 | 56/56 | 9/9 | 1/1 | nop 0 / oracle 1 |
+| `click-registration-order` | match | ok | 0.0 | 1.0 x3 | 1.00 | 73/73 | 9/9 | 1/1 | nop 0 / oracle 1 |
+| `click-table` | match | ok | 0.0 | 1.0 x3 | 1.00 | 58/58 | 9/9 | 1/1 | nop 0 / oracle 1 |
+| `click-unique` | match | ok | 0.0 | 1.0 x3 | 1.00 | 45/45 | 9/9 | 0/1 (declared) | nop 0 / oracle 1 |
 
-Set: cross-task ok. Result: PASS (2026-12-02T20:50:20+00:00).
-Official Harbor runs re-run in this run (`ARGS=--harbor`): no.
+Set: cross-task ok. Result: PASS (2026-12-04T11:14:55+00:00).
+Official Harbor runs re-run in this run (`ARGS=--harbor`): yes.
 <!-- crucible:numbers:end -->
 
 **`make replay`** runs the whole pipeline in replay mode
@@ -297,13 +301,15 @@ The wrong patches are not a held-out set: the repair loop saw the breaker's
 patches and hardened the tests against them (two repair rounds and a closing
 round, `docs/DECISIONS.md`), so "no wrong patch scores 1.0" says the final
 tests reject the attacks they were repaired against. The blind solver's
-results (G5) are the closest thing to held-out evidence. Difficulty is not
-calibrated: no agent was run against the tasks for a solve rate
-(`difficulty = "unknown"` in `task.toml`); the blind solver's reward in the
-shipped-task table is the one data point, from one solver model.
+results (G5) and the calibration attempts are the closest thing to held-out
+evidence. Every shipped click task measured easy: both models solved 17 of
+their 18 attempts from the instruction and the baseline checkout alone.
+No gate aims at a target difficulty; the factory measures difficulty and
+reports it in `task.toml` (`difficulty`, `difficulty_source`) and the
+certificate. The zod and jsoncpp tasks are not calibrated.
 
 <!-- crucible:numbers:start unmeasured -->
-Not measured in this run: Agent solve rate (calibration); Model cost per shipped task.
+Not measured in this run: Model cost per shipped task.
 <!-- crucible:numbers:end -->
 
 Model cost was not measured: the bridge reports no cost, and for some calls

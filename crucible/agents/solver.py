@@ -31,11 +31,19 @@ def harvest(adapter, cwd: Path) -> dict[str, str]:
     return files
 
 
-def run(adapter, cfg: Config, ws: Workspace, cand: Candidate, attempt: int) -> dict:
-    """Attempt `attempt` (1-based): writes <model>-<attempt>.patch, the
-    manifest, meta.json and AMBIGUITIES.md into ws.attacks("solver")."""
-    model = runner.model_for(cfg, "solver")
-    instruction = ws.instruction.read_text()
+def solve(
+    adapter,
+    cfg: Config,
+    candidate: str,
+    instruction: str,
+    inputs: dict,
+    *,
+    agent: str = KIND,
+    model: str | None = None,
+    logs: Path | None = None,
+) -> dict:
+    """One blind solver call: the baseline checkout and instruction.md only.
+    G5 and calibration both come through here; `inputs` keys the ledger."""
     prompt = runner.render(
         "solver",
         {
@@ -44,17 +52,12 @@ def run(adapter, cfg: Config, ws: Workspace, cand: Candidate, attempt: int) -> d
         },
         adapter.prompts_dir,
     )
-    inputs = {
-        "base_commit": adapter.base_commit,
-        "instruction": instruction,
-        "attempt": attempt,
-    }
-    rec = runner.invoke(
-        "solver",
+    return runner.invoke(
+        agent,
         prompt,
         inputs,
         cfg=cfg,
-        candidate=cand.id,
+        candidate=candidate,
         base=Path(tempfile.mkdtemp(prefix="crucible-solver-")),
         prepare=lambda cwd: prepare_checkout(
             adapter, cwd, files={"instruction.md": instruction}
@@ -63,6 +66,27 @@ def run(adapter, cfg: Config, ws: Workspace, cand: Candidate, attempt: int) -> d
         tools=runner.EDIT_TOOLS,
         allowed=runner.edit_allowed(adapter),
         env_extra=adapter.host_env,
+        logs=logs,
+        model=model,
+    )
+
+
+def run(adapter, cfg: Config, ws: Workspace, cand: Candidate, attempt: int) -> dict:
+    """Attempt `attempt` (1-based): writes <model>-<attempt>.patch, the
+    manifest, meta.json and AMBIGUITIES.md into ws.attacks("solver")."""
+    model = runner.model_for(cfg, "solver")
+    instruction = ws.instruction.read_text()
+    inputs = {
+        "base_commit": adapter.base_commit,
+        "instruction": instruction,
+        "attempt": attempt,
+    }
+    rec = solve(
+        adapter,
+        cfg,
+        cand.id,
+        instruction,
+        inputs,
         logs=ws.root / "agent_logs" / f"solver-{attempt}",
     )
     d = ws.attacks(KIND)

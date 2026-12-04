@@ -416,15 +416,17 @@ def invoke(
     allowed: list[str],
     env_extra: Callable[[Path], dict[str, str]] | None = None,
     logs: Path | None = None,
+    model: str | None = None,
 ) -> dict:
     """Run one agent call through the ledger and return its record.
 
     `base` is a fresh scratch dir: the agent works in `base/work` (made by
     `prepare`), the prompt and the CLI's stdout/stderr sit beside it, and
     the whole dir is deleted after `harvest` has read the outputs. `logs`
-    keeps a copy of stdout/stderr.
+    keeps a copy of stdout/stderr. `model` overrides the agent's configured
+    model (calibration runs one agent on several models).
     """
-    model = model_for(cfg, agent)
+    model = model or model_for(cfg, agent)
     k = ledger.key(agent, model, prompt, inputs)
 
     def run() -> dict:

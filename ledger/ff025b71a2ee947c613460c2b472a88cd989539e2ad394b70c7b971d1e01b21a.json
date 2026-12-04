@@ -1,0 +1,21 @@
+{
+ "agent": "calibration",
+ "model": "claude-sonnet-5-5",
+ "model_resolved": "claude-sonnet-5-5",
+ "inputs_digest": "892570ea1e0ecfba9c3857b8d734fa1e381e203b1a12cea6ab417a4774f9f55a",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added echo_table to src/click/termui.py, exported in __init__.py; ./crucible-test 2433 passed. No AMBIGUITIES.md.\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/__init__.py b/src/click/__init__.py\nindex a34ab02..16bb66c 100644\n--- a/src/click/__init__.py\n+++ b/src/click/__init__.py\n@@ -42,6 +42,7 @@ from .formatting import wrap_text as wrap_text\n from .globals import get_current_context as get_current_context\n from .termui import clear as clear\n from .termui import confirm as confirm\n+from .termui import echo_table as echo_table\n from .termui import echo_via_pager as echo_via_pager\n from .termui import edit as edit\n from .termui import get_pager_file as get_pager_file\ndiff --git a/src/click/termui.py b/src/click/termui.py\nindex 8fe0085..782d5c8 100644\n--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -777,6 +777,73 @@ def unstyle(text: str) -> str:\n     return strip_ansi(text)\n \n \n+def echo_table(\n+    rows: cabc.Iterable[cabc.Sequence[t.Any]],\n+    headers: cabc.Sequence[t.Any] | None = None,\n+    max_width: int | None = None,\n+    file: t.IO[t.Any] | None = None,\n+    err: bool = False,\n+    color: bool | None = None,\n+) -> None:\n+    \"\"\"Print ``rows`` as a table with left-aligned columns, aligned by\n+    visible width (ANSI escape sequences do not count).\n+\n+    :param rows: an iterable of sequences of cells.\n+    :param headers: optional header cells, followed by a rule line.\n+    :param max_width: narrow the table to this width, shortening cells\n+        with ``...``.\n+    :param file: the stream to write to, like :func:`echo`.\n+    :param err: write to stderr instead of stdout.\n+    :param color: force or strip ANSI codes, like :func:`echo`.\n+    \"\"\"\n+\n+    def cell(value: t.Any) -> str:\n+        return \"\" if value is None else str(value)\n+\n+    body = [[cell(c) for c in row] for row in rows]\n+    head = None if headers is None else [cell(c) for c in headers]\n+    expected = len(head) if head is not None else (len(body[0]) if body else 0)\n+\n+    for index, row in enumerate(body):\n+        if len(row) != expected:\n+            raise ValueError(\n+                f\"Row {index} has the wrong number of cells:\"\n+                f\" expected {expected}, got {len(row)}.\"\n+            )\n+\n+    all_rows = ([head] if head is not None else []) + body\n+    if not all_rows:\n+        return\n+\n+    widths = [\n+        max((len(strip_ansi(r[i])) for r in all_rows), default=0)\n+        for i in range(expected)\n+    ]\n+\n+    if max_width is not None:\n+        while sum(widths) + 2 * max(len(widths) - 1, 0) > max_width:\n+            widest = max(widths)\n+            if widest <= 3:\n+                break\n+            widths[len(widths) - 1 - widths[::-1].index(widest)] -= 1\n+\n+    def fit(text: str, width: int) -> str:\n+        plain = strip_ansi(text)\n+        if len(plain) <= width:\n+            return text + \" \" * (width - len(plain))\n+        return plain[: width - 3] + \"...\"\n+\n+    def line(r: cabc.Sequence[str]) -> str:\n+        return \"  \".join(fit(c, w) for c, w in zip(r, widths)).rstrip(\" \")\n+\n+    lines = [line(r) for r in all_rows]\n+    if head is not None:\n+        lines.insert(1, \"  \".join(\"-\" * w for w in widths).rstrip(\" \"))\n+\n+    for text in lines:\n+        echo(text, file=file, err=err, color=color)\n+\n+\n def secho(\n     message: t.Any | None = None,\n     file: t.IO[t.AnyStr] | None = None,\n"
+  }
+ },
+ "usage": {
+  "total_tokens": 83927
+ },
+ "cost_usd": null,
+ "seconds": 99.61,
+ "recorded_at": "2026-12-04T06:47:27+00:00",
+ "candidate": "click-table"
+}

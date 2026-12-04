@@ -251,3 +251,35 @@ reviewer is most likely to question:
   `repos/click` already had. `make setup REPO=<name>` makes such a clone
   from the URL in `config/crucible.yaml` and checks that the pinned commit
   is in it.
+
+## Difficulty from the overall blind-solver solve rate (4 December 2026)
+
+- **What is measured.** `crucible calibrate` runs G5's blind solver (same
+  prompt, a workdir with only the baseline checkout and `instruction.md`)
+  three times on each of `claude-haiku-5-5` and `claude-sonnet-5-5` for every
+  shipped task, and scores each patch with the task's own verifier, as G5
+  does. An attempt solves the task when its reward is 1.0.
+- **The mapping, fixed before any calibration attempt ran.** This entry and
+  `crucible/stages/calibrate.py` were committed before the first calibration
+  call was recorded. The rate is attempts solved over attempts evaluated,
+  across every model and attempt. Easy if the rate is at least 2/3, medium if
+  it is at least 1/3, hard below that. With six attempts: 4 to 6 solved is
+  easy, 2 or 3 medium, 0 or 1 hard. The difficulty is `unknown` when fewer
+  than half the planned attempts could be evaluated.
+- **Why thirds.** Equal-width bins over the one number the brief asks for,
+  with no prior about which model solves what, and no threshold chosen with
+  results in view. Six samples make the labels coarse, so the per-model
+  counts sit beside them in `evidence/<task>/calibration.json`, the
+  certificate and `difficulty_source`. A reader who prefers the per-model
+  rule in `docs/VALIDATION_AND_QUALITY.md` (easy when the smaller model
+  solves two of three) can apply it to those counts.
+- **The denominator.** An attempt whose model call failed for a reason that
+  is not the model's own work (bridge error, timeout, usage limit), or whose
+  scoring could not read the verifier's logs, is excluded and counted as
+  excluded. An attempt that changed no source counts as unsolved.
+- **Haiku and Sonnet, not Opus.** Cost, and an Opus that solves everything
+  would not separate the tasks. Haiku gives the spread.
+- **Ledger keys.** Calibration calls use the agent name `calibration` and
+  carry the model and attempt number in their inputs, so no two attempts
+  share a key and none collides with the forge's own solver calls. A replay
+  reads them from the ledger like every other call.

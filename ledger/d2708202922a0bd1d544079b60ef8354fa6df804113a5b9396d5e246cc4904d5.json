@@ -1,0 +1,21 @@
+{
+ "agent": "calibration",
+ "model": "claude-sonnet-5-5",
+ "model_resolved": "claude-sonnet-5-5",
+ "inputs_digest": "1274b45d52d165943f6ec9e445b77cc8a23db4eec2b6f3631c9f6df5b4218d9d",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added unique to click.Option in src/click/core.py; ./crucible-test 2433 passed. No AMBIGUITIES.md.\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..22e95b5 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2303,6 +2303,7 @@ class Parameter(ABC):\n         raise a warning to give you a chance to migrate the code easier.\n     \"\"\"\n \n+    unique: bool = False\n     param_type_name = \"parameter\"\n \n     name: str\n@@ -2664,6 +2665,15 @@ class Parameter(ABC):\n         if self.required and self.value_is_missing(value):\n             raise MissingParameter(ctx=ctx, param=self)\n \n+        if self.unique and value is not UNSET:\n+            # Compare with ``==`` (not a set) so unhashable values work and\n+            # ``nan != nan`` holds. Quadratic, which is fine for option counts.\n+            for i, v in enumerate(value):\n+                if any(v == u for u in value[:i]):\n+                    raise BadParameter(\n+                        f\"Value {v!r} was given more than once.\", ctx=ctx, param=self\n+                    )\n+\n         if self.callback is not None:\n             # Legacy case: UNSET is not exposed directly to the callback, but converted\n             # to None.\n@@ -2999,8 +3009,13 @@ class Option(Parameter):\n         show_choices: bool = True,\n         show_envvar: bool = False,\n         deprecated: bool | str = False,\n+        unique: bool = False,\n         **attrs: t.Any,\n     ) -> None:\n+        # Checked here, not in ``_validate``, which is skipped under ``python -O``.\n+        if unique and not multiple:\n+            raise TypeError(\"'unique' is only valid with 'multiple'.\")\n+\n         super().__init__(\n             param_decls,\n             type=type,\n@@ -3049,6 +3064,7 @@ class Option(Parameter):\n         if count and self.default is UNSET:\n             self.default = 0\n \n+        self.unique = unique\n         self.allow_from_autoenv = allow_from_autoenv\n         self.show_default = show_default\n         self.show_choices = show_choices\n"
+  }
+ },
+ "usage": {
+  "total_tokens": 91016
+ },
+ "cost_usd": null,
+ "seconds": 122.54,
+ "recorded_at": "2026-12-04T06:39:34+00:00",
+ "candidate": "click-unique"
+}

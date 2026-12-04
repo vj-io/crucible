@@ -1,0 +1,21 @@
+{
+ "agent": "calibration",
+ "model": "claude-haiku-5-5",
+ "model_resolved": "claude-haiku-5-5",
+ "inputs_digest": "7450438b6356afc7b01370cfa88267cb4a1500dc7fff95f8133044f895e80f86",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Implemented registration order and sort_commands in src/click/core.py; ./crucible-test 2431 passed, 2 exempted failures. No AMBIGUITIES.md.\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..b12ca4f 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1738,10 +1738,20 @@ class Group(Command):\n         subcommand_metavar: str | None = None,\n         chain: bool = False,\n         result_callback: t.Callable[..., t.Any] | None = None,\n+        sort_commands: bool = False,\n         **kwargs: t.Any,\n     ) -> None:\n         super().__init__(name, **kwargs)\n \n+        if not isinstance(sort_commands, bool):\n+            raise TypeError(\n+                f\"'sort_commands' must be a bool, not '{type(sort_commands).__name__}'.\"\n+            )\n+\n+        #: If ``True``, :meth:`list_commands` sorts subcommand names. Otherwise\n+        #: they are listed in the order they were registered.\n+        self.sort_commands = sort_commands\n+\n         if commands is None:\n             commands = {}\n         elif isinstance(commands, abc.Sequence):\n@@ -1964,7 +1974,10 @@ class Group(Command):\n \n     def list_commands(self, ctx: Context) -> list[str]:\n         \"\"\"Returns a list of subcommand names in the order they should appear.\"\"\"\n-        return sorted(self.commands)\n+        if self.sort_commands:\n+            return sorted(self.commands)\n+\n+        return list(self.commands)\n \n     def collect_usage_pieces(self, ctx: Context) -> list[str]:\n         rv = super().collect_usage_pieces(ctx)\n@@ -2188,12 +2201,17 @@ class CommandCollection(Group):\n         return None\n \n     def list_commands(self, ctx: Context) -> list[str]:\n-        rv: set[str] = set(super().list_commands(ctx))\n+        # dict.fromkeys de-duplicates by exact name while keeping the first\n+        # occurrence's position, own commands first, then each source in turn.\n+        rv: dict[str, None] = dict.fromkeys(super().list_commands(ctx))\n \n         for source in self.sources:\n-            rv.update(source.list_commands(ctx))\n+            rv.update(dict.fromkeys(source.list_commands(ctx)))\n+\n+        if self.sort_commands:\n+            return sorted(rv)\n \n-        return sorted(rv)\n+        return list(rv)\n \n \n def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:\n"
+  }
+ },
+ "usage": {
+  "total_tokens": 118668
+ },
+ "cost_usd": null,
+ "seconds": 133.19,
+ "recorded_at": "2026-12-04T06:31:33+00:00",
+ "candidate": "click-registration-order"
+}

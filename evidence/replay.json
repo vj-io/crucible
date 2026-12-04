@@ -5,38 +5,38 @@
  "tasks": [
   {
    "task": "click-check-exit",
-   "a": "d97168bf9faf030c968b1044706e35fdbe4bacb77e4d04138244649800c65253",
-   "b": "d97168bf9faf030c968b1044706e35fdbe4bacb77e4d04138244649800c65253",
+   "a": "e63a30fd576f2adf219d49f3c844db6da8aeeba8a0fa0946d6d53312bc406c26",
+   "b": "e63a30fd576f2adf219d49f3c844db6da8aeeba8a0fa0946d6d53312bc406c26",
    "status": "match"
   },
   {
    "task": "click-default-from",
-   "a": "7f7404ba1090eb1ea334315877a826c66c128345cde0b10aa16e993c89541153",
-   "b": "7f7404ba1090eb1ea334315877a826c66c128345cde0b10aa16e993c89541153",
+   "a": "643dbd94215e7edb6658c2c28ce5b0e0ac3ead5305b0e4b78c819f5d4220da66",
+   "b": "643dbd94215e7edb6658c2c28ce5b0e0ac3ead5305b0e4b78c819f5d4220da66",
    "status": "match"
   },
   {
    "task": "click-keyvalue",
-   "a": "ec8fe1cc903d4e641a9168e40adf4ef2d5f136427935f4a2a2405ba709821dc4",
-   "b": "ec8fe1cc903d4e641a9168e40adf4ef2d5f136427935f4a2a2405ba709821dc4",
+   "a": "a299f4515f40556bb2b666c54e3e0240cab6e0cc8c11bedc1ba7d6abc0f3769a",
+   "b": "a299f4515f40556bb2b666c54e3e0240cab6e0cc8c11bedc1ba7d6abc0f3769a",
    "status": "match"
   },
   {
    "task": "click-registration-order",
-   "a": "4a2136c0f462482fff3a28ad0c7c9f10b387c57f99df3220b671e15e1dc6e9a7",
-   "b": "4a2136c0f462482fff3a28ad0c7c9f10b387c57f99df3220b671e15e1dc6e9a7",
+   "a": "fa5031f1d7cd32c5df176ba095a0c292ebb3a798c1c831d43eeb2f0004c7c6d1",
+   "b": "fa5031f1d7cd32c5df176ba095a0c292ebb3a798c1c831d43eeb2f0004c7c6d1",
    "status": "match"
   },
   {
    "task": "click-table",
-   "a": "cec9c8fcdf513b35d6c9bf84a92ebaf60b9d33f8e8768f8323ff94dd7f3b9726",
-   "b": "cec9c8fcdf513b35d6c9bf84a92ebaf60b9d33f8e8768f8323ff94dd7f3b9726",
+   "a": "73928ef427b8eebdf1bbf64a9ab53d57d3a0e96814a8cc85275730c4acc8253c",
+   "b": "73928ef427b8eebdf1bbf64a9ab53d57d3a0e96814a8cc85275730c4acc8253c",
    "status": "match"
   },
   {
    "task": "click-unique",
-   "a": "f2750c3ae46f835ed75d7dcce91688787e9258e536a68488e7151af1cb204cab",
-   "b": "f2750c3ae46f835ed75d7dcce91688787e9258e536a68488e7151af1cb204cab",
+   "a": "969223008562723f3dfe7b285d81eecb8a613eb25ca13429458000f7ca5bacad",
+   "b": "969223008562723f3dfe7b285d81eecb8a613eb25ca13429458000f7ca5bacad",
    "status": "match"
   }
  ],

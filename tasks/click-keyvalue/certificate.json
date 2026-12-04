@@ -2,7 +2,7 @@
  "task_id": "click-keyvalue",
  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
  "repository": "https://github.com/pallets/click",
- "package_sha256": "ec8fe1cc903d4e641a9168e40adf4ef2d5f136427935f4a2a2405ba709821dc4",
+ "package_sha256": "a299f4515f40556bb2b666c54e3e0240cab6e0cc8c11bedc1ba7d6abc0f3769a",
  "slot": {
   "id": "s01",
   "subsystem": "param-types",
@@ -977,8 +977,30 @@
   "mutants": [],
   "pass": true
  },
- "solve_rates": {},
- "difficulty": "unknown",
+ "solve_rates": {
+  "claude-haiku-5-5": "3/3",
+  "claude-sonnet-5-5": "3/3"
+ },
+ "difficulty": "easy",
+ "calibration": {
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-5"
+  ],
+  "attempts": 3,
+  "overall": "6/6",
+  "excluded": 0,
+  "rule": "overall rate = attempts scoring 1.0 / attempts evaluated, over every model and attempt; easy if >= 2/3, medium if >= 1/3, otherwise hard; unknown if fewer than half the planned attempts were evaluated (docs/DECISIONS.md)",
+  "ledger_keys": [
+   "6740bfd49eb5781b0d6c4b3c161c46aed7bf1f0e4fc84d13c1cf9b131c9559b5",
+   "1cfa2af64d9c85f8ae90e9d63b72b4afd8b79095b291a173414441247397ca73",
+   "9366589b031642457e3c2ba3b7b1f6491f4ef8bb670f8c9ef10a344419c6c854",
+   "8a59583af5dd23377d1ed15a75ae0755a60497fa7d3926b77e894e0fc5a567fb",
+   "a29db7907a151374e2b57213d274b0f7ab8a9f581dacb1f42fdf05e5eecb7f5d",
+   "433cb69a94ff3891381b8fff4c031cd1838c17bebdf2049e54bb4eeac18087cf"
+  ],
+  "evidence": "evidence/click-keyvalue/calibration.json"
+ },
  "provenance": {
   "models": {
    "repair": [
@@ -989,6 +1011,10 @@
    ],
    "judge": [
     "claude-opus-5-5"
+   ],
+   "calibration": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
    ],
    "breaker": [
     "claude-opus-5-5"

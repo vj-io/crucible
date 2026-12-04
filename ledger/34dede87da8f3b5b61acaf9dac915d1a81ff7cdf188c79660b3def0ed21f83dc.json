@@ -1,0 +1,21 @@
+{
+ "agent": "calibration",
+ "model": "claude-sonnet-5-5",
+ "model_resolved": "claude-sonnet-5-5",
+ "inputs_digest": "2afa1094854887f6d5eaa122005e2ea411785d50e3a1ee8d24fed846d49d0193",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added unique to click.Option in src/click/core.py; ./crucible-test 2433 passed. No AMBIGUITIES.md.\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..a7243f9 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -899,7 +899,10 @@ class Context:\n                     # instead.\n                     if default_value is UNSET:\n                         default_value = None\n-                    kwargs[param.name] = param.type_cast_value(ctx, default_value)\n+                    cast_value = param.type_cast_value(ctx, default_value)\n+                    if param.unique:\n+                        param._check_unique(ctx, cast_value)\n+                    kwargs[param.name] = cast_value\n \n             # Track all kwargs as params, so that forward() will pass\n             # them on in subsequent calls.\n@@ -2637,6 +2640,31 @@ class Parameter(ABC):\n \n         return False\n \n+    unique: bool = False\n+\n+    def _check_unique(self, ctx: Context, value: t.Any) -> None:\n+        \"\"\"Raise :exc:`BadParameter` for the first value equal to an earlier one.\"\"\"\n+        seen: set[t.Any] = set()\n+        others: list[t.Any] = []\n+        for v in value:\n+            if v == v:  # NaN is never equal to anything, so never a repeat.\n+                try:\n+                    if v in seen:\n+                        raise BadParameter(\n+                            f\"Value {v!r} was given more than once.\",\n+                            ctx=ctx,\n+                            param=self,\n+                        )\n+                    seen.add(v)\n+                    continue\n+                except TypeError:  # unhashable\n+                    pass\n+                if any(v == o for o in others):\n+                    raise BadParameter(\n+                        f\"Value {v!r} was given more than once.\", ctx=ctx, param=self\n+                    )\n+                others.append(v)\n+\n     def process_value(self, ctx: Context, value: t.Any) -> t.Any:\n         \"\"\"Process the value of this parameter:\n \n@@ -2664,6 +2692,9 @@ class Parameter(ABC):\n         if self.required and self.value_is_missing(value):\n             raise MissingParameter(ctx=ctx, param=self)\n \n+        if self.unique and value is not UNSET:\n+            self._check_unique(ctx, value)\n+\n         if self.callback is not None:\n             # Legacy case: UNSET is not exposed directly to the callback, but converted\n             # to None.\n@@ -2999,6 +3030,7 @@ class Option(Parameter):\n         show_choices: bool = True,\n         show_envvar: bool = False,\n         deprecated: bool | str = False,\n+        unique: bool = False,\n         **attrs: t.Any,\n     ) -> None:\n         super().__init__(\n@@ -3046,6 +3078,9 @@ class Option(Parameter):\n         # without reintroducing parallel \"was it explicit?\" tracking.\n         self.flag_value = flag_value\n         self.count = count\n+        self.unique = unique\n+        if unique and not multiple:\n+            raise TypeError(\"'unique' is only valid with 'multiple'.\")\n         if count and self.default is UNSET:\n             self.default = 0\n \n"
+  }
+ },
+ "usage": {
+  "total_tokens": 91161
+ },
+ "cost_usd": null,
+ "seconds": 127.31,
+ "recorded_at": "2026-12-04T06:39:34+00:00",
+ "candidate": "click-unique"
+}

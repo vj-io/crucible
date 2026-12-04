@@ -276,6 +276,7 @@ Ledger totals (from `evidence/ledger_index.json`):
 | --- | --- | --- | --- | --- |
 | ablator | 29 | not measured yet | not measured yet | 6226 |
 | breaker | 24 | not measured yet | not measured yet | 16396 |
+| calibration | 36 | not measured yet | not measured yet | 4889 |
 | judge | 34 | not measured yet | not measured yet | 4170 |
 | repair | 29 | not measured yet | not measured yet | 8892 |
 | setter | 8 | not measured yet | not measured yet | 2917 |
@@ -283,8 +284,9 @@ Ledger totals (from `evidence/ledger_index.json`):
 
 | Model | Calls | Input tokens | Output tokens | Seconds |
 | --- | --- | --- | --- | --- |
+| claude-haiku-5-5 | 18 | not measured yet | not measured yet | 2731 |
 | claude-opus-5-5 | 95 | not measured yet | not measured yet | 32374 |
-| claude-sonnet-5-5 | 51 | not measured yet | not measured yet | 8560 |
+| claude-sonnet-5-5 | 69 | not measured yet | not measured yet | 10717 |
 <!-- crucible:numbers:end -->
 
 ### Build tools
@@ -493,10 +495,12 @@ What this does and does not show:
 
 ## 10. Limits and what is not measured
 
-- **Difficulty calibration.** `task.toml` says `difficulty = "unknown"`
-  unless `make calibrate` ran. The one data point is the blind solver's
-  best reward per task (G5), in the README's shipped-task table: one solver
-  model, not a calibration over agents.
+- **Difficulty calibration.** `make calibrate` ran for the six click tasks:
+  three blind-solver attempts each on `claude-haiku-5-5` and
+  `claude-sonnet-5-5` (`evidence/calibration.json`). All six measured easy,
+  so the set does not show how the factory separates harder tasks, and six
+  attempts per task make the labels coarse. No gate aims at a target
+  difficulty. The zod and jsoncpp tasks say `difficulty = "unknown"`.
 - **Selective in-process forgery** (section 3) is a stated limit; no gate
   detects it.
 - **Bridge confinement** (section 5) rests on instruction, not on an
@@ -513,5 +517,5 @@ What this does and does not show:
 Headline measures with no value in `evidence/summary.json`, generated:
 
 <!-- crucible:numbers:start unmeasured -->
-Not measured in this run: Agent solve rate (calibration); Model cost per shipped task.
+Not measured in this run: Model cost per shipped task.
 <!-- crucible:numbers:end -->

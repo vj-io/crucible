@@ -25,21 +25,21 @@
     "tests/test_value_hints_feature.py:5: AssertionError",
     "=========================== short test summary info ============================",
     "FAILED tests/test_value_hints_feature.py::test_r5_source_limit - AssertionErr...",
-    "1 failed, 2477 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.90s",
+    "1 failed, 2477 passed, 24 skipped, 31000 deselected, 1 xfailed in 20.02s",
     "pytest exit code: 1"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 33.1,
-  "environment_setup": 3.76,
+  "total": 74.26,
+  "environment_setup": 12.7,
   "agent_setup": 0.0,
-  "agent_execution": 0.73,
-  "verifier": 23.78
+  "agent_execution": 1.99,
+  "verifier": 49.31
  },
- "trial": "jobs/click-unique/oracle-2/2026-12-03__00-47-41/click-unique__qriCKnK",
+ "trial": "jobs/click-unique/oracle-2/2026-12-04__14-12-59/click-unique__pTzHKdx",
  "agent": "oracle",
  "exit": 0,
- "wall_seconds": 40.08
+ "wall_seconds": 96.34
 }

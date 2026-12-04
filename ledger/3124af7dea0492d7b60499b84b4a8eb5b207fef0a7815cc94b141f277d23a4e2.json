@@ -1,0 +1,21 @@
+{
+ "agent": "calibration",
+ "model": "claude-haiku-5-5",
+ "model_resolved": "claude-haiku-5-5",
+ "inputs_digest": "461d6c238eefa4ce2e573f16dcd075b9843dba5231319a1d235cbab25e3fa0e0",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Implemented unique for click.Option in src/click/core.py; ./crucible-test 2433 passed. No AMBIGUITIES.md.\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..5e85af0 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -900,6 +900,7 @@ class Context:\n                     if default_value is UNSET:\n                         default_value = None\n                     kwargs[param.name] = param.type_cast_value(ctx, default_value)\n+                    param._check_unique(ctx, kwargs[param.name])\n \n             # Track all kwargs as params, so that forward() will pass\n             # them on in subsequent calls.\n@@ -2619,6 +2620,13 @@ class Parameter(ABC):\n \n         return convert(value)\n \n+    def _check_unique(self, ctx: Context, value: t.Any) -> None:\n+        \"\"\"Hook for :class:`Option` to reject repeated converted values. Runs on the\n+        type-cast value, before the required check and the callback.\n+\n+        :meta private:\n+        \"\"\"\n+\n     def value_is_missing(self, value: t.Any) -> bool:\n         \"\"\"A value is considered missing if:\n \n@@ -2661,6 +2669,8 @@ class Parameter(ABC):\n         else:\n             value = self.type_cast_value(ctx, value)\n \n+        self._check_unique(ctx, value)\n+\n         if self.required and self.value_is_missing(value):\n             raise MissingParameter(ctx=ctx, param=self)\n \n@@ -2999,6 +3009,7 @@ class Option(Parameter):\n         show_choices: bool = True,\n         show_envvar: bool = False,\n         deprecated: bool | str = False,\n+        unique: bool = False,\n         **attrs: t.Any,\n     ) -> None:\n         super().__init__(\n@@ -3053,6 +3064,7 @@ class Option(Parameter):\n         self.show_default = show_default\n         self.show_choices = show_choices\n         self.show_envvar = show_envvar\n+        self.unique = unique\n \n         # Phase 5: validate. Raises on illegal kwarg combinations.\n         self._validate(prompt, deprecated)\n@@ -3196,6 +3208,8 @@ class Option(Parameter):\n                 raise TypeError(\"'count' is not valid with 'multiple'.\")\n             if self.is_flag:\n                 raise TypeError(\"'count' is not valid with 'is_flag'.\")\n+        if self.unique and not self.multiple:\n+            raise TypeError(\"'unique' is only valid with 'multiple'.\")\n \n     def to_info_dict(self) -> dict[str, t.Any]:\n         \"\"\"\n@@ -3680,6 +3694,22 @@ class Option(Parameter):\n \n         return value, source\n \n+    def _check_unique(self, ctx: Context, value: t.Any) -> None:\n+        if not self.unique:\n+            return\n+\n+        # Plain ``==`` rather than ``in``: ``in`` treats identical objects as equal,\n+        # which would reject ``nan`` repeated as the same object.\n+        for i, item in enumerate(value):\n+            if any(earlier == item for earlier in value[:i]):\n+                raise BadParameter(\n+                    _(\"Value {value} was given more than once.\").format(\n+                        value=repr(item)\n+                    ),\n+                    ctx=ctx,\n+                    param=self,\n+                )\n+\n     def process_value(self, ctx: Context, value: t.Any) -> t.Any:\n         # process_value has to be overridden on Options in order to capture\n         # `value == UNSET` cases before `type_cast_value()` gets called.\n"
+  }
+ },
+ "usage": {
+  "total_tokens": 130658
+ },
+ "cost_usd": null,
+ "seconds": 152.57,
+ "recorded_at": "2026-12-04T06:39:34+00:00",
+ "candidate": "click-unique"
+}

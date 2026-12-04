@@ -167,6 +167,7 @@ def tasks(root: Path) -> str:
             if isinstance(s.get("reward"), int | float)
         ]
         best = max(solved, key=lambda s: s["reward"]) if solved else None
+        cal = cert.get("calibration") or {}
         rows.append(
             [
                 f"`{d.name}`",
@@ -178,6 +179,9 @@ def tasks(root: Path) -> str:
                 len(f2p) if f2p is not None else None,
                 f"{max(rewards):.2f}" if rewards else None,
                 f"{best['reward']:.2f} ({best.get('model')})" if best else None,
+                f"{cert.get('difficulty')} ({cal['overall']})"
+                if cal.get("overall")
+                else None,
             ]
         )
     head = [
@@ -189,7 +193,8 @@ def tasks(root: Path) -> str:
         "Requirements",
         "Fail-to-pass tests",
         "Highest wrong-patch reward",
-        "Blind solver reward, G5 (one solver, not a calibration)",
+        "Blind solver reward, G5",
+        "Difficulty, measured (attempts at 1.0)",
     ]
     return _table(head, rows) if rows else f"No tasks yet: {NM}.\n"
 

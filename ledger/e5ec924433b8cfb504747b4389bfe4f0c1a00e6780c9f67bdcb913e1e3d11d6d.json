@@ -1,0 +1,21 @@
+{
+ "agent": "calibration",
+ "model": "claude-sonnet-5-5",
+ "model_resolved": "claude-sonnet-5-5",
+ "inputs_digest": "1cee0e5828020a32a1660b6b5946ee2b0126cabf5ffffd139716167177b4d06e",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added Result.check_exit(code=0) to src/click/testing.py following R1-R12; tests/test_testing.py passes. No AMBIGUITIES.md.\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/testing.py b/src/click/testing.py\nindex 58696e9..1eb46df 100644\n--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -291,6 +291,59 @@ class Result:\n             \"\\r\\n\", \"\\n\"\n         )\n \n+    def check_exit(self, code: t.Any = 0) -> Result:\n+        \"\"\"Check that the command exited with an expected code and did not\n+        crash with an unhandled exception. Returns this result, or raises\n+        :exc:`AssertionError` with the codes, exception and output.\n+\n+        :param code: An int, or a collection of ints, of accepted exit codes.\n+        \"\"\"\n+\n+        def is_int(v: t.Any) -> bool:\n+            # type() rather than isinstance(): ignores a spoofed __class__.\n+            tp = type(v)\n+            return issubclass(tp, int) and not issubclass(tp, bool)\n+\n+        if issubclass(type(code), (tuple, list, set, frozenset, range)):\n+            for member in code:\n+                if not is_int(member):\n+                    raise TypeError(\n+                        \"code must be an int or a collection of ints, \"\n+                        f\"not {type(member).__name__!r}.\"\n+                    )\n+            codes = sorted({int(c) for c in code})\n+            if not codes:\n+                raise ValueError(\"code must not be empty.\")\n+        elif is_int(code):\n+            codes = [int(code)]\n+        else:\n+            raise TypeError(\n+                \"code must be an int or a collection of ints, \"\n+                f\"not {type(code).__name__!r}.\"\n+            )\n+\n+        exc = self.exception\n+        unhandled = exc is not None and not isinstance(exc, SystemExit)\n+        if not unhandled and self.exit_code in codes:\n+            return self\n+\n+        names = [f\"{c:d}\" for c in codes]\n+        expected = (\n+            names[0] if len(names) == 1 else \", \".join(names[:-1]) + \" or \" + names[-1]\n+        )\n+        lines = [\n+            f\"Expected exit code {expected}, got {self.exit_code:d}\"\n+            + (\" from an unhandled exception.\" if unhandled else \".\")\n+        ]\n+        if unhandled:\n+            lines.append(f\"Exception: {exc!r}\")\n+        out = self.output.rstrip(\"\\n\")\n+        lines.append(f\"Output:\\n{out}\" if out else \"Output: (empty)\")\n+        error = AssertionError(\"\\n\".join(lines))\n+        if unhandled:\n+            raise error from exc\n+        raise error\n+\n     @property\n     def stdout(self) -> str:\n         \"\"\"The standard output as unicode string.\"\"\"\n"
+  }
+ },
+ "usage": {
+  "total_tokens": 85113
+ },
+ "cost_usd": null,
+ "seconds": 87.46,
+ "recorded_at": "2026-12-04T04:58:17+00:00",
+ "candidate": "click-check-exit"
+}

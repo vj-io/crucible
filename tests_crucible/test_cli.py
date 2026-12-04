@@ -6,6 +6,8 @@ import json
 import subprocess
 import sys
 
+import pytest
+
 from crucible import cli
 from crucible.config import ROOT
 
@@ -32,10 +34,11 @@ def test_codemap_prints_counts(tmp_path, capsys):
     assert summary["modules"] >= 15 and summary["public_symbols"] > 150
 
 
-def test_unbuilt_commands_exit_2(capsys):
-    for cmd in ("calibrate", "audit"):
-        assert cli.main([cmd]) == 2
-        assert "not built yet" in capsys.readouterr().out
+def test_audit_is_not_a_command(capsys):
+    # The novelty-audit stage was never built; its stub is gone.
+    with pytest.raises(SystemExit) as e:
+        cli.main(["audit"])
+    assert e.value.code == 2 and "invalid choice: 'audit'" in capsys.readouterr().err
 
 
 def test_forge_without_a_plan_says_so(tmp_path, capsys):
@@ -66,9 +69,9 @@ def test_report_compare(tmp_path, capsys):
 
 def test_module_entry_point():
     r = subprocess.run(
-        [sys.executable, "-m", "crucible", "calibrate"],
+        [sys.executable, "-m", "crucible", "--help"],
         cwd=ROOT,
         capture_output=True,
         text=True,
     )
-    assert r.returncode == 2 and "not built yet" in r.stdout
+    assert r.returncode == 0 and "calibrate" in r.stdout and "audit" not in r.stdout

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T07:06:27+00:00",
+ "generated_at": "2026-12-04T14:11:37+00:00",
  "tasks_without_candidate_record": [],
  "headline": {
   "tasks_shipped": {
@@ -70,15 +70,18 @@
    ]
   },
   "agent_solve_rate": {
-   "value": null,
-   "display": "not measured",
+   "value": {
+    "claude-haiku-5-5": "17/18",
+    "claude-sonnet-5-5": "17/18"
+   },
+   "display": "claude-haiku-5-5 17/18, claude-sonnet-5-5 17/18",
    "source": [
     "tasks/*/certificate.json"
    ]
   },
   "model_call_seconds_per_shipped_task": {
-   "value": 6822.328333,
-   "display": "6822 s",
+   "value": 7637.083333,
+   "display": "7637 s",
    "source": [
     "evidence/ledger_index.json"
    ]
@@ -91,8 +94,8 @@
    ]
   },
   "model_calls": {
-   "value": 146,
-   "display": "146",
+   "value": 182,
+   "display": "182",
    "source": [
     "evidence/ledger_index.json"
    ]
@@ -125,8 +128,8 @@
    ]
   },
   "model_call_hours_per_shipped_task": {
-   "value": 1.9,
-   "display": "1.9 h",
+   "value": 2.12,
+   "display": "2.1 h",
    "source": [
     "evidence/ledger_index.json"
    ]

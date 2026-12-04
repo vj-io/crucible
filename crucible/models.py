@@ -126,6 +126,7 @@ class Certificate(BaseModel):
     judge: dict = Field(default_factory=dict)
     solve_rates: dict[str, str] = Field(default_factory=dict)  # model -> "2/3"
     difficulty: str = "unknown"
+    calibration: dict = Field(default_factory=dict)  # models, rates, ledger keys
     provenance: dict = Field(
         default_factory=dict
     )  # models, ledger keys, repairs, human_edits

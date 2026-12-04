@@ -1,0 +1,97 @@
+{
+ "task": "click-unique",
+ "models": [
+  "claude-haiku-5-5",
+  "claude-sonnet-5-5"
+ ],
+ "attempts": 3,
+ "rule": "overall rate = attempts scoring 1.0 / attempts evaluated, over every model and attempt; easy if >= 2/3, medium if >= 1/3, otherwise hard; unknown if fewer than half the planned attempts were evaluated (docs/DECISIONS.md)",
+ "per_model": {
+  "claude-haiku-5-5": {
+   "solved": 3,
+   "evaluated": 3,
+   "rate": "3/3"
+  },
+  "claude-sonnet-5-5": {
+   "solved": 2,
+   "evaluated": 3,
+   "rate": "2/3"
+  }
+ },
+ "overall": {
+  "solved": 5,
+  "evaluated": 6,
+  "rate": "5/6"
+ },
+ "planned": 6,
+ "excluded": 0,
+ "difficulty": "easy",
+ "rows": [
+  {
+   "model": "claude-haiku-5-5",
+   "attempt": 1,
+   "reward": 1.0,
+   "solved": true,
+   "excluded": null,
+   "reason": "ok",
+   "seconds": 152.57,
+   "ledger_key": "3124af7dea0492d7b60499b84b4a8eb5b207fef0a7815cc94b141f277d23a4e2",
+   "model_resolved": "claude-haiku-5-5"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "attempt": 2,
+   "reward": 1.0,
+   "solved": true,
+   "excluded": null,
+   "reason": "ok",
+   "seconds": 150.36,
+   "ledger_key": "f8d02534dd1bcd0009bf60fdedea47d97c8566d21b183041b1bff74d07c507d0",
+   "model_resolved": "claude-haiku-5-5"
+  },
+  {
+   "model": "claude-haiku-5-5",
+   "attempt": 3,
+   "reward": 1.0,
+   "solved": true,
+   "excluded": null,
+   "reason": "ok",
+   "seconds": 116.96,
+   "ledger_key": "b1d184aae235242b417a7db330206bf9f257ab52c292d9c4dcde928a4a03f12f",
+   "model_resolved": "claude-haiku-5-5"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "attempt": 1,
+   "reward": 1.0,
+   "solved": true,
+   "excluded": null,
+   "reason": "ok",
+   "seconds": 127.31,
+   "ledger_key": "34dede87da8f3b5b61acaf9dac915d1a81ff7cdf188c79660b3def0ed21f83dc",
+   "model_resolved": "claude-sonnet-5-5"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "attempt": 2,
+   "reward": 0.976744,
+   "solved": false,
+   "excluded": null,
+   "reason": "ok",
+   "seconds": 122.54,
+   "ledger_key": "d2708202922a0bd1d544079b60ef8354fa6df804113a5b9396d5e246cc4904d5",
+   "model_resolved": "claude-sonnet-5-5"
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "attempt": 3,
+   "reward": 1.0,
+   "solved": true,
+   "excluded": null,
+   "reason": "ok",
+   "seconds": 141.97,
+   "ledger_key": "ca35b898fd71ee59349604a282eae08594a817a8bfc993e17f583a63e49f86b8",
+   "model_resolved": "claude-sonnet-5-5"
+  }
+ ]
+}
