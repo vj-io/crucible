@@ -34,9 +34,9 @@ Each name links to its longer section under
 | Criterion | Weight | Claim | Evidence | Re-check |
 | --- | --- | --- | --- | --- |
 | [Working Implementation](#working-implementation-25) | 25% | Tasks shipped: 6 of 8 planned, manual edits: 0. Tasks with nop 0.0 and oracle 1.0 in all Harbor runs: 6 of 6 tasks | `evidence/<task>/harbor/summary.json`, `evidence/verify.json` | `make verify ARGS=--harbor` |
-| [Accuracy & Validation](#accuracy--validation-25) | 25% | Wrong patches scoring 1.0: not measured yet (repairs saw them). Mutation score 1.00 (1 mutant the judge ruled equivalent left out). Tamper probes blocked in `make verify`: not measured yet | `evidence/<task>/wrong_patches/`, `mutation.json`, `tamper_probes/` | `make verify` |
+| [Accuracy & Validation](#accuracy--validation-25) | 25% | Wrong patches scoring 1.0: 0 of 350 (repairs saw them). Mutation score 1.00 (1 mutant the judge ruled equivalent left out). Tamper probes blocked in `make verify`: 54 of 54 (9 per task) | `evidence/<task>/wrong_patches/`, `mutation.json`, `tamper_probes/` | `make verify` |
 | [Meaningful Variation](#meaningful-variation-20) | 20% | Subsystems: 6, change kinds: 3. Solutions passing another task's feature tests: 0 of 30 pairings | `evidence/set/variation.json`, `evidence/set/cross_task.json` | `make verify` (cross-task check) |
-| [Originality & Engineering](#originality--engineering-15) | 15% | The factory attacks its own tasks: requirement ablation, mutants, a breaker agent, tamper probes, a blind solver. Packages rebuilt byte-identical from the ledger: not measured yet | `evidence/replay.json`, `evidence/<task>/` | `make replay` |
+| [Originality & Engineering](#originality--engineering-15) | 15% | The factory attacks its own tasks: requirement ablation, mutants, a breaker agent, tamper probes, a blind solver. Packages rebuilt byte-identical from the ledger: 6 of 6 packages | `evidence/replay.json`, `evidence/<task>/` | `make replay` |
 | [Practical Impact & Clarity](#practical-impact--clarity-15) | 15% | The same gates on other repositories, tasks shipped: jsoncpp 5 of 8 planned; zod 0 of 8 planned. Run numbers in this file are generated from `evidence/`, and CI checks that they match | `portability/<repo>/evidence/summary.json` | `python tools/sync_docs.py --check` |
 <!-- crucible:numbers:end -->
 
@@ -53,11 +53,15 @@ named under [What the numbers do not show](#what-the-numbers-do-not-show).
 | Candidates rejected | 2 |
 | Tasks with nop 0.0 and oracle 1.0 in all Harbor runs | 6 of 6 tasks |
 | Wrong patches tried (repairs saw them; not held out) | 350 |
+| Wrong patches scoring 1.0 (same set, not held out) | 0 of 350 |
 | Highest reward of any wrong patch (below 1.0: a feature test failed) | 0.99 |
 | Mutation score | 1.00 (1 mutant the judge ruled equivalent left out) |
 | Tamper probes blocked, forge gate G9 | 36 of 36 |
+| Tamper probes blocked, `make verify` | 54 of 54 (9 per task) |
 | Independent second solutions at reward 1.0 | 5 (in 5 of 6 tasks) |
+| Packages rebuilt byte-identical from the ledger, `make replay` | 6 of 6 packages |
 | Model calls | 146 |
+| Model-call time per shipped task, summed over parallel calls | 1.9 h |
 
 Rejected candidates by gate: G11 leak (1), G16 variation (1). Planned: 8.
 <!-- crucible:numbers:end -->
@@ -299,7 +303,7 @@ calibrated: no agent was run against the tasks for a solve rate
 shipped-task table is the one data point, from one solver model.
 
 <!-- crucible:numbers:start unmeasured -->
-Not measured in this run: Wrong patches scoring 1.0 (same set, not held out); Tamper probes blocked, `make verify`; Packages rebuilt byte-identical from the ledger, `make replay`; Agent solve rate (calibration); Model-call time per shipped task, summed over parallel calls; Model cost per shipped task.
+Not measured in this run: Agent solve rate (calibration); Model cost per shipped task.
 <!-- crucible:numbers:end -->
 
 Model cost was not measured: the bridge reports no cost, and for some calls

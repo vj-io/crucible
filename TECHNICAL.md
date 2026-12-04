@@ -513,5 +513,5 @@ What this does and does not show:
 Headline measures with no value in `evidence/summary.json`, generated:
 
 <!-- crucible:numbers:start unmeasured -->
-Not measured in this run: Wrong patches scoring 1.0 (same set, not held out); Tamper probes blocked, `make verify`; Packages rebuilt byte-identical from the ledger, `make replay`; Agent solve rate (calibration); Model-call time per shipped task, summed over parallel calls; Model cost per shipped task.
+Not measured in this run: Agent solve rate (calibration); Model cost per shipped task.
 <!-- crucible:numbers:end -->

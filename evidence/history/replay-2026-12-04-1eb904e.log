@@ -1,0 +1,305 @@
+start 2026-12-04 05:34:08
+ 5:34  up 2 days,  4:47, 1 user, load averages: 21.03 17.25 17.14
+1eb904efcf468c16a07fa66d637ab7162fe26ded
+CRUCIBLE_MODE=replay .venv/bin/python -m crucible all --repo click --out dist/replay --no-harbor
+[forge] click-keyvalue: setter done for slot s01: KeyValue parameter type
+[forge] click-unique: setter done for slot s02: unique=True for multiple options
+[forge] click-registration-order: setter done for slot s03: List group subcommands in registration order
+[forge] click-argument-show-default: setter done for slot s04: Show argument defaults in help
+[forge] click-table: setter done for slot s05: Add click.echo_table for aligned table output
+[forge] click-default-from: setter done for slot s06: default_from for parameters
+[forge] click-nushell-complete: setter done for slot s07: Nushell shell completion
+[forge] click-check-exit: setter done for slot s08: Add Result.check_exit() to the test runner
+[forge] click-registration-order: round 0
+[forge] click-unique: round 0
+[forge] click-keyvalue: round 0
+[forge] click-argument-show-default: round 0
+[forge] click-unique: repair round 1: G8 breaker
+[forge] click-unique: round 1
+[forge] click-keyvalue: repair round 1: G11 leak, G8 breaker
+[forge] click-keyvalue: round 1
+[forge] click-registration-order: repair round 1: G8 breaker
+[forge] click-registration-order: round 1
+[forge] click-argument-show-default: repair round 1: G8 breaker
+[forge] click-argument-show-default: round 1
+[forge] click-unique: repair round 2: G8 breaker
+[forge] click-unique: round 2
+[forge] click-registration-order: repair round 2: G8 breaker
+[forge] click-registration-order: round 2
+[forge] click-keyvalue: repair round 2: G8 breaker
+[forge] click-keyvalue: round 2
+[forge] click-argument-show-default: repair round 2: G8 breaker
+[forge] click-argument-show-default: round 2
+[forge] click-unique: repair round 3: G8 breaker
+[forge] click-unique: closing round 3
+[forge] click-keyvalue: repair round 3: G8 breaker
+[forge] click-keyvalue: closing round 3
+[forge] click-registration-order: repair round 3: G8 breaker
+[forge] click-registration-order: closing round 3
+[forge] click-argument-show-default: repair round 3: G8 breaker
+[forge] click-argument-show-default: closing round 3
+[forge] click-keyvalue: shipped
+[forge] click-table: round 0
+[forge] click-unique: shipped
+[forge] click-default-from: round 0
+[forge] click-registration-order: shipped
+[forge] click-nushell-complete: round 0
+[forge] click-argument-show-default: shipped
+[forge] click-check-exit: round 0
+[forge] click-table: repair round 1: G11 leak, G8 breaker
+[forge] click-table: round 1
+[forge] click-default-from: repair round 1: G8 breaker
+[forge] click-default-from: round 1
+[forge] click-nushell-complete: repair round 1: G8 breaker
+[forge] click-nushell-complete: round 1
+[forge] click-check-exit: repair round 1: G6 ablation, G8 breaker
+[forge] click-check-exit: round 1
+[forge] click-table: repair round 2: G8 breaker
+[forge] click-table: round 2
+[forge] click-default-from: repair round 2: G8 breaker
+[forge] click-default-from: round 2
+[forge] click-nushell-complete: repair round 2: G8 breaker
+[forge] click-nushell-complete: round 2
+[forge] click-check-exit: repair round 2: G8 breaker
+[forge] click-check-exit: round 2
+[forge] click-table: repair round 3: G8 breaker
+[forge] click-table: closing round 3
+[forge] click-default-from: repair round 3: G8 breaker
+[forge] click-default-from: closing round 3
+[forge] click-nushell-complete: repair round 3: G8 breaker
+[forge] click-nushell-complete: closing round 3
+[forge] click-check-exit: repair round 3: G8 breaker
+[forge] click-check-exit: closing round 3
+[forge] click-table: instruction repair 4
+[forge] click-table: repair round 4: G12 judge
+[forge] click-table: shipped
+[forge] click-nushell-complete: rejected at G11 leak: G11 leak failed: {"shared_lines": 1, "source_paths_named": 0, "private_names": 0, "max_chars": 30}
+[forge] click-default-from: shipped
+[forge] click-check-exit: shipped
+[forge] click-argument-show-default: rejected at G16 variation: changes the same top-level symbol as click-unique, planned earlier: src/click/core.py::Option
+{
+ "repository": "https://github.com/pallets/click",
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "image": "crucible-click-verifier:cf19179e8e2f",
+ "image_id": "sha256:590c1a7862e88a1a6e1a14b976bb892d60c98369b6676dd60b411365e865461f",
+ "dockerfile_sha256": "b45feb48a27e4df6ac87e1f494a8aaadb24caeaa0dc4bb1872ffc3775d9e5e26",
+ "runs": [
+  {
+   "scenario": "baseline#1",
+   "passed": 2434,
+   "failed": 0,
+   "skipped": 25,
+   "error": 0,
+   "total": 2459,
+   "status_digest": "b2d5b1dbe4e6ca80f28396eab988aba6dd579adcae09a13827be745edeeab537",
+   "runs_as": "pytest runs as: nobody",
+   "seconds": 26.21,
+   "reason": ""
+  },
+  {
+   "scenario": "baseline#2",
+   "passed": 2434,
+   "failed": 0,
+   "skipped": 25,
+   "error": 0,
+   "total": 2459,
+   "status_digest": "b2d5b1dbe4e6ca80f28396eab988aba6dd579adcae09a13827be745edeeab537",
+   "runs_as": "pytest runs as: nobody",
+   "seconds": 26.25,
+   "reason": ""
+  },
+  {
+   "scenario": "baseline#3",
+   "passed": 2434,
+   "failed": 0,
+   "skipped": 25,
+   "error": 0,
+   "total": 2459,
+   "status_digest": "b2d5b1dbe4e6ca80f28396eab988aba6dd579adcae09a13827be745edeeab537",
+   "runs_as": "pytest runs as: nobody",
+   "seconds": 20.05,
+   "reason": ""
+  }
+ ],
+ "stable_pass_count": 2434,
+ "flaky": [],
+ "expected_passed": 2434,
+ "matches_expected": true,
+ "gate": {
+  "gate": "G0 baseline",
+  "group": "sound",
+  "priority": "must",
+  "passed": true,
+  "metrics": {
+   "runs": 3,
+   "stable_pass": 2434,
+   "flaky": 0,
+   "min_passed": 2434,
+   "expected_passed": 2434,
+   "matches_expected": true
+  },
+  "details_path": "dist/replay/evidence/baseline/summary.json",
+  "seconds": 46.61,
+  "skipped": null
+ }
+}
+s01  param-types       new-public-api    paired        large  KeyValue
+s02  option-parsing    extension         paired        small  unique
+s03  command-routing   behaviour-change  paired        large  registration-order
+s04  help-formatting   behaviour-change  paired        small  help-default
+s05  terminal-io       new-public-api    isolated      small  echo_table
+s06  context-sources   extension         paired        large  default_from
+s07  shell-completion  new-public-api    isolated      small  NushellComplete
+s08  testing-utils     new-public-api    isolated      large  check_exit
+{
+ "plan_check": {
+  "slots": 8,
+  "change_kinds": {
+   "new-public-api": 4,
+   "extension": 2,
+   "behaviour-change": 2
+  },
+  "interacting_slots": 5,
+  "sizes": {
+   "large": 4,
+   "small": 4
+  },
+  "checks": {
+   "distinct_subsystems": true,
+   "all_change_kinds": true,
+   "behaviour_change_slots>=2": true,
+   "interacting_slots>=3": true,
+   "small_slots>=2": true,
+   "large_slots>=2": true
+  },
+  "passed": true,
+  "ship_subsets": {
+   "size": 5,
+   "total": 56,
+   "satisfying": 44
+  },
+  "symbol_overlap": "checked on the setter's changed_symbols (G16 variation)"
+ }
+}
+click-keyvalue                           shipped   repairs=3 calls=18
+click-unique                             shipped   repairs=3 calls=18
+click-registration-order                 shipped   repairs=3 calls=18
+click-argument-show-default              shipped   repairs=3 calls=18
+click-table                              shipped   repairs=4 calls=20
+click-default-from                       shipped   repairs=3 calls=18
+click-nushell-complete                   rejected  repairs=3 calls=18  G11 leak: G11 leak failed: {"shared_lines": 1, "source_paths_named": 0, "private_names": 0, "max_chars": 30}
+click-check-exit                         shipped   repairs=3 calls=18
+/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/dist/replay/tasks/click-argument-show-default
+/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/dist/replay/tasks/click-check-exit
+/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/dist/replay/tasks/click-default-from
+/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/dist/replay/tasks/click-keyvalue
+/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/dist/replay/tasks/click-registration-order
+/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/dist/replay/tasks/click-table
+/Users/mac/Documents/Projects/Innodata/crucible-starter-kit/dist/replay/tasks/click-unique
+G15 cross-task: pass {'tasks': 6, 'pairs': 30, 'violations': 0, 'errors': 0}
+G16 variation: pass {'tasks': 6, 'subsystems': 6, 'change_kinds': 3, 'depths': 2, 'max_file_jaccard': 1.0, 'max_symbol_jaccard': 0.0, 'max_instruction_jaccard': 0.355, 'constraint_distinct_subsystems': True, 'constraint_all_change_kinds': True, 'constraint_interacting_tasks': True, 'constraint_no_shared_symbol': True, 'constraint_requirement_counts': True}
+report: 6 certificates, /Users/mac/Documents/Projects/Innodata/crucible-starter-kit/dist/replay/report/index.html
+{
+ "tasks_shipped": {
+  "value": 6,
+  "display": "6 of 8 planned",
+  "source": [
+   "evidence/set/funnel.json",
+   "tasks/*/task.toml"
+  ]
+ },
+ "candidates_rejected": {
+  "value": 2,
+  "display": "2",
+  "source": [
+   "evidence/set/funnel.json",
+   "rejected/*/reason.json"
+  ]
+ },
+ "wrong_patches_tried": {
+  "value": 350,
+  "display": "350",
+  "source": [
+   "evidence/<task>/wrong_patches/manifest.json"
+  ]
+ },
+ "highest_wrong_patch_reward": {
+  "value": 0.986111,
+  "display": "0.99",
+  "source": [
+   "evidence/<task>/wrong_patches/manifest.json"
+  ]
+ },
+ "tamper_probes_blocked": {
+  "value": [
+   36,
+   36
+  ],
+  "display": "36 of 36",
+  "source": [
+   "evidence/<task>/tamper_probes/manifest.json"
+  ]
+ },
+ "mutation_score_range": {
+  "value": [
+   1.0,
+   1.0
+  ],
+  "display": "1.00 (1 mutant the judge ruled equivalent left out)",
+  "source": [
+   "evidence/<task>/mutation.json"
+  ]
+ },
+ "second_solutions_at_1_0": {
+  "value": 5,
+  "display": "5 (in 5 of 6 tasks)",
+  "source": [
+   "evidence/<task>/second_solutions/manifest.json"
+  ]
+ },
+ "harbor_as_expected": {
+  "value": null,
+  "display": "not measured",
+  "source": [
+   "evidence/<task>/harbor/summary.json"
+  ]
+ },
+ "agent_solve_rate": {
+  "value": null,
+  "display": "not measured",
+  "source": [
+   "tasks/*/certificate.json"
+  ]
+ },
+ "model_call_seconds_per_shipped_task": {
+  "value": 6822.328333,
+  "display": "6822 s",
+  "source": [
+   "evidence/ledger_index.json"
+  ]
+ },
+ "cost_usd_per_shipped_task": {
+  "value": null,
+  "display": "not measured",
+  "source": [
+   "evidence/ledger_index.json"
+  ]
+ },
+ "model_calls": {
+  "value": 146,
+  "display": "146",
+  "source": [
+   "evidence/ledger_index.json"
+  ]
+ }
+}
+.venv/bin/python -m crucible report --compare tasks dist/replay/tasks
+task                      a             b             status
+click-check-exit          d97168bf9faf  d97168bf9faf  match
+click-default-from        7f7404ba1090  7f7404ba1090  match
+click-keyvalue            ec8fe1cc903d  ec8fe1cc903d  match
+click-registration-order  4a2136c0f462  4a2136c0f462  match
+click-table               cec9c8fcdf51  cec9c8fcdf51  match
+click-unique              f2750c3ae46f  f2750c3ae46f  match
+replay: identical
+make replay exit=0 2026-12-04 09:41:17
