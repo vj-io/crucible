@@ -223,6 +223,13 @@ in, as pytest would collect it.
 | Worked example, tamper (G9) | same, and `probes.json`, `probe-logs/` | 9 of 9 probes score 0.0; each one's effect is in its log; t1, t7, t8 would score 1.0 without the canary; the two controls show t5 and t6 forcing every test to pass when the verifier is loosened |
 | Worked example, Harbor | `portability/jsoncpp/evidence/worked-example/harbor.json` | `harbor lint` (default and `--select ALL`): no findings; `harbor run -a nop -k 1`: 0.0; `-a oracle -k 1`: 1.0 |
 | Agents' `./crucible-test`, one call | `tests_crucible/test_jsoncpp_verifier.py` | 21 s on a quiet machine for the worked example's solution plus its hidden file (rebuild of `json_writer.cpp` and `main.cpp`, then 7 tests); 33 to 78 s while Harbor builds ran beside it |
+| Forged tasks, overview | `portability/jsoncpp/report/index.html` | the dashboard of the forge: headline numbers, funnel, shipped tasks, variation, rejected candidates, cost and models, how to reproduce |
+| Headline numbers | `portability/jsoncpp/evidence/summary.json` | every number with the evidence files it is computed from (shipped of planned, rejections, wrong patches, tamper, mutation, second solutions, Harbor, model calls) |
+| Shipped tasks | `portability/jsoncpp/tasks/<id>/` | the Harbor packages; each `certificate.json` lists every gate result and the ledger keys of the task's model calls |
+| Per-task gate evidence | `portability/jsoncpp/evidence/<id>/` | `gates/` (the details file of each gate), `mutation.json`, `wrong_patches/`, `tamper_probes/`, `second_solutions/`, `harbor/` (lint, nop and oracle, 3 runs each) |
+| Funnel and set checks | `portability/jsoncpp/evidence/set/` | `funnel.json` (shipped, rejected per gate, unfinished), `cross_task.json` (G15), `variation.json` (G16) |
+| Rejections | `portability/jsoncpp/rejected/<id>/reason.json` | the gate, the reason, the round and the repairs tried |
+| Model calls | `ledger/`, indexed in `portability/jsoncpp/evidence/ledger_index.json` | one record per call, keyed by the hash of its inputs; `make replay` rebuilds the tasks from them into `dist/replay/jsoncpp/` and compares the package hashes with `tasks/` |
 
 Every call of `./crucible-test` starts a fresh container from the image,
 so it rebuilds whatever the checkout changed: a change to a public header
@@ -313,3 +320,46 @@ change to one `.cpp` only that file and the links.
   gate results a replay reproduces. Fix after the run: add such members
   (`npos`, `find_first_not_of`, `find_last_not_of`) to `STD_MEMBERS` and drop `STD_MEMBERS` names from the parts of
   `Json::` qualified names too.
+- **The verifier builds at the compiler's default standard, C++17, not
+  C++11.** `src/lib_json/CMakeLists.txt` asks only for the `cxx_std_11`
+  feature, a minimum, so CMake adds no `-std=` flag: `build.ninja` in the
+  verifier image has none, and its GCC 12.2.0 defaults to
+  `__cplusplus 201703L`. The agent prompts say "C++11, as the library is
+  built", which is the library's minimum, not the standard the gates build
+  with. A wrong patch that breaks only C++11 therefore passes every test.
+  This happened once: `jsoncpp-error-positions` shipped with G8 failed.
+  Its certificate
+  (`portability/jsoncpp/tasks/jsoncpp-error-positions/certificate.json`)
+  records:
+
+  ```json
+  "gate": "G8 breaker",
+  "group": "strict",
+  "priority": "should",
+  "passed": false,
+  "metrics": {
+   "patches": 41,
+   "valid": 41,
+   "caught": 40,
+   "survivors": 1,
+   "min_patches": 8,
+   "highest_wrong_reward": 1.0
+  },
+  ```
+
+  The survivor, from
+  `portability/jsoncpp/evidence/jsoncpp-error-positions/gates/breaker.json`,
+  is `r3_default_member_initializers` (violates R3, reward 1.0): "New
+  members get '= 0' default member initializers, which makes both
+  StructuredError structs non-aggregates under C++11 so three-value
+  brace-initialization no longer compiles as C++11". From C++14 on, a
+  struct with default member initializers is still an aggregate, so at
+  C++17 no test can tell the patch from the solution. The round-1 repair
+  saw the same thing and dropped "compile as C++11" from R3 (its entry in
+  the certificate's `provenance.repairs`), but the surviving patch still
+  counts against G8. G8 is a "should" gate, so the task shipped with the
+  failure recorded. Known limit of this run: building the verifier as
+  C++11 changes the image and so every gate result and the replay. Fix
+  planned after the run: configure the verifier with
+  `-DCMAKE_CXX_STANDARD=11 -DCMAKE_CXX_STANDARD_REQUIRED=ON`, so it builds
+  at the standard the prompts name, then forge the jsoncpp tasks again.
