@@ -363,6 +363,21 @@ step). Results on 2026-12-03:
     `/app` made the copy and chmod take 1 s; it was tried with a narrowed
     typecheck program that lacked node's types and is not adopted untested:
     the core fix above is the smaller change.
+18. **The forge ran three times; only the third counts.** Run 1
+    (2026-12-03 16:0x-17:20Z) was stopped when decision 10 changed the
+    graded lists. Run 2 (17:24Z-04:27Z) was stopped after a network outage
+    of about 3.5 h (ENOTFOUND, 2026-12-04 ~00:30-04:00Z): ten bridge calls
+    hit the 3,600 s timeout and were recorded as failed (`ok: false`):
+    solvers for isbn, pick-key-arrays (two), small-int-formats (two) and
+    record-key-count (two); breakers for isbn and record-key-count; the
+    pick-key-arrays round-1 judge. The forge went on with those failures (no
+    second solution at G5, no attacks at G8, G12 failing), so its round-1
+    verdicts said nothing about the tasks. Run 3 restarted the same command
+    at cap 3 with run 2's `work/` moved aside (`scratch`, not tracked). In
+    record mode the ledger re-runs a failed record and replays every
+    answered one, so only the timed-out calls and calls whose prompts
+    changed were asked again. Both earlier runs' ledger entries are
+    committed; the gates, lists and rejections are run 3's alone.
 
 ## Reported to the core (not changed here)
 
