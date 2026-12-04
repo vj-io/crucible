@@ -17,6 +17,7 @@ from jinja2 import Template
 import crucible
 from crucible.config import Dirs
 from crucible.models import Candidate, Certificate
+from crucible.stages import calibrate
 from crucible.verifier import template_path, write_lf
 from crucible.workspace import Workspace
 
@@ -75,7 +76,9 @@ def render_tests_dockerfile(adapter) -> str:
     return _render(adapter, "tests/Dockerfile.j2", **_docker_ctx(adapter))
 
 
-def render_task_toml(adapter, cand: Candidate) -> str:
+def render_task_toml(adapter, cand: Candidate, cal: dict | None = None) -> str:
+    """`cal`: the task's calibration evidence; without it the difficulty
+    stays "unknown", never guessed."""
     subsystem = cand.slot.subsystem
     change_kind = cand.change_kind or cand.slot.change_kind
     return _render(
@@ -89,7 +92,7 @@ def render_task_toml(adapter, cand: Candidate) -> str:
         keywords=[adapter.name, adapter.language, "feature", subsystem],
         author_name=AUTHOR,
         author_email="unknown",
-        difficulty="unknown",
+        difficulty=cal["difficulty"] if cal else "unknown",
         category=_toml_str(cand.category or subsystem),
         tags=[adapter.name, adapter.language, "feature-development", subsystem],
         repo_url=adapter.repo_url,
@@ -98,7 +101,9 @@ def render_task_toml(adapter, cand: Candidate) -> str:
         license=adapter.license,
         language=adapter.language,
         crucible_version=crucible.__version__,
-        difficulty_source="not calibrated yet: set by measured agent solve rates",
+        difficulty_source=_toml_str(calibrate.source_text(cal))
+        if cal
+        else "not calibrated yet: set by measured agent solve rates",
         # Not measured, so not guessed: a TOML string where a number would go.
         expert_minutes='"unknown"',
         junior_minutes='"unknown"',
@@ -113,7 +118,7 @@ def _repo_name(url: str) -> str:
     return "/".join(url.rstrip("/").removesuffix(".git").split("/")[-2:])
 
 
-def package_one(adapter, ws: Workspace, dest: Path) -> Path:
+def package_one(adapter, ws: Workspace, dest: Path, cal: dict | None = None) -> Path:
     cand = ws.load()
     if not (ws.tests / "fail_to_pass.json").exists():
         raise RuntimeError(f"{cand.id}: {ws.tests} has no test lists")
@@ -121,7 +126,7 @@ def package_one(adapter, ws: Workspace, dest: Path) -> Path:
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
     write_lf(dest / "instruction.md", ws.instruction.read_text())
-    write_lf(dest / "task.toml", render_task_toml(adapter, cand))
+    write_lf(dest / "task.toml", render_task_toml(adapter, cand, cal))
     write_lf(
         dest / "environment" / "Dockerfile",
         _render(
@@ -154,6 +159,7 @@ def package_one(adapter, ws: Workspace, dest: Path) -> Path:
             "repairs": cand.repairs,
             "human_edits": [],
         },
+        **calibrate.certificate_fields(cal, cand.id),
     )
     write_lf(dest / CERTIFICATE, cert.model_dump_json(indent=1) + "\n")
     return dest
@@ -167,7 +173,15 @@ def package(adapter, cfg, dirs: Dirs, ids: list[str] | None = None) -> list[Path
             for f in sorted(dirs.work.glob("*/candidate.json"))
             if Candidate.model_validate_json(f.read_text()).status == "shipped"
         ]
-    return [package_one(adapter, Workspace(dirs.work / i), dirs.tasks / i) for i in ids]
+    return [
+        package_one(
+            adapter,
+            Workspace(dirs.work / i),
+            dirs.tasks / i,
+            calibrate.load(dirs, i),
+        )
+        for i in ids
+    ]
 
 
 def pick_distinct(

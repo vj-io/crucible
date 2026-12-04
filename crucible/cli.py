@@ -28,6 +28,7 @@ NEEDS = {
         "crucible.stages.baseline",
         "crucible.stages.plan",
         "crucible.stages.forge",
+        "crucible.stages.calibrate",
         "crucible.stages.package",
         "crucible.stages.report",
     ],
@@ -115,6 +116,16 @@ def _forge(adapter, cfg: Config, dirs: Dirs, only: str | None) -> int:
     return 0
 
 
+def _calibrate(adapter, cfg: Config, dirs: Dirs) -> None:
+    summary = _stage("calibrate").calibrate(adapter, cfg, dirs)
+    for tid, t in summary["tasks"].items():
+        per = " ".join(f"{m}={v['rate']}" for m, v in t["per_model"].items())
+        print(
+            f"{tid:<40} {t['overall']['rate']:<6} {t['difficulty']:<8} {per}"
+            + (f" excluded={t['excluded']}" if t["excluded"] else "")
+        )
+
+
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     missing = _missing(NEEDS[args.cmd])
@@ -165,6 +176,8 @@ def main(argv: list[str] | None = None) -> int:
                 t, " ".join(f"{g.gate}={'pass' if g.passed else 'FAIL'}" for g in gates)
             )
         return 1 if bad else 0
+    elif args.cmd == "calibrate":
+        _calibrate(adapter(), cfg, dirs)
     elif args.cmd == "report":
         if args.compare:
             from crucible.stages.replay_compare import replay_compare
@@ -181,6 +194,8 @@ def main(argv: list[str] | None = None) -> int:
         _plan(a, cfg, dirs, None)
         if _forge(a, cfg, dirs, None):
             return 1
+        if cfg.calibration.enabled:  # after forge, before package writes it
+            _calibrate(a, cfg, dirs)
         for p in _stage("package").package(a, cfg, dirs, None):
             print(p)
         for g in _stage("package").set_gates(a, cfg, dirs):
@@ -191,7 +206,7 @@ def main(argv: list[str] | None = None) -> int:
                 return 2
             _stage("harbor").run(dirs, None, cfg.harbor.runs)
         _print(_stage("report").report(dirs, cfg))
-    else:  # calibrate, audit: the stage exists but has no CLI wiring yet
+    else:  # audit: the stage exists but has no CLI wiring yet
         print(f"crucible {args.cmd}: not built yet")
         return 2
     return 0

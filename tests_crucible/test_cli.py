@@ -33,7 +33,7 @@ def test_codemap_prints_counts(tmp_path, capsys):
 
 
 def test_unbuilt_commands_exit_2(capsys):
-    for cmd in ("calibrate", "audit"):
+    for cmd in ("audit",):
         assert cli.main([cmd]) == 2
         assert "not built yet" in capsys.readouterr().out
 
@@ -66,7 +66,7 @@ def test_report_compare(tmp_path, capsys):
 
 def test_module_entry_point():
     r = subprocess.run(
-        [sys.executable, "-m", "crucible", "calibrate"],
+        [sys.executable, "-m", "crucible", "audit"],
         cwd=ROOT,
         capture_output=True,
         text=True,

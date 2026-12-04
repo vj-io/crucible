@@ -99,10 +99,10 @@ planner:
   require_all_change_kinds: true
   min_interacting_tasks: 2      # paired or cross-cutting
 
-calibration:
-  enabled: false
-  models: []
-  attempts: 3
+calibration:                    # F18: difficulty from blind-solver solve rates
+  enabled: true                 # `make all` runs it between forge and package
+  models: [claude-haiku-5-5, claude-sonnet-5-5]   # cost-aware: Haiku gives the spread
+  attempts: 3                   # per model and task
 
 ledger:
   dir: ledger
