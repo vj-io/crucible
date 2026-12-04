@@ -244,9 +244,16 @@ rules ship tasks from one repository. From each root's
 <!-- crucible:numbers:start portability -->
 | Repository | Language | Tasks shipped | Candidates rejected | Tasks with nop 0.0 and oracle 1.0 in all Harbor runs | Output root |
 | --- | --- | --- | --- | --- | --- |
-| zod | typescript | not measured yet | not measured yet | not measured yet | `portability/zod/` |
-| jsoncpp | cpp | not measured yet | not measured yet | not measured yet | `portability/jsoncpp/` |
+| zod | typescript | 0 of 8 planned | 0 | not measured yet | `portability/zod/` |
+| jsoncpp | cpp | 5 of 8 planned | 1 | 5 of 5 tasks | `portability/jsoncpp/` |
 <!-- crucible:numbers:end -->
+
+jsoncpp's run stopped at a cut-off at 05:30 IST on 4 December; its two
+unfinished candidates were waiting on a model call and count as neither
+shipped nor rejected. zod's forge was still running when this was written:
+`portability/zod/evidence/snapshot.json` records the gates each candidate
+had passed so far. `make replay` and `make verify` have not yet been run for
+either root.
 
 How each adapter grades, and what it had to decide, is in
 [`docs/adapters/zod.md`](docs/adapters/zod.md) and

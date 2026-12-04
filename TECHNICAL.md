@@ -407,7 +407,7 @@ rules ship tasks from one repository. Baselines (click from
 | Adapter | Language | Release | Commit | Baseline runs | Stable passing tests | Flaky |
 | --- | --- | --- | --- | --- | --- | --- |
 | click | python | 8.5.1 | `cf19179e8e2f` | 3 | 2434 | 0 |
-| zod | typescript | v4.5.4 | `e8e206fa33ac` | 3 | 2651 | 0 |
+| zod | typescript | v4.5.4 | `e8e206fa33ac` | 3 | 2645 | 0 |
 | jsoncpp | cpp | 1.9.8 | `8519b8381f3c` | 3 | 129 | 0 |
 <!-- crucible:numbers:end -->
 
@@ -416,8 +416,8 @@ Tasks (from `portability/<repo>/evidence/summary.json`):
 <!-- crucible:numbers:start portability -->
 | Repository | Language | Tasks shipped | Candidates rejected | Tasks with nop 0.0 and oracle 1.0 in all Harbor runs | Output root |
 | --- | --- | --- | --- | --- | --- |
-| zod | typescript | not measured yet | not measured yet | not measured yet | `portability/zod/` |
-| jsoncpp | cpp | not measured yet | not measured yet | not measured yet | `portability/jsoncpp/` |
+| zod | typescript | 0 of 8 planned | 0 | not measured yet | `portability/zod/` |
+| jsoncpp | cpp | 5 of 8 planned | 1 | 5 of 5 tasks | `portability/jsoncpp/` |
 <!-- crucible:numbers:end -->
 
 Re-run a root with `make all REPO=zod OUT=portability/zod`, and rebuild it
@@ -442,7 +442,23 @@ What this does and does not show:
   earlier baseline-only runs, kept as evidence. The zod one was measured
   before the verifier sized node's heap to the container, so its typecheck
   died unreported there; no later stage uses it.
-- `make calibrate` has not run for zod or jsoncpp.
+- `make calibrate` has not run for zod or jsoncpp, and neither has
+  `make replay` or `make verify` yet.
+- jsoncpp's run stopped at a cut-off (05:30 IST, 4 December). From then on
+  no model call was answered, and the forge ran until every candidate had
+  finished or was waiting on a call, so a replay stops the same candidates
+  at the same point. zod's forge was still running when this was written;
+  `portability/zod/evidence/snapshot.json` records how far each candidate
+  had got.
+- G10 on jsoncpp counts members of `std::string` (`npos`,
+  `find_first_not_of`) as new names. It errs strict: one candidate,
+  parse-quoted-string, was rejected for it. The fix is recorded in
+  `docs/adapters/jsoncpp.md` and was not made during the run, so the run
+  replays as it ran.
+- `portability/jsoncpp/tasks/jsoncpp-maxinlinewidth/instruction.md` line 90
+  shows `"é"` where `"é"` was meant: an editing tool decoded the escape
+  during a repair round. Every gate passed the task, the blind solver
+  included. It is left as generated (CLAUDE.md rule 1).
 
 ## 10. Limits and what is not measured
 
