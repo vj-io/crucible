@@ -20,7 +20,7 @@ keywords = ["click", "python", "feature", "command-routing"]
 [metadata]
 author_name = "Crucible task factory"
 author_email = "unknown"
-difficulty = "unknown"
+difficulty = "easy"
 category = "command-routing"
 tags = ["click", "python", "feature-development", "command-routing"]
 task_type = "feature"
@@ -33,7 +33,7 @@ base_version = "8.5.1"
 license = "BSD-3-Clause"
 language = "python"
 generator = "crucible 0.1.0"
-difficulty_source = "not calibrated yet: set by measured agent solve rates"
+difficulty_source = "measured: 6/6 blind-solver attempts scored 1.0 (claude-haiku-5-5 3/3, claude-sonnet-5-5 3/3; 3 per model); overall rate = attempts scoring 1.0 / attempts evaluated, over every model and attempt; easy if >= 2/3, medium if >= 1/3, otherwise hard; unknown if fewer than half the planned attempts were evaluated (docs/DECISIONS.md)"
 expert_time_estimate_min = "unknown"
 junior_time_estimate_min = "unknown"
 

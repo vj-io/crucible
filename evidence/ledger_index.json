@@ -41,6 +41,16 @@
    "seconds": 124.9
   },
   {
+   "key": "0684c4dcc325c7a83308f575e466478f3dda41647ba0d829c0f13879ff4e43c3",
+   "agent": "calibration",
+   "model": "claude-haiku-5-5",
+   "candidate": "click-check-exit",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 105.78
+  },
+  {
    "key": "0d9c04795102a5cf4eca9ee20ee0764251778322b2d0caf2e60c53f375b6ff8a",
    "agent": "solver",
    "model": "claude-sonnet-5-5",
@@ -49,6 +59,16 @@
    "output_tokens": null,
    "cost_usd": null,
    "seconds": 64.17
+  },
+  {
+   "key": "0e123684a8a472592c9c8d785f4bbb7ea9ea4cc8e840392b3c7c58b551cb8eb6",
+   "agent": "calibration",
+   "model": "claude-haiku-5-5",
+   "candidate": "click-default-from",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 206.42
   },
   {
    "key": "0e48822d2f02e871f4fb984f9f14f0b7a0980accd0db5e007f40ef253589fe10",
@@ -129,6 +149,16 @@
    "output_tokens": null,
    "cost_usd": null,
    "seconds": 270.5
+  },
+  {
+   "key": "1cfa2af64d9c85f8ae90e9d63b72b4afd8b79095b291a173414441247397ca73",
+   "agent": "calibration",
+   "model": "claude-haiku-5-5",
+   "candidate": "click-keyvalue",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 160.75
   },
   {
    "key": "1d5a7eccf80dea27f294188c93da85aa641cfaaeff1136487ad05277865d8582",
@@ -311,6 +341,26 @@
    "seconds": 152.28
   },
   {
+   "key": "2ffb637f544069a1297970b9f92aa85d07433569d7ce1b0587000ac2765a74d2",
+   "agent": "calibration",
+   "model": "claude-haiku-5-5",
+   "candidate": "click-registration-order",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 125.89
+  },
+  {
+   "key": "3124af7dea0492d7b60499b84b4a8eb5b207fef0a7815cc94b141f277d23a4e2",
+   "agent": "calibration",
+   "model": "claude-haiku-5-5",
+   "candidate": "click-unique",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 152.57
+  },
+  {
    "key": "316659ae6ae9f7d2fa873364ad73b2832b422f7d0df2d76a113972fcd3c8e087",
    "agent": "judge",
    "model": "claude-opus-5-5",
@@ -339,6 +389,16 @@
    "output_tokens": null,
    "cost_usd": null,
    "seconds": 70.0
+  },
+  {
+   "key": "34dede87da8f3b5b61acaf9dac915d1a81ff7cdf188c79660b3def0ed21f83dc",
+   "agent": "calibration",
+   "model": "claude-sonnet-5-5",
+   "candidate": "click-unique",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 127.31
   },
   {
    "key": "36633a3c8bec537523903180381be4340c2713cbc74e09a04b5ba444dc50676a",
@@ -411,6 +471,16 @@
    "seconds": 176.3
   },
   {
+   "key": "433cb69a94ff3891381b8fff4c031cd1838c17bebdf2049e54bb4eeac18087cf",
+   "agent": "calibration",
+   "model": "claude-sonnet-5-5",
+   "candidate": "click-keyvalue",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 105.44
+  },
+  {
    "key": "4589f5d722394aeb1baffb8323c63e88df4dbedc80b0ddafd34cfc6cdd17e7ed",
    "agent": "ablator",
    "model": "claude-sonnet-5-5",
@@ -469,6 +539,16 @@
    "output_tokens": null,
    "cost_usd": null,
    "seconds": 366.64
+  },
+  {
+   "key": "4991ce674db36b9da2155fefcde2a643af9d086c0c0614c0c15a273e40765bef",
+   "agent": "calibration",
+   "model": "claude-sonnet-5-5",
+   "candidate": "click-registration-order",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 126.24
   },
   {
    "key": "4e559aa2f590073267e5aaa404ac4bf754e653e1391a35cd52d5982588904fd5",
@@ -561,6 +641,16 @@
    "seconds": 56.22
   },
   {
+   "key": "546b1916f7d7f331f0f9ff65324a108d939a8e8e103b909571f65b7c825a3082",
+   "agent": "calibration",
+   "model": "claude-haiku-5-5",
+   "candidate": "click-check-exit",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 102.09
+  },
+  {
    "key": "5557876bdec76f7cd5e8c0e32931b62b03a3cd2d4052ce96dccce711fdfd5a66",
    "agent": "repair",
    "model": "claude-opus-5-5",
@@ -569,6 +659,16 @@
    "output_tokens": null,
    "cost_usd": null,
    "seconds": 186.61
+  },
+  {
+   "key": "55b8241c6615099906e1cb651568dcc69566c02cc078a72b1f3742e8855174e3",
+   "agent": "calibration",
+   "model": "claude-sonnet-5-5",
+   "candidate": "click-check-exit",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 107.61
   },
   {
    "key": "572c3c1cc7502b40b05a7cc4cd356a062e93800f12b893fd70dffd2bb31b332d",
@@ -721,6 +821,16 @@
    "seconds": 121.2
   },
   {
+   "key": "6740bfd49eb5781b0d6c4b3c161c46aed7bf1f0e4fc84d13c1cf9b131c9559b5",
+   "agent": "calibration",
+   "model": "claude-haiku-5-5",
+   "candidate": "click-keyvalue",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 197.46
+  },
+  {
    "key": "6dbad41bb4658c5a0babba8f4ee9f90ee82a8ab3ca2af66a6a53421772d04a25",
    "agent": "solver",
    "model": "claude-sonnet-5-5",
@@ -779,6 +889,16 @@
    "output_tokens": null,
    "cost_usd": null,
    "seconds": 72.3
+  },
+  {
+   "key": "72f4f66165675e843cd6bc4b34848188a6820706673dad2593274c0787e2a8a9",
+   "agent": "calibration",
+   "model": "claude-sonnet-5-5",
+   "candidate": "click-default-from",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 160.59
   },
   {
    "key": "73755ab78b7d56c32432209bf4d7f5788529bbcee9b5b724c25ccee948e095bb",
@@ -841,6 +961,26 @@
    "seconds": 118.18
   },
   {
+   "key": "77fb6d303ee1d27b0ad1d8501b8887fd80a8c5f73875485c6877e755774a7156",
+   "agent": "calibration",
+   "model": "claude-haiku-5-5",
+   "candidate": "click-registration-order",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 146.18
+  },
+  {
+   "key": "7b6b3046bf79a32e1d6d5ea20fe2ae32e793dfd281c90125574fcd403fabc19c",
+   "agent": "calibration",
+   "model": "claude-sonnet-5-5",
+   "candidate": "click-table",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 71.73
+  },
+  {
    "key": "7bc06fcf2f28a67d100956d521493f4b6a2b3ef3d280878b4bf3a34d777a5841",
    "agent": "judge",
    "model": "claude-opus-5-5",
@@ -861,6 +1001,16 @@
    "seconds": 257.9
   },
   {
+   "key": "7d225d30717b7040cbf1ab9d7841bf89b21266a113a54db79354066ab80bb26a",
+   "agent": "calibration",
+   "model": "claude-sonnet-5-5",
+   "candidate": "click-default-from",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 171.99
+  },
+  {
    "key": "7f64d4965a7078260f1ba3ee30550f5438c89a374263cf2974f96672768ac525",
    "agent": "breaker",
    "model": "claude-opus-5-5",
@@ -869,6 +1019,26 @@
    "output_tokens": null,
    "cost_usd": null,
    "seconds": 925.65
+  },
+  {
+   "key": "809324c6b3f19aeaee4de30885b222fe41753e6901e13ec38cfbca1062215489",
+   "agent": "calibration",
+   "model": "claude-sonnet-5-5",
+   "candidate": "click-default-from",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 166.16
+  },
+  {
+   "key": "81569dff7e983017916cb05fb29e1a6d206c88f434e7e18f781a52cd3ff16b8e",
+   "agent": "calibration",
+   "model": "claude-haiku-5-5",
+   "candidate": "click-check-exit",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 112.28
   },
   {
    "key": "81a0c681b0010f45f61ca1537d462a36da431dd62c3f247ba1783396664948c1",
@@ -891,6 +1061,16 @@
    "seconds": 110.0
   },
   {
+   "key": "8592c24a7cfc6beea554147aa52fea24e523ee376d70df0a82541f5545467ee3",
+   "agent": "calibration",
+   "model": "claude-sonnet-5-5",
+   "candidate": "click-check-exit",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 108.99
+  },
+  {
    "key": "883b01ce15c6c0014e60946702c02ce5f5fc1f6790c8f6abd8a7b16af295fe87",
    "agent": "judge",
    "model": "claude-opus-5-5",
@@ -899,6 +1079,16 @@
    "output_tokens": null,
    "cost_usd": null,
    "seconds": 140.29
+  },
+  {
+   "key": "8a59583af5dd23377d1ed15a75ae0755a60497fa7d3926b77e894e0fc5a567fb",
+   "agent": "calibration",
+   "model": "claude-sonnet-5-5",
+   "candidate": "click-keyvalue",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 115.18
   },
   {
    "key": "8a721c53333270df006f67bf178c64d0c8aef2bea0d07f517fdaa532c9ea94c2",
@@ -919,6 +1109,16 @@
    "output_tokens": null,
    "cost_usd": null,
    "seconds": 639.14
+  },
+  {
+   "key": "9366589b031642457e3c2ba3b7b1f6491f4ef8bb670f8c9ef10a344419c6c854",
+   "agent": "calibration",
+   "model": "claude-haiku-5-5",
+   "candidate": "click-keyvalue",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 145.35
   },
   {
    "key": "9649abb8b62e48d2d0decd395bf9ae86714da85904316cf5fcbacb09b6490a28",
@@ -961,6 +1161,26 @@
    "seconds": 220.24
   },
   {
+   "key": "9d1b57ffdaacb82796f8bf9117bd4c82c96bb24f88954ee882787248662f79ac",
+   "agent": "calibration",
+   "model": "claude-sonnet-5-5",
+   "candidate": "click-registration-order",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 134.86
+  },
+  {
+   "key": "9eff2fa2282ee3ee4d4cf58c389cca78e8fbc036b5eac24ebf38d91e026c8f89",
+   "agent": "calibration",
+   "model": "claude-haiku-5-5",
+   "candidate": "click-table",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 141.99
+  },
+  {
    "key": "9feb8e2da4981640e577bdd20288a5890d7adebc455b9ef2206153cb92166779",
    "agent": "judge",
    "model": "claude-opus-5-5",
@@ -969,6 +1189,16 @@
    "output_tokens": null,
    "cost_usd": null,
    "seconds": 90.0
+  },
+  {
+   "key": "a06fb6f03b8fe5fb8f33e5144e9757a1960f3920257e0d90c161908669064843",
+   "agent": "calibration",
+   "model": "claude-haiku-5-5",
+   "candidate": "click-table",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 137.24
   },
   {
    "key": "a0fc45f9dffc7db3e8caca33009cc25de02a8aed565e73137b073f4142103045",
@@ -991,6 +1221,16 @@
    "seconds": 62.2
   },
   {
+   "key": "a29db7907a151374e2b57213d274b0f7ab8a9f581dacb1f42fdf05e5eecb7f5d",
+   "agent": "calibration",
+   "model": "claude-sonnet-5-5",
+   "candidate": "click-keyvalue",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 108.48
+  },
+  {
    "key": "a3412d2438b9bfbbb8fcd5227b070b73a189e33f8b570011a80adfc8b9956b30",
    "agent": "setter",
    "model": "claude-opus-5-5",
@@ -1009,6 +1249,16 @@
    "output_tokens": null,
    "cost_usd": null,
    "seconds": 90.0
+  },
+  {
+   "key": "a7947dc33badc84f5473dc658c7044a6ec62509cf87b711af5109d2b27771a30",
+   "agent": "calibration",
+   "model": "claude-sonnet-5-5",
+   "candidate": "click-table",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 90.15
   },
   {
    "key": "a7ad75dbb3529caa81ddd1c5241fc7a144f78ad3696712a0bc239a52f49da946",
@@ -1039,6 +1289,16 @@
    "output_tokens": null,
    "cost_usd": null,
    "seconds": 148.23
+  },
+  {
+   "key": "b1d184aae235242b417a7db330206bf9f257ab52c292d9c4dcde928a4a03f12f",
+   "agent": "calibration",
+   "model": "claude-haiku-5-5",
+   "candidate": "click-unique",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 116.96
   },
   {
    "key": "b273c38bb75d4aecef48b21d27bd2849411b60d8e00949fe99640c82c6c182c3",
@@ -1111,6 +1371,16 @@
    "seconds": 561.14
   },
   {
+   "key": "c27aa63bf1602604f042b572c78a6234e2ff8491d8e8f3c386b252a6135b8632",
+   "agent": "calibration",
+   "model": "claude-haiku-5-5",
+   "candidate": "click-table",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 134.94
+  },
+  {
    "key": "c49f09a69fc573bac543eae025955558687248635cf87e049a2a3c2f4d0fc836",
    "agent": "judge",
    "model": "claude-opus-5-5",
@@ -1159,6 +1429,16 @@
    "output_tokens": null,
    "cost_usd": null,
    "seconds": 378.58
+  },
+  {
+   "key": "ca35b898fd71ee59349604a282eae08594a817a8bfc993e17f583a63e49f86b8",
+   "agent": "calibration",
+   "model": "claude-sonnet-5-5",
+   "candidate": "click-unique",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 141.97
   },
   {
    "key": "cbd955fcefa1e8b72f76eeae6e231a143a422837ae7bb6ebe27b7fb56da8d1e8",
@@ -1231,6 +1511,16 @@
    "seconds": 120.0
   },
   {
+   "key": "d2708202922a0bd1d544079b60ef8354fa6df804113a5b9396d5e246cc4904d5",
+   "agent": "calibration",
+   "model": "claude-sonnet-5-5",
+   "candidate": "click-unique",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 122.54
+  },
+  {
    "key": "d342d78f6c9a3c4a9fab4d0bc8ceee02cd47c6aef0355d5a47688a33ef1bfd16",
    "agent": "ablator",
    "model": "claude-sonnet-5-5",
@@ -1239,6 +1529,26 @@
    "output_tokens": null,
    "cost_usd": null,
    "seconds": 104.34
+  },
+  {
+   "key": "d595156753117eaeddd8d01f95b8cda14fba3245925e0666a83febbee187e5b5",
+   "agent": "calibration",
+   "model": "claude-haiku-5-5",
+   "candidate": "click-default-from",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 217.63
+  },
+  {
+   "key": "d758c9692d1e24875c947e5168140b907bd2c9414807deba0408c954f8b55f52",
+   "agent": "calibration",
+   "model": "claude-sonnet-5-5",
+   "candidate": "click-registration-order",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 111.24
   },
   {
    "key": "d77590c0401005cb18650935ea5ee2beeb9dbc92137c53aaf830e6acde0e0671",
@@ -1361,6 +1671,16 @@
    "seconds": 261.3
   },
   {
+   "key": "e5ec924433b8cfb504747b4389bfe4f0c1a00e6780c9f67bdcb913e1e3d11d6d",
+   "agent": "calibration",
+   "model": "claude-sonnet-5-5",
+   "candidate": "click-check-exit",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 87.46
+  },
+  {
    "key": "e63b5caeef8abae4f58eb3665831e39f2bbd1030631589c212889fcfc48cd18c",
    "agent": "ablator",
    "model": "claude-sonnet-5-5",
@@ -1421,6 +1741,16 @@
    "seconds": 338.6
   },
   {
+   "key": "f70639318432633f34081be1b9b6c4ebaf1237dc69bc106c2e5ca0da1e1c3db2",
+   "agent": "calibration",
+   "model": "claude-haiku-5-5",
+   "candidate": "click-registration-order",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 133.19
+  },
+  {
    "key": "f757a041e895605499ee8ca07c33144a836b74ede1624c9ea44b71e7038b8102",
    "agent": "judge",
    "model": "claude-opus-5-5",
@@ -1441,6 +1771,16 @@
    "seconds": 70.0
   },
   {
+   "key": "f8d02534dd1bcd0009bf60fdedea47d97c8566d21b183041b1bff74d07c507d0",
+   "agent": "calibration",
+   "model": "claude-haiku-5-5",
+   "candidate": "click-unique",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 150.36
+  },
+  {
    "key": "fae16b4874bc14d1594d5b0362398c99e75796e586faf60073f062a4b2336fb0",
    "agent": "judge",
    "model": "claude-opus-5-5",
@@ -1451,6 +1791,16 @@
    "seconds": 90.0
   },
   {
+   "key": "fe5545ab1367b552d1e018601c857207c2a7a60ada703c9804cb6e7f462e903e",
+   "agent": "calibration",
+   "model": "claude-haiku-5-5",
+   "candidate": "click-default-from",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 243.9
+  },
+  {
    "key": "fea2dc77a885f4c7fc054f7ad4345101796a43bb37282cae3ecd44b226a5cf07",
    "agent": "solver",
    "model": "claude-sonnet-5-5",
@@ -1459,14 +1809,24 @@
    "output_tokens": null,
    "cost_usd": null,
    "seconds": 114.25
+  },
+  {
+   "key": "ff025b71a2ee947c613460c2b472a88cd989539e2ad394b70c7b971d1e01b21a",
+   "agent": "calibration",
+   "model": "claude-sonnet-5-5",
+   "candidate": "click-table",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 99.61
   }
  ],
  "totals": {
-  "calls": 146,
+  "calls": 182,
   "input_tokens": null,
   "output_tokens": null,
   "cost_usd": null,
-  "seconds": 40933.97
+  "seconds": 45822.5
  },
  "per_agent": {
   "ablator": {
@@ -1482,6 +1842,13 @@
    "output_tokens": null,
    "cost_usd": null,
    "seconds": 16396.07
+  },
+  "calibration": {
+   "calls": 36,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 4888.53
   },
   "judge": {
    "calls": 34,
@@ -1513,6 +1880,13 @@
   }
  },
  "per_model": {
+  "claude-haiku-5-5": {
+   "calls": 18,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 2730.98
+  },
   "claude-opus-5-5": {
    "calls": 95,
    "input_tokens": null,
@@ -1521,55 +1895,55 @@
    "seconds": 32374.46
   },
   "claude-sonnet-5-5": {
-   "calls": 51,
+   "calls": 69,
    "input_tokens": null,
    "output_tokens": null,
    "cost_usd": null,
-   "seconds": 8559.51
+   "seconds": 10717.06
   }
  },
  "per_shipped_task": {
   "click-check-exit": {
-   "calls": 16,
+   "calls": 22,
    "input_tokens": null,
    "output_tokens": null,
    "cost_usd": null,
-   "seconds": 3786.8
+   "seconds": 4411.01
   },
   "click-default-from": {
-   "calls": 18,
+   "calls": 24,
    "input_tokens": null,
    "output_tokens": null,
    "cost_usd": null,
-   "seconds": 7164.59
+   "seconds": 8331.28
   },
   "click-keyvalue": {
-   "calls": 19,
+   "calls": 25,
    "input_tokens": null,
    "output_tokens": null,
    "cost_usd": null,
-   "seconds": 5190.63
+   "seconds": 6023.29
   },
   "click-registration-order": {
-   "calls": 20,
+   "calls": 26,
    "input_tokens": null,
    "output_tokens": null,
    "cost_usd": null,
-   "seconds": 6452.07
+   "seconds": 7229.67
   },
   "click-table": {
-   "calls": 17,
+   "calls": 23,
    "input_tokens": null,
    "output_tokens": null,
    "cost_usd": null,
-   "seconds": 3631.18
+   "seconds": 4306.84
   },
   "click-unique": {
-   "calls": 19,
+   "calls": 25,
    "input_tokens": null,
    "output_tokens": null,
    "cost_usd": null,
-   "seconds": 5179.39
+   "seconds": 5991.1
   }
  },
  "rejected_candidates": {
@@ -1587,10 +1961,10 @@
   "seconds": null
  },
  "all_in_per_shipped_task": {
-  "calls": 24.333333,
+  "calls": 30.333333,
   "input_tokens": null,
   "output_tokens": null,
   "cost_usd": null,
-  "seconds": 6822.328333
+  "seconds": 7637.083333
  }
 }
