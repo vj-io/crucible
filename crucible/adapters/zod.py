@@ -191,9 +191,15 @@ class ZodAdapter:
         return ["sh", "-c", script]
 
     def parse_results(self, report_path: str) -> dict[str, str]:
+        """The report's {test id: status}, without the elapsed-time tests
+        (zod_lang.ELAPSED_TIME_TESTS): no list may grade them."""
         from crucible.verifier import parse_junit
 
-        return parse_junit(report_path)
+        return {
+            t: s
+            for t, s in parse_junit(report_path).items()
+            if t not in zod_lang.ELAPSED_TIME_TESTS
+        }
 
     def quick_test_command(self, files: list[str]) -> str:
         """Runtime only, stop at the first failure: the cheap first pass for

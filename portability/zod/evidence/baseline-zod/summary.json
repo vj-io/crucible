@@ -7,45 +7,45 @@
  "runs": [
   {
    "scenario": "baseline#1",
-   "passed": 2651,
+   "passed": 2645,
    "failed": 0,
    "skipped": 0,
    "error": 0,
-   "total": 2651,
-   "status_digest": "851758404d80b567fee24a1b62fd8c426545421d9d8e5af422d003cc733464e3",
+   "total": 2645,
+   "status_digest": "171c2f0cd5d9e2b1a734f31aafee309772329815d2a0236c7ff495024a83d822",
    "runs_as": "vitest runs as: nobody",
    "seconds": 119.52,
    "reason": ""
   },
   {
    "scenario": "baseline#2",
-   "passed": 2651,
+   "passed": 2645,
    "failed": 0,
    "skipped": 0,
    "error": 0,
-   "total": 2651,
-   "status_digest": "851758404d80b567fee24a1b62fd8c426545421d9d8e5af422d003cc733464e3",
+   "total": 2645,
+   "status_digest": "171c2f0cd5d9e2b1a734f31aafee309772329815d2a0236c7ff495024a83d822",
    "runs_as": "vitest runs as: nobody",
    "seconds": 120.93,
    "reason": ""
   },
   {
    "scenario": "baseline#3",
-   "passed": 2651,
+   "passed": 2645,
    "failed": 0,
    "skipped": 0,
    "error": 0,
-   "total": 2651,
-   "status_digest": "851758404d80b567fee24a1b62fd8c426545421d9d8e5af422d003cc733464e3",
+   "total": 2645,
+   "status_digest": "171c2f0cd5d9e2b1a734f31aafee309772329815d2a0236c7ff495024a83d822",
    "runs_as": "vitest runs as: nobody",
    "seconds": 121.04,
    "reason": ""
   }
  ],
- "stable_pass_count": 2651,
+ "stable_pass_count": 2645,
  "flaky": [],
- "expected_passed": null,
- "matches_expected": null,
+ "expected_passed": 2645,
+ "matches_expected": true,
  "gate": {
   "gate": "G0 baseline",
   "group": "sound",
@@ -53,11 +53,11 @@
   "passed": true,
   "metrics": {
    "runs": 3,
-   "stable_pass": 2651,
+   "stable_pass": 2645,
    "flaky": 0,
-   "min_passed": 2651,
-   "expected_passed": null,
-   "matches_expected": null
+   "min_passed": 2645,
+   "expected_passed": 2645,
+   "matches_expected": true
   },
   "details_path": "portability/zod/evidence/baseline-zod/summary.json",
   "seconds": 121.26,

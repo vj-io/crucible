@@ -24,6 +24,41 @@ TEST_GLOBS = (
     f"{SRC}/**/__tests__/**",
     f"{SRC}/**/__snapshots__/**",
 )
+# Graded tests no list names. The rule, fixed before any task and applied to
+# the whole graded scope at the pin: leave out a test whose pass or fail
+# depends on elapsed time, because it asserts on a performance.now() or
+# Date.now() difference or its check runs on a time budget. Such a test flips
+# with the machine's load and no code change, so G2, G3 and P0 would read the
+# load as a regression, and `make replay` could take another path on a
+# quieter machine. The tests still run in the verifier; parse_results drops
+# them, so the baseline, the lists, the digests and the grade never see them.
+# tests_crucible/test_zod_adapter.py greps the pin for ELAPSED_TIME_CALLS and
+# fails on any test it finds that is missing here. The cost: the ReDoS guard
+# no longer grades new regexes (docs/adapters/zod.md, decision 10).
+ELAPSED_TIME_CALLS = r"performance\.now\(|Date\.now\(|process\.hrtime|attackTimeout"
+ELAPSED_TIME_TESTS: dict[str, str] = {
+    f"{SRC}/v3/tests/string.test.ts::emoji validations": (
+        "asserts performance.now() - start < 100 ms"
+    ),
+    f"{SRC}/v4/classic/tests/redos.test.ts::emoji rejects a backtracking payload in linear time": (
+        "asserts the best of three performance.now() differences < 500 ms"
+    ),
+    f"{SRC}/v4/classic/tests/redos.test.ts::no built-in pattern is ReDoS-vulnerable": (
+        "recheck's fuzz checker calls a pattern vulnerable when an attack"
+        " string outruns its attackTimeout"
+    ),
+    f"{SRC}/v4/classic/tests/to-json-schema.test.ts::large registry converts in linear time": (
+        "compares two performance.now() differences"
+    ),
+    f"{SRC}/v4/classic/tests/to-json-schema.test.ts::a registry of records with numeric keys converts in linear time": (
+        "compares two performance.now() differences"
+    ),
+    f"{SRC}/v4/core/tests/compile-differential.test.ts::assert mode agrees with the parser and the runtime across generated schemas": (
+        "seeded, so its verdicts are fixed, but it runs on vitest's 5 s test"
+        " timeout with about 1 s of work at 2 free CPUs: under load the"
+        " timeout fails it"
+    ),
+}
 # The project's own module specifiers: an import of these is not third-party.
 PACKAGE = "zod"
 # Namespaces zod re-exports (`export * as core from ...`): `z.core.X` uses X.
@@ -518,16 +553,26 @@ def _ere_escape(text: str) -> str:
 
 
 def novelty_probes(names: list[str]) -> list[str]:
-    """One ERE per new name: an option key (`unique: true`, `unique=`) is
-    searched as a key, `Class.method` as `.method`, an identifier as a word,
-    anything else as literal text."""
+    """One ERE per new name: a key with a quoted value (`format: "isbn"`)
+    is searched as that key and value, since the key alone is common; any
+    other option key (`unique: true`, `unique=`) as a key, `Class.method` as
+    `.method`, an identifier as a word, anything else as literal text."""
     ident = r"[A-Za-z_$][A-Za-z0-9_$]*"
     probes = []
     for raw in names:
         n = raw.strip()
         if not n:
             continue
-        if re.fullmatch(rf"{ident}\s*[:=].*", n):
+        if m := re.fullmatch(rf"({ident})\s*[:=]\s*([\"'`])(.+)\2", n):
+            key, value = m.group(1), m.group(3)
+            quote = "[\"'`]"
+            probes.append(
+                rf"\b{_ere_escape(key)}[[:space:]]*[?]?[[:space:]]*[:=][[:space:]]*"
+                + quote
+                + _ere_escape(value)
+                + quote
+            )
+        elif re.fullmatch(rf"{ident}\s*[:=].*", n):
             key = re.split(r"[:=]", n, maxsplit=1)[0].strip()
             probes.append(rf"\b{_ere_escape(key)}[[:space:]]*[?]?[[:space:]]*:")
         elif re.fullmatch(rf"{ident}(\.{ident})+(\(\))?", n):

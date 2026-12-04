@@ -1,0 +1,65 @@
+# Harbor task config. Schema verified against harbor==0.25.0
+# (`harbor init --task` output and harbor/models/task/config.py).
+schema_version = "1.4"
+
+# Carried from the agent container into the separate verifier container.
+# Only the library source crosses over (packages/zod/src); its upstream test
+# files cross with it, and tests/test.sh restores every test, test helper and
+# non-TypeScript file under it to the pristine commit before grading. The
+# vitest and TypeScript configs and the package manifests stay the verifier
+# image's pristine copies.
+artifacts = [{% for a in artifact_paths %}"{{ a }}"{% if not loop.last %}, {% endif %}{% endfor %}]
+
+[task]
+name = "{{ org }}/{{ task_id }}"
+version = "1.0.0"
+description = "{{ description }}"
+authors = [{% for a in authors %}{ name = "{{ a }}" }{% if not loop.last %}, {% endif %}{% endfor %}]
+keywords = [{% for k in keywords %}"{{ k }}"{% if not loop.last %}, {% endif %}{% endfor %}]
+
+# [metadata] is free-form in Harbor (dict[str, Any]). The official guide says
+# to record the 40-character hash "in task.toml under base_commit", plus
+# repository details and licensing. See docs/HARBOR_TASK_SPEC.md.
+[metadata]
+author_name = "{{ author_name }}"
+author_email = "{{ author_email }}"
+difficulty = "{{ difficulty }}"
+category = "{{ category }}"
+tags = [{% for t in tags %}"{{ t }}"{% if not loop.last %}, {% endif %}{% endfor %}]
+task_type = "feature"
+change_kind = "{{ change_kind }}"
+subsystem = "{{ subsystem }}"
+depth = "{{ depth }}"
+repository = "{{ repo_url }}"
+base_commit = "{{ base_commit }}"
+base_version = "{{ base_version }}"
+license = "{{ license }}"
+language = "{{ language }}"
+generator = "crucible {{ crucible_version }}"
+difficulty_source = "{{ difficulty_source }}"
+expert_time_estimate_min = {{ expert_minutes }}
+junior_time_estimate_min = {{ junior_minutes }}
+
+[verifier]
+timeout_sec = {{ verifier_timeout }}
+environment_mode = "separate"
+network_mode = "no-network"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = {{ agent_timeout }}
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = {{ build_timeout }}
+os = "linux"
+cpus = {{ cpus }}
+memory_mb = {{ memory_mb }}
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

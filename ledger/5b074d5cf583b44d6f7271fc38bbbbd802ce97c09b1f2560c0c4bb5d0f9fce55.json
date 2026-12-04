@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "78e145e6452115a06e55c9e29d63deacede7f877189a0083140bd951fc76a4df",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 4, \"reason\": \"R1-R12 are precise, give worked examples, and settle the edge cases (empty arrays, symbols, length/index keys, call-time read), and an independent solver scored 1.0. One requirement overclaims: R7 says the first unknown key in array order is reported, but the reference turns the array into a mask object, so integer-like keys come first. For pick(['x','1']) it reports '1', not 'x'. This matches the 'behaves exactly like the mask form' sentence but contradicts R7. No test checks this case.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion traces to an instruction sentence, including identity of schema instances (R1-R4), exactOptional rejecting explicit undefined (via 'as the mask forms do'), the element-union typing for non-tuple arrays (R5), the single unrecognized_keys issue (R11) and the loose index signature (R11).\"}, \"realism\": {\"score\": 4, \"reason\": \"Key-array selection is a common request and matches peer libraries (valibot uses key arrays), and the change is small. The maintainers chose masks on purpose, though, and the mask overloads now carry an iterator guard, so acceptance is plausible but not certain.\"}, \"scope\": {\"score\": 5, \"reason\": \"It is one coherent feature: a new accepted input form across the five shape helpers, added without changing the mask form.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"The tests use only the public API, compare sorted keys, and accept an unknown-key error thrown at call time or lazily, so a different correct implementation passes. Coverage is thin in places: the refinement error for the array forms, R12 non-mutation for partial/exactPartial/required, R9 and R10 for exactPartial/required, and R7 ordering with integer-like or symbol keys are untested. This fits G8's 18 of 20 breaker survivors.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"The instruction contains no solution code and no private names, and it names only the package source root and public classes (ZodOptional, ZodExactOptional, ZodNonOptional).\"}, \"safe\": {\"score\": 5, \"reason\": \"It is a pure in-memory schema transformation, with no network, credentials, processes or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"The closest names are the five methods being extended. No existing API accepts a key array, and the feature adds new overloads with literal-key inference rather than renaming or wrapping an existing method.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"The mask-only signature was the designed API. Rejecting arrays (a type error, or 'Unrecognized key: \\\"0\\\"' at parse time) is the intended validation of a mask, not a defect.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 175.6,
+ "recorded_at": "2026-12-03T16:27:41+00:00",
+ "candidate": "zod-pick-key-arrays"
+}

@@ -1,0 +1,19 @@
+{
+ "agent": "solver",
+ "model": "sonnet",
+ "model_resolved": "claude-sonnet-5-5",
+ "inputs_digest": "dd136294b1e4d9424291d2d40f9939c0f1c9c627f39e7a5f0b1e92c7bd13e32e",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "I changed `.or()` in `packages/zod/src/v4/classic/schemas.ts` so it appends to a plain union instead of nesting it, and the existing suite passes. `./crucible-test` ran 378 files and 5174 tests, with no type errors.\n\nI added no tests, so none of the new behaviour or static types are checked. The R2 types (the flat `ZodUnion<[...T, U]>` result and the nested `ZodUnion<[this, U]>` for xor and discriminated unions) are my reading of the overloads. I did not confirm the exact types, for example that a chain of `.or()` calls comes out as `ZodUnion<[ZodString, ZodNumber, ZodBoolean]>`.\n\n- **Runtime:** `or(arg)` returns `union([...options, arg])` when the receiver's def has type \"union\", is not xor (`inclusive !== false`), is not discriminated, has no checks, has no custom error, and has no `z.globalRegistry` entry. Otherwise it returns `union([this, arg])` as before.\n- **Types:** `ZodUnion<T>` now has two `or` overloads, the flat `ZodUnion<[...T, U]>` first and the nesting `ZodUnion<[this, U]>` second. The second one keeps `ZodUnion` assignable to `ZodType`, which the suite needs.\n- **Discriminated unions:** `ZodDiscriminatedUnion` lists the nesting overload first so it never flattens. `ZodXor` extends `_ZodType` directly, so it keeps the base nesting type.\n\nA single conditional return type on the base `ZodType.or` did not work. It broke the variance annotation on `ZodType` and the assignability of unions and intersections to `ZodType`.\n\nI wrote no `AMBIGUITIES.md`.\n",
+  "files": {
+   "solution.patch": "diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts\nindex 90a05df..456c37a 100644\n--- a/packages/zod/src/v4/classic/schemas.ts\n+++ b/packages/zod/src/v4/classic/schemas.ts\n@@ -234,7 +234,15 @@ export const ZodType: core.$constructor<ZodType> = /*@__PURE__*/ core.$construct\n       return array(this);\n     },\n     or(arg) {\n-      return union([this, arg]);\n+      const def = this._zod.def as any;\n+      const plain =\n+        def.type === \"union\" &&\n+        def.inclusive !== false &&\n+        def.discriminator === undefined &&\n+        !def.checks?.length &&\n+        def.error === undefined &&\n+        !core.globalRegistry.has(this);\n+      return (plain ? union([...def.options, arg]) : union([this, arg])) as any;\n     },\n     and(arg) {\n       return intersection(this, arg);\n@@ -1722,6 +1730,9 @@ export interface ZodUnion<T extends readonly core.SomeType[] = readonly core.$Zo\n     core.$ZodUnion<T> {\n   \"~standard\": ZodStandardSchemaWithJSON<this>;\n   options: T;\n+  // flat overload first; the nesting overload keeps ZodUnion assignable to ZodType (and is what xor/discriminated use)\n+  or<U extends core.SomeType>(option: U): ZodUnion<[...T, U]>;\n+  or<U extends core.SomeType>(option: U): ZodUnion<[this, U]>;\n }\n export const ZodUnion: core.$constructor<ZodUnion> = /*@__PURE__*/ core.$constructor(\"ZodUnion\", (inst, def) => {\n   core.$ZodUnion.init(inst, def);\n@@ -1779,6 +1790,9 @@ export interface ZodDiscriminatedUnion<\n   \"~standard\": ZodStandardSchemaWithJSON<this>;\n   _zod: core.$ZodDiscriminatedUnionInternals<Options, Disc>;\n   def: core.$ZodDiscriminatedUnionDef<Options, Disc>;\n+  // nest first: a discriminated union is never flattened\n+  or<U extends core.SomeType>(option: U): ZodUnion<[this, U]>;\n+  or<U extends core.SomeType>(option: U): ZodUnion<[...Options, U]>;\n }\n export const ZodDiscriminatedUnion: core.$constructor<ZodDiscriminatedUnion> = /*@__PURE__*/ core.$constructor(\n   \"ZodDiscriminatedUnion\",\n"
+  }
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 977.8,
+ "recorded_at": "2026-12-03T16:05:21+00:00",
+ "candidate": "zod-or-flattens-union"
+}
