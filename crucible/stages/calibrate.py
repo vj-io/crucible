@@ -151,17 +151,44 @@ def _task(adapter, cfg: Config, dirs: Dirs, cand: Candidate, pool) -> dict:
     return out
 
 
+def _selected(adapter, dirs: Dirs, cands: list[Candidate]) -> list[Candidate]:
+    """The candidates the set will ship. Package's set gate drops a task that
+    changes a symbol an earlier-planned task changes (G16); calibrate runs
+    before it, so it applies the same selection. Otherwise a fresh replay,
+    where that task is still "shipped" here, would ask the ledger for calls
+    the recorded run never made."""
+    from crucible.stages.package import pick_distinct  # package imports this module
+
+    order = sorted(cands, key=lambda c: (c.slot.id, c.id))
+    keep, _ = pick_distinct(
+        [
+            (
+                c.id,
+                adapter.changed_symbols(
+                    Workspace(dirs.work / c.id).solution.read_text()
+                ),
+            )
+            for c in order
+        ]
+    )
+    return [c for c in cands if c.id in keep]
+
+
 def calibrate(adapter, cfg: Config, dirs: Dirs) -> dict:
     """Calibrate every shipped candidate under work/; returns the set
     summary written to evidence/calibration.json."""
     cal = cfg.calibration
     if not cal.models or cal.attempts < 1:
         raise ValueError("calibration needs models and attempts >= 1 (config)")
-    cands = [
-        c
-        for f in sorted(dirs.work.glob("*/candidate.json"))
-        if (c := Candidate.model_validate_json(f.read_text())).status == "shipped"
-    ]
+    cands = _selected(
+        adapter,
+        dirs,
+        [
+            c
+            for f in sorted(dirs.work.glob("*/candidate.json"))
+            if (c := Candidate.model_validate_json(f.read_text())).status == "shipped"
+        ],
+    )
     with (
         ThreadPoolExecutor(max_workers=CALLS_IN_PARALLEL) as calls,
         ThreadPoolExecutor(max_workers=max(1, len(cands))) as tasks,

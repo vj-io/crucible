@@ -225,3 +225,17 @@ def test_all_calibrates_after_forge_and_before_package(monkeypatch, tmp_path, en
     if enabled:
         expected.insert(3, "calibrate")
     assert order == expected
+
+
+def test_a_task_the_set_gate_will_drop_is_not_calibrated(env):
+    # A second shipped candidate that changes the same symbol, planned later:
+    # package's G16 drops it, so calibration must not ask the ledger for it.
+    ws, cand = build_example_ws(env.dirs.work / "click-bytesize-copy")
+    cand.id = "click-bytesize-copy"
+    cand.status = "shipped"
+    cand.slot = cand.slot.model_copy(update={"id": "s99"})
+    ws.save(cand)
+    summary = calibrate.calibrate(get_adapter("click"), env.cfg, env.dirs)
+    assert list(summary["tasks"]) == [ID]
+    assert len(env.solver.calls) == 6
+    assert calibrate.load(env.dirs, "click-bytesize-copy") is None
