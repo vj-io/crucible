@@ -185,6 +185,63 @@ def test_a_wrong_patch_that_scores_one_is_not_caught(tree, monkeypatch, capsys):
     assert "24/25!" in capsys.readouterr().out
 
 
+def _declare_g8_failed(tree):
+    for tid in (REAL, SYNTH):
+        cert_file = tree.tasks / tid / "certificate.json"
+        cert = json.loads(cert_file.read_text())
+        gates = [g for g in cert["gates"] if g["gate"].split()[0] == "G8"]
+        assert gates, "the certificate records G8"
+        for g in gates:
+            g["passed"] = False
+        cert_file.write_text(json.dumps(cert, indent=1) + "\n")
+
+
+def test_a_declared_breaker_survivor_passes_as_declared(tree, monkeypatch, capsys):
+    """G8 is a Should gate: a survivor the certificate declares passes,
+    marked, while the same survivor undeclared fails (the test above)."""
+    _declare_g8_failed(tree)
+    LOCAL["r10_custom_metavar"]["reward"], old = (
+        1.0,
+        LOCAL["r10_custom_metavar"]["reward"],
+    )
+    try:
+        assert _run(tree, monkeypatch, Fakes()) == 0
+    finally:
+        LOCAL["r10_custom_metavar"]["reward"] = old
+    assert "24/25 (declared)" in capsys.readouterr().out
+
+
+class _AblationSurvivor(Fakes):
+    def _ablation(self, adapter, ws, cand):
+        rows = [{"name": "abl_drop_r1", "reward": 1.0, "applied": True}]
+        ws.write_gate_details("ablation", {"patches": rows})
+        return _g("G6 ablation", "strict", True)
+
+
+def test_an_ablation_survivor_fails_even_with_g8_declared(tree, monkeypatch, capsys):
+    """G6 is a Must gate: declaring G8 never excuses an ablation survivor."""
+    _declare_g8_failed(tree)
+    assert _run(tree, monkeypatch, _AblationSurvivor()) == 1
+    assert "25/26!" in capsys.readouterr().out
+
+
+class _NoWrongPatches(Fakes):
+    def _ablation(self, adapter, ws, cand):
+        ws.write_gate_details("ablation", {"patches": []})
+        return _g("G6 ablation", "strict", True)
+
+    def _breaker(self, adapter, ws, cand, min_patches):
+        ws.write_gate_details("breaker", {"patches": []})
+        return _g("G8 breaker", "strict", False)
+
+
+def test_no_wrong_patches_fails_even_with_g8_declared(tree, monkeypatch, capsys):
+    """An empty attack set is missing evidence, not a declared Should failure."""
+    _declare_g8_failed(tree)
+    assert _run(tree, monkeypatch, _NoWrongPatches()) == 1
+    assert "0/0!" in capsys.readouterr().out
+
+
 def test_missing_evidence_fails_instead_of_passing_vacuously(tree, monkeypatch):
     (tree.evidence / REAL / "candidate.json").unlink()
     assert _run(tree, monkeypatch, Fakes()) == 1

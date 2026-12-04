@@ -283,3 +283,23 @@ reviewer is most likely to question:
   carry the model and attempt number in their inputs, so no two attempts
   share a key and none collides with the forge's own solver calls. A replay
   reads them from the ledger like every other call.
+
+## `make verify` treats a declared G8 failure like any declared Should gate (5 December 2026)
+
+- **What changed.** The `wrong` column joins G6 (ablation, a Must gate) and
+  G8 (breaker, a Should gate). It used to fail on any wrong patch at reward
+  1.0, while the `tamper` and `2nd-sol` columns already accepted a Should
+  failure the certificate declares. A shipped task with a declared G8
+  survivor therefore passed the forge and failed `make verify`: the jsoncpp
+  run showed it on `jsoncpp-error-positions`, whose C++11-only survivor is
+  declared in its certificate and in `docs/adapters/jsoncpp.md`.
+- **The rule now.** An ablation survivor, or an empty attack set, fails the
+  check as before. A breaker survivor passes only when the certificate
+  already records G8 as failed, and the cell then reads `(declared)`; an
+  undeclared survivor still fails. The re-run must reproduce the failure the
+  certificate records, so verify still catches a task whose tests got weaker
+  after packaging.
+- **Why not leave it strict.** The certificate, the README's declared block
+  and the forge all treat G8 as a Should gate. A verifier that applies a
+  different policy than the gate it re-runs reports a disagreement between
+  two parts of the factory, not a defect in the task.

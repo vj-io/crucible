@@ -246,17 +246,29 @@ def verify_task(
         cand,
         cfg.gates.breaker.get("min_patches", 8),
     )[0]
-    wrong = _patch_rows(ws, "ablation") + _patch_rows(ws, "breaker")
+    abl_rows, brk_rows = _patch_rows(ws, "ablation"), _patch_rows(ws, "breaker")
+    wrong = abl_rows + brk_rows
+
+    def all_caught(rows: list[dict]) -> bool:
+        return all(r.get("reward") is not None and r["reward"] < 1.0 for r in rows)
+
     caught = sum(1 for r in wrong if r.get("reward") is not None and r["reward"] < 1.0)
-    checks["wrong"] = _check(
-        abl.passed and brk.passed and bool(wrong) and caught == len(wrong),
-        f"{caught}/{len(wrong)}",
-        ablation=abl.metrics,
-        breaker=brk.metrics,
-        highest=max(
+    cell = f"{caught}/{len(wrong)}"
+    wrong_metrics = {
+        "ablation": abl.metrics,
+        "breaker": brk.metrics,
+        "highest": max(
             (r["reward"] for r in wrong if r.get("reward") is not None), default=None
         ),
-    )
+    }
+    # G6 is a Must gate: any ablation survivor fails. G8 is a Should gate, so
+    # a breaker survivor passes only when the certificate already declares it.
+    if abl.passed and all_caught(abl_rows) and wrong:
+        checks["wrong"] = _should_check(
+            task, "G8", brk.passed and all_caught(brk_rows), cell, **wrong_metrics
+        )
+    else:
+        checks["wrong"] = _check(False, cell, **wrong_metrics)
 
     tam = _call(
         "G9 tamper",
