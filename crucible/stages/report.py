@@ -33,6 +33,7 @@ from pathlib import Path
 from crucible.adapters import get_adapter
 from crucible.config import Dirs, load_config
 from crucible.models import Candidate, Certificate, GateResult
+from crucible.stages import calibrate
 from crucible.stages.replay_compare import package_hash
 
 ASSETS = Path(__file__).resolve().parent.parent / "report_assets"
@@ -652,6 +653,7 @@ def certificate(dirs: Dirs, rec: dict, cfg, models_by_agent: dict) -> Certificat
             for e in rec["second"]
         ],
         judge=rec["judge"],
+        **calibrate.certificate_fields(calibrate.load(dirs, rec["id"]), rec["id"]),
         provenance={
             "models": models_by_agent,
             "ledger_keys": cand.ledger_keys,
@@ -900,9 +902,9 @@ def report(dirs: Dirs, cfg=None, ledger_dir: Path | None = None) -> dict:
         models.setdefault(row["agent"], [])
     for agent in models:
         models[agent] = sorted({r["model"] for r in rows if r["agent"] == agent})
-    for r in recs:
-        certificate(dirs, r, cfg, models)
-    summary = build_summary(dirs, recs, funnel, index, {})
+    certs = [certificate(dirs, r, cfg, models) for r in recs]
+    calibrated = calibrate.total([c.solve_rates for c in certs])
+    summary = build_summary(dirs, recs, funnel, index, calibrated)
     ev = dirs.evidence
     if (dirs.work / "plan.json").is_file():
         (ev / "set").mkdir(parents=True, exist_ok=True)
