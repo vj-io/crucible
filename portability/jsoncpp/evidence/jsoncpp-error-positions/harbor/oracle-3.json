@@ -18,7 +18,7 @@
     "jsoncpp tests run as: nobody",
     "changed source (2): include/json/reader.h src/lib_json/json_reader.cpp",
     "hidden test files (2): test_context_meta_feature.cpp test_error_positions_feature.cpp",
-    "build exit code: 0 (14.0s)",
+    "build exit code: 0 (16.1s)",
     "PASS main::ValueTest/CZStringCoverage"
    ],
    "tail": [
@@ -26,20 +26,20 @@
     "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
     "PASS ctest::jsoncpp_readerwriter",
     "PASS ctest::jsoncpp_readerwriter_json_checker",
-    "157 passed, 1 failed, build ok (25.2s)"
+    "157 passed, 1 failed, build ok (28.0s)"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 63.62,
-  "environment_setup": 8.11,
+  "total": 70.17,
+  "environment_setup": 6.95,
   "agent_setup": 0.0,
-  "agent_execution": 1.38,
-  "verifier": 47.11
+  "agent_execution": 1.6,
+  "verifier": 54.59
  },
- "trial": "jobs/jsoncpp-error-positions/oracle-3/2026-12-04__05-41-29/jsoncpp-error-positions__4nFhKbu",
+ "trial": "jobs/jsoncpp-error-positions/oracle-3/2026-12-04__14-24-51/jsoncpp-error-positions__s7VKZzD",
  "agent": "oracle",
  "exit": 0,
- "wall_seconds": 75.64
+ "wall_seconds": 85.32
 }

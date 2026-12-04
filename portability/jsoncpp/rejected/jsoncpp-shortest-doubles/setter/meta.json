@@ -1,0 +1,33 @@
+{
+  "title": "Shortest round-trip doubles by default",
+  "slug": "shortest-doubles",
+  "summary": "Doubles are written by default as the shortest decimal that reads back as the same double (0.1 as 0.1, not 0.10000000000000001) by StreamWriterBuilder, asString, toStyledString, operator<<, valueToString and the deprecated writers, while an explicit \"precision\" keeps today's fixed digits.",
+  "category": "number-format",
+  "change_kind": "behaviour-change",
+  "changed_symbols": [
+    "valueToString",
+    "StreamWriterBuilder::setDefaults",
+    "StreamWriterBuilder::newStreamWriter",
+    "Value::asString",
+    "Value::toStyledString",
+    "operator<<",
+    "FastWriter::write",
+    "StyledWriter::write",
+    "StyledStreamWriter::write"
+  ],
+  "novelty_probes": [
+    "valueToString(double value);",
+    "shortest round-trip",
+    "fewest significant digits"
+  ],
+  "expected_changes": [
+    {
+      "test": "ValueTest/integers",
+      "why": "asserts the old 17-digit asString text 9.2233720368547758e+18 for 2^63 and -2^63; the shortest round-trip text is 9.223372036854776e+18"
+    },
+    {
+      "test": "ValueTest/nonIntegers",
+      "why": "asserts the old 17-digit asString text 1.2345678901234001 for 1.2345678901234; the shortest round-trip text is 1.2345678901234"
+    }
+  ]
+}

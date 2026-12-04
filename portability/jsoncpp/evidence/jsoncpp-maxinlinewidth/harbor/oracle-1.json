@@ -18,7 +18,7 @@
     "jsoncpp tests run as: nobody",
     "changed source (2): include/json/writer.h src/lib_json/json_writer.cpp",
     "hidden test files (2): test_maxinlinewidth_feature.cpp test_prompt_input_feature.cpp",
-    "build exit code: 0 (12.6s)",
+    "build exit code: 0 (26.6s)",
     "PASS main::ValueTest/CZStringCoverage"
    ],
    "tail": [
@@ -26,20 +26,20 @@
     "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
     "PASS ctest::jsoncpp_readerwriter",
     "PASS ctest::jsoncpp_readerwriter_json_checker",
-    "144 passed, 1 failed, build ok (20.8s)"
+    "144 passed, 1 failed, build ok (43.8s)"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 57.43,
-  "environment_setup": 7.79,
+  "total": 98.64,
+  "environment_setup": 9.42,
   "agent_setup": 0.0,
-  "agent_execution": 1.14,
-  "verifier": 41.99
+  "agent_execution": 2.29,
+  "verifier": 78.44
  },
- "trial": "jobs/jsoncpp-maxinlinewidth/oracle-1/2026-12-04__05-46-03/jsoncpp-maxinlinewidth__E6gWeDb",
+ "trial": "jobs/jsoncpp-maxinlinewidth/oracle-1/2026-12-04__14-42-25/jsoncpp-maxinlinewidth__Nkx6MEn",
  "agent": "oracle",
  "exit": 0,
- "wall_seconds": 67.97
+ "wall_seconds": 121.41
 }

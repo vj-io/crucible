@@ -1,0 +1,139 @@
+{
+ "score": 1.0,
+ "note": "a timeout counts as killed; a mutant that survives the quick pass is re-scored with the full verifier",
+ "mutants": [
+  {
+   "id": "m001",
+   "operator": "bool-literal",
+   "file": "include/json/value.h",
+   "line": 683,
+   "description": "line 683 (bool-literal): `false` -> `true`",
+   "state": "killed",
+   "reward": 0.978261,
+   "timed_out": false,
+   "reason": "ok"
+  },
+  {
+   "id": "m002",
+   "operator": "bool-literal",
+   "file": "include/json/value.h",
+   "line": 698,
+   "description": "line 698 (bool-literal): `false` -> `true`",
+   "state": "killed",
+   "reward": 0.956522,
+   "timed_out": false,
+   "reason": "ok"
+  },
+  {
+   "id": "m003",
+   "operator": "const+1",
+   "file": "src/lib_json/json_value.cpp",
+   "line": 1535,
+   "description": "line 1535 (const+1): `0` -> `1`",
+   "state": "killed",
+   "reward": 0.5,
+   "timed_out": false,
+   "reason": "ok"
+  },
+  {
+   "id": "m004",
+   "operator": "arith",
+   "file": "src/lib_json/json_value.cpp",
+   "line": 1536,
+   "description": "line 1536 (arith): `++` -> `--`",
+   "state": "killed",
+   "reward": 0.108696,
+   "timed_out": false,
+   "reason": "ok"
+  },
+  {
+   "id": "m005",
+   "operator": "flip-compare",
+   "file": "src/lib_json/json_value.cpp",
+   "line": 1536,
+   "description": "line 1536 (flip-compare): `!=` -> `==`",
+   "state": "killed",
+   "reward": 0.5,
+   "timed_out": false,
+   "reason": "ok"
+  },
+  {
+   "id": "m006",
+   "operator": "arith",
+   "file": "src/lib_json/json_value.cpp",
+   "line": 1538,
+   "description": "line 1538 (arith): `++` -> `--`",
+   "state": "killed",
+   "reward": 0.5,
+   "timed_out": false,
+   "reason": "ok"
+  },
+  {
+   "id": "m007",
+   "operator": "arith",
+   "file": "src/lib_json/json_value.cpp",
+   "line": 1543,
+   "description": "line 1543 (arith): `+=` -> `-=`",
+   "state": "killed",
+   "reward": 0.847826,
+   "timed_out": false,
+   "reason": "ok"
+  },
+  {
+   "id": "m008",
+   "operator": "bool-literal",
+   "file": "src/lib_json/json_value.cpp",
+   "line": 1543,
+   "description": "line 1543 (bool-literal): `true` -> `false`",
+   "state": "killed",
+   "reward": 0.934783,
+   "timed_out": false,
+   "reason": "ok"
+  },
+  {
+   "id": "m009",
+   "operator": "bool-literal",
+   "file": "src/lib_json/json_value.cpp",
+   "line": 1549,
+   "description": "line 1549 (bool-literal): `false` -> `true`",
+   "state": "killed",
+   "reward": 0.869565,
+   "timed_out": false,
+   "reason": "ok"
+  },
+  {
+   "id": "m010",
+   "operator": "remove-stmt",
+   "file": "src/lib_json/json_value.cpp",
+   "line": 1550,
+   "description": "line 1550 (remove-stmt): removed `comments_ = Comments{};`",
+   "state": "killed",
+   "reward": 0.673913,
+   "timed_out": false,
+   "reason": "ok"
+  },
+  {
+   "id": "m011",
+   "operator": "arith",
+   "file": "src/lib_json/json_value.cpp",
+   "line": 1553,
+   "description": "line 1553 (arith): `+=` -> `-=`",
+   "state": "killed",
+   "reward": 0.913043,
+   "timed_out": false,
+   "reason": "ok"
+  },
+  {
+   "id": "m012",
+   "operator": "bool-literal",
+   "file": "src/lib_json/json_value.cpp",
+   "line": 1553,
+   "description": "line 1553 (bool-literal): `true` -> `false`",
+   "state": "killed",
+   "reward": 0.826087,
+   "timed_out": false,
+   "reason": "ok"
+  }
+ ],
+ "survivors": []
+}

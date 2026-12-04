@@ -33,7 +33,7 @@
    "head": [
     "jsoncpp tests run as: nobody",
     "hidden test files (2): test_maxinlinewidth_feature.cpp test_prompt_input_feature.cpp",
-    "build exit code: 0 (9.1s)",
+    "build exit code: 0 (21.0s)",
     "PASS main::ValueTest/CZStringCoverage",
     "PASS main::ValueTest/checkNormalizeFloatingPointStr"
    ],
@@ -42,20 +42,20 @@
     "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
     "PASS ctest::jsoncpp_readerwriter",
     "PASS ctest::jsoncpp_readerwriter_json_checker",
-    "129 passed, 16 failed, build ok (16.8s)"
+    "129 passed, 16 failed, build ok (41.1s)"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 53.49,
-  "environment_setup": 6.95,
+  "total": 92.93,
+  "environment_setup": 11.49,
   "agent_setup": 0.0,
   "agent_execution": 0.0,
-  "verifier": 40.02
+  "verifier": 71.7
  },
- "trial": "jobs/jsoncpp-maxinlinewidth/nop-3/2026-12-04__05-44-58/jsoncpp-maxinlinewidth__zrcw3MM",
+ "trial": "jobs/jsoncpp-maxinlinewidth/nop-3/2026-12-04__14-40-29/jsoncpp-maxinlinewidth__Urdg8UY",
  "agent": "nop",
  "exit": 0,
- "wall_seconds": 65.04
+ "wall_seconds": 119.03
 }

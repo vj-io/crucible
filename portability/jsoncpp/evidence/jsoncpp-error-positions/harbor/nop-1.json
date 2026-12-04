@@ -46,7 +46,7 @@
    "head": [
     "jsoncpp tests run as: nobody",
     "hidden test files (2): test_context_meta_feature.cpp test_error_positions_feature.cpp",
-    "build exit code: 1 (4.3s)",
+    "build exit code: 1 (4.4s)",
     "/app/src/test_lib_json/jsontest.h:222:44: note: in definition of macro \u2018JSONTEST_ASSERT_EQUAL\u2019",
     "  222 |   JsonTest::checkEqual(*result_, expected, actual, __FILE__, __LINE__,         \\"
    ],
@@ -55,20 +55,20 @@
     "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
     "PASS ctest::jsoncpp_readerwriter",
     "PASS ctest::jsoncpp_readerwriter_json_checker",
-    "129 passed, 29 failed, build ok, hidden tests not compiled (23.5s)"
+    "129 passed, 29 failed, build ok, hidden tests not compiled (27.3s)"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 69.21,
-  "environment_setup": 11.82,
+  "total": 73.25,
+  "environment_setup": 12.63,
   "agent_setup": 0.0,
   "agent_execution": 0.0,
-  "verifier": 49.67
+  "verifier": 52.91
  },
- "trial": "jobs/jsoncpp-error-positions/nop-1/2026-12-04__05-35-01/jsoncpp-error-positions__CxzCpN8",
+ "trial": "jobs/jsoncpp-error-positions/nop-1/2026-12-04__14-17-49/jsoncpp-error-positions__MQT5o2M",
  "agent": "nop",
  "exit": 0,
- "wall_seconds": 84.03
+ "wall_seconds": 88.85
 }

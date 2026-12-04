@@ -55,20 +55,20 @@
     "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
     "PASS ctest::jsoncpp_readerwriter",
     "PASS ctest::jsoncpp_readerwriter_json_checker",
-    "129 passed, 29 failed, build ok, hidden tests not compiled (23.6s)"
+    "129 passed, 29 failed, build ok, hidden tests not compiled (23.3s)"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 60.76,
-  "environment_setup": 9.16,
+  "total": 64.08,
+  "environment_setup": 8.81,
   "agent_setup": 0.0,
   "agent_execution": 0.0,
-  "verifier": 44.76
+  "verifier": 47.73
  },
- "trial": "jobs/jsoncpp-error-positions/nop-3/2026-12-04__05-37-42/jsoncpp-error-positions__AURJgK6",
+ "trial": "jobs/jsoncpp-error-positions/nop-3/2026-12-04__14-20-38/jsoncpp-error-positions__HVeuH2s",
  "agent": "nop",
  "exit": 0,
- "wall_seconds": 73.48
+ "wall_seconds": 79.3
 }

@@ -40,7 +40,7 @@
    "head": [
     "jsoncpp tests run as: nobody",
     "hidden test files (2): test_callback_order_feature.cpp test_hex_numbers_feature.cpp",
-    "build exit code: 0 (10.2s)",
+    "build exit code: 0 (16.7s)",
     "PASS main::ValueTest/CZStringCoverage",
     "PASS main::ValueTest/checkNormalizeFloatingPointStr"
    ],
@@ -49,20 +49,20 @@
     "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
     "PASS ctest::jsoncpp_readerwriter",
     "PASS ctest::jsoncpp_readerwriter_json_checker",
-    "129 passed, 23 failed, build ok (21.3s)"
+    "129 passed, 23 failed, build ok (28.8s)"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 60.24,
-  "environment_setup": 9.76,
+  "total": 76.4,
+  "environment_setup": 8.58,
   "agent_setup": 0.0,
   "agent_execution": 0.0,
-  "verifier": 43.43
+  "verifier": 59.77
  },
- "trial": "jobs/jsoncpp-hex-numbers/nop-3/2026-12-04__05-37-42/jsoncpp-hex-numbers__5mfA6Ls",
+ "trial": "jobs/jsoncpp-hex-numbers/nop-3/2026-12-04__14-29-49/jsoncpp-hex-numbers__tgH3Fkp",
  "agent": "nop",
  "exit": 0,
- "wall_seconds": 73.69
+ "wall_seconds": 98.53
 }

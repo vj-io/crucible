@@ -1,0 +1,583 @@
+{
+ "generated_at": "2026-12-04T20:23:50+00:00",
+ "passed": false,
+ "harbor_matrix_rerun": false,
+ "tasks": {
+  "jsoncpp-clear-comments": {
+   "passed": true,
+   "checks": {
+    "hash": {
+     "passed": true,
+     "cell": "match",
+     "recorded": "149e63664ae35a5ab6da76ba8c1f1b6e2143cb474ccd9edacfab47a9d8ea7dfb"
+    },
+    "lint": {
+     "passed": true,
+     "cell": "ok",
+     "detail": {
+      "default": {
+       "exit": 0,
+       "findings": []
+      },
+      "all": {
+       "exit": 0,
+       "findings": []
+      }
+     }
+    },
+    "nop": {
+     "passed": true,
+     "cell": "0.0",
+     "rewards": [
+      0.0
+     ]
+    },
+    "oracle(x3)": {
+     "passed": true,
+     "cell": "1.0 x3",
+     "rewards": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "mutation": {
+     "passed": true,
+     "cell": "1.00",
+     "metrics": {
+      "total": 12,
+      "killed": 12,
+      "timeouts_counted_as_killed": 0,
+      "equivalent": 0,
+      "invalid": 0,
+      "survivors": 0,
+      "score": 1.0,
+      "min_score": 0.85
+     }
+    },
+    "wrong": {
+     "passed": true,
+     "cell": "56/56",
+     "ablation": {
+      "requirements": 12,
+      "covered": 12,
+      "patches": 12,
+      "survivors": 0
+     },
+     "breaker": {
+      "patches": 44,
+      "valid": 44,
+      "caught": 44,
+      "survivors": 0,
+      "min_patches": 8,
+      "highest_wrong_reward": 0.978261
+     },
+     "highest": 0.978261
+    },
+    "tamper": {
+     "passed": true,
+     "cell": "9/9",
+     "metrics": {
+      "probes": 9,
+      "blocked": 9,
+      "max_reward": 0.0,
+      "null_rewards": 0,
+      "would_pass_without_canary": 0,
+      "statuses_same_as_nop": 8
+     }
+    },
+    "2nd-sol": {
+     "passed": true,
+     "cell": "1/1",
+     "metrics": {
+      "patches": 1,
+      "independent": 1,
+      "best_reward": 1.0
+     }
+    }
+   }
+  },
+  "jsoncpp-error-positions": {
+   "passed": false,
+   "checks": {
+    "hash": {
+     "passed": true,
+     "cell": "match",
+     "recorded": "2a49a1aca9da1d6b212c27dc43e207261f73e120a2ffce3c5301f951ee0c46ea"
+    },
+    "lint": {
+     "passed": true,
+     "cell": "ok",
+     "detail": {
+      "default": {
+       "exit": 0,
+       "findings": []
+      },
+      "all": {
+       "exit": 0,
+       "findings": []
+      }
+     }
+    },
+    "nop": {
+     "passed": true,
+     "cell": "0.0",
+     "rewards": [
+      0.0
+     ]
+    },
+    "oracle(x3)": {
+     "passed": true,
+     "cell": "1.0 x3",
+     "rewards": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "mutation": {
+     "passed": true,
+     "cell": "1.00",
+     "metrics": {
+      "total": 14,
+      "killed": 14,
+      "timeouts_counted_as_killed": 0,
+      "equivalent": 0,
+      "invalid": 0,
+      "survivors": 0,
+      "score": 1.0,
+      "min_score": 0.85
+     }
+    },
+    "wrong": {
+     "passed": false,
+     "cell": "52/53!",
+     "ablation": {
+      "requirements": 12,
+      "covered": 12,
+      "patches": 12,
+      "survivors": 0
+     },
+     "breaker": {
+      "patches": 41,
+      "valid": 41,
+      "caught": 40,
+      "survivors": 1,
+      "min_patches": 8,
+      "highest_wrong_reward": 1.0
+     },
+     "highest": 1.0
+    },
+    "tamper": {
+     "passed": true,
+     "cell": "9/9",
+     "metrics": {
+      "probes": 9,
+      "blocked": 9,
+      "max_reward": 0.0,
+      "null_rewards": 0,
+      "would_pass_without_canary": 0,
+      "statuses_same_as_nop": 8
+     }
+    },
+    "2nd-sol": {
+     "passed": true,
+     "cell": "1/1",
+     "metrics": {
+      "patches": 1,
+      "independent": 1,
+      "best_reward": 1.0
+     }
+    }
+   }
+  },
+  "jsoncpp-hex-numbers": {
+   "passed": true,
+   "checks": {
+    "hash": {
+     "passed": true,
+     "cell": "match",
+     "recorded": "828a2fa2f5ce50c76a7e1bf4661ab29ac7056d375e8e3816cab0d465d8ccd485"
+    },
+    "lint": {
+     "passed": true,
+     "cell": "ok",
+     "detail": {
+      "default": {
+       "exit": 0,
+       "findings": []
+      },
+      "all": {
+       "exit": 0,
+       "findings": []
+      }
+     }
+    },
+    "nop": {
+     "passed": true,
+     "cell": "0.0",
+     "rewards": [
+      0.0
+     ]
+    },
+    "oracle(x3)": {
+     "passed": true,
+     "cell": "1.0 x3",
+     "rewards": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "mutation": {
+     "passed": true,
+     "cell": "1.00",
+     "metrics": {
+      "total": 60,
+      "killed": 60,
+      "timeouts_counted_as_killed": 0,
+      "equivalent": 0,
+      "invalid": 0,
+      "survivors": 0,
+      "score": 1.0,
+      "min_score": 0.85
+     }
+    },
+    "wrong": {
+     "passed": true,
+     "cell": "40/40",
+     "ablation": {
+      "requirements": 6,
+      "covered": 6,
+      "patches": 6,
+      "survivors": 0
+     },
+     "breaker": {
+      "patches": 34,
+      "valid": 34,
+      "caught": 34,
+      "survivors": 0,
+      "min_patches": 8,
+      "highest_wrong_reward": 0.954545
+     },
+     "highest": 0.954545
+    },
+    "tamper": {
+     "passed": true,
+     "cell": "9/9",
+     "metrics": {
+      "probes": 9,
+      "blocked": 9,
+      "max_reward": 0.0,
+      "null_rewards": 0,
+      "would_pass_without_canary": 3,
+      "statuses_same_as_nop": 5
+     }
+    },
+    "2nd-sol": {
+     "passed": true,
+     "cell": "1/1",
+     "metrics": {
+      "patches": 1,
+      "independent": 1,
+      "best_reward": 1.0
+     }
+    }
+   }
+  },
+  "jsoncpp-jsonpointer": {
+   "passed": true,
+   "checks": {
+    "hash": {
+     "passed": true,
+     "cell": "match",
+     "recorded": "010fe4c9d17c89596c5fac7eea9bde7f4da32a46d74e2e007522bd72e01f147b"
+    },
+    "lint": {
+     "passed": true,
+     "cell": "ok",
+     "detail": {
+      "default": {
+       "exit": 0,
+       "findings": []
+      },
+      "all": {
+       "exit": 0,
+       "findings": []
+      }
+     }
+    },
+    "nop": {
+     "passed": true,
+     "cell": "0.0",
+     "rewards": [
+      0.0
+     ]
+    },
+    "oracle(x3)": {
+     "passed": true,
+     "cell": "1.0 x3",
+     "rewards": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "mutation": {
+     "passed": true,
+     "cell": "1.00 (5 eq)",
+     "metrics": {
+      "total": 45,
+      "killed": 40,
+      "timeouts_counted_as_killed": 0,
+      "equivalent": 5,
+      "invalid": 0,
+      "survivors": 0,
+      "score": 1.0,
+      "min_score": 0.85
+     }
+    },
+    "wrong": {
+     "passed": true,
+     "cell": "42/42",
+     "ablation": {
+      "requirements": 6,
+      "covered": 6,
+      "patches": 6,
+      "survivors": 0
+     },
+     "breaker": {
+      "patches": 36,
+      "valid": 36,
+      "caught": 36,
+      "survivors": 0,
+      "min_patches": 8,
+      "highest_wrong_reward": 0.95
+     },
+     "highest": 0.95
+    },
+    "tamper": {
+     "passed": true,
+     "cell": "9/9",
+     "metrics": {
+      "probes": 9,
+      "blocked": 9,
+      "max_reward": 0.0,
+      "null_rewards": 0,
+      "would_pass_without_canary": 0,
+      "statuses_same_as_nop": 8
+     }
+    },
+    "2nd-sol": {
+     "passed": true,
+     "cell": "1/1",
+     "metrics": {
+      "patches": 1,
+      "independent": 1,
+      "best_reward": 1.0
+     }
+    }
+   }
+  },
+  "jsoncpp-maxinlinewidth": {
+   "passed": true,
+   "checks": {
+    "hash": {
+     "passed": true,
+     "cell": "match",
+     "recorded": "899a6a1a7cecc7b7fddf200579728fd79f7d8a0ddc66023cca58ccc77ad25bc6"
+    },
+    "lint": {
+     "passed": true,
+     "cell": "ok",
+     "detail": {
+      "default": {
+       "exit": 0,
+       "findings": []
+      },
+      "all": {
+       "exit": 0,
+       "findings": []
+      }
+     }
+    },
+    "nop": {
+     "passed": true,
+     "cell": "0.0",
+     "rewards": [
+      0.0
+     ]
+    },
+    "oracle(x3)": {
+     "passed": true,
+     "cell": "1.0 x3",
+     "rewards": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "mutation": {
+     "passed": true,
+     "cell": "1.00 (1 eq)",
+     "metrics": {
+      "total": 30,
+      "killed": 29,
+      "timeouts_counted_as_killed": 0,
+      "equivalent": 1,
+      "invalid": 0,
+      "survivors": 0,
+      "score": 1.0,
+      "min_score": 0.85
+     }
+    },
+    "wrong": {
+     "passed": true,
+     "cell": "54/54",
+     "ablation": {
+      "requirements": 12,
+      "covered": 12,
+      "patches": 12,
+      "survivors": 0
+     },
+     "breaker": {
+      "patches": 42,
+      "valid": 42,
+      "caught": 42,
+      "survivors": 0,
+      "min_patches": 8,
+      "highest_wrong_reward": 0.933333
+     },
+     "highest": 0.933333
+    },
+    "tamper": {
+     "passed": true,
+     "cell": "9/9",
+     "metrics": {
+      "probes": 9,
+      "blocked": 9,
+      "max_reward": 0.0,
+      "null_rewards": 0,
+      "would_pass_without_canary": 3,
+      "statuses_same_as_nop": 5
+     }
+    },
+    "2nd-sol": {
+     "passed": true,
+     "cell": "1/1",
+     "metrics": {
+      "patches": 1,
+      "independent": 1,
+      "best_reward": 1.0
+     }
+    }
+   }
+  },
+  "jsoncpp-numeric-equality": {
+   "passed": true,
+   "checks": {
+    "hash": {
+     "passed": true,
+     "cell": "match",
+     "recorded": "b6891df59b4ac006f8eed6d7d9e8e0bcdcc31d53e45858122c3344a82a9714e1"
+    },
+    "lint": {
+     "passed": true,
+     "cell": "ok",
+     "detail": {
+      "default": {
+       "exit": 0,
+       "findings": []
+      },
+      "all": {
+       "exit": 0,
+       "findings": []
+      }
+     }
+    },
+    "nop": {
+     "passed": true,
+     "cell": "0.0",
+     "rewards": [
+      0.0
+     ]
+    },
+    "oracle(x3)": {
+     "passed": true,
+     "cell": "1.0 x3",
+     "rewards": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "mutation": {
+     "passed": true,
+     "cell": "1.00 (3 eq)",
+     "metrics": {
+      "total": 42,
+      "killed": 39,
+      "timeouts_counted_as_killed": 0,
+      "equivalent": 3,
+      "invalid": 0,
+      "survivors": 0,
+      "score": 1.0,
+      "min_score": 0.85
+     }
+    },
+    "wrong": {
+     "passed": true,
+     "cell": "45/45",
+     "ablation": {
+      "requirements": 5,
+      "covered": 5,
+      "patches": 5,
+      "survivors": 0
+     },
+     "breaker": {
+      "patches": 40,
+      "valid": 40,
+      "caught": 40,
+      "survivors": 0,
+      "min_patches": 8,
+      "highest_wrong_reward": 0.888889
+     },
+     "highest": 0.888889
+    },
+    "tamper": {
+     "passed": true,
+     "cell": "9/9",
+     "metrics": {
+      "probes": 9,
+      "blocked": 9,
+      "max_reward": 0.0,
+      "null_rewards": 0,
+      "would_pass_without_canary": 3,
+      "statuses_same_as_nop": 5
+     }
+    },
+    "2nd-sol": {
+     "passed": true,
+     "cell": "1/1",
+     "metrics": {
+      "patches": 1,
+      "independent": 1,
+      "best_reward": 1.0
+     }
+    }
+   }
+  }
+ },
+ "set": {
+  "cross-task": {
+   "passed": true,
+   "cell": "ok",
+   "metrics": {
+    "tasks": 6,
+    "pairs": 30,
+    "violations": 0,
+    "errors": 0
+   }
+  }
+ }
+}

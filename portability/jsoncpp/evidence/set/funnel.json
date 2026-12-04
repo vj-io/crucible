@@ -1,20 +1,27 @@
 {
  "planned": 8,
- "shipped": 5,
+ "shipped": 6,
  "shipped_ids": [
+  "jsoncpp-clear-comments",
   "jsoncpp-error-positions",
   "jsoncpp-hex-numbers",
   "jsoncpp-jsonpointer",
   "jsoncpp-maxinlinewidth",
   "jsoncpp-numeric-equality"
  ],
- "rejected": 1,
- "unfinished": 2,
+ "rejected": 2,
+ "unfinished": 0,
  "rejected_per_gate": {
   "G10 traceability": [
    {
     "id": "jsoncpp-parse-quoted-string",
     "reason": "G10 traceability failed: {\"requirements\": 12, \"tests\": 26, \"uncovered\": 0, \"untagged\": 0, \"unmentioned_names\": 1}"
+   }
+  ],
+  "G16 variation": [
+   {
+    "id": "jsoncpp-shortest-doubles",
+    "reason": "changes the same top-level symbol as jsoncpp-maxinlinewidth, planned earlier: src/lib_json/json_writer.cpp::BuiltStyledStreamWriter, src/lib_json/json_writer.cpp::BuiltStyledStreamWriter::BuiltStyledStreamWriter, src/lib_json/json_writer.cpp::StreamWriterBuilder::newStreamWriter"
    }
   ]
  },
@@ -150,7 +157,13 @@
    "name": "variation",
    "group": "distinct",
    "arrived": 7,
-   "rejected": []
+   "rejected": [
+    {
+     "id": "jsoncpp-shortest-doubles",
+     "gate": "G16 variation",
+     "reason": "changes the same top-level symbol as jsoncpp-maxinlinewidth, planned earlier: src/lib_json/json_writer.cpp::BuiltStyledStreamWriter, src/lib_json/json_writer.cpp::BuiltStyledStreamWriter::BuiltStyledStreamWriter, src/lib_json/json_writer.cpp::StreamWriterBuilder::newStreamWriter"
+    }
+   ]
   }
  ]
 }

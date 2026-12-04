@@ -1,0 +1,219 @@
+{
+ "patches": [
+  {
+   "name": "R1",
+   "violates": "R1",
+   "description": "countComments default argument is true instead of false, so the no-argument call counts recursively",
+   "reward": 0.978261,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_clear_comments_feature::ClearCommentsTest/test_r1_count_default_not_recursive"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R10",
+   "violates": "R10",
+   "description": "recursive=true on a scalar, null or empty array/object throws a logic error instead of behaving like false",
+   "reward": 0.826087,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_clear_comments_feature::ClearCommentsTest/test_r10_empty_containers",
+    "test_clear_comments_feature::ClearCommentsTest/test_r10_scalars_ignore_recursive",
+    "test_clear_comments_feature::ClearCommentsTest/test_r11_empty_containers_keep_type",
+    "test_clear_comments_feature::ClearCommentsTest/test_r11_null_and_empty_keep_offsets",
+    "test_clear_comments_feature::ClearCommentsTest/test_r12_written_like_uncommented",
+    "test_clear_comments_feature::ClearCommentsTest/test_r6_clears_own_on_every_type",
+    "test_clear_comments_feature::ClearCommentsTest/test_r6_recursive_clears_own",
+    "test_clear_comments_feature::ClearCommentsTest/test_r9_returns_number_removed"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R11",
+   "violates": "R11",
+   "description": "clearComments resets the source offsets (start and limit) to 0 on every value it visits",
+   "reward": 0.956522,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_clear_comments_feature::ClearCommentsTest/test_r11_null_and_empty_keep_offsets",
+    "test_clear_comments_feature::ClearCommentsTest/test_r11_offsets_unchanged"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R12",
+   "violates": "R12",
+   "description": "recursive clear leaves the commentAfter comment of nested values, so written output still contains comments",
+   "reward": 0.891304,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_clear_comments_feature::ClearCommentsTest/test_r12_written_like_comment_free",
+    "test_clear_comments_feature::ClearCommentsTest/test_r8_clears_deep_nesting",
+    "test_clear_comments_feature::ClearCommentsTest/test_r8_clears_empty_child_containers",
+    "test_clear_comments_feature::ClearCommentsTest/test_r8_recursive_clears_all",
+    "test_clear_comments_feature::ClearCommentsTest/test_r9_second_call_returns_zero"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R2",
+   "violates": "R2",
+   "description": "clearComments default argument is true instead of false, so the no-argument call clears recursively",
+   "reward": 0.956522,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_clear_comments_feature::ClearCommentsTest/test_r2_clear_default_not_recursive",
+    "test_clear_comments_feature::ClearCommentsTest/test_r2_no_argument_same_as_false"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R3",
+   "violates": "R3",
+   "description": "countComments skips comments of 4 characters or fewer (delimiter-only or single-character comments are not counted)",
+   "reward": 0.847826,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_clear_comments_feature::ClearCommentsTest/test_r2_no_argument_same_as_false",
+    "test_clear_comments_feature::ClearCommentsTest/test_r3_bare_delimiter_counts",
+    "test_clear_comments_feature::ClearCommentsTest/test_r3_each_placement_counts_once",
+    "test_clear_comments_feature::ClearCommentsTest/test_r3_empty_block_comment_counts",
+    "test_clear_comments_feature::ClearCommentsTest/test_r5_count_object_members",
+    "test_clear_comments_feature::ClearCommentsTest/test_r5_count_over_65535",
+    "test_clear_comments_feature::ClearCommentsTest/test_r9_returns_number_removed"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R4",
+   "violates": "R4",
+   "description": "countComments(false) also counts nested element and member comments (always recurses)",
+   "reward": 0.956522,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_clear_comments_feature::ClearCommentsTest/test_r1_count_default_not_recursive",
+    "test_clear_comments_feature::ClearCommentsTest/test_r4_count_ignores_descendants"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R5",
+   "violates": "R5",
+   "description": "countComments(true) recurses only one level (direct children), not at any depth",
+   "reward": 0.934783,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_clear_comments_feature::ClearCommentsTest/test_r5_count_at_every_depth",
+    "test_clear_comments_feature::ClearCommentsTest/test_r5_count_deep_nesting",
+    "test_clear_comments_feature::ClearCommentsTest/test_r5_count_empty_child_containers"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R6",
+   "violates": "R6",
+   "description": "clearComments leaves the value's own comments in place (still reports and clears nested ones)",
+   "reward": 0.673913,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_clear_comments_feature::ClearCommentsTest/test_r10_empty_containers",
+    "test_clear_comments_feature::ClearCommentsTest/test_r10_scalars_ignore_recursive",
+    "test_clear_comments_feature::ClearCommentsTest/test_r12_written_like_comment_free",
+    "test_clear_comments_feature::ClearCommentsTest/test_r12_written_like_uncommented",
+    "test_clear_comments_feature::ClearCommentsTest/test_r2_clear_default_not_recursive",
+    "test_clear_comments_feature::ClearCommentsTest/test_r2_no_argument_same_as_false",
+    "test_clear_comments_feature::ClearCommentsTest/test_r6_clears_own_on_every_type",
+    "test_clear_comments_feature::ClearCommentsTest/test_r6_non_recursive_clears_own",
+    "test_clear_comments_feature::ClearCommentsTest/test_r6_recursive_clears_own",
+    "test_clear_comments_feature::ClearCommentsTest/test_r8_clears_deep_nesting",
+    "test_clear_comments_feature::ClearCommentsTest/test_r8_clears_empty_child_containers",
+    "test_clear_comments_feature::ClearCommentsTest/test_r8_clears_member_name_with_nul",
+    "test_clear_comments_feature::ClearCommentsTest/test_r8_recursive_clears_all",
+    "test_clear_comments_feature::ClearCommentsTest/test_r9_returns_more_than_255",
+    "test_clear_comments_feature::ClearCommentsTest/test_r9_second_call_returns_zero"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R7",
+   "violates": "R7",
+   "description": "clearComments(false) also clears nested element and member comments, still returning only the own count",
+   "reward": 0.826087,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_clear_comments_feature::ClearCommentsTest/test_r2_clear_default_not_recursive",
+    "test_clear_comments_feature::ClearCommentsTest/test_r2_no_argument_same_as_false",
+    "test_clear_comments_feature::ClearCommentsTest/test_r7_array_keeps_element_comments",
+    "test_clear_comments_feature::ClearCommentsTest/test_r7_first_child_before_kept",
+    "test_clear_comments_feature::ClearCommentsTest/test_r7_keeps_empty_child_comments",
+    "test_clear_comments_feature::ClearCommentsTest/test_r7_last_child_same_line_kept",
+    "test_clear_comments_feature::ClearCommentsTest/test_r7_non_recursive_keeps_descendants",
+    "test_clear_comments_feature::ClearCommentsTest/test_r9_second_call_returns_zero"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R8",
+   "violates": "R8",
+   "description": "clearComments(true) counts nested comments but does not remove them",
+   "reward": 0.826087,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_clear_comments_feature::ClearCommentsTest/test_r12_written_like_comment_free",
+    "test_clear_comments_feature::ClearCommentsTest/test_r12_written_like_uncommented",
+    "test_clear_comments_feature::ClearCommentsTest/test_r8_clears_deep_nesting",
+    "test_clear_comments_feature::ClearCommentsTest/test_r8_clears_empty_child_containers",
+    "test_clear_comments_feature::ClearCommentsTest/test_r8_clears_member_name_with_nul",
+    "test_clear_comments_feature::ClearCommentsTest/test_r8_recursive_clears_all",
+    "test_clear_comments_feature::ClearCommentsTest/test_r9_returns_more_than_255",
+    "test_clear_comments_feature::ClearCommentsTest/test_r9_second_call_returns_zero"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R9",
+   "violates": "R9",
+   "description": "clearComments always returns 0 instead of the number of removed comments",
+   "reward": 0.826087,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_clear_comments_feature::ClearCommentsTest/test_r10_empty_containers",
+    "test_clear_comments_feature::ClearCommentsTest/test_r10_scalars_ignore_recursive",
+    "test_clear_comments_feature::ClearCommentsTest/test_r2_clear_default_not_recursive",
+    "test_clear_comments_feature::ClearCommentsTest/test_r2_no_argument_same_as_false",
+    "test_clear_comments_feature::ClearCommentsTest/test_r9_counts_empty_child_containers",
+    "test_clear_comments_feature::ClearCommentsTest/test_r9_returns_more_than_255",
+    "test_clear_comments_feature::ClearCommentsTest/test_r9_returns_number_removed",
+    "test_clear_comments_feature::ClearCommentsTest/test_r9_second_call_returns_zero"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "survivors": [],
+ "uncovered": []
+}

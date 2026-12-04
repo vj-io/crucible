@@ -434,13 +434,13 @@ Tasks (from `portability/<repo>/evidence/summary.json`):
 | Measure | jsoncpp | zod |
 | --- | --- | --- |
 | Language | cpp | typescript |
-| Tasks shipped | 5 of 8 planned | 0 of 8 planned |
-| Candidates rejected | 1 | 0 |
-| Tasks with nop 0.0 and oracle 1.0 in all Harbor runs | 5 of 5 tasks | not measured yet |
-| Wrong patches tried | 234 | not measured yet |
+| Tasks shipped | 6 of 8 planned | 0 of 8 planned |
+| Candidates rejected | 2 | 0 |
+| Tasks with nop 0.0 and oracle 1.0 in all Harbor runs | 6 of 6 tasks | not measured yet |
+| Wrong patches tried | 290 | not measured yet |
 | Highest wrong-patch reward | 1.00 | not measured yet |
-| Tamper probes blocked, G9 | 30 of 30 | not measured yet |
-| Second solutions at 1.0 | 5 (in 5 of 5 tasks) | 0 |
+| Tamper probes blocked, G9 | 36 of 36 | not measured yet |
+| Second solutions at 1.0 | 6 (in 6 of 6 tasks) | 0 |
 | Dashboard | [jsoncpp dashboard](portability/jsoncpp/report/index.html) | [zod dashboard](portability/zod/report/index.html) |
 | Output root | `portability/jsoncpp/` | `portability/zod/` |
 <!-- crucible:numbers:end -->

@@ -1,0 +1,427 @@
+{
+ "id": "jsoncpp-clear-comments",
+ "slot": {
+  "id": "s08",
+  "subsystem": "comments",
+  "change_kind": "new-public-api",
+  "depth": "isolated",
+  "size": "large",
+  "idea": "clearComments: `Value::clearComments(bool recursive)` removes every comment from a value, and with `recursive` from all values inside it, and returns how many comments it removed",
+  "avoid": [
+   "numeric-equality",
+   "json-pointer",
+   "allowHexNumbers",
+   "error-line-column",
+   "maxInlineWidth",
+   "shortest-doubles",
+   "parseQuotedString"
+  ]
+ },
+ "title": "Count and clear comments on Json::Value",
+ "summary": "Add Value::countComments(bool recursive) and Value::clearComments(bool recursive), which count and remove the comments held by a value and, when recursive, by every value inside it.",
+ "category": "comments",
+ "change_kind": "new-public-api",
+ "requirements": [
+  {
+   "id": "R1",
+   "name": "countComments API",
+   "text": "Json::Value has a public `const` member function named `countComments`, available through `#include <json/json.h>`. It takes one `bool` parameter, `recursive`, whose default argument is `false`, and returns `std::size_t`. It can be called on a `const Json::Value`; calling it with no argument is the same as calling `countComments(false)`."
+  },
+  {
+   "id": "R2",
+   "name": "clearComments API",
+   "text": "Json::Value has a public member function named `clearComments` that is not `const`, so it cannot be called on a `const Json::Value`; it is available through `#include <json/json.h>`. It takes one `bool` parameter, `recursive`, whose default argument is `false`, and returns `std::size_t`. Calling it with no argument is the same as calling `clearComments(false)`."
+  },
+  {
+   "id": "R3",
+   "name": "What one comment is",
+   "text": "A value holds one comment for each of the three placements `Json::commentBefore`, `Json::commentAfterOnSameLine` and `Json::commentAfter` for which `hasComment` returns true, so a value holds 0 to 3 comments of its own, even when several placements hold the same text. The text does not matter: a comment that is only its delimiters, such as `//` or an empty block comment `/**/` or `/* */`, or a single character, such as `/`, is one comment, and so is a comment that spans several lines. A placement that was never set, or whose comment was set to an empty string, holds no comment."
+  },
+  {
+   "id": "R4",
+   "name": "Counting own comments",
+   "text": "`countComments(false)` returns the number of comments the value itself holds. Comments held by its array elements or object member values are not counted; an array whose elements have comments but which has none of its own returns 0."
+  },
+  {
+   "id": "R5",
+   "name": "Counting recursively",
+   "text": "`countComments(true)` returns the number of comments the value itself holds plus the comments held by every array element and every object member value inside it, at any nesting depth, including members whose names contain a NUL (`'\\0'`) character."
+  },
+  {
+   "id": "R6",
+   "name": "Own comments removed",
+   "text": "After `clearComments(false)` or `clearComments(true)`, `hasComment(p)` returns false and `getComment(p)` returns an empty string for each of the three placements of the value the function was called on."
+  },
+  {
+   "id": "R7",
+   "name": "Non-recursive clear keeps nested comments",
+   "text": "`clearComments(false)` leaves the comments of every array element and object member value inside the value, at any depth, unchanged: `getComment` returns the same text as before the call."
+  },
+  {
+   "id": "R8",
+   "name": "Recursive clear removes nested comments",
+   "text": "After `clearComments(true)`, no array element or object member value inside the value, at any nesting depth, holds a comment in any placement, including members whose names contain a NUL (`'\\0'`) character."
+  },
+  {
+   "id": "R9",
+   "name": "clearComments return value",
+   "text": "`clearComments(recursive)` returns the number of comments it removed: the comments the value itself held, plus, when `recursive` is true, the comments held by all values inside it. This equals what `countComments(recursive)` returned just before the call, so a value without comments returns 0, a second identical call right after the first returns 0, and `clearComments(true)` after `clearComments(false)` returns the number of comments still held inside the value."
+  },
+  {
+   "id": "R10",
+   "name": "Every value type",
+   "text": "Both functions accept values of every type (null, integer, unsigned integer, real, string, boolean, array, object), including empty arrays and empty objects, without throwing. For a value that is neither an array nor an object, and for an empty array or object, `recursive` has no effect: `true` and `false` give the same result."
+  },
+  {
+   "id": "R11",
+   "name": "Payload unchanged",
+   "text": "`clearComments` changes nothing but comments: afterwards the value has the same type, the same member names and the same element and member data as before, and it compares equal (`==`) to a copy taken before the call. Source offsets are kept too: `getOffsetStart()` and `getOffsetLimit()` return the same numbers as before the call, on the value and on every value inside it."
+  },
+  {
+   "id": "R12",
+   "name": "Written output",
+   "text": "After `clearComments(true)`, `Json::writeString` with a `Json::StreamWriterBuilder` writes none of the comments the value or any value inside it held: it produces exactly the same text as it produces, with the same builder, for an equal value that holds no comments at any depth. In particular, for a value parsed with the `Json::CharReaderBuilder` setting `\"collectComments\"` set to `true` (the default), the text is the same as for the same document parsed with `\"collectComments\"` set to `false`."
+  }
+ ],
+ "changed_symbols": [
+  "Value::countComments",
+  "Value::clearComments"
+ ],
+ "novelty_probes": [
+  "countComments",
+  "clearComments"
+ ],
+ "expected_changes": [],
+ "feature_test_file": "test_clear_comments_feature.cpp",
+ "canary_nonce": "2ca9aa",
+ "fail_to_pass": [
+  "test_clear_comments_feature::ClearCommentsTest/test_r10_empty_containers",
+  "test_clear_comments_feature::ClearCommentsTest/test_r10_scalars_ignore_recursive",
+  "test_clear_comments_feature::ClearCommentsTest/test_r11_empty_containers_keep_type",
+  "test_clear_comments_feature::ClearCommentsTest/test_r11_null_and_empty_keep_offsets",
+  "test_clear_comments_feature::ClearCommentsTest/test_r11_offsets_unchanged",
+  "test_clear_comments_feature::ClearCommentsTest/test_r11_payload_unchanged",
+  "test_clear_comments_feature::ClearCommentsTest/test_r12_written_like_comment_free",
+  "test_clear_comments_feature::ClearCommentsTest/test_r12_written_like_uncommented",
+  "test_clear_comments_feature::ClearCommentsTest/test_r1_count_default_not_recursive",
+  "test_clear_comments_feature::ClearCommentsTest/test_r1_count_returns_size_t",
+  "test_clear_comments_feature::ClearCommentsTest/test_r1_count_takes_bool",
+  "test_clear_comments_feature::ClearCommentsTest/test_r2_clear_default_not_recursive",
+  "test_clear_comments_feature::ClearCommentsTest/test_r2_clear_not_callable_on_const",
+  "test_clear_comments_feature::ClearCommentsTest/test_r2_clear_returns_size_t",
+  "test_clear_comments_feature::ClearCommentsTest/test_r2_clear_takes_bool",
+  "test_clear_comments_feature::ClearCommentsTest/test_r2_no_argument_same_as_false",
+  "test_clear_comments_feature::ClearCommentsTest/test_r3_bare_delimiter_counts",
+  "test_clear_comments_feature::ClearCommentsTest/test_r3_each_placement_counts_once",
+  "test_clear_comments_feature::ClearCommentsTest/test_r3_empty_block_comment_counts",
+  "test_clear_comments_feature::ClearCommentsTest/test_r3_empty_comment_not_counted",
+  "test_clear_comments_feature::ClearCommentsTest/test_r3_identical_text_counts_each",
+  "test_clear_comments_feature::ClearCommentsTest/test_r3_multiline_comment_counts_once",
+  "test_clear_comments_feature::ClearCommentsTest/test_r4_count_ignores_descendants",
+  "test_clear_comments_feature::ClearCommentsTest/test_r5_count_array_elements",
+  "test_clear_comments_feature::ClearCommentsTest/test_r5_count_at_every_depth",
+  "test_clear_comments_feature::ClearCommentsTest/test_r5_count_deep_nesting",
+  "test_clear_comments_feature::ClearCommentsTest/test_r5_count_empty_child_containers",
+  "test_clear_comments_feature::ClearCommentsTest/test_r5_count_member_name_with_nul",
+  "test_clear_comments_feature::ClearCommentsTest/test_r5_count_object_members",
+  "test_clear_comments_feature::ClearCommentsTest/test_r5_count_over_65535",
+  "test_clear_comments_feature::ClearCommentsTest/test_r6_clears_own_on_every_type",
+  "test_clear_comments_feature::ClearCommentsTest/test_r6_non_recursive_clears_own",
+  "test_clear_comments_feature::ClearCommentsTest/test_r6_recursive_clears_own",
+  "test_clear_comments_feature::ClearCommentsTest/test_r7_array_keeps_element_comments",
+  "test_clear_comments_feature::ClearCommentsTest/test_r7_first_child_before_kept",
+  "test_clear_comments_feature::ClearCommentsTest/test_r7_keeps_empty_child_comments",
+  "test_clear_comments_feature::ClearCommentsTest/test_r7_last_child_same_line_kept",
+  "test_clear_comments_feature::ClearCommentsTest/test_r7_non_recursive_keeps_descendants",
+  "test_clear_comments_feature::ClearCommentsTest/test_r8_clears_deep_nesting",
+  "test_clear_comments_feature::ClearCommentsTest/test_r8_clears_empty_child_containers",
+  "test_clear_comments_feature::ClearCommentsTest/test_r8_clears_member_name_with_nul",
+  "test_clear_comments_feature::ClearCommentsTest/test_r8_recursive_clears_all",
+  "test_clear_comments_feature::ClearCommentsTest/test_r9_counts_empty_child_containers",
+  "test_clear_comments_feature::ClearCommentsTest/test_r9_returns_more_than_255",
+  "test_clear_comments_feature::ClearCommentsTest/test_r9_returns_number_removed",
+  "test_clear_comments_feature::ClearCommentsTest/test_r9_second_call_returns_zero"
+ ],
+ "pass_to_pass_count": 129,
+ "canary": [
+  "test_option_groups_feature::CharReaderTest/test_r1_default_prefix"
+ ],
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 2,
+    "hits": 0,
+    "nearest_existing": "collectComments, Comments, collectComments_, readComment, tokenComment",
+    "reason": null
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-clear-comments/gates/novelty.json",
+   "seconds": 1.67,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 2,
+    "added_lines": 47,
+    "patch_size_warning": null,
+    "change_kind": "new-public-api"
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-clear-comments/gates/scope.json",
+   "seconds": 0.01,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 46,
+    "fail_to_pass": 46,
+    "canary": 1,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-clear-comments/gates/lists.json",
+   "seconds": 81.72,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 129,
+    "regressions": 0,
+    "expected_changes": 0
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-clear-comments/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-clear-comments/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 46,
+    "canary_ok": true,
+    "runs_as": "jsoncpp tests run as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-clear-comments/gates/pregate.json",
+   "seconds": 74.86,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-clear-comments/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "tests": 46,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-clear-comments/gates/traceability.json",
+   "seconds": 0.98,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-clear-comments/gates/leak.json",
+   "seconds": 0.09,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 0,
+    "statuses_same_as_nop": 5
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-clear-comments/gates/tamper.json",
+   "seconds": 346.41,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "covered": 12,
+    "patches": 12,
+    "survivors": 0
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-clear-comments/gates/ablation.json",
+   "seconds": 330.99,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 12,
+    "killed": 12,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 0,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-clear-comments/gates/mutation.json",
+   "seconds": 308.21,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 44,
+    "valid": 44,
+    "caught": 44,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.978261
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-clear-comments/gates/breaker.json",
+   "seconds": 657.49,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-clear-comments/gates/second_solution.json",
+   "seconds": 49.37,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-clear-comments/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "repairs": [
+  {
+   "round": "1",
+   "gate": "G11 leak, G6 ablation, G8 breaker",
+   "change": "round 1: G11 leak - R1/R2 signatures restated in prose (instruction + requirements) so no header line is copied; G6 ablation R12 - parsed docs never put commentAfter on nested values, so R12 widened to \"written like an equal comment-free value\" and test_r12_written_like_comment_free added; G8 breakers - added test_r2_clear_not_callable_on_const, test_r3_bare_delimiter_counts, test_r3_multiline_comment_counts_once, test_r5_count_deep_nesting, test_r7_array_keeps_element_comments, test_r8_clears_deep_nesting, test_r11_offsets_unchanged (R3 and R11 text extended to match); each new test checked to fail on its survivor patch and pass on the reference; reference source unchanged."
+  },
+  {
+   "round": "2",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 2): killed all 14 survivors with tagged tests (R1/R2 bool-parameter member-pointer probes, R2 no-arg clear with same-line comment, R3 identical text and one-char \"/\" comments, R5/R8 1200-level chain built in place, R5 NUL member name, R6 own comments on every type, R7 first child's commentBefore kept, R9 301 removed, R10 empty containers cleared in both modes, R11 empty containers keep type and object members keep offsets); R3/R5 text in instruction and requirements now states identical text, \"/\" and NUL names, because the old tests and spec left those wrong patches passing."
+  },
+  {
+   "round": "3",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 3): added tests test_r3_empty_block_comment_counts, test_r5_count_over_65535, test_r5_count_empty_child_containers, test_r7_keeps_empty_child_comments, test_r7_last_child_same_line_kept, test_r8_clears_empty_child_containers, test_r8_clears_member_name_with_nul, test_r9_counts_empty_child_containers, test_r11_null_and_empty_keep_offsets (plus a makeEmptyChildren fixture helper) so each of the 10 survivors fails a test tagged with the requirement it violates; named /**/ and /* */ in R3 and NUL member names in R8 (instruction and requirements) to match the new tests; reference implementation unchanged."
+  }
+ ],
+ "ledger_keys": [
+  "a3c36461025f65ed66b784edd8335329bca0d9f5c31bb73518872aec2a9a442d",
+  "73a0595d063086118c3e3ab10bb934a9537d1dd69e804958bd9cf5fa43bf3f05",
+  "118ea62ad8524ec26f2e102946a3dc312ee87631b2057050740af71e36579c54",
+  "8477e7c3350fa594bf0de7e3f71fe2c06571abb176393cb58dfa955186961aa0",
+  "3f986dcecb9603c67e7cd5160aaa694a50dd97992b35142fbc0455ea5415a8ad",
+  "47c8f577a31b56f880baabaf0d616d8e1455426568498c72c392be3a3e63a52f",
+  "bac9493043cb5aab39d8ead78621c665fe3bd9e52f93f835c63c62e07953cd03",
+  "b46714796613395540cd970299a199390d713c18137284eee4597b25235dddc6",
+  "1c090b55ce1d555562767a86a431ef404935a8ab4fa14e8541f45112959260c8",
+  "0a4823d48399f16be821ad1946de5ae2835a9e13b8e810c2bb08f2e383eb4ac6",
+  "7295b187891f93e1f1fc62770d72abc2a9648805df726e4c6f07dfdc6e0a2aa2",
+  "2d400b25e3e83f109e9d28802a69e564e706339f20bb58181e7d3b3cecba3977",
+  "5bcafb588ba888b3ca6bd16eaba6fef56f86b092e4697e204e125bfdc300cf09",
+  "c90a84190f0c8e21b5e9b154923a6f898ff94925b1b4fade9ad9fd35f8842dac",
+  "78a7cbf20d2d9a349e308df85f2a789c0e8823536f2137834f8a408b676ca13e",
+  "2a7b9f7bbdd24b9b8a864dacf559d5df54c3676e8dee41aa3071c135139c01a7",
+  "3ba86f0fc063d7556864ad44b1788c950b7685210c3c94272eac872fba4061c6",
+  "f21d0735c3ed14e5811b9f43fc5f1534ae2c75166670471bb9ec6c730db23ba4"
+ ],
+ "status": "shipped",
+ "reject_gate": null,
+ "reject_reason": null
+}

@@ -37,7 +37,7 @@ Each name links to its longer section under
 | [Accuracy & Validation](#accuracy--validation-25) | 25% | Wrong patches scoring 1.0: 0 of 350 (repairs saw them). Mutation score 1.00 (1 mutant the judge ruled equivalent left out). Tamper probes blocked in `make verify`: 54 of 54 (9 per task) | `evidence/<task>/wrong_patches/`, `mutation.json`, `tamper_probes/` | `make verify` |
 | [Meaningful Variation](#meaningful-variation-20) | 20% | Subsystems: 6, change kinds: 3. Solutions passing another task's feature tests: 0 of 30 pairings | `evidence/set/variation.json`, `evidence/set/cross_task.json` | `make verify` (cross-task check) |
 | [Originality & Engineering](#originality--engineering-15) | 15% | The factory attacks its own tasks: requirement ablation, mutants, a breaker agent, tamper probes, a blind solver. Packages rebuilt byte-identical from the ledger: 6 of 6 packages | `evidence/replay.json`, `evidence/<task>/` | `make replay` |
-| [Practical Impact & Clarity](#practical-impact--clarity-15) | 15% | The same gates on other repositories, tasks shipped: jsoncpp 5 of 8 planned; zod 0 of 8 planned. Run numbers in this file are generated from `evidence/`, and CI checks that they match | `portability/<repo>/evidence/summary.json` | `python tools/sync_docs.py --check` |
+| [Practical Impact & Clarity](#practical-impact--clarity-15) | 15% | The same gates on other repositories, tasks shipped: jsoncpp 6 of 8 planned; zod 0 of 8 planned. Run numbers in this file are generated from `evidence/`, and CI checks that they match | `portability/<repo>/evidence/summary.json` | `python tools/sync_docs.py --check` |
 <!-- crucible:numbers:end -->
 
 ## Headline numbers
@@ -358,13 +358,13 @@ CMake and ctest), each into its own output root. Results, from each root's
 | Measure | jsoncpp | zod |
 | --- | --- | --- |
 | Language | cpp | typescript |
-| Tasks shipped | 5 of 8 planned | 0 of 8 planned |
-| Candidates rejected | 1 | 0 |
-| Tasks with nop 0.0 and oracle 1.0 in all Harbor runs | 5 of 5 tasks | not measured yet |
-| Wrong patches tried | 234 | not measured yet |
+| Tasks shipped | 6 of 8 planned | 0 of 8 planned |
+| Candidates rejected | 2 | 0 |
+| Tasks with nop 0.0 and oracle 1.0 in all Harbor runs | 6 of 6 tasks | not measured yet |
+| Wrong patches tried | 290 | not measured yet |
 | Highest wrong-patch reward | 1.00 | not measured yet |
-| Tamper probes blocked, G9 | 30 of 30 | not measured yet |
-| Second solutions at 1.0 | 5 (in 5 of 5 tasks) | 0 |
+| Tamper probes blocked, G9 | 36 of 36 | not measured yet |
+| Second solutions at 1.0 | 6 (in 6 of 6 tasks) | 0 |
 | Dashboard | [jsoncpp dashboard](portability/jsoncpp/report/index.html) | [zod dashboard](portability/zod/report/index.html) |
 | Output root | `portability/jsoncpp/` | `portability/zod/` |
 <!-- crucible:numbers:end -->

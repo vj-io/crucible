@@ -1,0 +1,46 @@
+diff --git a/include/json/value.h b/include/json/value.h
+index f14a71c..7bdefb1 100644
+--- a/include/json/value.h
++++ b/include/json/value.h
+@@ -673,6 +673,11 @@ public:
+   bool hasComment(CommentPlacement placement) const;
+   /// Include delimiters and embedded newlines.
+   String getComment(CommentPlacement placement) const;
++  /// Number of comments held (0..3 per value); \a recursive includes all
++  /// nested array elements and object member values.
++  std::size_t countComments(bool recursive = false) const;
++  /// Removes comments; returns how many were removed.
++  std::size_t clearComments(bool recursive = false);
+ 
+   String toStyledString() const;
+ 
+diff --git a/src/lib_json/json_value.cpp b/src/lib_json/json_value.cpp
+index ac88109..4507dfb 100644
+--- a/src/lib_json/json_value.cpp
++++ b/src/lib_json/json_value.cpp
+@@ -1531,6 +1531,25 @@ String Value::getComment(CommentPlacement placement) const {
+   return comments_.get(placement);
+ }
+ 
++std::size_t Value::countComments(bool recursive) const {
++  std::size_t n = 0;
++  for (int p = 0; p < numberOfCommentPlacement; ++p)
++    n += comments_.has(static_cast<CommentPlacement>(p)) ? 1 : 0;
++  if (recursive && (type() == arrayValue || type() == objectValue) && value_.map_)
++    for (const auto& kv : *value_.map_)
++      n += kv.second.countComments(true);
++  return n;
++}
++
++std::size_t Value::clearComments(bool recursive) {
++  std::size_t n = countComments(false);
++  comments_ = Comments{};
++  if (recursive && (type() == arrayValue || type() == objectValue) && value_.map_)
++    for (auto& kv : *value_.map_)
++      n += kv.second.clearComments(true);
++  return n;
++}
++
+ void Value::setOffsetStart(ptrdiff_t start) { start_ = start; }
+ 
+ void Value::setOffsetLimit(ptrdiff_t limit) { limit_ = limit; }

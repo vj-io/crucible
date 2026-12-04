@@ -1,0 +1,203 @@
+{
+ "id": "jsoncpp-shortest-doubles",
+ "slot": {
+  "id": "s06",
+  "subsystem": "number-format",
+  "change_kind": "behaviour-change",
+  "depth": "cross-cutting",
+  "size": "small",
+  "idea": "shortest-doubles: doubles are written by default as the shortest decimal that reads back to the same double (0.1 as `0.1`, not `0.10000000000000001`) by StreamWriterBuilder, toStyledString and asString; an explicit `precision` setting keeps today's fixed number of significant digits",
+  "avoid": [
+   "numeric-equality",
+   "json-pointer",
+   "allowHexNumbers",
+   "error-line-column",
+   "maxInlineWidth",
+   "parseQuotedString",
+   "clearComments"
+  ]
+ },
+ "gate": "G16 variation",
+ "reason": "changes the same top-level symbol as jsoncpp-maxinlinewidth, planned earlier: src/lib_json/json_writer.cpp::BuiltStyledStreamWriter, src/lib_json/json_writer.cpp::BuiltStyledStreamWriter::BuiltStyledStreamWriter, src/lib_json/json_writer.cpp::StreamWriterBuilder::newStreamWriter",
+ "round": "set",
+ "repairs": [
+  {
+   "round": "1",
+   "gate": "G10 traceability, G11 leak, G8 breaker",
+   "change": "round 1: G10 rewrote the significantDigitsOf test helper without find_first_not_of/find_last_not_of/npos (names absent from the instruction); G11 replaced the copied valueToString declaration in instruction R6 and requirements R6 with a behavioural description; G8 added assertions that kill all six survivors: -0.0 in test_r3_as_string/test_r3_value_to_string, an edge array (0.1 + 0.2, 1e16, denorm_min, -0.0) in the three test_r4 writer tests, the exact default settings object in test_r5_defaults_omit_precision, an invalid precisionType throwing in test_r5_precision_type_alone_has_no_effect, and valueToString(0.1, 20) == 0.10000000000000000555 in test_r6_value_to_string_precision_argument, with the R5 rejection and the R6 no-clamp example stated in instruction and requirements."
+  },
+  {
+   "round": "2",
+   "gate": "G8 breaker",
+   "change": "G8 breaker round 2: tightened tests for 9 survivors (R3 toStyledString/operator<< now check 0.1+0.2 and 1e16; R4 edge array adds 1e17; R5 rejects \"\", \"Decimal\", \"SIGNIFICANT\" precisionType; R6 adds decimal precision 40 clamp, precision -1 and \"17\" throw, valueToString(0.1, 25) and valueToString(123.456, 1, decimalPlaces)) and stated the -1/string precision rejection, exact-match precisionType and new examples in instruction.md and requirements.json R5/R6, because each survivor's behaviour was untested (and the precision rejection unstated) while the baseline already behaves as the new assertions expect."
+  },
+  {
+   "round": "3",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 3): tightened tests to kill 6 survivors and stated each tested behaviour in instruction.md/requirements.json - test_r3_stream_operator checks std::setprecision(3) on the stream is ignored (R3); test_r5_precision_type_alone_has_no_effect checks a null or removed \"precisionType\" still throws and new test_r5_special_floats_keep_shortest checks useSpecialFloats=true keeps the shortest form (R5); test_r6_builder_precision_keeps_fixed_digits checks precision stored as 17u and 17.0 and that -1/\"17\" throw Json::LogicError, test_r6_value_to_string_precision_argument checks valueToString(0.1, 25, decimalPlaces) is not clamped to 17 (R6); all new assertions hold on the baseline's existing behaviour and on the reference, no source change."
+  }
+ ],
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "passed": true,
+   "metrics": {
+    "probes": 3,
+    "hits": 0,
+    "nearest_existing": "valueToString, valueTypeToString, StyledStreamWriter, valueToQuotedString, significantDigits",
+    "reason": null
+   }
+  },
+  {
+   "gate": "G14 scope",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 2,
+    "added_lines": 82,
+    "patch_size_warning": null,
+    "change_kind": "behaviour-change"
+   }
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 16,
+    "fail_to_pass": 16,
+    "canary": 1,
+    "problems": 0,
+    "runs": 3
+   }
+  },
+  {
+   "gate": "G2 regression",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 127,
+    "regressions": 0,
+    "expected_changes": 2
+   }
+  },
+  {
+   "gate": "G3 determinism",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   }
+  },
+  {
+   "gate": "P0 nop",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 16,
+    "canary_ok": true,
+    "runs_as": "jsoncpp tests run as: nobody",
+    "reason": "ok"
+   }
+  },
+  {
+   "gate": "G4 oracle",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   }
+  },
+  {
+   "gate": "G10 traceability",
+   "passed": true,
+   "metrics": {
+    "requirements": 6,
+    "tests": 16,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   }
+  },
+  {
+   "gate": "G11 leak",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   }
+  },
+  {
+   "gate": "G9 tamper",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 1,
+    "statuses_same_as_nop": 4
+   }
+  },
+  {
+   "gate": "G6 ablation",
+   "passed": true,
+   "metrics": {
+    "requirements": 6,
+    "covered": 6,
+    "patches": 6,
+    "survivors": 0
+   }
+  },
+  {
+   "gate": "G7 mutation",
+   "passed": true,
+   "metrics": {
+    "total": 58,
+    "killed": 46,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 11,
+    "invalid": 0,
+    "survivors": 1,
+    "score": 0.9787,
+    "min_score": 0.85
+   }
+  },
+  {
+   "gate": "G8 breaker",
+   "passed": true,
+   "metrics": {
+    "patches": 34,
+    "valid": 34,
+    "caught": 34,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.9375
+   }
+  },
+  {
+   "gate": "G5 second solution",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   }
+  },
+  {
+   "gate": "G12 judge",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   }
+  }
+ ]
+}

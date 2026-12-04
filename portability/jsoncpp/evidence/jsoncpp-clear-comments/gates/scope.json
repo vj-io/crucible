@@ -1,0 +1,8 @@
+{
+ "problems": [],
+ "files": [
+  "include/json/value.h",
+  "src/lib_json/json_value.cpp"
+ ],
+ "added_lines": 47
+}
