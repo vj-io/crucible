@@ -1,0 +1,657 @@
+{
+ "calls": [
+  {
+   "key": "0ce13f8b67964d90912a29bca42e725f9bb03a10769b9e1e41063daf0ed997be",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-small-int-formats",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 129.1
+  },
+  {
+   "key": "0f0ee02d6b262671ee53be3acc55bdfbb38a1ef6fd44245cddd1f8db060f22af",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-small-int-formats",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 104.5
+  },
+  {
+   "key": "0f2c0d315e4e7c249887d6aa6ed1c2060b2e2e47bdb05b9b579c86a2e0252575",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-record-key-count",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 161.1
+  },
+  {
+   "key": "11334e5d1bd695b5202e9644b38e15910bc99796d30bd3722e853ae02f0bb0fb",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "zod-small-int-formats",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 358.0
+  },
+  {
+   "key": "11865245ec8a15f9e752df789358ab1c018a7f8eaddcd9291a809618b53bea3f",
+   "agent": "setter",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-or-flattens-union",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 1238.3
+  },
+  {
+   "key": "122789e0f2890cd6ebbc4461f2f6de55a195f9dbfb55fcd82ea56694bfc09051",
+   "agent": "solver",
+   "model": "sonnet",
+   "candidate": "zod-isbn",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 3601.29
+  },
+  {
+   "key": "15da447ca806aa39dea0ea0efa5b0e924039f2d5471167624c7d47b13e0aa56b",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-or-flattens-union",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 147.8
+  },
+  {
+   "key": "1bce91854a1f15cbe982ba030299abee15c7351293d1842cc34b2e13cf04d14a",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-pick-key-arrays",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 157.1
+  },
+  {
+   "key": "2040d3455b1bd498685feff1d2217d2a9ae7dae1de5816361ec60323d3aaacbf",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-small-int-formats",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 966.1
+  },
+  {
+   "key": "2196d895261f77734426c6e432a2f37b2c3bfc40800e6d58b7ccd9d99a2567a6",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-small-int-formats",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 604.8
+  },
+  {
+   "key": "22636dc730c8055182044e478a806beb849a4f6ec2062556d7bbd73d68af6537",
+   "agent": "judge",
+   "model": "opus",
+   "candidate": "zod-pick-key-arrays",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 3600.99
+  },
+  {
+   "key": "36939fcd38441bd5268bac93cbe3f246f0a0ede2ee1bbd5c886332c32780cb74",
+   "agent": "solver",
+   "model": "sonnet",
+   "candidate": "zod-small-int-formats",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 3600.39
+  },
+  {
+   "key": "3a7a1cf62d59cd3cece452b419efebc391b9bd99943ef1d5dc76e2c63e30be64",
+   "agent": "setter",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-default-deep-clone",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 816.9
+  },
+  {
+   "key": "3c7033363a45c06e13286e65d057a08259d3c5813a8d04156f99ebb40b84da43",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "zod-pick-key-arrays",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 444.9
+  },
+  {
+   "key": "40d8c2aca9825fdf2ab271a54c14298e315d19e11b3dcdad61b0fdbac13b5608",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "zod-pick-key-arrays",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 836.8
+  },
+  {
+   "key": "420fbec924414b63f4808fca068d8d5d770d0589b9b99b5da5e78a838b14e8ff",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "zod-small-int-formats",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 419.9
+  },
+  {
+   "key": "44e9caffc53f4e4fd0460eaa942030529cf3476b5b9974e8e7e99c54cc1d1c5f",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "zod-record-key-count",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 392.6
+  },
+  {
+   "key": "5281768ea5e973eda34945d19bb019e11e96612512de57263014379f7e9bf4ee",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-or-flattens-union",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 974.6
+  },
+  {
+   "key": "559607adc86ba90c158ac3e254452007194747b30cb3d8063cfcb10f25c04703",
+   "agent": "setter",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-isbn",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 705.7
+  },
+  {
+   "key": "59b7e32e534e345886d0c80a52cb2d4eef6a58157195367c2049ab440bff7e38",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "zod-or-flattens-union",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 507.9
+  },
+  {
+   "key": "5b074d5cf583b44d6f7271fc38bbbbd802ce97c09b1f2560c0c4bb5d0f9fce55",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-pick-key-arrays",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 175.6
+  },
+  {
+   "key": "5b692c74c594fabbc578e1f874b3702f754aaeeafce5eb8f440860919b1b9c60",
+   "agent": "breaker",
+   "model": "opus",
+   "candidate": "zod-isbn",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 3600.55
+  },
+  {
+   "key": "5c5b90c42c30ca4b2c9b7dd2b825d48585bb635236b8a6a8b1dbdf2f4444cfcb",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-small-int-formats",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 324.5
+  },
+  {
+   "key": "5e11e144148fe473d7afceac189c5f00170ba3991d0a9812c1d9f683a6ee591e",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-record-key-count",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 1212.8
+  },
+  {
+   "key": "621cfc20dc89cace2120e4b31855a8b495aa2c18e70618bf3e34c5130cfd1620",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-pick-key-arrays",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 1554.7
+  },
+  {
+   "key": "654bd83e4578da13ec15c9d25d49fd0b293ded4d435536933bfaf7acfe505b8a",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-or-flattens-union",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 1881.6
+  },
+  {
+   "key": "675ac5c3a2294f1b1d2ec7c8b07941084f96dbe9dc82be8eb9be7bfb77783bd5",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-record-key-count",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 725.8
+  },
+  {
+   "key": "6e7886ffc21ca1b0f4b3b651e57ea833284c56ebbb13a3c5d695465dad475152",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "zod-isbn",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 136.6
+  },
+  {
+   "key": "7206a207864e2ec9d78b81c8b98445bfd28cbc1163a45ebcf33c45deae6fbe0d",
+   "agent": "breaker",
+   "model": "opus",
+   "candidate": "zod-record-key-count",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 3600.79
+  },
+  {
+   "key": "723ebb80e46c5bd4b06cae83d2d1162e84e6b98c4c8e8770cf7eeea4912d6471",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "zod-record-key-count",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 194.4
+  },
+  {
+   "key": "768d1ae7bc5255d4bc881b548ee3ad9b3b48972d6a3967a81906dd45f855c58e",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "zod-isbn",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 341.9
+  },
+  {
+   "key": "7f03b15af17397ea6c274fdd8b0faff2182bac9ebbcff2c60b96f780954609df",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-small-int-formats",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 1631.5
+  },
+  {
+   "key": "8271d93af7bd71f7706b7e5544f7666b03d73c900d437f911b1e9cc057504f7d",
+   "agent": "solver",
+   "model": "sonnet",
+   "candidate": "zod-record-key-count",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 3600.64
+  },
+  {
+   "key": "8288efed99801d4f113dbfdc564988a4f7af467cf8e50cc6cf4d406f19bcfa8d",
+   "agent": "solver",
+   "model": "sonnet",
+   "candidate": "zod-pick-key-arrays",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 3601.41
+  },
+  {
+   "key": "83ac2d8deb138cfc6356a307d8430e065cd182dc585e12f233b7c31043f8de09",
+   "agent": "setter",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-pick-key-arrays",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 1123.9
+  },
+  {
+   "key": "9299b5ad7bf5237c2f85e0a58e66fb22b5f2740ab9994588b1a127068ab43eeb",
+   "agent": "setter",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-small-int-formats",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 503.7
+  },
+  {
+   "key": "9421ec978f9b6e3593f2fba6525c380679082c48eb2e49fd8999d6646f0ba02c",
+   "agent": "solver",
+   "model": "sonnet",
+   "candidate": "zod-record-key-count",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 3601.14
+  },
+  {
+   "key": "961e3c58aa1f97f9bc7d7e0a04c7b939f2f0dc5f54b53a421c2fa1b0909a528d",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-isbn",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 457.9
+  },
+  {
+   "key": "9ba1fff41d5655ee41874ae56eb9e5b4c9be845ecba498a9cb811ee7f8c06275",
+   "agent": "setter",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-record-key-count",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 1017.0
+  },
+  {
+   "key": "9d123fc1ae8dc2d07851869fa57a59d765ccf60a4158720cb01da91e911c9408",
+   "agent": "solver",
+   "model": "sonnet",
+   "candidate": "zod-small-int-formats",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 3600.93
+  },
+  {
+   "key": "9d78437d69dcd4d6e00895e657ff2baf71f882c23a70d161965e07d726bbd04c",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-pick-key-arrays",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 830.5
+  },
+  {
+   "key": "a55bd652be61f7c7e54cdce84c47fdd10e8f00b8927bd0e32b1f9470f2bd9828",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "zod-small-int-formats",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 230.7
+  },
+  {
+   "key": "acccc91e3dd60722e3c05af25b39b736eee4db2856e421a0d10b6b29fd85862a",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-record-key-count",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 120.7
+  },
+  {
+   "key": "ae43f517d201ffaf9100ef72ab524b3f37fa9bd62e5f3f1448cfecfc5ad8aaae",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-pick-key-arrays",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 746.7
+  },
+  {
+   "key": "b50660d6d603945db062c15cd9714f3545a092c97ad3c943bf6c7e13469b2fd5",
+   "agent": "setter",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-openapi-discriminator",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 1081.6
+  },
+  {
+   "key": "b5352c5fec2f3d0678a6c772e4e97749578742d219ce2e80f9578db03362de1f",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "zod-isbn",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 359.9
+  },
+  {
+   "key": "c1e2e92ba5be46e6c899d7e73089bac6897388dd4eb940e633025d3f6f811de5",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "zod-pick-key-arrays",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 677.7
+  },
+  {
+   "key": "c36b4442b9ebddd02edfbb61f513940ff7124ce8e277e3358d1de81ada130b5d",
+   "agent": "ablator",
+   "model": "claude-sonnet-5-5",
+   "candidate": "zod-record-key-count",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 141.6
+  },
+  {
+   "key": "cc6b7260068b5d51ee2f1b98f14995fb80b84536d3695bd62802a56ebb4fd124",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-pick-key-arrays",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 2147.3
+  },
+  {
+   "key": "ce9143d05dfe6792af1409d72795609279d7dfbf4e778c81c68fbc35e4d808a4",
+   "agent": "solver",
+   "model": "sonnet",
+   "candidate": "zod-pick-key-arrays",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 3600.65
+  },
+  {
+   "key": "e1f636e14a0fab7d6454e7801f05384d749b72462d1aa30d10fd583a0597c6b4",
+   "agent": "repair",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-pick-key-arrays",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 1905.6
+  },
+  {
+   "key": "e3990b94faa4b5b8683a60103217008b4db63d239f1dda96508e969636071339",
+   "agent": "judge",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-isbn",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 144.7
+  },
+  {
+   "key": "f489255bc4367b58c298259dffb61c614a8018ff194419ec09dabf1cb3e51d34",
+   "agent": "setter",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-flatten-full-path",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 1003.8
+  },
+  {
+   "key": "f8d68709e7b93cab60788506b6808b42e29e993c2398a379571de008457daa38",
+   "agent": "solver",
+   "model": "claude-sonnet-5-5",
+   "candidate": "zod-or-flattens-union",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 977.8
+  },
+  {
+   "key": "fb7bca0715c1782831274a55b62a32e1192237b5885eb5566b26ad2f08efd720",
+   "agent": "breaker",
+   "model": "claude-opus-5-5",
+   "candidate": "zod-isbn",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 1867.9
+  }
+ ],
+ "totals": {
+  "calls": 55,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null,
+  "seconds": 68493.28
+ },
+ "per_agent": {
+  "ablator": {
+   "calls": 9,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 3614.8
+  },
+  "breaker": {
+   "calls": 9,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 18463.24
+  },
+  "judge": {
+   "calls": 9,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 4741.59
+  },
+  "repair": {
+   "calls": 8,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 6570.4
+  },
+  "setter": {
+   "calls": 8,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 7490.9
+  },
+  "solver": {
+   "calls": 12,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 27612.35
+  }
+ },
+ "per_model": {
+  "claude-opus-5-5": {
+   "calls": 31,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 26463.8
+  },
+  "claude-sonnet-5-5": {
+   "calls": 14,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 6020.7
+  },
+  "opus": {
+   "calls": 3,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 10802.33
+  },
+  "sonnet": {
+   "calls": 7,
+   "input_tokens": null,
+   "output_tokens": null,
+   "cost_usd": null,
+   "seconds": 25206.45
+  }
+ },
+ "per_shipped_task": {},
+ "rejected_candidates": {
+  "calls": 0,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null,
+  "seconds": null
+ },
+ "unattributed": {
+  "calls": 55,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null,
+  "seconds": 68493.28
+ },
+ "all_in_per_shipped_task": {
+  "calls": null,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd": null,
+  "seconds": null
+ }
+}

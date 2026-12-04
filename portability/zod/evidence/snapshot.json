@@ -1,0 +1,86 @@
+{
+ "taken_at": "2026-12-04T04:01:40+00:00",
+ "forge_running": true,
+ "candidates": {
+  "zod-default-deep-clone": {
+   "gates_passed": []
+  },
+  "zod-flatten-full-path": {
+   "gates_passed": []
+  },
+  "zod-isbn": {
+   "gates_passed": [
+    "G13 novelty",
+    "G14 scope",
+    "G5 second solution",
+    "G12 judge",
+    "G1 fail-to-pass",
+    "G2 regression",
+    "G3 determinism",
+    "P0 nop",
+    "G4 oracle",
+    "G10 traceability",
+    "G11 leak",
+    "G9 tamper",
+    "G7 mutation",
+    "G8 breaker"
+   ]
+  },
+  "zod-openapi-discriminator": {
+   "gates_passed": []
+  },
+  "zod-or-flattens-union": {
+   "gates_passed": []
+  },
+  "zod-pick-key-arrays": {
+   "gates_passed": [
+    "G13 novelty",
+    "G14 scope",
+    "G1 fail-to-pass",
+    "G2 regression",
+    "G3 determinism",
+    "P0 nop",
+    "G4 oracle",
+    "G10 traceability",
+    "G11 leak",
+    "G9 tamper",
+    "G6 ablation",
+    "G7 mutation"
+   ]
+  },
+  "zod-record-key-count": {
+   "gates_passed": [
+    "G13 novelty",
+    "G14 scope",
+    "G12 judge",
+    "G1 fail-to-pass",
+    "G2 regression",
+    "G3 determinism",
+    "P0 nop",
+    "G4 oracle",
+    "G10 traceability",
+    "G11 leak",
+    "G9 tamper",
+    "G6 ablation",
+    "G7 mutation"
+   ]
+  },
+  "zod-small-int-formats": {
+   "gates_passed": [
+    "G13 novelty",
+    "G14 scope",
+    "G12 judge",
+    "G1 fail-to-pass",
+    "G2 regression",
+    "G3 determinism",
+    "P0 nop",
+    "G4 oracle",
+    "G10 traceability",
+    "G11 leak",
+    "G9 tamper",
+    "G6 ablation",
+    "G7 mutation"
+   ]
+  }
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "repo": "zod",
+ "seed": 20261206,
+ "count": 8,
+ "slots": [
+  {
+   "id": "s01",
+   "subsystem": "string-formats",
+   "change_kind": "new-public-api",
+   "depth": "paired",
+   "size": "large",
+   "idea": "isbn: a `z.isbn()` string format, optionally `z.isbn({ version: 10 })` or `13`, that accepts bare or hyphenated ISBNs, verifies the check digit and fails with `invalid_format` and `format: \"isbn\"`",
+   "avoid": [
+    "int8",
+    "pick-key-arrays",
+    "record-key-count",
+    "or-flattens-union",
+    "flatten-full-path",
+    "openapi-discriminator",
+    "default-deep-clone"
+   ]
+  },
+  {
+   "id": "s02",
+   "subsystem": "number-checks",
+   "change_kind": "new-public-api",
+   "depth": "paired",
+   "size": "small",
+   "idea": "int8: fixed-width integer formats `z.int8()`, `z.uint8()`, `z.int16()` and `z.uint16()`, mirroring `z.int32()`: integer and range checks, their own format types, and JSON Schema minimum and maximum",
+   "avoid": [
+    "isbn",
+    "pick-key-arrays",
+    "record-key-count",
+    "or-flattens-union",
+    "flatten-full-path",
+    "openapi-discriminator",
+    "default-deep-clone"
+   ]
+  },
+  {
+   "id": "s03",
+   "subsystem": "objects",
+   "change_kind": "extension",
+   "depth": "paired",
+   "size": "large",
+   "idea": "pick-key-arrays: `ZodObject.pick()` and `.omit()` also accept a readonly array of keys (`User.pick([\"id\", \"name\"])`), with the same inferred shape and the same unknown-key error as the object-mask form",
+   "avoid": [
+    "isbn",
+    "int8",
+    "record-key-count",
+    "or-flattens-union",
+    "flatten-full-path",
+    "openapi-discriminator",
+    "default-deep-clone"
+   ]
+  },
+  {
+   "id": "s04",
+   "subsystem": "collections",
+   "change_kind": "extension",
+   "depth": "cross-cutting",
+   "size": "small",
+   "idea": "record-key-count: `z.record()` gains `.min(n)`, `.max(n)` and `.size(n)` key-count checks that report `too_small`/`too_big` with `origin: \"record\"`, English messages in keys, and JSON Schema minProperties/maxProperties",
+   "avoid": [
+    "isbn",
+    "int8",
+    "pick-key-arrays",
+    "or-flattens-union",
+    "flatten-full-path",
+    "openapi-discriminator",
+    "default-deep-clone"
+   ]
+  },
+  {
+   "id": "s05",
+   "subsystem": "unions",
+   "change_kind": "behaviour-change",
+   "depth": "paired",
+   "size": "small",
+   "idea": "or-flattens-union: `.or(x)` on a plain `z.union()` without checks appends `x` to the union's options (typed as a flat tuple) instead of nesting a new union, so issues and JSON Schema `anyOf` come out flat",
+   "avoid": [
+    "isbn",
+    "int8",
+    "pick-key-arrays",
+    "record-key-count",
+    "flatten-full-path",
+    "openapi-discriminator",
+    "default-deep-clone"
+   ]
+  },
+  {
+   "id": "s06",
+   "subsystem": "errors",
+   "change_kind": "extension",
+   "depth": "paired",
+   "size": "large",
+   "idea": "flatten-full-path: `z.flattenError(error, { fullPath: true })` and `ZodError.flatten()` with that option key `fieldErrors` by each issue's whole path (`address.street`, `items[0].name`), not its first key",
+   "avoid": [
+    "isbn",
+    "int8",
+    "pick-key-arrays",
+    "record-key-count",
+    "or-flattens-union",
+    "openapi-discriminator",
+    "default-deep-clone"
+   ]
+  },
+  {
+   "id": "s07",
+   "subsystem": "json-schema",
+   "change_kind": "behaviour-change",
+   "depth": "paired",
+   "size": "small",
+   "idea": "openapi-discriminator: with `target: \"openapi-3.0\"`, `z.toJSONSchema()` emits an OpenAPI `discriminator: { propertyName }` next to the `oneOf` of a discriminated union, with a `mapping` when every option has an id",
+   "avoid": [
+    "isbn",
+    "int8",
+    "pick-key-arrays",
+    "record-key-count",
+    "or-flattens-union",
+    "flatten-full-path",
+    "default-deep-clone"
+   ]
+  },
+  {
+   "id": "s08",
+   "subsystem": "transforms",
+   "change_kind": "behaviour-change",
+   "depth": "paired",
+   "size": "large",
+   "idea": "default-deep-clone: non-function `.default()` and `.prefault()` values are deep-cloned (objects, arrays, Maps, Sets, Dates) on every parse instead of shallow-cloned, so mutating a nested default never leaks into later parses",
+   "avoid": [
+    "isbn",
+    "int8",
+    "pick-key-arrays",
+    "record-key-count",
+    "or-flattens-union",
+    "flatten-full-path",
+    "openapi-discriminator"
+   ]
+  }
+ ],
+ "plan_check": {
+  "slots": 8,
+  "change_kinds": {
+   "new-public-api": 2,
+   "extension": 3,
+   "behaviour-change": 3
+  },
+  "interacting_slots": 8,
+  "sizes": {
+   "large": 4,
+   "small": 4
+  },
+  "checks": {
+   "distinct_subsystems": true,
+   "all_change_kinds": true,
+   "behaviour_change_slots>=2": true,
+   "interacting_slots>=3": true,
+   "small_slots>=2": true,
+   "large_slots>=2": true
+  },
+  "passed": true,
+  "ship_subsets": {
+   "size": 5,
+   "total": 56,
+   "satisfying": 48
+  },
+  "symbol_overlap": "checked on the setter's changed_symbols (G16 variation)"
+ }
+}
