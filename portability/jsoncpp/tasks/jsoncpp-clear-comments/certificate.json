@@ -1009,6 +1009,7 @@
  },
  "solve_rates": {},
  "difficulty": "unknown",
+ "calibration": {},
  "provenance": {
   "models": {
    "judge": [

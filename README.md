@@ -386,13 +386,15 @@ initialization only under C++11. The tests compile as C++17, where the
 structs stay aggregates, and the one remaining difference, the values of
 default-initialized members, cannot be read without undefined behaviour.
 
-Run status on 4 December. jsoncpp's run stopped at a cut-off at 05:30 IST
-on 4 December; its two unfinished candidates were waiting on a model call
-and count as neither shipped nor rejected. zod's forge was still running
-when this was written: `portability/zod/evidence/snapshot.json` records the
-gates each candidate had passed so far. `make replay` and `make verify` have
-not yet been run for either root. `tasks/` stays click-only, because the
-rules ship tasks from one repository.
+Run status on 5 December. jsoncpp's run is complete: every candidate
+finished, `make replay` rebuilt its six packages byte-identical
+(`portability/jsoncpp/evidence/replay.json`), and `make verify` passed
+(`portability/jsoncpp/evidence/verify.json`), with the one declared G8
+survivor in jsoncpp-error-positions shown as declared. zod's forge was still
+running when this was written: `portability/zod/evidence/snapshot.json`
+records the gates each candidate had passed so far, and `make replay` and
+`make verify` have not run for it yet. `tasks/` stays click-only, because
+the rules ship tasks from one repository.
 
 A new repository needs an adapter class, a config block and, for a test
 runner other than pytest, its own `test.sh` and verifier Dockerfile. How

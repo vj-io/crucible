@@ -475,14 +475,15 @@ What this does and does not show:
   earlier baseline-only runs, kept as evidence. The zod one was measured
   before the verifier sized node's heap to the container, so its typecheck
   died unreported there; no later stage uses it.
-- `make calibrate` has not run for zod or jsoncpp, and neither has
-  `make replay` or `make verify` yet.
-- jsoncpp's run stopped at a cut-off (05:30 IST, 4 December). From then on
-  no model call was answered, and the forge ran until every candidate had
-  finished or was waiting on a call, so a replay stops the same candidates
-  at the same point. zod's forge was still running when this was written;
-  `portability/zod/evidence/snapshot.json` records how far each candidate
-  had got.
+- `make calibrate` has not run for zod or jsoncpp.
+- jsoncpp: `make replay` rebuilt all six packages byte-identical and
+  `make verify` passed (`portability/jsoncpp/evidence/replay.json`,
+  `verify.json`). The run was stopped once at a cut-off (05:30 IST,
+  4 December) and resumed the same day; the two candidates waiting on a
+  model call then finished, one shipped and one rejected at G16. zod's forge
+  was still running when this was written, and its replay and verify had
+  not run; `portability/zod/evidence/snapshot.json` records how far each
+  candidate had got.
 - G10 on jsoncpp counts members of `std::string` (`npos`,
   `find_first_not_of`) as new names. It errs strict: one candidate,
   parse-quoted-string, was rejected for it. The fix is recorded in

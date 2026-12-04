@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-04T20:23:50+00:00",
- "passed": false,
+ "generated_at": "2026-12-04T22:23:20+00:00",
+ "passed": true,
  "harbor_matrix_rerun": false,
  "tasks": {
   "jsoncpp-clear-comments": {
@@ -98,7 +98,7 @@
    }
   },
   "jsoncpp-error-positions": {
-   "passed": false,
+   "passed": true,
    "checks": {
     "hash": {
      "passed": true,
@@ -150,8 +150,8 @@
      }
     },
     "wrong": {
-     "passed": false,
-     "cell": "52/53!",
+     "passed": true,
+     "cell": "52/53 (declared)",
      "ablation": {
       "requirements": 12,
       "covered": 12,

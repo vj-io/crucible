@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T09:19:13+00:00",
+ "generated_at": "2026-12-04T22:24:16+00:00",
  "tasks_without_candidate_record": [],
  "headline": {
   "tasks_shipped": {
@@ -93,6 +93,40 @@
   "model_calls": {
    "value": 153,
    "display": "153",
+   "source": [
+    "evidence/ledger_index.json"
+   ]
+  },
+  "wrong_patches_at_1_0": {
+   "value": 1,
+   "display": "1 of 290",
+   "source": [
+    "evidence/<task>/wrong_patches/manifest.json"
+   ]
+  },
+  "tamper_probes_blocked_verify": {
+   "value": [
+    54,
+    54
+   ],
+   "display": "54 of 54 (9 per task)",
+   "source": [
+    "evidence/verify.json"
+   ]
+  },
+  "replay_identical": {
+   "value": [
+    6,
+    6
+   ],
+   "display": "6 of 6 packages",
+   "source": [
+    "evidence/replay.json"
+   ]
+  },
+  "model_call_hours_per_shipped_task": {
+   "value": 2.69,
+   "display": "2.7 h",
    "source": [
     "evidence/ledger_index.json"
    ]
