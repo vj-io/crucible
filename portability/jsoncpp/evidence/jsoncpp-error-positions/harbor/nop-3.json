@@ -1,0 +1,74 @@
+{
+ "reward": 0.0,
+ "regression_ok": true,
+ "grade": {
+  "reward": 0.0,
+  "reason": "ok",
+  "f2p_total": 28,
+  "f2p_passed": 0,
+  "f2p_failed": [
+   "test_error_positions_feature::ErrorPositionsTest/test_r10_agrees_with_formatted_messages",
+   "test_error_positions_feature::ErrorPositionsTest/test_r10_agrees_with_formatted_messages_detail_at_start",
+   "test_error_positions_feature::ErrorPositionsTest/test_r10_agrees_with_formatted_messages_two_errors",
+   "test_error_positions_feature::ErrorPositionsTest/test_r10_formatted_messages_unchanged_at_lf_of_crlf",
+   "test_error_positions_feature::ErrorPositionsTest/test_r11_counted_after_bom",
+   "test_error_positions_feature::ErrorPositionsTest/test_r11_kept_bom_is_part_of_text",
+   "test_error_positions_feature::ErrorPositionsTest/test_r12_push_error_detail_anywhere_in_text",
+   "test_error_positions_feature::ErrorPositionsTest/test_r12_push_error_detail_at_value_start",
+   "test_error_positions_feature::ErrorPositionsTest/test_r12_push_error_positions",
+   "test_error_positions_feature::ErrorPositionsTest/test_r1_char_reader_large_positions",
+   "test_error_positions_feature::ErrorPositionsTest/test_r1_char_reader_members",
+   "test_error_positions_feature::ErrorPositionsTest/test_r2_reader_large_positions",
+   "test_error_positions_feature::ErrorPositionsTest/test_r2_reader_members",
+   "test_error_positions_feature::ErrorPositionsTest/test_r3_three_value_initializer_zeroes_new_members",
+   "test_error_positions_feature::ErrorPositionsTest/test_r4_nul_byte_in_text",
+   "test_error_positions_feature::ErrorPositionsTest/test_r4_reader_keeps_bom_in_text",
+   "test_error_positions_feature::ErrorPositionsTest/test_r4_start_position",
+   "test_error_positions_feature::ErrorPositionsTest/test_r4_start_position_pointer_range_parse",
+   "test_error_positions_feature::ErrorPositionsTest/test_r4_start_position_reused_reader",
+   "test_error_positions_feature::ErrorPositionsTest/test_r5_limit_after_one_byte_line_break",
+   "test_error_positions_feature::ErrorPositionsTest/test_r5_limit_position",
+   "test_error_positions_feature::ErrorPositionsTest/test_r5_limit_position_whole_document_range",
+   "test_error_positions_feature::ErrorPositionsTest/test_r6_crlf_between_start_and_detail",
+   "test_error_positions_feature::ErrorPositionsTest/test_r6_line_breaks",
+   "test_error_positions_feature::ErrorPositionsTest/test_r7_columns_count_bytes",
+   "test_error_positions_feature::ErrorPositionsTest/test_r8_detail_location",
+   "test_error_positions_feature::ErrorPositionsTest/test_r9_no_detail_after_error_with_detail",
+   "test_error_positions_feature::ErrorPositionsTest/test_r9_no_detail_location"
+  ],
+  "p2p_total": 129,
+  "p2p_failed": [],
+  "regression_ok": true,
+  "canary_ok": true
+ },
+ "logs": {
+  "tests.log": {
+   "head": [
+    "jsoncpp tests run as: nobody",
+    "hidden test files (2): test_context_meta_feature.cpp test_error_positions_feature.cpp",
+    "build exit code: 1 (4.1s)",
+    "/app/src/test_lib_json/jsontest.h:222:44: note: in definition of macro \u2018JSONTEST_ASSERT_EQUAL\u2019",
+    "  222 |   JsonTest::checkEqual(*result_, expected, actual, __FILE__, __LINE__,         \\"
+   ],
+   "tail": [
+    "PASS main::VersionTest/RuntimeVersionString",
+    "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
+    "PASS ctest::jsoncpp_readerwriter",
+    "PASS ctest::jsoncpp_readerwriter_json_checker",
+    "129 passed, 29 failed, build ok, hidden tests not compiled (23.6s)"
+   ]
+  }
+ },
+ "exception": null,
+ "seconds": {
+  "total": 60.76,
+  "environment_setup": 9.16,
+  "agent_setup": 0.0,
+  "agent_execution": 0.0,
+  "verifier": 44.76
+ },
+ "trial": "jobs/jsoncpp-error-positions/nop-3/2026-12-04__05-37-42/jsoncpp-error-positions__AURJgK6",
+ "agent": "nop",
+ "exit": 0,
+ "wall_seconds": 73.48
+}

@@ -2,7 +2,7 @@
  "task_id": "jsoncpp-escape-slash",
  "base_commit": "8519b8381f3c741ad1421f88237b1deda0b11412",
  "repository": "https://github.com/open-source-parsers/jsoncpp",
- "package_sha256": "eaa82b16d9337aa42b96b952cb59da121f135e771ac15d3f1e6dfe271b46b3cf",
+ "package_sha256": "ed8063ec093332af8519d7e4400f824bc3e4141909407ea3a5ecca30ec376a56",
  "slot": {
   "id": "example",
   "subsystem": "string-escaping",

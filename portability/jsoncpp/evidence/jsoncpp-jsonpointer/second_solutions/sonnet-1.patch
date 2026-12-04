@@ -1,0 +1,87 @@
+diff --git a/include/json/value.h b/include/json/value.h
+index f14a71c..7ac6aff 100644
+--- a/include/json/value.h
++++ b/include/json/value.h
+@@ -571,6 +571,10 @@ public:
+   /// and operator[]const
+   Value const* find(const String& key) const;
+ 
++  /// Resolve an RFC 6901 JSON Pointer; nullptr if nothing is there.
++  /// \throw LogicError if the pointer is malformed.
++  const Value* resolvePointer(const String& pointer) const;
++
+   /// Calls find and only returns a valid pointer if the type is found
+   template <typename T, bool (T::*TMemFn)() const>
+   Value const* findValue(const String& key) const {
+diff --git a/src/lib_json/json_value.cpp b/src/lib_json/json_value.cpp
+index ac88109..3b24a8e 100644
+--- a/src/lib_json/json_value.cpp
++++ b/src/lib_json/json_value.cpp
+@@ -1150,6 +1150,67 @@ Value const* Value::find(const String& key) const {
+   return find(key.data(), key.data() + key.length());
+ }
+ 
++const Value* Value::resolvePointer(const String& pointer) const {
++  if (pointer.empty())
++    return this;
++  if (pointer[0] != '/')
++    throwLogicError(
++        "in Json::Value::resolvePointer(): pointer must be empty or start "
++        "with '/'");
++  for (String::size_type i = 0; i < pointer.size(); ++i) {
++    if (pointer[i] == '~' &&
++        (i + 1 >= pointer.size() ||
++         (pointer[i + 1] != '0' && pointer[i + 1] != '1')))
++      throwLogicError("in Json::Value::resolvePointer(): '~' must be "
++                      "followed by '0' or '1'");
++    if (pointer[i] == '~')
++      ++i;
++  }
++  const Value* cur = this;
++  String::size_type pos = 0;
++  while (pos < pointer.size()) {
++    String::size_type end = pointer.find('/', pos + 1);
++    if (end == String::npos)
++      end = pointer.size();
++    String token;
++    for (String::size_type i = pos + 1; i < end; ++i) {
++      if (pointer[i] == '~') {
++        ++i;
++        token += (pointer[i] == '0') ? '~' : '/';
++      } else {
++        token += pointer[i];
++      }
++    }
++    pos = end;
++    if (cur->isObject()) {
++      cur = cur->find(token);
++    } else if (cur->isArray()) {
++      bool ok = !token.empty() && (token.size() == 1 || token[0] != '0');
++      unsigned long long n = 0;
++      for (String::size_type i = 0; ok && i < token.size(); ++i) {
++        if (token[i] < '0' || token[i] > '9') {
++          ok = false;
++          break;
++        }
++        n = n * 10 + static_cast<unsigned>(token[i] - '0');
++        if (n >= cur->size()) {
++          ok = false;
++          break;
++        }
++      }
++      if (!ok)
++        return nullptr;
++      const Value* e = &(*cur)[static_cast<ArrayIndex>(n)];
++      cur = (e == &nullSingleton()) ? nullptr : e;
++    } else {
++      return nullptr;
++    }
++    if (!cur)
++      return nullptr;
++  }
++  return cur;
++}
++
+ Value const* Value::findNull(const String& key) const {
+   return findValue<Value, &Value::isNull>(key);
+ }

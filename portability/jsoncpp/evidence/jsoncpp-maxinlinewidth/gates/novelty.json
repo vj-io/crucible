@@ -1,0 +1,27 @@
+{
+ "probes": [
+  {
+   "probe": "\\bmaxInlineWidth\\b",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  }
+ ],
+ "nearest_existing": [
+  "StreamWriterBuilder",
+  "maxInt",
+  "minInt",
+  "StreamWriterPtr",
+  "newStreamWriter"
+ ],
+ "refs": {
+  "baseline": "8519b8381f3c741ad1421f88237b1deda0b11412",
+  "upstream_head": "HEAD"
+ },
+ "error": ""
+}

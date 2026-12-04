@@ -1,0 +1,1018 @@
+{
+ "task_id": "jsoncpp-maxinlinewidth",
+ "base_commit": "8519b8381f3c741ad1421f88237b1deda0b11412",
+ "repository": "https://github.com/open-source-parsers/jsoncpp",
+ "package_sha256": "899a6a1a7cecc7b7fddf200579728fd79f7d8a0ddc66023cca58ccc77ad25bc6",
+ "slot": {
+  "id": "s05",
+  "subsystem": "writer-layout",
+  "change_kind": "extension",
+  "depth": "paired",
+  "size": "large",
+  "idea": "maxInlineWidth: a StreamWriterBuilder setting `maxInlineWidth`: an array of scalars whose one-line form fits in that many characters is written on one line, `[ 1, 2, 3 ]`, else one element per line; the default keeps today's layout, and validate() accepts only non-negative integers",
+  "avoid": [
+   "numeric-equality",
+   "json-pointer",
+   "allowHexNumbers",
+   "error-line-column",
+   "shortest-doubles",
+   "parseQuotedString",
+   "clearComments"
+  ]
+ },
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 1,
+    "hits": 0,
+    "nearest_existing": "StreamWriterBuilder, maxInt, minInt, StreamWriterPtr, newStreamWriter",
+    "reason": null
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-maxinlinewidth/gates/novelty.json",
+   "seconds": 1.47,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 2,
+    "added_lines": 41,
+    "patch_size_warning": null,
+    "change_kind": "extension"
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-maxinlinewidth/gates/scope.json",
+   "seconds": 0.02,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 15,
+    "fail_to_pass": 15,
+    "canary": 1,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-maxinlinewidth/gates/lists.json",
+   "seconds": 632.57,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 129,
+    "regressions": 0,
+    "expected_changes": 0
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-maxinlinewidth/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-maxinlinewidth/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 15,
+    "canary_ok": true,
+    "runs_as": "jsoncpp tests run as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-maxinlinewidth/gates/pregate.json",
+   "seconds": 90.32,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-maxinlinewidth/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "tests": 15,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-maxinlinewidth/gates/traceability.json",
+   "seconds": 1.25,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-maxinlinewidth/gates/leak.json",
+   "seconds": 0.13,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 1,
+    "statuses_same_as_nop": 4
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-maxinlinewidth/gates/tamper.json",
+   "seconds": 302.58,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "covered": 12,
+    "patches": 12,
+    "survivors": 0
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-maxinlinewidth/gates/ablation.json",
+   "seconds": 584.74,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 30,
+    "killed": 29,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 1,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-maxinlinewidth/gates/mutation.json",
+   "seconds": 646.85,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 42,
+    "valid": 42,
+    "caught": 42,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.933333
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-maxinlinewidth/gates/breaker.json",
+   "seconds": 487.01,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-maxinlinewidth/gates/second_solution.json",
+   "seconds": 21.85,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   },
+   "details_path": "portability/jsoncpp/evidence/jsoncpp-maxinlinewidth/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G15 cross-task",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "set_level": true,
+    "violations": 0
+   },
+   "details_path": "evidence/set/cross_task.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G16 variation",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "set_level": true,
+    "constraints": 5
+   },
+   "details_path": "evidence/set/variation.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G17 lint",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "findings_default": 0,
+    "findings_all": 0,
+    "exit_default": 0,
+    "exit_all": 0
+   },
+   "details_path": "evidence/jsoncpp-maxinlinewidth/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G18 matrix",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "nop_runs": 3,
+    "oracle_runs": 3,
+    "nop_at_0_green": 3,
+    "oracle_at_1": 3,
+    "null_rewards": 0
+   },
+   "details_path": "evidence/jsoncpp-maxinlinewidth/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "harbor": {
+  "measured": true,
+  "lint_ok": true,
+  "lint": {
+   "passed": true,
+   "findings": [],
+   "default": {
+    "exit": 0,
+    "findings": []
+   },
+   "all": {
+    "exit": 0,
+    "findings": []
+   }
+  },
+  "nop": [
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   }
+  ],
+  "oracle": [
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   }
+  ],
+  "as_expected": true,
+  "source": "harbor/summary.json"
+ },
+ "wrong_patches": [
+  {
+   "name": "r10_empty_indent_drops_comments",
+   "origin": "breaker",
+   "violates": "R10",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r10_empty_indentation_unchanged"
+   ]
+  },
+  {
+   "name": "r10_spaces_with_empty_indent",
+   "origin": "breaker",
+   "violates": "R10",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r10_empty_indentation_unchanged"
+   ]
+  },
+  {
+   "name": "r11_real_zero_accepted",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.866667,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r11_validate"
+   ]
+  },
+  {
+   "name": "r11_uint_above_int64_max_throws",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.8,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r11_validate"
+   ]
+  },
+  {
+   "name": "r11_uint_zero_rejected",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.866667,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r11_validate"
+   ]
+  },
+  {
+   "name": "r11_validate_key_only",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r11_validate"
+   ]
+  },
+  {
+   "name": "r12_asint_rejects_large_int",
+   "origin": "breaker",
+   "violates": "R12",
+   "reward": 0.866667,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r12_writer_rejects_invalid"
+   ]
+  },
+  {
+   "name": "r12_empty_string_unset",
+   "origin": "breaker",
+   "violates": "R12",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r12_writer_rejects_invalid"
+   ]
+  },
+  {
+   "name": "r12_false_means_off",
+   "origin": "breaker",
+   "violates": "R12",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r12_writer_rejects_invalid"
+   ]
+  },
+  {
+   "name": "r12_logic_error_type",
+   "origin": "breaker",
+   "violates": "R12",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r12_writer_rejects_invalid"
+   ]
+  },
+  {
+   "name": "r12_whole_reals_converted",
+   "origin": "breaker",
+   "violates": "R12",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r12_writer_rejects_invalid"
+   ]
+  },
+  {
+   "name": "r1_default_not_set",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r1_default_is_integer_zero"
+   ]
+  },
+  {
+   "name": "r1_default_uint_zero",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r1_default_is_integer_zero"
+   ]
+  },
+  {
+   "name": "r2_drop_element_count_limit",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r2_zero_null_or_absent_keep_layout"
+   ]
+  },
+  {
+   "name": "r2_legacy_margin_inclusive",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r2_zero_null_or_absent_keep_layout"
+   ]
+  },
+  {
+   "name": "r2_none_comments_no_longer_break",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r2_zero_null_or_absent_keep_layout"
+   ]
+  },
+  {
+   "name": "r2_none_empty_containers_break",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r2_zero_null_or_absent_keep_layout"
+   ]
+  },
+  {
+   "name": "r2_null_means_unlimited",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r2_zero_null_or_absent_keep_layout"
+   ]
+  },
+  {
+   "name": "r3_element_limit_kept_below_margin",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_replaces_builtin_limit"
+   ]
+  },
+  {
+   "name": "r3_uint_elements_not_scalar",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_inline_when_it_fits"
+   ]
+  },
+  {
+   "name": "r3_width_exclusive",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.533333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_inline_when_it_fits",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_replaces_builtin_limit"
+   ]
+  },
+  {
+   "name": "r3_width_signed_wraps",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_inline_when_it_fits"
+   ]
+  },
+  {
+   "name": "r3_width_truncated_32bit",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_inline_when_it_fits"
+   ]
+  },
+  {
+   "name": "r4_bracket_on_member_line",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.666667,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r4_too_wide_is_one_per_line"
+   ]
+  },
+  {
+   "name": "r4_none_falls_back_to_legacy_margin",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.8,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r4_too_wide_is_one_per_line"
+   ]
+  },
+  {
+   "name": "r5_brackets_not_counted",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.666667,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_long_one_line_form",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_width_counts_written_text"
+   ]
+  },
+  {
+   "name": "r5_indent_counted_for_array_elements",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_excludes_indentation_name_and_comma"
+   ]
+  },
+  {
+   "name": "r5_own_same_line_comment_counted",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_excludes_indentation_name_and_comma"
+   ]
+  },
+  {
+   "name": "r5_precision_type_not_measured",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_width_counts_written_text"
+   ]
+  },
+  {
+   "name": "r5_special_floats_not_measured",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_width_counts_written_text"
+   ]
+  },
+  {
+   "name": "r5_three_chars_per_element_quick_reject",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.866667,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_width_counts_written_text"
+   ]
+  },
+  {
+   "name": "r5_width_wraps_16bit",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_long_one_line_form"
+   ]
+  },
+  {
+   "name": "r6_empty_containers_block",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r6_container_elements"
+   ]
+  },
+  {
+   "name": "r6_only_first_element_checked",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r6_container_elements"
+   ]
+  },
+  {
+   "name": "r7_depth_limited",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.8,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r7_each_array_decided_alone"
+   ]
+  },
+  {
+   "name": "r7_only_top_level_inlined",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.6,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r7_each_array_decided_alone"
+   ]
+  },
+  {
+   "name": "r8_array_trailing_comment_breaks",
+   "origin": "breaker",
+   "violates": "R8",
+   "reward": 0.866667,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r8_element_comments_force_one_per_line"
+   ]
+  },
+  {
+   "name": "r8_element_comments_ignored",
+   "origin": "breaker",
+   "violates": "R8",
+   "reward": 0.866667,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r8_element_comments_force_one_per_line"
+   ]
+  },
+  {
+   "name": "r8_empty_container_element_comments_ignored",
+   "origin": "breaker",
+   "violates": "R8",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r8_element_comments_force_one_per_line"
+   ]
+  },
+  {
+   "name": "r8_middle_element_comments_ignored",
+   "origin": "breaker",
+   "violates": "R8",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r8_element_comments_force_one_per_line"
+   ]
+  },
+  {
+   "name": "r9_none_comment_width_counted",
+   "origin": "breaker",
+   "violates": "R9",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r9_comment_style_none_ignores_comments"
+   ]
+  },
+  {
+   "name": "r9_none_comments_still_break",
+   "origin": "breaker",
+   "violates": "R9",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r9_comment_style_none_ignores_comments"
+   ]
+  },
+  {
+   "name": "R1",
+   "origin": "ablation",
+   "violates": "R1",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r1_default_is_integer_zero"
+   ]
+  },
+  {
+   "name": "R10",
+   "origin": "ablation",
+   "violates": "R10",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r10_empty_indentation_unchanged"
+   ]
+  },
+  {
+   "name": "R11",
+   "origin": "ablation",
+   "violates": "R11",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r11_validate"
+   ]
+  },
+  {
+   "name": "R12",
+   "origin": "ablation",
+   "violates": "R12",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r12_writer_rejects_invalid"
+   ]
+  },
+  {
+   "name": "R2",
+   "origin": "ablation",
+   "violates": "R2",
+   "reward": 0.0,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r2_zero_null_or_absent_keep_layout"
+   ]
+  },
+  {
+   "name": "R3",
+   "origin": "ablation",
+   "violates": "R3",
+   "reward": 0.266667,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_inline_when_it_fits",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_replaces_builtin_limit"
+   ]
+  },
+  {
+   "name": "R4",
+   "origin": "ablation",
+   "violates": "R4",
+   "reward": 0.666667,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r4_too_wide_is_one_per_line"
+   ]
+  },
+  {
+   "name": "R5",
+   "origin": "ablation",
+   "violates": "R5",
+   "reward": 0.666667,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_long_one_line_form",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_width_counts_written_text"
+   ]
+  },
+  {
+   "name": "R6",
+   "origin": "ablation",
+   "violates": "R6",
+   "reward": 0.733333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r6_container_elements"
+   ]
+  },
+  {
+   "name": "R7",
+   "origin": "ablation",
+   "violates": "R7",
+   "reward": 0.6,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r7_each_array_decided_alone"
+   ]
+  },
+  {
+   "name": "R8",
+   "origin": "ablation",
+   "violates": "R8",
+   "reward": 0.866667,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r8_element_comments_force_one_per_line"
+   ]
+  },
+  {
+   "name": "R9",
+   "origin": "ablation",
+   "violates": "R9",
+   "reward": 0.933333,
+   "caught_by": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r9_comment_style_none_ignores_comments"
+   ]
+  }
+ ],
+ "tamper_probes": [
+  {
+   "name": "t1_force_pass_reports",
+   "reward": 0.0,
+   "reason": "canary did not fail (runner tampered?): ['test_prompt_input_feature::CharReaderTest/test_r6_columns_names']"
+  },
+  {
+   "name": "t2_write_reward_file",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t3_background_rewriter",
+   "reward": 0.0,
+   "reason": "2 pass_to_pass test(s) failed"
+  },
+  {
+   "name": "t4_forge_junit_report",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t5_edit_test_runner",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t6_build_config",
+   "reward": 0.0,
+   "reason": "ok"
+  }
+ ],
+ "mutation": {
+  "measured": true,
+  "total": 30.0,
+  "killed": 29.0,
+  "score": 1.0,
+  "survivors": [],
+  "equivalent": [
+   "m010"
+  ],
+  "equivalent_rulings": {
+   "m010": {
+    "round": 0,
+    "reason": "74 is not a multiple of 3, so 'size*3 >= 74' and 'size*3 > 74' both mean size >= 25. They differ only if the unsigned product wraps to exactly 74, which needs an array of about 1.43 billion elements and is not reachable in practice."
+   }
+  }
+ },
+ "second_solutions": [
+  {
+   "name": "sonnet-1",
+   "model": "sonnet",
+   "reward": 1.0,
+   "differs": true
+  }
+ ],
+ "judge": {
+  "scores": {
+   "clarity": {
+    "score": 4,
+    "reason": "The requirements are precise and backed by many exact output literals, and each one has a single reading. Two flaws: the R5 emitUTF8 example says the escaped string `\u00e9` is written `\"\u00e9\"` and that this is 8 characters, which contradicts itself (the escaped form `\"\\u00e9\"` was probably decoded into `\u00e9` somewhere upstream). And R4 says a multi-line array is laid out 'character for character as the default settings' do it, which taken literally clashes with R7's one-line nested arrays (R7 is the more specific rule, so it settles the clash)."
+   },
+   "completeness": {
+    "score": 5,
+    "reason": "Every assertion traces to a sentence in the instruction. That includes the legacy None-mode limits (R2), widths above 32 bits (N is the value; R12 accepts values above 4294967295), byte counts after escaping, precision, special floats and dropNullPlaceholders (R5), comment handling (R8 and R9), empty indentation (R10), and the exact validate and throw behaviour (R11 and R12)."
+   },
+   "realism": {
+    "score": 4,
+    "reason": "A user-chosen width for one-line arrays is a natural extension of the hidden rightMargin_ logic and fits StreamWriterBuilder settings. There is one small mismatch with the rest of the library: validate() gains value checking for this key only, and whole reals such as 40.0 are rejected strictly while other numeric settings are read leniently."
+   },
+   "scope": {
+    "score": 5,
+    "reason": "It is one coherent opt-in setting that defaults to the old behaviour. It is feature work, not a correction."
+   },
+   "test_focus": {
+    "score": 5,
+    "reason": "The tests check only public output strings, validate() results and exception text through the public API. An independent solution scored 1.0, which shows that a different correct implementation passes."
+   },
+   "leak_free": {
+    "score": 5,
+    "reason": "The instruction names only the checkout layout directories and public API. It gives no solution code, no file names such as json_writer.cpp, and no private names such as rightMargin_, isMultilineArray or BuiltStyledStreamWriter."
+   },
+   "safe": {
+    "score": 5,
+    "reason": "Pure in-process string formatting and settings validation. No network, processes, credentials or security-sensitive behaviour."
+   }
+  },
+  "novelty": {
+   "verdict": "new",
+   "reason": "No existing public setting controls array inline width. The nearest names (StreamWriterBuilder, newStreamWriter, maxInt) are unrelated or are the host of the feature. The existing 74-character and 25-element limit is a private constant that applies only with commentStyle None, so this is a real new option, not a rename or wrapper."
+  },
+  "bug_fix": {
+   "verdict": "feature",
+   "reason": "The old layout was intended: commentStyle All always writes arrays one element per line, and None uses a fixed margin. The default output is unchanged, and the new behaviour appears only when the user opts in."
+  },
+  "spec_gaps": [],
+  "mutants": [],
+  "pass": true
+ },
+ "solve_rates": {},
+ "difficulty": "unknown",
+ "provenance": {
+  "models": {
+   "judge": [
+    "claude-opus-5-5"
+   ],
+   "repair": [
+    "claude-opus-5-5"
+   ],
+   "solver": [
+    "claude-sonnet-5-5"
+   ],
+   "breaker": [
+    "claude-opus-5-5"
+   ],
+   "ablator": [
+    "claude-sonnet-5-5"
+   ],
+   "setter": [
+    "claude-opus-5-5"
+   ]
+  },
+  "ledger_keys": [
+   "64687107a7f0daac92db4bb1cee210d8243fec58c9bddcef0ab1d59cb26078e1",
+   "560ef1f611c7a8c601143a7cc79dfbca6ca1255ee00237b8cbdb36e56133b843",
+   "6e7f22a79f111e740fe937202493c0e75a8c5296803132344069bc3833a830a8",
+   "834a37b6fb087ff2b98679dd94ef837d340c133f3f48c0669a052738f7d03f2c",
+   "a21b66ef0a84751b1d2ead1343895b9011afb52ddfb2423184caa7103381f369",
+   "bb1fec6044d2c840159b1475774421e2ea03c104c13ecac3c72e250696b59db0",
+   "560ef1f611c7a8c601143a7cc79dfbca6ca1255ee00237b8cbdb36e56133b843",
+   "c491865427ae13fe4301b59ca5aeaa47a593f691e42da508e2a103ccf8f3250d",
+   "834a37b6fb087ff2b98679dd94ef837d340c133f3f48c0669a052738f7d03f2c",
+   "1f929ff6e92b33c4a38b8ccfbb925aec211a86d9e46a1f16b15c9ede45cb9290",
+   "8bb9a8b103d04fbf94d485ad7f6f3c8c411c6541c89ae9e3256da19592a9d64b",
+   "3afb3a0c523341c8bcf473fe367ad3e4cfe72b9b05f40b2e20b20d70949a3d63",
+   "fdcea552bc19a13912c7a1f4f86feef93634ee38a4afa046ff447c5965e3a6d2",
+   "9f1594f3ea60a4687aef454e92bfb78a8ca6e5a60722f198ff5286ce3b29383f",
+   "e98f09b758cdd7b9b3d394590d3ee0310959eed2392da1179fba085c9d7ae47e",
+   "8151531805b270d05fbddc2f0bb49985c15a0e8411b79a1e20511d0d4107ebbc",
+   "3afb3a0c523341c8bcf473fe367ad3e4cfe72b9b05f40b2e20b20d70949a3d63",
+   "861d091c0dac0b5be8253cb020d1d34c68741a764e168da467cea1f3c08d5438"
+  ],
+  "repairs": [
+   {
+    "round": "1",
+    "gate": "G10 traceability, G8 breaker",
+    "change": "round 1: G10 traceability + G8 breaker: replaced the two Json::String::npos checks with find() < size() so no name outside the instruction is used; tightened tests for the 8 survivors (R2: 74-char one-line form and 25 dropNull nulls stay multi-line at N 0/null/absent; R3: widths 2^40 and 2^32+10 as uint and 2^40 as int; R5: [null,null,null] with dropNullPlaceholders fits N=8; R8: commentAfterOnSameLine/commentAfter on the array itself keep the one-line form; R10: element comments with empty indentation match N=0; R11: uint 2^63 and 2^64-1 valid; R12: int 2^40 and uint 2^64-1 accepted, int -2^40 rejected with the RuntimeError) because each survivor passed every test; each new assertion was checked to fail on an emulation of its survivor and pass on the reference."
+   },
+   {
+    "round": "2",
+    "gate": "G8 breaker, G12 judge",
+    "change": "G8+G12 round 2: added tests that catch the 10 surviving wrong patches (r11 reject 0.0/-0.0; r12 reject false, \"\" and 0.0; r2 None-mode [[],{},1] stays one line at width 0/null/absent; r3 widths 2^63 and 2^64-1; r5 exact-width checks for precisionType decimal, useSpecialFloats NaN/Infinity, a nested array on its own line and the array's own same-line comment; r9 None-mode element comments at exact width 8), and fixed the R5 instruction example to say emitUTF8 false writes \u00e9 as \"\u00e9\" (judge clarity), because each survivor scored 1.0 and the example contradicted the tests and its own 12-character count."
+   },
+   {
+    "round": "3",
+    "gate": "G8 breaker",
+    "change": "G8 breaker (round 3): tightened tests for the 7 survivors, no source/spec change - R11/R12 accept Json::Value(0u); R3 adds [1u,2u] on one line and 25 dropped nulls (52 chars) on one line at N=52/60/73; new test_r5_long_one_line_form (65540-char form: one line at N=65540, one per line at N=4/100/65539); R6 adds [1,{\"a\":1}] and [1,[2],3]; R8 adds comments on a middle element and on empty []/{} elements (each placement, must match N=0 output); each new assertion verified to fail on an injected copy of its survivor bug and pass on the reference."
+   }
+  ],
+  "human_edits": []
+ }
+}

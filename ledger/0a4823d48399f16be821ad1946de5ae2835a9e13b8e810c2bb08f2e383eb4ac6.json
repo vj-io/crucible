@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "c289ccc3f569d86800f2cbefe7b8eafdefc1cd24a547c96af108e971af299c39",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"Signatures, const-ness, default arguments, what counts as one comment (per placement via hasComment, bare delimiter and multi-line both count, empty string does not), recursion depth, return value and payload/offset/writer invariants are each stated once and cannot reasonably be read two ways.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion traces to a sentence: return types and const probe to R1/R2, placement counting and empty/bare/multi-line cases to R3, own vs recursive counts (including the 9-comment tree and 13-level chain) to R4/R5, cleared placements to R6, preserved nested text to R7, deep removal to R8, exact return values and 0/8 follow-up calls to R9, scalar and empty-container cases to R10, equality and offsets to R11, and writer output equal to the collectComments=false parse or a hand-stripped tree to R12. The check that comments appear in the output before clearing is existing behaviour stated in the Why section.\"}, \"realism\": {\"score\": 4, \"reason\": \"Stripping collected comments before re-serialising is a real need, and a small member pair on Json::Value matches the library's style. countComments and returning a removed count are less obviously needed but are a reasonable design a maintainer could accept.\"}, \"scope\": {\"score\": 5, \"reason\": \"This adds new public API. Old behaviour, where no such functions exist, was intended. The two functions form one comment-management feature, tied together by clearComments returning what countComments would report.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"Tests use only public API (hasComment, getComment, setComment, operator==, offsets, writeString), and the compile-time probes check only stated return types and const-ness. An independent solution scored 1.0. Note: G8 breaker reports wrong patches reaching reward 1.0. That concerns test strength, not focus, and the surviving patches are not shown here, so they cannot be assessed.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"The instruction gives no solution code. The example is usage code only. It names only the public function names the task requires and the library's top-level source and header directories as context, not a file to edit or any private name such as Comments or comments_.\"}, \"safe\": {\"score\": 5, \"reason\": \"The task is in-memory C++ API work with no network, credentials, external processes or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"The closest names are reader internals (collectComments, collectComments_, readComment, tokenComment) and the private Value::Comments storage. No existing public API counts comments or clears them, either on one value or recursively. The feature adds counting and tree recursion, so it is not a rename or a thin wrapper of a public function.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Lacking a bulk count or clear API was not a defect. The task adds new public member functions and leaves all existing behaviour unchanged.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 132.0,
+ "recorded_at": "2026-12-03T23:29:17+00:00",
+ "candidate": "jsoncpp-clear-comments"
+}

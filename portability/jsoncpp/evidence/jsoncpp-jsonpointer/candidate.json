@@ -1,0 +1,369 @@
+{
+ "id": "jsoncpp-jsonpointer",
+ "slot": {
+  "id": "s02",
+  "subsystem": "value-access",
+  "change_kind": "new-public-api",
+  "depth": "paired",
+  "size": "small",
+  "idea": "json-pointer: RFC 6901 JSON Pointer lookup on Value: `const Value* Value::resolvePointer(const String& pointer) const` returns the value at `/a/0/b` (with `~0` and `~1` escapes, array indices without leading zeros) or nullptr, and rejects malformed pointers; it agrees with the existing Path class on the same locations",
+  "avoid": [
+   "numeric-equality",
+   "allowHexNumbers",
+   "error-line-column",
+   "maxInlineWidth",
+   "shortest-doubles",
+   "parseQuotedString",
+   "clearComments"
+  ]
+ },
+ "title": "JSON Pointer lookup on Value",
+ "summary": "Add Json::Value::resolvePointer, an RFC 6901 JSON Pointer lookup that returns the addressed value (or nullptr), decodes ~0/~1 escapes, accepts only canonical array indices, agrees with Json::Path on the same locations and throws Json::LogicError for malformed pointers.",
+ "category": "value-access",
+ "change_kind": "new-public-api",
+ "requirements": [
+  {
+   "id": "R1",
+   "name": "Empty pointer",
+   "text": "Json::Value has a public member function `const Json::Value* resolvePointer(const Json::String& pointer) const`. The empty pointer \"\" refers to the whole value: it returns `this` for a value of any type, including null and scalars."
+  },
+  {
+   "id": "R2",
+   "name": "Object members",
+   "text": "A non-empty pointer is a sequence of reference tokens, each preceded by '/', evaluated left to right from the value resolvePointer is called on. When the current value is an object, the decoded token is a member name compared byte for byte (case-sensitive; it may be empty, made only of digits, or contain NUL characters). The result is the address of that member inside the document, the same object that `operator[]` const, `find` and `Json::Path::resolve` reach (a member whose value is null is found), or nullptr when the object has no such member. A lookup never adds members or elements: the document is left unchanged, so looking up a missing member or an out-of-range array element again still gives nullptr."
+  },
+  {
+   "id": "R3",
+   "name": "Escapes",
+   "text": "Inside a token, \"~1\" decodes to '/' and \"~0\" decodes to '~'. Each '~' is decoded together with the one character after it, so \"~01\" decodes to \"~1\" and \"~10\" to \"/0\"; an encoded '/' never splits a token."
+  },
+  {
+   "id": "R4",
+   "name": "Array elements",
+   "text": "When the current value is an array, the decoded token selects an element only if it is \"0\" or a digit 1-9 followed by digits 0-9 and its value is less than size(); the result is the address of that element inside the document, the same object `operator[](ArrayIndex)` const and `Json::Path::resolve` reach (an element whose value is null is found). Any other token (leading zero, sign, \"-\", empty, any non-digit character such as ':' or NUL; a NUL does not end the token) and any index >= size(), including numbers too large for Json::ArrayIndex, gives nullptr; large numbers never wrap around. Every index below size() is accepted however many digits it has (after arr[4294967294u] = 1, size() is 4294967295 and \"/4294967294\" finds that element)."
+  },
+  {
+   "id": "R5",
+   "name": "Scalars and null",
+   "text": "When a token is applied to a value that is neither an object nor an array (null, bool, signed or unsigned integer, real or string), the result is nullptr. resolvePointer does not throw for a well-formed pointer."
+  },
+  {
+   "id": "R6",
+   "name": "Malformed pointers",
+   "text": "resolvePointer throws Json::LogicError when the pointer is not empty and does not start with '/' (what(): \"in Json::Value::resolvePointer(): pointer must be empty or start with '/'\"), or when a '~' is not followed by '0' or '1', including a '~' at the end (what(): \"in Json::Value::resolvePointer(): '~' must be followed by '0' or '1'\"). A NUL is an ordinary character for both checks. The leading '/' is checked first (\"a~2\" gives the first error). The whole pointer is checked before any lookup, so the error is thrown whatever the value's type or contents, even when an earlier token does not resolve."
+  }
+ ],
+ "changed_symbols": [
+  "Value::resolvePointer"
+ ],
+ "novelty_probes": [
+  "resolvePointer"
+ ],
+ "expected_changes": [],
+ "feature_test_file": "test_jsonpointer_feature.cpp",
+ "canary_nonce": "1ea297",
+ "fail_to_pass": [
+  "test_jsonpointer_feature::JsonPointerTest/test_r1_empty_pointer_returns_self",
+  "test_jsonpointer_feature::JsonPointerTest/test_r2_empty_member_names",
+  "test_jsonpointer_feature::JsonPointerTest/test_r2_finds_object_members",
+  "test_jsonpointer_feature::JsonPointerTest/test_r2_member_names_with_embedded_nul",
+  "test_jsonpointer_feature::JsonPointerTest/test_r2_missing_member_not_created",
+  "test_jsonpointer_feature::JsonPointerTest/test_r2_missing_member_returns_null",
+  "test_jsonpointer_feature::JsonPointerTest/test_r2_numeric_member_names",
+  "test_jsonpointer_feature::JsonPointerTest/test_r2_same_member_as_path",
+  "test_jsonpointer_feature::JsonPointerTest/test_r3_decodes_escapes",
+  "test_jsonpointer_feature::JsonPointerTest/test_r3_decodes_escapes_in_every_token",
+  "test_jsonpointer_feature::JsonPointerTest/test_r4_finds_array_elements",
+  "test_jsonpointer_feature::JsonPointerTest/test_r4_large_indices_below_size",
+  "test_jsonpointer_feature::JsonPointerTest/test_r4_out_of_range_indices",
+  "test_jsonpointer_feature::JsonPointerTest/test_r4_rejects_noncanonical_indices",
+  "test_jsonpointer_feature::JsonPointerTest/test_r4_same_element_as_path",
+  "test_jsonpointer_feature::JsonPointerTest/test_r5_scalar_roots_have_no_children",
+  "test_jsonpointer_feature::JsonPointerTest/test_r5_scalars_have_no_children",
+  "test_jsonpointer_feature::JsonPointerTest/test_r6_checks_whole_pointer_first",
+  "test_jsonpointer_feature::JsonPointerTest/test_r6_rejects_invalid_tilde",
+  "test_jsonpointer_feature::JsonPointerTest/test_r6_rejects_missing_leading_slash"
+ ],
+ "pass_to_pass_count": 129,
+ "canary": [
+  "test_prompt_input_feature::CharReaderTest/test_r1_names_flags"
+ ],
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 1,
+    "hits": 0,
+    "nearest_existing": "pointer, resolve, removeIndex, resolveReference, const_pointer",
+    "reason": null
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-jsonpointer/gates/novelty.json",
+   "seconds": 1.52,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 2,
+    "added_lines": 75,
+    "patch_size_warning": null,
+    "change_kind": "new-public-api"
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-jsonpointer/gates/scope.json",
+   "seconds": 0.01,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 20,
+    "fail_to_pass": 20,
+    "canary": 1,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-jsonpointer/gates/lists.json",
+   "seconds": 92.34,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 129,
+    "regressions": 0,
+    "expected_changes": 0
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-jsonpointer/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-jsonpointer/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 20,
+    "canary_ok": true,
+    "runs_as": "jsoncpp tests run as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-jsonpointer/gates/pregate.json",
+   "seconds": 75.32,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-jsonpointer/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 6,
+    "tests": 20,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-jsonpointer/gates/traceability.json",
+   "seconds": 0.96,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-jsonpointer/gates/leak.json",
+   "seconds": 0.09,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 0,
+    "statuses_same_as_nop": 5
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-jsonpointer/gates/tamper.json",
+   "seconds": 331.17,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 6,
+    "covered": 6,
+    "patches": 6,
+    "survivors": 0
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-jsonpointer/gates/ablation.json",
+   "seconds": 94.27,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 45,
+    "killed": 40,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 5,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-jsonpointer/gates/mutation.json",
+   "seconds": 748.82,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 36,
+    "valid": 36,
+    "caught": 36,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.95
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-jsonpointer/gates/breaker.json",
+   "seconds": 543.73,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-jsonpointer/gates/second_solution.json",
+   "seconds": 23.37,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 5.0,
+    "reasons": null
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-jsonpointer/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "repairs": [
+  {
+   "round": "1",
+   "gate": "G8 breaker",
+   "change": "G8 breaker: tightened tests for the 7 survivors (R4: ':'/'1:' and NUL-containing index tokens give nullptr, null array elements are found; R5: unsigned-integer roots give nullptr without throwing; R6: 'a~2'/'~'/'x/~' and NUL-leading pointers give the slash error, '~' after an embedded NUL is rejected) and stated NUL, ':', null elements, unsigned integers and slash-before-tilde order in instruction.md and requirements.json, because each survivor's wrong behaviour was not asserted; all 7 mutants verified caught by the matching test_r<N> test, reference passes, baseline does not compile, full suite passes."
+  },
+  {
+   "round": "2",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 2): tightened tests so all 6 survivors fail under their own requirement - R1 adds unsigned roots (5u, 2^63) to the empty-pointer test; new test_r2_missing_member_not_created checks the document is unchanged and a repeat lookup still gives nullptr (sentence added to R2 in instruction.md and requirements.json); new test_r3_decodes_escapes_in_every_token covers escapes in non-final tokens (with an undecoded-name decoy); R5 nested test adds a uintValue member (/u/0, /u/a); R6 adds bool/real/uint roots to the whole-pointer-first test and '~' followed by NUL (/~\\0x, /~\\0) to the invalid-tilde test. Each change was confirmed against an emulation of its survivor in the reference (then reverted byte-for-byte); reference, baseline (does not compile) and full suite checked."
+  },
+  {
+   "round": "3",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 3): tightened tests for the 9 survivors, each new assertion fails on its survivor and passes on the reference: R2 trailing-newline pointers stay byte-exact (/name\\n -> nullptr), NUL before an escape (/a\\0~1b -> member \"a\\0/b\"), out-of-range array lookups (/list/3, /list/7) leave the document unchanged; R3 /~00 and /~000 decode left to right; new test_r4_large_indices_below_size finds 10-digit indices up to 4294967294 in a sparse array (guard >= / maxInt / 9-digit cap); R6 string, empty-object and empty-array roots still throw for \"x\" and \"/~2\". R2 text now says a lookup never adds members or elements, and R4 states that every index below size() is accepted however many digits it has (instruction and requirements.json), to match the tests."
+  }
+ ],
+ "ledger_keys": [
+  "24a4f7e27e03f38eceaa31a293b39e416f66ee2a76042a45bc20042cdec0a500",
+  "decee055997373e44d1f85c1c48cdc4e23575c99bd44cea359781cd0478262e7",
+  "eda09142c93516f9b006b24d17731df4431ed12565c3721658846448887bbb94",
+  "6015b22ad4122dba9466f3ed7fc66c223c3d6cfa7e769edb959bbf2200d12797",
+  "94a8976c8690cba9d89cdab61ac3d81f35a05298f0045088086b5b281978d574",
+  "96826a2780d24ff7ffd61dc0dd528b203cfcc0adb077de6f974ade9c9e40c958",
+  "8211226af58a2f9008e619f137a13cb265d25ff2caf2e291589be075aa20e07b",
+  "7af998b2725a694ccf8adbf997f87e3e3a5c93d129d24ba9e7df644ab59dd0c5",
+  "e56703952ae12c9fdf54aa2ed7995abe0a3fe66970af6d1035a10a6fcd0080c7",
+  "bd430ba0c5e499b4001b7c73012bf602ca09c46c405e11eca538257526d497d0",
+  "171a2e19e84b609dd1cb385afa05af2004a792e2bb7314a7e2057e5c3db735e7",
+  "d921a81823711bbf0eb7ff84a3334b258efc127eb457e2928a9576e1c8812788",
+  "fe4343e3f95361a1dab41f6ce59e22a8b44d0682c18f8922c1fb1785fcf86524",
+  "249809053776617a1978d0f5b4c325752ed3820b0c49f45f1e9dbf8fedf5ec54",
+  "4e6f02d5dc8d6fd6fba23d438b88564468a3b8a35fea1c05b97bcd6e7bc7b84c",
+  "18f989a8929fffd60b1bf8fa779513cbd761922a8e6d6a39eb12fe313cefd2d2",
+  "b88e530f85c1f3c8373ddcc0245ab5a2f106c83ee5b7091e20fe3470dc34ae5e",
+  "08f35a0bbd85cd79f26932fd351c7e06c3d09677684aec904a6daa76eacf86fd"
+ ],
+ "status": "shipped",
+ "reject_gate": null,
+ "reject_reason": null
+}

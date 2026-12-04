@@ -1,0 +1,708 @@
+{
+ "r10_empty_indent_drops_comments.patch": {
+  "name": "r10_empty_indent_drops_comments",
+  "origin": "breaker",
+  "violates": "R10",
+  "description": "with empty indentation, commentStyle All and N positive, element comments no longer force the multi-line path, so they are silently dropped and output differs from N = 0",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r10_empty_indentation_unchanged"
+  ],
+  "caught_by_tagged": true
+ },
+ "r10_spaces_with_empty_indent.patch": {
+  "name": "r10_spaces_with_empty_indent",
+  "origin": "breaker",
+  "violates": "R10",
+  "description": "with N positive the one-line form always writes '[ ', ', ' and ' ]', even when indentation is the empty string",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r10_empty_indentation_unchanged"
+  ],
+  "caught_by_tagged": true
+ },
+ "r11_real_zero_accepted.patch": {
+  "name": "r11_real_zero_accepted",
+  "origin": "breaker",
+  "violates": "R11",
+  "description": "any numeric zero counts as off, so the reals 0.0 and -0.0 are accepted by validate() and newStreamWriter() instead of being invalid",
+  "reward": 0.866667,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r11_validate"
+  ],
+  "caught_by_tagged": true
+ },
+ "r11_uint_above_int64_max_throws.patch": {
+  "name": "r11_uint_above_int64_max_throws",
+  "origin": "breaker",
+  "violates": "R11",
+  "description": "the validity check runs asLargestInt() >= 0 on uintValue too, so a uintValue above 9223372036854775807 makes validate() and newStreamWriter() throw Json::LogicError instead of being valid",
+  "reward": 0.8,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r11_validate"
+  ],
+  "caught_by_tagged": true
+ },
+ "r11_uint_zero_rejected.patch": {
+  "name": "r11_uint_zero_rejected",
+  "origin": "breaker",
+  "violates": "R11",
+  "description": "a uintValue is accepted only when positive, so maxInlineWidth 0u is reported by validate() and makes newStreamWriter() throw",
+  "reward": 0.866667,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r11_validate"
+  ],
+  "caught_by_tagged": true
+ },
+ "r11_validate_key_only.patch": {
+  "name": "r11_validate_key_only",
+  "origin": "breaker",
+  "violates": "R11",
+  "description": "validate() only whitelists the maxInlineWidth key and never checks its value, so negatives, reals, bools, strings, arrays and objects pass",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r11_validate"
+  ],
+  "caught_by_tagged": true
+ },
+ "r12_asint_rejects_large_int.patch": {
+  "name": "r12_asint_rejects_large_int",
+  "origin": "breaker",
+  "violates": "R12",
+  "description": "newStreamWriter checks the sign with asInt(), so an intValue width above 2147483647 (or below -2147483648) throws Json::LogicError instead of being accepted or rejected with the RuntimeError message",
+  "reward": 0.866667,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r12_writer_rejects_invalid"
+  ],
+  "caught_by_tagged": true
+ },
+ "r12_empty_string_unset.patch": {
+  "name": "r12_empty_string_unset",
+  "origin": "breaker",
+  "violates": "R12",
+  "description": "newStreamWriter treats an empty string like null (width 0) instead of throwing the RuntimeError; validate() still reports it",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r12_writer_rejects_invalid"
+  ],
+  "caught_by_tagged": true
+ },
+ "r12_false_means_off.patch": {
+  "name": "r12_false_means_off",
+  "origin": "breaker",
+  "violates": "R12",
+  "description": "newStreamWriter accepts the boolean false as width 0 (feature off) instead of throwing the RuntimeError; validate() still reports it",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r12_writer_rejects_invalid"
+  ],
+  "caught_by_tagged": true
+ },
+ "r12_logic_error_type.patch": {
+  "name": "r12_logic_error_type",
+  "origin": "breaker",
+  "violates": "R12",
+  "description": "newStreamWriter throws Json::LogicError instead of Json::RuntimeError for an invalid maxInlineWidth (message unchanged)",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r12_writer_rejects_invalid"
+  ],
+  "caught_by_tagged": true
+ },
+ "r12_whole_reals_converted.patch": {
+  "name": "r12_whole_reals_converted",
+  "origin": "breaker",
+  "violates": "R12",
+  "description": "newStreamWriter also accepts any value isUInt64() calls convertible, so whole non-negative reals such as 40.0 and 0.0 are converted to a width instead of throwing; validate() still reports them (control)",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r12_writer_rejects_invalid"
+  ],
+  "caught_by_tagged": true
+ },
+ "r1_default_not_set.patch": {
+  "name": "r1_default_not_set",
+  "origin": "breaker",
+  "violates": "R1",
+  "description": "setDefaults() never adds the maxInlineWidth key, so a default builder has no maxInlineWidth setting (control)",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r1_default_is_integer_zero"
+  ],
+  "caught_by_tagged": true
+ },
+ "r1_default_uint_zero.patch": {
+  "name": "r1_default_uint_zero",
+  "origin": "breaker",
+  "violates": "R1",
+  "description": "setDefaults stores the default as 0u, a Json::uintValue, instead of the intValue 0",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r1_default_is_integer_zero"
+  ],
+  "caught_by_tagged": true
+ },
+ "r2_drop_element_count_limit.patch": {
+  "name": "r2_drop_element_count_limit",
+  "origin": "breaker",
+  "violates": "R2",
+  "description": "the legacy 25-element limit is dropped for N = 0 as redundant, but with dropNullPlaceholders and commentStyle None an array of 25+ nulls is under 74 chars and goes on one line",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r2_zero_null_or_absent_keep_layout"
+  ],
+  "caught_by_tagged": true
+ },
+ "r2_legacy_margin_inclusive.patch": {
+  "name": "r2_legacy_margin_inclusive",
+  "origin": "breaker",
+  "violates": "R2",
+  "description": "with N = 0 and commentStyle None the 74-character check becomes inclusive, so an array whose one-line form is exactly 74 characters goes on one line",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r2_zero_null_or_absent_keep_layout"
+  ],
+  "caught_by_tagged": true
+ },
+ "r2_none_comments_no_longer_break.patch": {
+  "name": "r2_none_comments_no_longer_break",
+  "origin": "breaker",
+  "violates": "R2",
+  "description": "element comments force one element per line only under commentStyle All, so with N = 0 and None a commented short array goes on one line, unlike today",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r2_zero_null_or_absent_keep_layout"
+  ],
+  "caught_by_tagged": true
+ },
+ "r2_none_empty_containers_break.patch": {
+  "name": "r2_none_empty_containers_break",
+  "origin": "breaker",
+  "violates": "R2",
+  "description": "with maxInlineWidth 0 and commentStyle None an empty [] or {} element now forces one element per line, so [[],1] is no longer written [ [], 1 ] as today",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r2_zero_null_or_absent_keep_layout"
+  ],
+  "caught_by_tagged": true
+ },
+ "r2_null_means_unlimited.patch": {
+  "name": "r2_null_means_unlimited",
+  "origin": "breaker",
+  "violates": "R2",
+  "description": "a null or absent maxInlineWidth is read as no width limit instead of 0, so every eligible array goes on one line instead of today's layout (control)",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r2_zero_null_or_absent_keep_layout"
+  ],
+  "caught_by_tagged": true
+ },
+ "r3_element_limit_kept_below_margin.patch": {
+  "name": "r3_element_limit_kept_below_margin",
+  "origin": "breaker",
+  "violates": "R3",
+  "description": "the legacy 25-element quick reject is kept while N is below 74, so with dropNullPlaceholders 25 or more nulls that fit in N (e.g. 52 chars at N = 60) are still written one per line",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_replaces_builtin_limit"
+  ],
+  "caught_by_tagged": true
+ },
+ "r3_uint_elements_not_scalar.patch": {
+  "name": "r3_uint_elements_not_scalar",
+  "origin": "breaker",
+  "violates": "R3",
+  "description": "with N positive the scalar whitelist leaves out uintValue, so an array holding a Json::uintValue element (e.g. [ 1u, 2u ]) is always written one element per line",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_inline_when_it_fits"
+  ],
+  "caught_by_tagged": true
+ },
+ "r3_width_exclusive.patch": {
+  "name": "r3_width_exclusive",
+  "origin": "breaker",
+  "violates": "R3",
+  "description": "the one-line form must be shorter than N instead of at most N, so [ 1, 2, 3 ] needs N = 12",
+  "reward": 0.533333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_inline_when_it_fits",
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_replaces_builtin_limit"
+  ],
+  "caught_by_tagged": true
+ },
+ "r3_width_signed_wraps.patch": {
+  "name": "r3_width_signed_wraps",
+  "origin": "breaker",
+  "violates": "R3",
+  "description": "the writer keeps the width as a signed LargestInt, so a uintValue width of 2^63 or more turns negative and every non-empty array is written one element per line",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_inline_when_it_fits"
+  ],
+  "caught_by_tagged": true
+ },
+ "r3_width_truncated_32bit.patch": {
+  "name": "r3_width_truncated_32bit",
+  "origin": "breaker",
+  "violates": "R3",
+  "description": "the writer stores the width as unsigned int, so N = 2^40 truncates to 0 and short arrays fall back to the legacy one-per-line layout (2^32+11 acts as 11)",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_inline_when_it_fits"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_bracket_on_member_line.patch": {
+  "name": "r4_bracket_on_member_line",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "with N positive a one-element-per-line array that is an object member value opens '[' on the member line instead of on its own indented line as the default layout does (control)",
+  "reward": 0.666667,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r4_too_wide_is_one_per_line"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_none_falls_back_to_legacy_margin.patch": {
+  "name": "r4_none_falls_back_to_legacy_margin",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "with commentStyle None and N positive, an array longer than N still goes on one line while it is under the legacy 74-character margin",
+  "reward": 0.8,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r4_too_wide_is_one_per_line"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_brackets_not_counted.patch": {
+  "name": "r5_brackets_not_counted",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "the measured width leaves out two of the bracket characters, so every one-line form is measured 2 characters short",
+  "reward": 0.666667,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_long_one_line_form",
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_width_counts_written_text"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_indent_counted_for_array_elements.patch": {
+  "name": "r5_indent_counted_for_array_elements",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "an array that starts its own line (an element of a multi-line array) has the indentation before it added to its measured width",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_excludes_indentation_name_and_comma"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_own_same_line_comment_counted.patch": {
+  "name": "r5_own_same_line_comment_counted",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "with commentStyle All the array's own commentAfterOnSameLine (plus its space) is added to the measured width, so a fitting array next to a long comment goes one element per line",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_excludes_indentation_name_and_comma"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_precision_type_not_measured.patch": {
+  "name": "r5_precision_type_not_measured",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "reals are measured with significant digits whatever precisionType is, so with precisionType decimal the measured width differs from the written one-line form",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_width_counts_written_text"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_special_floats_not_measured.patch": {
+  "name": "r5_special_floats_not_measured",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "reals are measured as if useSpecialFloats were false, so NaN is counted as null (4) and Infinity as 1e+9999 (7) while the one-line form writes NaN and Infinity",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_width_counts_written_text"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_three_chars_per_element_quick_reject.patch": {
+  "name": "r5_three_chars_per_element_quick_reject",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "keeps a 3-chars-per-element quick reject against N (size*3 >= N), which assumes every element is written with at least 1 char; with dropNullPlaceholders [null,null,null] is 8 chars yet goes multi-line at N = 8",
+  "reward": 0.866667,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_width_counts_written_text"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_width_wraps_16bit.patch": {
+  "name": "r5_width_wraps_16bit",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "with N positive the measured width is narrowed to 16 bits before the comparison, so a one-line form longer than 65535 chars wraps (65540 is measured as 4) and goes on one line although it is longer than N",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_long_one_line_form"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_empty_containers_block.patch": {
+  "name": "r6_empty_containers_block",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "with N positive, any array or object element, even an empty [] or {}, forces one element per line",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r6_container_elements"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_only_first_element_checked.patch": {
+  "name": "r6_only_first_element_checked",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "with N positive only the first element is checked for being a non-empty array or object, so [1,{\"a\":1}] or [1,[2]] is treated as eligible and written wrongly instead of one element per line",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r6_container_elements"
+  ],
+  "caught_by_tagged": true
+ },
+ "r7_depth_limited.patch": {
+  "name": "r7_depth_limited",
+  "origin": "breaker",
+  "violates": "R7",
+  "description": "with N positive only arrays at nesting depth 0 or 1 are put on one line; deeper arrays (in a nested object or an element of a one-per-line array) are always one element per line (control)",
+  "reward": 0.8,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r7_each_array_decided_alone"
+  ],
+  "caught_by_tagged": true
+ },
+ "r7_only_top_level_inlined.patch": {
+  "name": "r7_only_top_level_inlined",
+  "origin": "breaker",
+  "violates": "R7",
+  "description": "with N positive only a top-level array is put on one line; arrays nested in objects or arrays are always one element per line",
+  "reward": 0.6,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r7_each_array_decided_alone"
+  ],
+  "caught_by_tagged": true
+ },
+ "r8_array_trailing_comment_breaks.patch": {
+  "name": "r8_array_trailing_comment_breaks",
+  "origin": "breaker",
+  "violates": "R8",
+  "description": "with commentStyle All and N positive, a commentAfterOnSameLine or commentAfter on the array value itself forces one element per line",
+  "reward": 0.866667,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r8_element_comments_force_one_per_line"
+  ],
+  "caught_by_tagged": true
+ },
+ "r8_element_comments_ignored.patch": {
+  "name": "r8_element_comments_ignored",
+  "origin": "breaker",
+  "violates": "R8",
+  "description": "with N positive element comments never force one element per line, so under commentStyle All they are dropped by the one-line form",
+  "reward": 0.866667,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r8_element_comments_force_one_per_line"
+  ],
+  "caught_by_tagged": true
+ },
+ "r8_empty_container_element_comments_ignored.patch": {
+  "name": "r8_empty_container_element_comments_ignored",
+  "origin": "breaker",
+  "violates": "R8",
+  "description": "with N positive and commentStyle All comments are only checked on scalar elements, so a comment on an empty [] or {} element does not force one element per line and is dropped by the one-line form",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r8_element_comments_force_one_per_line"
+  ],
+  "caught_by_tagged": true
+ },
+ "r8_middle_element_comments_ignored.patch": {
+  "name": "r8_middle_element_comments_ignored",
+  "origin": "breaker",
+  "violates": "R8",
+  "description": "with N positive and commentStyle All only the first and last elements are checked for comments, so a comment on a middle element is dropped by the one-line form",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r8_element_comments_force_one_per_line"
+  ],
+  "caught_by_tagged": true
+ },
+ "r9_none_comment_width_counted.patch": {
+  "name": "r9_none_comment_width_counted",
+  "origin": "breaker",
+  "violates": "R9",
+  "description": "with commentStyle None element same-line comments are not written but their length (plus a space) is still added to the measured width, so a fitting commented array goes one element per line",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r9_comment_style_none_ignores_comments"
+  ],
+  "caught_by_tagged": true
+ },
+ "r9_none_comments_still_break.patch": {
+  "name": "r9_none_comments_still_break",
+  "origin": "breaker",
+  "violates": "R9",
+  "description": "with commentStyle None and N positive, unwritten element comments still force one element per line",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r9_comment_style_none_ignores_comments"
+  ],
+  "caught_by_tagged": true
+ },
+ "R1.patch": {
+  "name": "R1",
+  "origin": "ablation",
+  "violates": "R1",
+  "description": "setDefaults no longer sets maxInlineWidth, so the default settings_ entry is absent (null) instead of intValue 0",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r1_default_is_integer_zero"
+  ],
+  "caught_by_tagged": true
+ },
+ "R10.patch": {
+  "name": "R10",
+  "origin": "ablation",
+  "violates": "R10",
+  "description": "with empty indentation and positive maxInlineWidth the one-line array gets spaces ([ 1, 2, 3 ]) instead of the compact form",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r10_empty_indentation_unchanged"
+  ],
+  "caught_by_tagged": true
+ },
+ "R11.patch": {
+  "name": "R11",
+  "origin": "ablation",
+  "violates": "R11",
+  "description": "validate() only checks that the maxInlineWidth key is known and accepts any value for it",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r11_validate"
+  ],
+  "caught_by_tagged": true
+ },
+ "R12.patch": {
+  "name": "R12",
+  "origin": "ablation",
+  "violates": "R12",
+  "description": "newStreamWriter() no longer throws for an invalid maxInlineWidth; it silently uses 0",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r12_writer_rejects_invalid"
+  ],
+  "caught_by_tagged": true
+ },
+ "R2.patch": {
+  "name": "R2",
+  "origin": "ablation",
+  "violates": "R2",
+  "description": "with maxInlineWidth 0 the legacy 25-element and 74-character limits for commentStyle None are no longer applied",
+  "reward": 0.0,
+  "applied": true,
+  "reason": "1 pass_to_pass test(s) failed",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r2_zero_null_or_absent_keep_layout"
+  ],
+  "caught_by_tagged": true
+ },
+ "R3.patch": {
+  "name": "R3",
+  "origin": "ablation",
+  "violates": "R3",
+  "description": "a positive maxInlineWidth never produces the one-line form; every array is written one element per line",
+  "reward": 0.266667,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_inline_when_it_fits",
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_replaces_builtin_limit"
+  ],
+  "caught_by_tagged": true
+ },
+ "R4.patch": {
+  "name": "R4",
+  "origin": "ablation",
+  "violates": "R4",
+  "description": "with positive maxInlineWidth, a multi-line array is opened with '[' on the member's line instead of the default line break and indentation before '['",
+  "reward": 0.666667,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r4_too_wide_is_one_per_line"
+  ],
+  "caught_by_tagged": true
+ },
+ "R5.patch": {
+  "name": "R5",
+  "origin": "ablation",
+  "violates": "R5",
+  "description": "the measured one-line width omits the '[ ' and ' ]' characters (4) when maxInlineWidth is positive",
+  "reward": 0.666667,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_long_one_line_form",
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_width_counts_written_text"
+  ],
+  "caught_by_tagged": true
+ },
+ "R6.patch": {
+  "name": "R6",
+  "origin": "ablation",
+  "violates": "R6",
+  "description": "with positive maxInlineWidth, arrays containing non-empty arrays or objects are no longer forced onto several lines; the containers are written compactly inside the one-line form",
+  "reward": 0.733333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r6_container_elements"
+  ],
+  "caught_by_tagged": true
+ },
+ "R7.patch": {
+  "name": "R7",
+  "origin": "ablation",
+  "violates": "R7",
+  "description": "with positive maxInlineWidth only the outermost array is decided; arrays nested in objects or arrays are always written one element per line",
+  "reward": 0.6,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r7_each_array_decided_alone"
+  ],
+  "caught_by_tagged": true
+ },
+ "R8.patch": {
+  "name": "R8",
+  "origin": "ablation",
+  "violates": "R8",
+  "description": "with positive maxInlineWidth and commentStyle All, element comments no longer force the multi-line layout (comments are dropped in the one-line form)",
+  "reward": 0.866667,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r8_element_comments_force_one_per_line"
+  ],
+  "caught_by_tagged": true
+ },
+ "R9.patch": {
+  "name": "R9",
+  "origin": "ablation",
+  "violates": "R9",
+  "description": "with commentStyle None, element comments again force the multi-line layout for positive maxInlineWidth although they are not written",
+  "reward": 0.933333,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r9_comment_style_none_ignores_comments"
+  ],
+  "caught_by_tagged": true
+ }
+}

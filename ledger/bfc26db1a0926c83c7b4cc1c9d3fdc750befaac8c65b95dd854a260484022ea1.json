@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "c289ccc3f569d86800f2cbefe7b8eafdefc1cd24a547c96af108e971af299c39",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"The signature, the grammar and the decoding rules are all stated, with worked byte values for every escape class and an explicit list of rejected forms. Every failure case returns the same false, so no question of error precedence comes up.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Each test assertion traces to a sentence in R1-R12: the 256-byte loops around and after a backslash to R2/R6, the high-byte triples to R3, the hex-position sweeps to R8, the round trips to R12. G10 reports one unmentioned name, but I found no assertion that lacks a matching sentence.\"}, \"realism\": {\"score\": 4, \"reason\": \"A public decoder that inverts valueToQuotedString fits JsonCpp and a maintainer could plausibly accept it. A maintainer might still ask why it is stricter than the library's own reader (raw control characters, lone surrogates).\"}, \"scope\": {\"score\": 5, \"reason\": \"It adds one new public function, a single coherent feature, and changes no existing behaviour.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"The tests call only the public function plus the existing writers and compare return values and output bytes, so any correct decoder passes; an independent solution scored 1.0.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"The instruction gives only the public signature and a usage example. It names directories, not files, and mentions no private helper (decodeHexQuad, codePointToUTF8).\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure in-memory string decoding, with no network, processes or credentials.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"valueToQuotedString, valueToQuotedStringN, writeString, toStyledString and asString all encode or convert values. None decodes a single quoted literal, and the reader's string decoding is private and less strict, so this is not a rename or thin wrapper.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"The library never offered a public decoder for a lone literal. This adds new API and corrects nothing that was wrong.\"}, \"spec_gaps\": [], \"mutants\": [{\"id\": \"m044\", \"verdict\": \"gap\", \"test_needed\": \"Line 369 is `if (end - current < 2 || current[0] != '\\\\\\\\' || current[1] != 'u')`. The surviving mutant is the first || changed to &&, which leaves `(end - current < 2 && current[0] != '\\\\\\\\') || current[1] != 'u'`. With two or more characters left, it only checks that the second character after a high surrogate is 'u' and never checks for the backslash. (Changing the second || would be killed by the existing \\\\uD83D\\\\UDE00 case.) The killing test asserts that parseQuotedString returns false and leaves decoded unchanged for the literal \\\"\\\\uD83DxuDE00\\\", a high surrogate followed by an ordinary character, then u and four low-surrogate hex digits. The mutant accepts it and decodes U+1F600, while R10 requires false (a high surrogate before an ordinary character).\"}], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 123.0,
+ "recorded_at": "2026-12-03T23:35:50+00:00",
+ "candidate": "jsoncpp-parse-quoted-string"
+}

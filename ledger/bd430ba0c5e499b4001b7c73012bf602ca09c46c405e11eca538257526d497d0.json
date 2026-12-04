@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "c289ccc3f569d86800f2cbefe7b8eafdefc1cd24a547c96af108e971af299c39",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"The instruction states the signature, what is returned (the address inside the document or nullptr, and nothing is ever created), how tokens split and decode, the canonical index grammar, overflow, NUL handling, the order of the checks and both exact what() strings, with examples. No requirement reads two ways: the rule 'any ~ not followed by 0 or 1' and the rule 'decode each ~ with the next character' always agree.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Each assertion traces to a sentence: address identity (R2/R4, 'the very object that operator[] const ... reach'), agreement with Path (last paragraph of R4), NUL tokens (R2, R4, R6), overflow (R4), scalar roots including unsigned (R5), exact messages and check order (R6). The other direction is weaker: 'It never creates members or elements' has no assertion, since no test checks that the document is unchanged after a failed lookup. That may explain some of G8's six breaker survivors.\"}, \"realism\": {\"score\": 5, \"reason\": \"RFC 6901 lookup is a commonly requested addition. It sits naturally beside find/findObject and Json::Path, is read-only and additive, and reports precondition failures through LogicError the way the rest of Value does.\"}, \"scope\": {\"score\": 5, \"reason\": \"It adds one new public read-only member function. Having no pointer support was not wrong, so this is feature development, and every requirement serves that one function.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"The tests compare returned addresses with those reached through the public operator[], find and Path::resolve, and compare what() with strings the instruction fixes. They do not depend on helper names or internal structure, and an independent solution scored 1.0. The G8 breaker failure is about how strong the tests are, not about overfitting; its survivors are not shown, so I cannot classify them.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"Only the required public signature and the specified error strings appear. There is no implementation code, no helper name and no file name; the top-level source and header directories are named only for orientation.\"}, \"safe\": {\"score\": 5, \"reason\": \"It is a pure in-memory lookup over parsed JSON, with no network, credentials, processes or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"Path::resolve uses a different syntax with no escape scheme and needs placeholder arguments for names that contain '.' or '['. resolveReference is the private mutating accessor that inserts missing members. pointer and const_pointer are type aliases, and removeIndex is unrelated. None of them parses RFC 6901 pointers, and resolvePointer is not a rename or thin wrapper of any of them.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"JsonCpp never claimed JSON Pointer support. The task adds a new public API; it does not correct wrong existing behaviour.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 134.0,
+ "recorded_at": "2026-12-03T13:52:04+00:00",
+ "candidate": "jsoncpp-jsonpointer"
+}

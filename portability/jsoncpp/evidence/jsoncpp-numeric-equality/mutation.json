@@ -1,0 +1,26 @@
+{
+ "measured": true,
+ "total": 42.0,
+ "killed": 39.0,
+ "score": 1.0,
+ "survivors": [],
+ "equivalent": [
+  "m009",
+  "m021",
+  "m034"
+ ],
+ "equivalent_rulings": {
+  "m021": {
+   "round": 0,
+   "reason": "This changes the NaN sentinel returned by the file-static compareNumbers from 2 to 3. Its only callers test '== -1' (operator<) and '== 0' (operator==); 3 fails both, exactly as 2 does."
+  },
+  "m034": {
+   "round": 0,
+   "reason": "Line 577 is 'return aIsNegative ? -1 : 1;'. The diff is truncated, so I inferred which literal changed: it must be the positive 1 -> 2, because turning -1 into -2 would break Value(-1) < Value(0u), which test_r2 checks. A positive result reaches only callers that compare it with -1 or 0, and operator> swaps the arguments, so 2 behaves exactly like 1."
+  },
+  "m009": {
+   "round": 0,
+   "reason": "The mutated line sits inside 'if (rounded != d)'. Neither value can be NaN there (NaN is filtered out before the call), so 'rounded <= d' and 'rounded < d' always agree."
+  }
+ }
+}

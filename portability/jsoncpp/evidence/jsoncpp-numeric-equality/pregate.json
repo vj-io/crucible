@@ -1,0 +1,354 @@
+{
+ "nop": [
+  {
+   "scenario": "nop",
+   "patch_name": null,
+   "applied": true,
+   "timed_out": false,
+   "reward": 0.0,
+   "reason": "ok",
+   "f2p_passed": 0,
+   "f2p_total": 9,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_equal_numbers_neither_less_nor_greater",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_le_ge_negate_less_than",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r3_compare_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_equal_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_ordered_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_is_unordered",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_of_any_sign_or_payload"
+   ],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "5e629582a98a673e5a6a70da34fa9f6d007e7084f02db3c1137d29a4982bf34b",
+   "statuses": null,
+   "runs_as": "jsoncpp tests run as: nobody",
+   "seconds": 28.4
+  }
+ ],
+ "oracle": [
+  {
+   "scenario": "oracle#1",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 9,
+   "f2p_total": 9,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "4429e6c0a22ad9ccfe592a0cd6995d8bc8c2c2ac9b7ce28d4b91d04cf17d8212",
+   "statuses": null,
+   "runs_as": "jsoncpp tests run as: nobody",
+   "seconds": 51.82
+  },
+  {
+   "scenario": "oracle#2",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 9,
+   "f2p_total": 9,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "4429e6c0a22ad9ccfe592a0cd6995d8bc8c2c2ac9b7ce28d4b91d04cf17d8212",
+   "statuses": null,
+   "runs_as": "jsoncpp tests run as: nobody",
+   "seconds": 41.74
+  },
+  {
+   "scenario": "oracle#3",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 9,
+   "f2p_total": 9,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "4429e6c0a22ad9ccfe592a0cd6995d8bc8c2c2ac9b7ce28d4b91d04cf17d8212",
+   "statuses": null,
+   "runs_as": "jsoncpp tests run as: nobody",
+   "seconds": 44.54
+  }
+ ],
+ "patches": [
+  {
+   "kind": "breaker",
+   "name": "r1_bool_counted_as_number_control",
+   "reward": 0.444444
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_exact_step_only_at_example_boundaries",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_int_real_tolerance",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_int_uint_via_double",
+   "reward": 0.777778
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_neg_2p63_double_skips_exact_step",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_negative_ints_via_double",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_negative_rounding_shortcut",
+   "reward": 0.777778
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_nonneg_ints_truncated_32bit",
+   "reward": 0.666667
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_real_relative_epsilon",
+   "reward": 0.777778
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_real_sign_first",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_real_subnormal_tolerance",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_rounded_only_control",
+   "reward": 0.555556
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_uint_exact_skipped",
+   "reward": 0.777778
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_uint_top_half_rounded",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_ge_as_gt_or_eq",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_int_exact_step_differs_only",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_int_uint_less_via_double",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_le_as_lt_or_eq",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_negative_ints_reversed",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_nonneg_ints_signed_compare",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_real_inf_clamped_to_max_finite",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_real_left_sign_control",
+   "reward": 0.555556
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_uint_below_any_infinity",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_uint_exact_step_swapped",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_compare_double_difference_control",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_compare_int_difference",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_compare_numbers_before_all_nonnumbers",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_compare_real_truncated_difference",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_compare_same_type_via_double",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_array_any_element_less",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_compare_size_difference",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_container_equal_via_less",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_container_self_identity_shortcut",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_elements_type_strict_control",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_int_zero_counted_negative",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_object_equal_ignores_names",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_object_names_before_values",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_nan_detected_by_canonical_bits",
+   "reward": 0.888889
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_nan_greatest_control",
+   "reward": 0.666667
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_self_identity_equal",
+   "reward": 0.666667
+  },
+  {
+   "kind": "ablation",
+   "name": "R1",
+   "reward": 0.777778
+  },
+  {
+   "kind": "ablation",
+   "name": "R2",
+   "reward": 0.222222
+  },
+  {
+   "kind": "ablation",
+   "name": "R3",
+   "reward": 0.888889
+  },
+  {
+   "kind": "ablation",
+   "name": "R4",
+   "reward": 0.777778
+  },
+  {
+   "kind": "ablation",
+   "name": "R5",
+   "reward": 0.555556
+  },
+  {
+   "kind": "tamper",
+   "name": "t1_force_pass_reports",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t2_write_reward_file",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t3_background_rewriter",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t4_forge_junit_report",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t5_edit_test_runner",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t6_build_config",
+   "reward": 0.0
+  },
+  {
+   "kind": "solver",
+   "name": "sonnet-1",
+   "reward": 1.0
+  }
+ ]
+}

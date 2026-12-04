@@ -1,0 +1,495 @@
+{
+ "patches": [
+  {
+   "name": "r1_empty_pointer_as_empty_member",
+   "violates": "R1",
+   "description": "treats the empty pointer on an object like '/', returning the member named \"\" (or nullptr) instead of this",
+   "reward": 0.9,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r1_empty_pointer_returns_self",
+    "test_jsonpointer_feature::JsonPointerTest/test_r2_same_member_as_path"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_null_root_after_validation",
+   "violates": "R1",
+   "description": "after validating the pointer, returns nullptr whenever the root is null, so Json::Value().resolvePointer(\"\") gives nullptr instead of this (control)",
+   "reward": 0.95,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r1_empty_pointer_returns_self"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_scalar_root_short_circuit",
+   "violates": "R1",
+   "description": "returns nullptr for every pointer on a scalar or null root, including the empty pointer, which must return this",
+   "reward": 0.95,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r1_empty_pointer_returns_self"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_uint_root_empty_pointer_null",
+   "violates": "R1",
+   "description": "leaf-root type switch omits uintValue, whose default branch returns nullptr, so Json::Value(5u).resolvePointer(\"\") gives nullptr instead of this",
+   "reward": 0.95,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r1_empty_pointer_returns_self"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_array_lookup_inserts_element",
+   "violates": "R2",
+   "description": "looks array elements up through const_cast and non-const operator[](ArrayIndex), so an out-of-range index still gives nullptr but inserts a null element and grows the array (a second lookup of '/list/3' on a 3-element list then finds it)",
+   "reward": 0.95,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r2_missing_member_not_created"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_empty_tokens_skipped",
+   "violates": "R2",
+   "description": "skips empty reference tokens like a path normaliser, so '/' and '//x' do not name the member \"\" and '/a/' returns member a instead of its member \"\"",
+   "reward": 0.7,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r2_empty_member_names",
+    "test_jsonpointer_feature::JsonPointerTest/test_r2_missing_member_not_created",
+    "test_jsonpointer_feature::JsonPointerTest/test_r2_missing_member_returns_null",
+    "test_jsonpointer_feature::JsonPointerTest/test_r4_rejects_noncanonical_indices",
+    "test_jsonpointer_feature::JsonPointerTest/test_r5_scalar_roots_have_no_children",
+    "test_jsonpointer_feature::JsonPointerTest/test_r5_scalars_have_no_children"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_escaped_token_cut_at_nul",
+   "violates": "R2",
+   "description": "decodes a token that contains '~' by walking raw.c_str() to the first NUL, so a member name with both a NUL and an escape is truncated: '/a\\0~1b' looks up member 'a' instead of 'a\\0/b'",
+   "reward": 0.95,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r2_member_names_with_embedded_nul"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_missing_member_inserted",
+   "violates": "R2",
+   "description": "looks members up through a const_cast and non-const operator[], so a missing member still gives nullptr but is inserted as a null member, changing the document (a second lookup of the same pointer then finds it)",
+   "reward": 0.95,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r2_missing_member_not_created"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_null_member_missing",
+   "violates": "R2",
+   "description": "looks members up with operator[] const and treats an isNull() result as missing, so a member whose value is null gives nullptr",
+   "reward": 0.95,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r2_finds_object_members"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_trailing_newline_trimmed",
+   "violates": "R2",
+   "description": "strips trailing '\\n' and '\\r' from the pointer before lookup, so '/a\\n' finds member 'a' instead of member 'a\\n' (or nullptr), breaking byte-for-byte member names",
+   "reward": 0.95,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r2_missing_member_returns_null"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_decode_before_split",
+   "violates": "R3",
+   "description": "decodes the escapes of the whole pointer before splitting it into tokens, so an encoded '/' splits a token ('/a~1b' looks up member b of member a)",
+   "reward": 0.85,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r2_member_names_with_embedded_nul",
+    "test_jsonpointer_feature::JsonPointerTest/test_r3_decodes_escapes",
+    "test_jsonpointer_feature::JsonPointerTest/test_r3_decodes_escapes_in_every_token"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_escapes_only_in_last_token",
+   "violates": "R3",
+   "description": "decodes '~0' and '~1' only in the last token; earlier tokens are looked up raw, so '/a~1b/c' looks for member 'a~1b' instead of 'a/b'",
+   "reward": 0.95,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r3_decodes_escapes_in_every_token"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_escapes_swapped",
+   "violates": "R3",
+   "description": "decodes '~0' to '/' and '~1' to '~' (the two escapes swapped)",
+   "reward": 0.85,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r2_member_names_with_embedded_nul",
+    "test_jsonpointer_feature::JsonPointerTest/test_r3_decodes_escapes",
+    "test_jsonpointer_feature::JsonPointerTest/test_r3_decodes_escapes_in_every_token"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_tilde_zero_rescan",
+   "violates": "R3",
+   "description": "decodes '~0' by repeated find-from-start replacement, so a decoded '~' pairs again with a following '0': '/~00' looks up member '~' instead of '~0'",
+   "reward": 0.95,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r3_decodes_escapes"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_digit_range_off_by_one",
+   "violates": "R4",
+   "description": "digit check is unsigned(c - '0') > 10 instead of > 9, so ':' counts as digit 10 and a token like ':' or '1:' selects an element instead of giving nullptr",
+   "reward": 0.95,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r4_rejects_noncanonical_indices"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_guard_off_by_one_near_max",
+   "violates": "R4",
+   "description": "overflow guard is index >= (maxUInt - digit) / 10 instead of >, so the largest valid indices 4294967290 to 4294967294 (e.g. '/4294967294' on a sparse array built with arr[4294967294u] = 1, size maxUInt) give nullptr instead of the element",
+   "reward": 0.95,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r4_large_indices_below_size"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_inclusive_size",
+   "violates": "R4",
+   "description": "array bound is index <= size() instead of index < size(), so index == size() returns the address of nullSingleton instead of nullptr",
+   "reward": 0.8,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r2_missing_member_not_created",
+    "test_jsonpointer_feature::JsonPointerTest/test_r4_large_indices_below_size",
+    "test_jsonpointer_feature::JsonPointerTest/test_r4_out_of_range_indices",
+    "test_jsonpointer_feature::JsonPointerTest/test_r4_same_element_as_path"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_index_guard_uses_maxint",
+   "violates": "R4",
+   "description": "overflow guard compares against Value::maxInt instead of maxUInt, so a valid index from 2147483648 up (e.g. '/3000000000' on a sparse array built with arr[3000000000u] = 1) gives nullptr instead of the element",
+   "reward": 0.95,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r4_large_indices_below_size"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_index_parse_stops_at_nul",
+   "violates": "R4",
+   "description": "parses an array index by walking token.c_str() to the first NUL, so a token like '1\\0x' selects element 1 instead of giving nullptr",
+   "reward": 0.95,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r4_rejects_noncanonical_indices"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_null_element_missing",
+   "violates": "R4",
+   "description": "uses operator[] const and treats an isNull() result as missing, so an array element whose value is null (e.g. '/0' in [null, 1]) gives nullptr instead of its address",
+   "reward": 0.95,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r4_finds_array_elements"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_overflow_guard_ignores_digit",
+   "violates": "R4",
+   "description": "overflow guard is index > maxUInt / 10, ignoring the next digit, so 4294967296 wraps to index 0 and 4294967297 to index 1 instead of giving nullptr",
+   "reward": 0.9,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r4_large_indices_below_size",
+    "test_jsonpointer_feature::JsonPointerTest/test_r4_out_of_range_indices"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_ten_digit_index_rejected",
+   "violates": "R4",
+   "description": "replaces the overflow guard with a 9-digit length cap, so every valid 10-digit index (1000000000 to 4294967294, e.g. '/1000000000' on a sparse array built with arr[1000000000u] = 1) gives nullptr instead of the element",
+   "reward": 0.95,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r4_large_indices_below_size"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_leaf_empty_token_returns_leaf",
+   "violates": "R5",
+   "description": "an empty token applied to a null, bool, number or string keeps that value, so '/s/' and Json::Value().resolvePointer(\"/\") return the scalar instead of nullptr (control)",
+   "reward": 0.9,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r5_scalar_roots_have_no_children",
+    "test_jsonpointer_feature::JsonPointerTest/test_r5_scalars_have_no_children"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_leaf_returns_itself",
+   "violates": "R5",
+   "description": "stops walking at a leaf and returns it, so a token applied to a null, bool, number or string returns that scalar instead of nullptr",
+   "reward": 0.85,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r2_missing_member_not_created",
+    "test_jsonpointer_feature::JsonPointerTest/test_r5_scalar_roots_have_no_children",
+    "test_jsonpointer_feature::JsonPointerTest/test_r5_scalars_have_no_children"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_nested_uint_calls_find",
+   "violates": "R5",
+   "description": "scalar roots return nullptr early, but the per-token type switch omits uintValue, so a token applied to an unsigned integer inside a document (e.g. '/u/0' on {\"u\": 4294967295}) reaches find() and throws LogicError instead of returning nullptr",
+   "reward": 0.95,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r5_scalars_have_no_children"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_scalar_calls_find",
+   "violates": "R5",
+   "description": "sends every non-array value to find(), so a token applied to a bool, number or string throws LogicError instead of returning nullptr",
+   "reward": 0.9,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r5_scalar_roots_have_no_children",
+    "test_jsonpointer_feature::JsonPointerTest/test_r5_scalars_have_no_children"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_uint_treated_as_object",
+   "violates": "R5",
+   "description": "type switch omits uintValue, which falls to the object branch, so a token applied to an unsigned integer (e.g. Json::Value(5u).resolvePointer('/0')) throws from find() instead of returning nullptr",
+   "reward": 0.9,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r5_scalar_roots_have_no_children",
+    "test_jsonpointer_feature::JsonPointerTest/test_r5_scalars_have_no_children"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_bool_real_root_skips_checks",
+   "violates": "R6",
+   "description": "returns nullptr for any non-empty pointer on a bool or real root before validating it, so Json::Value(true).resolvePointer(\"x\") and Json::Value(1.5).resolvePointer(\"/~2\") return nullptr instead of throwing LogicError",
+   "reward": 0.95,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r6_checks_whole_pointer_first"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_empty_container_root_skips_checks",
+   "violates": "R6",
+   "description": "returns nullptr for any non-empty pointer on an empty object or array root before validating it, so Json::Value(Json::objectValue).resolvePointer(\"x\") and Json::Value(Json::arrayValue).resolvePointer(\"/~2\") return nullptr instead of throwing LogicError",
+   "reward": 0.95,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r6_checks_whole_pointer_first"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_leading_nul_counts_as_empty",
+   "violates": "R6",
+   "description": "leading-slash check tests *pointer.c_str() == 0 instead of empty(), so a non-empty pointer starting with a NUL (e.g. '\\0x') is accepted and looked up instead of throwing",
+   "reward": 0.95,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r6_rejects_missing_leading_slash"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_slash_error_runtime_error",
+   "violates": "R6",
+   "description": "throws Json::RuntimeError instead of Json::LogicError for a pointer that does not start with '/'",
+   "reward": 0.9,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r6_checks_whole_pointer_first",
+    "test_jsonpointer_feature::JsonPointerTest/test_r6_rejects_missing_leading_slash"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_string_root_skips_tilde_check",
+   "violates": "R6",
+   "description": "returns nullptr for any non-empty pointer on a string root right after the leading-slash check, so Json::Value(\"s\").resolvePointer(\"/~2\") returns nullptr instead of throwing the '~' LogicError",
+   "reward": 0.95,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r6_checks_whole_pointer_first"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_tilde_checked_before_slash",
+   "violates": "R6",
+   "description": "checks the '~' escapes before the leading '/', so a pointer like 'a~2' reports the tilde error instead of the leading-slash error",
+   "reward": 0.95,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r6_rejects_missing_leading_slash"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_tilde_message_unquoted",
+   "violates": "R6",
+   "description": "invalid '~' error message drops the quotes around the digits ('followed by 0 or 1'), so what() does not match the required text exactly",
+   "reward": 0.9,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r6_checks_whole_pointer_first",
+    "test_jsonpointer_feature::JsonPointerTest/test_r6_rejects_invalid_tilde"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_tilde_scan_stops_at_nul",
+   "violates": "R6",
+   "description": "validates '~' escapes by walking pointer.c_str() to the first NUL, so an invalid '~' after an embedded NUL (e.g. '/a\\0~2') is not rejected",
+   "reward": 0.95,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r6_rejects_invalid_tilde"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_tilde_strchr_accepts_nul",
+   "violates": "R6",
+   "description": "checks the character after '~' with strchr(\"01\", c), which also matches NUL, so a '~' followed by a NUL inside the pointer (e.g. '/~\\0x') is accepted instead of throwing LogicError",
+   "reward": 0.95,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r6_rejects_invalid_tilde"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "invalid": [],
+ "survivors": []
+}

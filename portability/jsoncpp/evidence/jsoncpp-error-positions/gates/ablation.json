@@ -1,0 +1,214 @@
+{
+ "patches": [
+  {
+   "name": "R1",
+   "violates": "R1",
+   "description": "CharReader::StructuredError declares column_start before line_start, so the brace-init order is wrong",
+   "reward": 0.964286,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_error_positions_feature::ErrorPositionsTest/test_r1_char_reader_members"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R10",
+   "violates": "R10",
+   "description": "formatted messages omit the 'See ... for detail' line for a detail location at offset 0, disagreeing with offset_detail != -1",
+   "reward": 0.964286,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_error_positions_feature::ErrorPositionsTest/test_r10_agrees_with_formatted_messages_detail_at_start"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R11",
+   "violates": "R11",
+   "description": "a skipped BOM stays inside the counted text: offsets and positions start at the mark, not after it",
+   "reward": 0.964286,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_error_positions_feature::ErrorPositionsTest/test_r11_counted_after_bom"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R12",
+   "violates": "R12",
+   "description": "pushError sets the error limit to the value's start instead of value.getOffsetLimit(), so the limit position is wrong",
+   "reward": 0.964286,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_error_positions_feature::ErrorPositionsTest/test_r12_push_error_positions"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R2",
+   "violates": "R2",
+   "description": "Reader::StructuredError declares column_limit before line_limit, so the member order differs from CharReader's",
+   "reward": 0.964286,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_error_positions_feature::ErrorPositionsTest/test_r2_reader_members"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R3",
+   "violates": "R3",
+   "description": "offset_detail has a default member initializer of -1, so a 3-value brace-init no longer leaves it 0",
+   "reward": 0.964286,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_error_positions_feature::ErrorPositionsTest/test_r3_three_value_initializer_zeroes_new_members"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R4",
+   "violates": "R4",
+   "description": "line_start/column_start are never computed (always 0) in both readers",
+   "reward": 0.25,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_error_positions_feature::ErrorPositionsTest/test_r10_agrees_with_formatted_messages",
+    "test_error_positions_feature::ErrorPositionsTest/test_r10_agrees_with_formatted_messages_detail_at_start",
+    "test_error_positions_feature::ErrorPositionsTest/test_r10_agrees_with_formatted_messages_two_errors",
+    "test_error_positions_feature::ErrorPositionsTest/test_r10_formatted_messages_unchanged_at_lf_of_crlf",
+    "test_error_positions_feature::ErrorPositionsTest/test_r11_counted_after_bom",
+    "test_error_positions_feature::ErrorPositionsTest/test_r11_kept_bom_is_part_of_text",
+    "test_error_positions_feature::ErrorPositionsTest/test_r12_push_error_detail_anywhere_in_text",
+    "test_error_positions_feature::ErrorPositionsTest/test_r12_push_error_detail_at_value_start",
+    "test_error_positions_feature::ErrorPositionsTest/test_r12_push_error_positions",
+    "test_error_positions_feature::ErrorPositionsTest/test_r1_char_reader_large_positions",
+    "test_error_positions_feature::ErrorPositionsTest/test_r2_reader_large_positions",
+    "test_error_positions_feature::ErrorPositionsTest/test_r4_nul_byte_in_text",
+    "test_error_positions_feature::ErrorPositionsTest/test_r4_reader_keeps_bom_in_text",
+    "test_error_positions_feature::ErrorPositionsTest/test_r4_start_position",
+    "test_error_positions_feature::ErrorPositionsTest/test_r4_start_position_pointer_range_parse",
+    "test_error_positions_feature::ErrorPositionsTest/test_r4_start_position_reused_reader",
+    "test_error_positions_feature::ErrorPositionsTest/test_r5_limit_after_one_byte_line_break",
+    "test_error_positions_feature::ErrorPositionsTest/test_r5_limit_position_whole_document_range",
+    "test_error_positions_feature::ErrorPositionsTest/test_r6_crlf_between_start_and_detail",
+    "test_error_positions_feature::ErrorPositionsTest/test_r6_line_breaks",
+    "test_error_positions_feature::ErrorPositionsTest/test_r7_columns_count_bytes"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R5",
+   "violates": "R5",
+   "description": "line_limit/column_limit copy the start position instead of locating offset_limit",
+   "reward": 0.607143,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_error_positions_feature::ErrorPositionsTest/test_r11_counted_after_bom",
+    "test_error_positions_feature::ErrorPositionsTest/test_r11_kept_bom_is_part_of_text",
+    "test_error_positions_feature::ErrorPositionsTest/test_r12_push_error_positions",
+    "test_error_positions_feature::ErrorPositionsTest/test_r1_char_reader_large_positions",
+    "test_error_positions_feature::ErrorPositionsTest/test_r2_reader_large_positions",
+    "test_error_positions_feature::ErrorPositionsTest/test_r4_reader_keeps_bom_in_text",
+    "test_error_positions_feature::ErrorPositionsTest/test_r5_limit_after_one_byte_line_break",
+    "test_error_positions_feature::ErrorPositionsTest/test_r5_limit_position",
+    "test_error_positions_feature::ErrorPositionsTest/test_r5_limit_position_whole_document_range",
+    "test_error_positions_feature::ErrorPositionsTest/test_r6_line_breaks",
+    "test_error_positions_feature::ErrorPositionsTest/test_r7_columns_count_bytes"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R6",
+   "violates": "R6",
+   "description": "CR LF is no longer one line break (CR and LF counted separately) in both readers' line/column computation",
+   "reward": 0.821429,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_error_positions_feature::ErrorPositionsTest/test_r10_formatted_messages_unchanged_at_lf_of_crlf",
+    "test_error_positions_feature::ErrorPositionsTest/test_r5_limit_position",
+    "test_error_positions_feature::ErrorPositionsTest/test_r6_crlf_between_start_and_detail",
+    "test_error_positions_feature::ErrorPositionsTest/test_r6_line_breaks",
+    "test_error_positions_feature::ErrorPositionsTest/test_r8_detail_location"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R7",
+   "violates": "R7",
+   "description": "structured start/limit/detail columns count UTF-8 characters instead of bytes (formatted messages unchanged)",
+   "reward": 0.892857,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_error_positions_feature::ErrorPositionsTest/test_r10_agrees_with_formatted_messages",
+    "test_error_positions_feature::ErrorPositionsTest/test_r6_line_breaks",
+    "test_error_positions_feature::ErrorPositionsTest/test_r7_columns_count_bytes"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R8",
+   "violates": "R8",
+   "description": "a detail location is never reported in the structured errors (offset_detail stays -1, line/column_detail 0)",
+   "reward": 0.535714,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_error_positions_feature::ErrorPositionsTest/test_r10_agrees_with_formatted_messages",
+    "test_error_positions_feature::ErrorPositionsTest/test_r10_agrees_with_formatted_messages_detail_at_start",
+    "test_error_positions_feature::ErrorPositionsTest/test_r10_formatted_messages_unchanged_at_lf_of_crlf",
+    "test_error_positions_feature::ErrorPositionsTest/test_r11_counted_after_bom",
+    "test_error_positions_feature::ErrorPositionsTest/test_r12_push_error_detail_anywhere_in_text",
+    "test_error_positions_feature::ErrorPositionsTest/test_r12_push_error_detail_at_value_start",
+    "test_error_positions_feature::ErrorPositionsTest/test_r12_push_error_positions",
+    "test_error_positions_feature::ErrorPositionsTest/test_r1_char_reader_large_positions",
+    "test_error_positions_feature::ErrorPositionsTest/test_r2_reader_large_positions",
+    "test_error_positions_feature::ErrorPositionsTest/test_r6_crlf_between_start_and_detail",
+    "test_error_positions_feature::ErrorPositionsTest/test_r7_columns_count_bytes",
+    "test_error_positions_feature::ErrorPositionsTest/test_r8_detail_location",
+    "test_error_positions_feature::ErrorPositionsTest/test_r9_no_detail_after_error_with_detail"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R9",
+   "violates": "R9",
+   "description": "errors without a detail location report offset_detail 0 instead of -1",
+   "reward": 0.821429,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_error_positions_feature::ErrorPositionsTest/test_r10_agrees_with_formatted_messages",
+    "test_error_positions_feature::ErrorPositionsTest/test_r10_agrees_with_formatted_messages_two_errors",
+    "test_error_positions_feature::ErrorPositionsTest/test_r12_push_error_positions",
+    "test_error_positions_feature::ErrorPositionsTest/test_r9_no_detail_after_error_with_detail",
+    "test_error_positions_feature::ErrorPositionsTest/test_r9_no_detail_location"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "survivors": [],
+ "uncovered": []
+}

@@ -1,0 +1,45 @@
+{
+ "reward": 1.0,
+ "regression_ok": true,
+ "grade": {
+  "reward": 1.0,
+  "reason": "ok",
+  "f2p_total": 20,
+  "f2p_passed": 20,
+  "f2p_failed": [],
+  "p2p_total": 129,
+  "p2p_failed": [],
+  "regression_ok": true,
+  "canary_ok": true
+ },
+ "logs": {
+  "tests.log": {
+   "head": [
+    "jsoncpp tests run as: nobody",
+    "changed source (2): include/json/value.h src/lib_json/json_value.cpp",
+    "hidden test files (2): test_jsonpointer_feature.cpp test_prompt_input_feature.cpp",
+    "build exit code: 0 (14.5s)",
+    "PASS main::ValueTest/CZStringCoverage"
+   ],
+   "tail": [
+    "",
+    "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
+    "PASS ctest::jsoncpp_readerwriter",
+    "PASS ctest::jsoncpp_readerwriter_json_checker",
+    "149 passed, 1 failed, build ok (22.2s)"
+   ]
+  }
+ },
+ "exception": null,
+ "seconds": {
+  "total": 59.06,
+  "environment_setup": 7.81,
+  "agent_setup": 0.0,
+  "agent_execution": 1.16,
+  "verifier": 43.51
+ },
+ "trial": "jobs/jsoncpp-jsonpointer/oracle-1/2026-12-04__05-46-03/jsoncpp-jsonpointer__i9sdmv4",
+ "agent": "oracle",
+ "exit": 0,
+ "wall_seconds": 68.87
+}

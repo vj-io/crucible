@@ -1,0 +1,11 @@
+[
+"test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value",
+"test_numeric_equality_feature::NumericEqualityTest/test_r2_equal_numbers_neither_less_nor_greater",
+"test_numeric_equality_feature::NumericEqualityTest/test_r2_le_ge_negate_less_than",
+"test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value",
+"test_numeric_equality_feature::NumericEqualityTest/test_r3_compare_by_value",
+"test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_equal_by_value",
+"test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_ordered_by_value",
+"test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_is_unordered",
+"test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_of_any_sign_or_payload"
+]

@@ -310,11 +310,33 @@ def test_names_used_by_a_test():
 def test_defined_names_at_the_baseline():
     names = A.defined_names(A.base_commit)
     for n in ("Value", "isMember", "nullValue", "CharReaderBuilder", "collectComments",
-              "emitUTF8", "c_str", "JSON_ASSERT", "PrecisionType"):  # fmt: skip
+              "emitUTF8", "c_str", "JSON_ASSERT", "PrecisionType",
+              # static constants and references: no `(` after the name
+              "maxInt", "maxUInt", "maxInt64", "maxUInt64", "maxUInt64AsDouble",
+              "maxLargestInt", "maxLargestUInt", "minInt", "minInt64",
+              "minLargestInt", "null", "nullRef", "defaultRealPrecision"):  # fmt: skip
         assert n in names, n
+    # Near misses: header data members, inline-code locals and plain words
+    # stay out, or a test could name them without the instruction doing so.
+    for n in ("value_", "comments_", "a1", "a5", "found", "current", "lc",
+              "precision", "indentation", "string", "int64_t"):  # fmt: skip
+        assert n not in names, n
     for n in ("escapeSlash", "resolvePointer", "if", "return"):
         assert n not in names, n
     assert len(names) > 300
+
+
+def test_g10_takes_header_constants_as_existing_names():
+    """G10 asks the instruction to mention only names the baseline lacks."""
+    test = (
+        "JSONTEST_FIXTURE_LOCAL(T, test_r1_x) {\n"
+        "  JSONTEST_ASSERT_EQUAL(Json::Value::maxUInt,\n"
+        '                        Json::Value().resolvePointer("")->asUInt());\n'
+        "}\n"
+    )
+    used = A.names_used(test)
+    assert {"maxUInt", "resolvePointer", "asUInt"} <= used
+    assert used - A.defined_names(A.base_commit) == {"resolvePointer"}
 
 
 def test_changed_symbols_of_the_worked_example():

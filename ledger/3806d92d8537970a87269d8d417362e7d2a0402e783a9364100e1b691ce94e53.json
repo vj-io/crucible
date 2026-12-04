@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "c289ccc3f569d86800f2cbefe7b8eafdefc1cd24a547c96af108e971af299c39",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"The instruction defines numbers, gives exact semantics with boundary examples (2^53, 2^63, 2^64, -0.0, NaN), and spells out how <=, >=, mixed types and containers behave. The behaviours it leaves open (compare() with NaN, the order of containers that hold NaN) are explicitly excluded and are not tested.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion traces to a stated sentence. This includes the -2^63-2048 vs minInt64 and infinity orderings (exact value plus the infinity rule), the <=/>= results with NaN (R2), NaN containers being unequal (R4), member-name and size structural cases (R4), and compare() returning -1/0/1 on containers (R4).\"}, \"realism\": {\"score\": 4, \"reason\": \"Cross-type numeric equality is a long-standing user complaint for JsonCpp's Value and fits the library. Changing == semantics is a compatibility-sensitive change a maintainer would weigh carefully, but it could plausibly be accepted.\"}, \"scope\": {\"score\": 5, \"reason\": \"One coherent behaviour change to Value comparison, covering equality, ordering, compare() and their effect on containers. It replaces a deliberately tested type-first order, so it is not a bug fix.\"}, \"test_focus\": {\"score\": 4, \"reason\": \"The tests use only public operators, compare(), std::set and the parser, and an independent solution scored 1.0. Some specified paths are untested, though: uintValue against a negative non-zero double (for example 5u > -1.0) or against -inf, and intValue against +inf or doubles well above 2^63 (for example 1e19, 1e300). This fits the 9 G8 breaker survivors at reward 1.0 and is worth strengthening in repair.\"}, \"leak_free\": {\"score\": 4, \"reason\": \"No solution code or private helper names appear, and the examples show public-API usage only. The Context section does name the source and header directories, though no specific file.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure in-process comparison logic with no network, credentials, processes or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"None of Value, integerToDouble, the iterators or intValue does cross-type numeric comparison. integerToDouble is only a conversion helper, and the existing operators compare type first, so this is new behaviour, not a rename or wrapper.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"The type-first order was intended: the existing test ValueTest/compareType asserts Value(1) < Value(1u) < Value(1.0), and the instruction names it as the one expectation being replaced.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 137.0,
+ "recorded_at": "2026-12-03T15:11:19+00:00",
+ "candidate": "jsoncpp-numeric-equality"
+}

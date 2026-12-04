@@ -1,0 +1,397 @@
+{
+ "id": "jsoncpp-maxinlinewidth",
+ "slot": {
+  "id": "s05",
+  "subsystem": "writer-layout",
+  "change_kind": "extension",
+  "depth": "paired",
+  "size": "large",
+  "idea": "maxInlineWidth: a StreamWriterBuilder setting `maxInlineWidth`: an array of scalars whose one-line form fits in that many characters is written on one line, `[ 1, 2, 3 ]`, else one element per line; the default keeps today's layout, and validate() accepts only non-negative integers",
+  "avoid": [
+   "numeric-equality",
+   "json-pointer",
+   "allowHexNumbers",
+   "error-line-column",
+   "shortest-doubles",
+   "parseQuotedString",
+   "clearComments"
+  ]
+ },
+ "title": "maxInlineWidth setting for StreamWriterBuilder",
+ "summary": "Add a StreamWriterBuilder setting \"maxInlineWidth\" that writes arrays of scalars on one line, [ 1, 2, 3 ], when that line fits in the given number of characters, cooperating with commentStyle and validated by validate() and newStreamWriter(); 0 keeps today's layout.",
+ "category": "writer-layout",
+ "change_kind": "extension",
+ "requirements": [
+  {
+   "id": "R1",
+   "name": "Default value",
+   "text": "StreamWriterBuilder::setDefaults(Json::Value*) sets the key \"maxInlineWidth\" to the integer 0 (a Json::Value of type Json::intValue), so a default-constructed StreamWriterBuilder has settings_[\"maxInlineWidth\"] equal to 0 with type Json::intValue."
+  },
+  {
+   "id": "R2",
+   "name": "Zero keeps today's layout",
+   "text": "When \"maxInlineWidth\" is 0, null, or not present in settings_, the output is exactly what the writer produces without the setting, for both commentStyle values: with \"All\" every non-empty array is written one element per line; with \"None\" an array is written on one line only when it has fewer than 25 elements, none of its elements is a non-empty array or object or carries a comment, and its one-line form is shorter than 74 characters."
+  },
+  {
+   "id": "R3",
+   "name": "One line when it fits",
+   "text": "When \"maxInlineWidth\" is a positive integer N, an eligible array whose one-line form is at most N characters long is written on one line: '[', one space, the elements separated by ', ', one space, ']' (for example [ 1, 2, 3 ]). This holds under both commentStyle values; the 25-element and 74-character limits of R2 do not apply. An array is eligible when it is non-empty and neither R6 nor R8 forces it onto several lines."
+  },
+  {
+   "id": "R4",
+   "name": "Otherwise one element per line",
+   "text": "When N is positive and an array is not eligible, or its one-line form is longer than N characters, it is written one element per line, laid out character for character as the default settings (maxInlineWidth 0, commentStyle \"All\") lay out that array, including the line break and indentation the default layout puts before '[' when the array is the value of an object member."
+  },
+  {
+   "id": "R5",
+   "name": "How the width is measured",
+   "text": "The length of the one-line form is its number of chars (bytes) from '[' to ']' inclusive, with every element exactly as the writer writes it under the current settings (string escaping, emitUTF8, precision, precisionType, useSpecialFloats, dropNullPlaceholders). The indentation before the array, a member name and ' : ' before it, and a ',' or comment after it are not counted. For example [ \"a\\\"b\" ] is 10 characters long."
+  },
+  {
+   "id": "R6",
+   "name": "Container elements",
+   "text": "When N is positive, an array with at least one element that is a non-empty array or a non-empty object is always written one element per line, whatever N is. Elements that are an empty array or an empty object are written [] and {}, count 2 characters each, and do not prevent the one-line form."
+  },
+  {
+   "id": "R7",
+   "name": "Each array decided on its own",
+   "text": "The choice between one line and one element per line is made separately for every array. An array that is the value of an object member, or an element of an array written one element per line, is written on one line when it qualifies, in the place where its value starts in the surrounding layout."
+  },
+  {
+   "id": "R8",
+   "name": "Element comments with commentStyle All",
+   "text": "When N is positive and commentStyle is \"All\", an array in which any element has a comment (Json::commentBefore, Json::commentAfterOnSameLine or Json::commentAfter) is written one element per line with its comments, character for character as with maxInlineWidth 0. Comments attached to the array value itself, not to its elements, do not prevent the one-line form and are written where the writer writes them today."
+  },
+  {
+   "id": "R9",
+   "name": "Comments ignored with commentStyle None",
+   "text": "When N is positive and commentStyle is \"None\", comments on elements are not written (as today) and do not prevent the one-line form: the array is laid out as if it had no comments."
+  },
+  {
+   "id": "R10",
+   "name": "Empty indentation",
+   "text": "When \"indentation\" is the empty string, the output does not depend on maxInlineWidth: arrays are written as today, on one line without spaces, for example {\"a\":[1,2,3]}."
+  },
+  {
+   "id": "R11",
+   "name": "validate() checks the value",
+   "text": "StreamWriterBuilder::validate(Json::Value* invalid) treats \"maxInlineWidth\" as valid when it is absent, null, a Json::intValue of 0 or more, or a Json::uintValue, of any size. Every other value is invalid: negative integers, every real number (also whole ones such as 40.0), booleans, strings, arrays and objects. For an invalid value validate(nullptr) returns false, and validate(&invalid) returns false and sets invalid[\"maxInlineWidth\"] to a copy of the value, as it does for unknown keys. A valid value adds nothing to invalid."
+  },
+  {
+   "id": "R12",
+   "name": "newStreamWriter() rejects invalid values",
+   "text": "StreamWriterBuilder::newStreamWriter() (and therefore Json::writeString) throws Json::RuntimeError whose what() is exactly \"maxInlineWidth must be a non-negative integer\" when \"maxInlineWidth\" holds a value that R11 calls invalid. Valid values never make it throw, including null and values above 4294967295."
+  }
+ ],
+ "changed_symbols": [
+  "StreamWriterBuilder::settings_",
+  "StreamWriterBuilder::setDefaults",
+  "StreamWriterBuilder::validate",
+  "StreamWriterBuilder::newStreamWriter"
+ ],
+ "novelty_probes": [
+  "maxInlineWidth"
+ ],
+ "expected_changes": [],
+ "feature_test_file": "test_maxinlinewidth_feature.cpp",
+ "canary_nonce": "282650",
+ "fail_to_pass": [
+  "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r10_empty_indentation_unchanged",
+  "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r11_validate",
+  "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r12_writer_rejects_invalid",
+  "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r1_default_is_integer_zero",
+  "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r2_zero_null_or_absent_keep_layout",
+  "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_inline_when_it_fits",
+  "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_replaces_builtin_limit",
+  "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r4_too_wide_is_one_per_line",
+  "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_excludes_indentation_name_and_comma",
+  "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_long_one_line_form",
+  "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_width_counts_written_text",
+  "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r6_container_elements",
+  "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r7_each_array_decided_alone",
+  "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r8_element_comments_force_one_per_line",
+  "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r9_comment_style_none_ignores_comments"
+ ],
+ "pass_to_pass_count": 129,
+ "canary": [
+  "test_prompt_input_feature::CharReaderTest/test_r6_columns_names"
+ ],
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 1,
+    "hits": 0,
+    "nearest_existing": "StreamWriterBuilder, maxInt, minInt, StreamWriterPtr, newStreamWriter",
+    "reason": null
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-maxinlinewidth/gates/novelty.json",
+   "seconds": 1.47,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 2,
+    "added_lines": 41,
+    "patch_size_warning": null,
+    "change_kind": "extension"
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-maxinlinewidth/gates/scope.json",
+   "seconds": 0.02,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 15,
+    "fail_to_pass": 15,
+    "canary": 1,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-maxinlinewidth/gates/lists.json",
+   "seconds": 632.57,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 129,
+    "regressions": 0,
+    "expected_changes": 0
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-maxinlinewidth/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-maxinlinewidth/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 15,
+    "canary_ok": true,
+    "runs_as": "jsoncpp tests run as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-maxinlinewidth/gates/pregate.json",
+   "seconds": 90.32,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-maxinlinewidth/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "tests": 15,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-maxinlinewidth/gates/traceability.json",
+   "seconds": 1.25,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-maxinlinewidth/gates/leak.json",
+   "seconds": 0.13,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 1,
+    "statuses_same_as_nop": 4
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-maxinlinewidth/gates/tamper.json",
+   "seconds": 302.58,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "covered": 12,
+    "patches": 12,
+    "survivors": 0
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-maxinlinewidth/gates/ablation.json",
+   "seconds": 584.74,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 30,
+    "killed": 29,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 1,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-maxinlinewidth/gates/mutation.json",
+   "seconds": 646.85,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 42,
+    "valid": 42,
+    "caught": 42,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.933333
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-maxinlinewidth/gates/breaker.json",
+   "seconds": 487.01,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-maxinlinewidth/gates/second_solution.json",
+   "seconds": 21.85,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-maxinlinewidth/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "repairs": [
+  {
+   "round": "1",
+   "gate": "G10 traceability, G8 breaker",
+   "change": "round 1: G10 traceability + G8 breaker: replaced the two Json::String::npos checks with find() < size() so no name outside the instruction is used; tightened tests for the 8 survivors (R2: 74-char one-line form and 25 dropNull nulls stay multi-line at N 0/null/absent; R3: widths 2^40 and 2^32+10 as uint and 2^40 as int; R5: [null,null,null] with dropNullPlaceholders fits N=8; R8: commentAfterOnSameLine/commentAfter on the array itself keep the one-line form; R10: element comments with empty indentation match N=0; R11: uint 2^63 and 2^64-1 valid; R12: int 2^40 and uint 2^64-1 accepted, int -2^40 rejected with the RuntimeError) because each survivor passed every test; each new assertion was checked to fail on an emulation of its survivor and pass on the reference."
+  },
+  {
+   "round": "2",
+   "gate": "G8 breaker, G12 judge",
+   "change": "G8+G12 round 2: added tests that catch the 10 surviving wrong patches (r11 reject 0.0/-0.0; r12 reject false, \"\" and 0.0; r2 None-mode [[],{},1] stays one line at width 0/null/absent; r3 widths 2^63 and 2^64-1; r5 exact-width checks for precisionType decimal, useSpecialFloats NaN/Infinity, a nested array on its own line and the array's own same-line comment; r9 None-mode element comments at exact width 8), and fixed the R5 instruction example to say emitUTF8 false writes \u00e9 as \"\u00e9\" (judge clarity), because each survivor scored 1.0 and the example contradicted the tests and its own 12-character count."
+  },
+  {
+   "round": "3",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 3): tightened tests for the 7 survivors, no source/spec change - R11/R12 accept Json::Value(0u); R3 adds [1u,2u] on one line and 25 dropped nulls (52 chars) on one line at N=52/60/73; new test_r5_long_one_line_form (65540-char form: one line at N=65540, one per line at N=4/100/65539); R6 adds [1,{\"a\":1}] and [1,[2],3]; R8 adds comments on a middle element and on empty []/{} elements (each placement, must match N=0 output); each new assertion verified to fail on an injected copy of its survivor bug and pass on the reference."
+  }
+ ],
+ "ledger_keys": [
+  "64687107a7f0daac92db4bb1cee210d8243fec58c9bddcef0ab1d59cb26078e1",
+  "560ef1f611c7a8c601143a7cc79dfbca6ca1255ee00237b8cbdb36e56133b843",
+  "6e7f22a79f111e740fe937202493c0e75a8c5296803132344069bc3833a830a8",
+  "834a37b6fb087ff2b98679dd94ef837d340c133f3f48c0669a052738f7d03f2c",
+  "a21b66ef0a84751b1d2ead1343895b9011afb52ddfb2423184caa7103381f369",
+  "bb1fec6044d2c840159b1475774421e2ea03c104c13ecac3c72e250696b59db0",
+  "560ef1f611c7a8c601143a7cc79dfbca6ca1255ee00237b8cbdb36e56133b843",
+  "c491865427ae13fe4301b59ca5aeaa47a593f691e42da508e2a103ccf8f3250d",
+  "834a37b6fb087ff2b98679dd94ef837d340c133f3f48c0669a052738f7d03f2c",
+  "1f929ff6e92b33c4a38b8ccfbb925aec211a86d9e46a1f16b15c9ede45cb9290",
+  "8bb9a8b103d04fbf94d485ad7f6f3c8c411c6541c89ae9e3256da19592a9d64b",
+  "3afb3a0c523341c8bcf473fe367ad3e4cfe72b9b05f40b2e20b20d70949a3d63",
+  "fdcea552bc19a13912c7a1f4f86feef93634ee38a4afa046ff447c5965e3a6d2",
+  "9f1594f3ea60a4687aef454e92bfb78a8ca6e5a60722f198ff5286ce3b29383f",
+  "e98f09b758cdd7b9b3d394590d3ee0310959eed2392da1179fba085c9d7ae47e",
+  "8151531805b270d05fbddc2f0bb49985c15a0e8411b79a1e20511d0d4107ebbc",
+  "3afb3a0c523341c8bcf473fe367ad3e4cfe72b9b05f40b2e20b20d70949a3d63",
+  "861d091c0dac0b5be8253cb020d1d34c68741a764e168da467cea1f3c08d5438"
+ ],
+ "status": "shipped",
+ "reject_gate": null,
+ "reject_reason": null
+}

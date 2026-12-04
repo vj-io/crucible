@@ -1,0 +1,8 @@
+{
+ "problems": [],
+ "files": [
+  "include/json/reader.h",
+  "src/lib_json/json_reader.cpp"
+ ],
+ "added_lines": 59
+}

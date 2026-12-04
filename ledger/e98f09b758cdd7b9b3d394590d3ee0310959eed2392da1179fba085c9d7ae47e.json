@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "c289ccc3f569d86800f2cbefe7b8eafdefc1cd24a547c96af108e971af299c39",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 4, \"reason\": \"The requirements are precise, and every worked output I traced against the 1.9.8 writer is correct (R4, R5 N=11, R6, R7, R8, R10, the intro example). One example is corrupted: R5 says the escaped string is written `\\\"é\\\"` (8 characters), which contradicts itself and was clearly meant to be \\\"\\\\u00e9\\\". The intro sentence 'reject values that are not non-negative integers' is also looser than R11, which accepts null and rejects 40.0. Both are resolved by the stated counts and by R11, so neither allows two readings, but the é example should be repaired.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion traces to a sentence. R2 states the legacy limits (fewer than 25 elements, shorter than 74 characters, comment forcing). R3, R11 and R12 cover the 64-bit widths. R5 lists the settings that count (precision, precisionType, useSpecialFloats, emitUTF8, dropNullPlaceholders). R8 places array-own comments 'where the writer writes them today', and R10 says empty indentation gives output independent of N.\"}, \"realism\": {\"score\": 4, \"reason\": \"A configurable inline-array width is a long-requested, plausible StreamWriterBuilder option that fits the settings_ model. Strict type validation of one key, including rejecting 40.0, is a little out of step with how loosely jsoncpp treats its other settings, but it is defensible.\"}, \"scope\": {\"score\": 5, \"reason\": \"One new builder setting plus validation of that setting. The old 74-character limit was intentional, so this is an extension, not a fix.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"Tests are black-box: output of writeString, validate() results, and the exception type and message from newStreamWriter. Comment cases compare against the N=0 output rather than hard-coded internals, and an independent solution scored 1.0. G8 breaker survivors point to untested corners of the spec, not to tests tied to the implementation.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"No solution code, no private names (BuiltStyledStreamWriter, isMultilineArray, rightMargin_) and no source file names. Only public API, the required error message and the top-level directories are given.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure in-process string formatting and settings validation. No network, processes or credentials.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"No existing setting controls the array inline width. The closest names (StreamWriterBuilder, newStreamWriter, maxInt, minInt, StreamWriterPtr) are the host API or unrelated constants; the feature is not a rename or wrapper of them.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"The legacy behaviour (always one element per line under All; a fixed 74-character and 25-element rule under None) was deliberate design. Making the width configurable is a new option, and the default output is unchanged.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 243.0,
+ "recorded_at": "2026-12-03T20:39:42+00:00",
+ "candidate": "jsoncpp-maxinlinewidth"
+}

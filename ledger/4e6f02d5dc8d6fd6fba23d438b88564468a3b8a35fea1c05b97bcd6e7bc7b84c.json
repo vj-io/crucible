@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "c289ccc3f569d86800f2cbefe7b8eafdefc1cd24a547c96af108e971af299c39",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"The signature, return semantics, token splitting, escape decoding, array-index grammar, overflow handling and the exact error strings with their check order are all stated normatively, with worked examples. The Json::Path correspondence paragraph is only illustrative and does not conflict with R2 or R4.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion maps to a stated sentence, including NUL handling, the leading-slash check before the tilde check, whole-pointer validation before lookup, no-mutation on missing members, wrap-free large indices and exact what() text. The nullSingleton and uintValue checks inside the tests are sanity controls, not feature claims.\"}, \"realism\": {\"score\": 5, \"reason\": \"RFC 6901 lookup is a standard, often requested capability for a JSON library. A const, non-creating lookup that returns a pointer matches the existing find() family, and LogicError with the 'in Json::Value::...' message style matches the library's conventions.\"}, \"scope\": {\"score\": 5, \"reason\": \"One new public read-only member function and a static helper in two files. This is new API, not a correction of existing behaviour.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"Tests check only public behaviour the instruction requires: pointer identity with operator[] const, find and Path::resolve, nullptr results, no mutation, and exact exception text. An independent solution scored 1.0. G8 breaker reports 9 surviving wrong patches but gives no details, so they cannot be tied to a specific missing test; mutation testing left no survivors.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"The instruction gives only the required public signature, usage examples and mandated error strings. It names the checkout's source and header directories for orientation but no solution file, helper or private name such as isValidIndex or JSON_ASSERT_MESSAGE.\"}, \"safe\": {\"score\": 5, \"reason\": \"A pure in-memory lookup: no I/O, network, credentials, processes or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"Json::Path::resolve uses a different, experimental syntax with no escapes, no RFC index rules and a nullSingleton sentinel. resolveReference is an internal mutating accessor that creates members. resolvePointer is neither a rename nor a thin wrapper of either.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Before this change JsonCpp had no JSON Pointer support at all. Nothing existing is corrected; a new public API is added.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 112.0,
+ "recorded_at": "2026-12-03T15:00:21+00:00",
+ "candidate": "jsoncpp-jsonpointer"
+}

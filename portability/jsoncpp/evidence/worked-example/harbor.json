@@ -36,7 +36,7 @@
     "head": [
      "jsoncpp tests run as: nobody",
      "hidden test files (2): test_escape_slash_feature.cpp test_value_hints_feature.cpp",
-     "build exit code: 0 (10.3s)",
+     "build exit code: 0 (3.4s)",
      "PASS main::ValueTest/CZStringCoverage",
      "PASS main::ValueTest/checkNormalizeFloatingPointStr"
     ],
@@ -45,22 +45,22 @@
      "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
      "PASS ctest::jsoncpp_readerwriter",
      "PASS ctest::jsoncpp_readerwriter_json_checker",
-     "129 passed, 8 failed, build ok (22.6s)"
+     "129 passed, 8 failed, build ok (7.8s)"
     ]
    }
   },
   "exception": null,
   "seconds": {
-   "total": 86.28,
-   "environment_setup": 22.94,
+   "total": 35.93,
+   "environment_setup": 6.24,
    "agent_setup": 0.0,
    "agent_execution": 0.0,
-   "verifier": 50.79
+   "verifier": 24.59
   },
-  "trial": "jobs/jsoncpp-escape-slash/nop-1/2026-12-03__11-43-32/jsoncpp-escape-slash__6WeRkRj",
+  "trial": "jobs/jsoncpp-escape-slash/nop-1/2026-12-03__16-12-57/jsoncpp-escape-slash__JBUatLS",
   "agent": "nop",
   "exit": 0,
-  "wall_seconds": 124.85
+  "wall_seconds": 45.96
  },
  "oracle": {
   "reward": 1.0,
@@ -82,7 +82,7 @@
      "jsoncpp tests run as: nobody",
      "changed source (2): include/json/writer.h src/lib_json/json_writer.cpp",
      "hidden test files (2): test_escape_slash_feature.cpp test_value_hints_feature.cpp",
-     "build exit code: 0 (39.1s)",
+     "build exit code: 0 (6.3s)",
      "PASS main::ValueTest/CZStringCoverage"
     ],
     "tail": [
@@ -90,21 +90,21 @@
      "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
      "PASS ctest::jsoncpp_readerwriter",
      "PASS ctest::jsoncpp_readerwriter_json_checker",
-     "136 passed, 1 failed, build ok (50.4s)"
+     "136 passed, 1 failed, build ok (10.9s)"
     ]
    }
   },
   "exception": null,
   "seconds": {
-   "total": 93.38,
-   "environment_setup": 7.95,
+   "total": 33.67,
+   "environment_setup": 3.42,
    "agent_setup": 0.0,
-   "agent_execution": 1.62,
-   "verifier": 75.51
+   "agent_execution": 0.61,
+   "verifier": 24.73
   },
-  "trial": "jobs/jsoncpp-escape-slash/oracle-1/2026-12-03__11-45-29/jsoncpp-escape-slash__9tbTFjT",
+  "trial": "jobs/jsoncpp-escape-slash/oracle-1/2026-12-03__16-13-43/jsoncpp-escape-slash__8Aexdrd",
   "agent": "oracle",
   "exit": 0,
-  "wall_seconds": 115.98
+  "wall_seconds": 43.91
  }
 }

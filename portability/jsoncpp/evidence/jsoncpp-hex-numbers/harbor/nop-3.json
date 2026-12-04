@@ -1,0 +1,68 @@
+{
+ "reward": 0.0,
+ "regression_ok": true,
+ "grade": {
+  "reward": 0.0,
+  "reason": "ok",
+  "f2p_total": 22,
+  "f2p_passed": 0,
+  "f2p_failed": [
+   "test_hex_numbers_feature::HexNumbersTest/test_r1_validate_accepts_key",
+   "test_hex_numbers_feature::HexNumbersTest/test_r2_defaults_reset_true",
+   "test_hex_numbers_feature::HexNumbersTest/test_r2_missing_key_is_off",
+   "test_hex_numbers_feature::HexNumbersTest/test_r2_off_behaviour_unchanged",
+   "test_hex_numbers_feature::HexNumbersTest/test_r2_off_by_default",
+   "test_hex_numbers_feature::HexNumbersTest/test_r2_off_with_other_settings",
+   "test_hex_numbers_feature::HexNumbersTest/test_r3_ecma404_mode_turns_off",
+   "test_hex_numbers_feature::HexNumbersTest/test_r3_enable_after_strict_mode",
+   "test_hex_numbers_feature::HexNumbersTest/test_r3_presets_set_missing_key",
+   "test_hex_numbers_feature::HexNumbersTest/test_r3_strict_mode_turns_off",
+   "test_hex_numbers_feature::HexNumbersTest/test_r4_decimal_doubles_unchanged",
+   "test_hex_numbers_feature::HexNumbersTest/test_r4_decimal_leading_zeros_unchanged",
+   "test_hex_numbers_feature::HexNumbersTest/test_r4_followed_by_space_or_comment",
+   "test_hex_numbers_feature::HexNumbersTest/test_r4_in_documents",
+   "test_hex_numbers_feature::HexNumbersTest/test_r4_literal_boundaries",
+   "test_hex_numbers_feature::HexNumbersTest/test_r4_many_leading_zeros",
+   "test_hex_numbers_feature::HexNumbersTest/test_r4_no_numeric_keys",
+   "test_hex_numbers_feature::HexNumbersTest/test_r4_root_trailing_text_ignored",
+   "test_hex_numbers_feature::HexNumbersTest/test_r4_stops_at_input_end",
+   "test_hex_numbers_feature::HexNumbersTest/test_r4_value_and_type",
+   "test_hex_numbers_feature::HexNumbersTest/test_r5_no_digits_error",
+   "test_hex_numbers_feature::HexNumbersTest/test_r6_out_of_range_error"
+  ],
+  "p2p_total": 129,
+  "p2p_failed": [],
+  "regression_ok": true,
+  "canary_ok": true
+ },
+ "logs": {
+  "tests.log": {
+   "head": [
+    "jsoncpp tests run as: nobody",
+    "hidden test files (2): test_callback_order_feature.cpp test_hex_numbers_feature.cpp",
+    "build exit code: 0 (10.2s)",
+    "PASS main::ValueTest/CZStringCoverage",
+    "PASS main::ValueTest/checkNormalizeFloatingPointStr"
+   ],
+   "tail": [
+    "",
+    "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
+    "PASS ctest::jsoncpp_readerwriter",
+    "PASS ctest::jsoncpp_readerwriter_json_checker",
+    "129 passed, 23 failed, build ok (21.3s)"
+   ]
+  }
+ },
+ "exception": null,
+ "seconds": {
+  "total": 60.24,
+  "environment_setup": 9.76,
+  "agent_setup": 0.0,
+  "agent_execution": 0.0,
+  "verifier": 43.43
+ },
+ "trial": "jobs/jsoncpp-hex-numbers/nop-3/2026-12-04__05-37-42/jsoncpp-hex-numbers__5mfA6Ls",
+ "agent": "nop",
+ "exit": 0,
+ "wall_seconds": 73.69
+}

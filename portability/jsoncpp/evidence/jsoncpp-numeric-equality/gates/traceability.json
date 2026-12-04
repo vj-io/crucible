@@ -1,0 +1,41 @@
+{
+ "tests_per_requirement": {
+  "R3": [
+   "test_r3_compare_by_value"
+  ],
+  "R4": [
+   "test_r4_parsed_documents_equal_by_value",
+   "test_r4_parsed_documents_ordered_by_value"
+  ],
+  "R2": [
+   "test_r2_equal_numbers_neither_less_nor_greater",
+   "test_r2_le_ge_negate_less_than",
+   "test_r2_orders_by_value"
+  ],
+  "R5": [
+   "test_r5_nan_is_unordered",
+   "test_r5_nan_of_any_sign_or_payload"
+  ],
+  "R1": [
+   "test_r1_equality_by_value"
+  ]
+ },
+ "uncovered_requirements": [],
+ "untagged_tests": [],
+ "unknown_requirement_tests": [],
+ "names_used": [
+  "CharReaderBuilder",
+  "Int64",
+  "String",
+  "UInt64",
+  "Value",
+  "append",
+  "arrayValue",
+  "asString",
+  "maxInt64",
+  "maxUInt64",
+  "minInt64",
+  "parseFromStream"
+ ],
+ "names_not_in_instruction": []
+}

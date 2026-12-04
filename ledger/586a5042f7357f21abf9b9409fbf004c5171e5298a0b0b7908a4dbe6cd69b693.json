@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "c289ccc3f569d86800f2cbefe7b8eafdefc1cd24a547c96af108e971af299c39",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"The grammar, the end of a literal, value and type ranges, the default and preset behaviour, and the exact error text, column and count are all stated, with worked examples. Each tested case can be worked out from one sentence. The only unstated case is hex literals as object keys under allowNumericKeys, which no test checks.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion traces to a sentence. Examples: the settings_ member present and false (R2), root 0x1F parsing as 0 with the setting off (R2), [0x1\\\\r\\\\n,0x2] and comment terminators (R4 whitespace and comment), -0 and 0e5 types (R4), the [0xZ] message (R5 table) and leading-zero out-of-range text (R6). The all-settings-true contrast follows from R4's unconditional 'wherever a JSON number may appear'.\"}, \"realism\": {\"score\": 4, \"reason\": \"Hex integers are a JSON5 relaxation and fit the existing opt-in CharReaderBuilder family (allowSpecialFloats, allowSingleQuotes, allowTrailingCommas). A maintainer could plausibly accept it, although jsoncpp is conservative about grammar extensions.\"}, \"scope\": {\"score\": 5, \"reason\": \"One coherent opt-in feature: a setting key, its defaults and presets, and the lexer and decoder support. Rejecting hex today is correct strict-JSON behaviour, so this is not a fix.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"The tests drive only the public CharReaderBuilder and CharReader API, settings_ is a public member the instruction names, and error strings and columns are specified behaviour. An independent solution scored 1.0. The G8 breaker survivors suggest some stated behaviours are checked weakly, for example today's error text for [-0x10] and {\\\"a\\\": 0xA}, ecma404Mode followed by enabling, and Json::Reader staying unchanged. That is a test-strength concern, not over-fitting to the reference.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"The instruction names only the checkout's library and header directories and public API names. It gives no code from the patch, no private names such as OurReader, OurFeatures or decodeHexNumber, and no file names to edit, and G11 found no leaks.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure in-process parsing with no network, credentials, external processes or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"None of the closest names parses hexadecimal. allowNumericKeys only allows number tokens as object keys, and decodeNumber and tokenNumber are the existing decimal path. This adds a new grammar relaxation, not a rename or wrapper.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Rejecting 0x literals today is intended, because strict JSON has no hex numbers. The task adds an opt-in extension that is off by default and leaves default behaviour unchanged.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 123.0,
+ "recorded_at": "2026-12-03T15:02:34+00:00",
+ "candidate": "jsoncpp-hex-numbers"
+}

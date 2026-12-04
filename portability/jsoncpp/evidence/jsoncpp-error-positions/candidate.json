@@ -1,0 +1,416 @@
+{
+ "id": "jsoncpp-error-positions",
+ "slot": {
+  "id": "s04",
+  "subsystem": "reader-errors",
+  "change_kind": "extension",
+  "depth": "cross-cutting",
+  "size": "large",
+  "idea": "error-line-column: structured parse errors carry the 1-based line and column of where each error starts and ends, beside the byte offsets that exist today, for CharReader and the legacy Reader alike, and consistent with the line and column in the formatted messages",
+  "avoid": [
+   "numeric-equality",
+   "json-pointer",
+   "allowHexNumbers",
+   "maxInlineWidth",
+   "shortest-doubles",
+   "parseQuotedString",
+   "clearComments"
+  ]
+ },
+ "title": "Line, column and detail positions in structured parse errors",
+ "summary": "Structured parse errors from CharReader and the legacy Reader carry the 1-based line and column of their start and limit, plus the detail location as offset, line and column, matching the formatted error messages.",
+ "category": "reader-errors",
+ "change_kind": "extension",
+ "requirements": [
+  {
+   "id": "R1",
+   "name": "CharReader error members",
+   "text": "Json::CharReader::StructuredError has seven new public data members declared after message, in this order: int line_start, int column_start, int line_limit, int column_limit, ptrdiff_t offset_detail, int line_detail, int column_detail; the struct can be brace-initialized with all ten members in declaration order and has no other data members."
+  },
+  {
+   "id": "R2",
+   "name": "Legacy Reader error members",
+   "text": "Json::Reader::StructuredError has the same seven new members, with the same names, types and order as Json::CharReader::StructuredError, and no other data members."
+  },
+  {
+   "id": "R3",
+   "name": "Existing initializers keep working",
+   "text": "Both StructuredError structs remain aggregates: brace-initializing either with only {offset_start, offset_limit, message} compiles and leaves all seven new members equal to 0, including offset_detail."
+  },
+  {
+   "id": "R4",
+   "name": "Start position",
+   "text": "For every error returned by CharReader::getStructuredErrors() or Reader::getStructuredErrors(), line_start and column_start are the 1-based line and column of offset_start: line is 1 plus the number of line breaks before the offset, column is 1 plus the number of bytes between the start of that line and the offset; this holds whichever parse overload produced the errors, including Reader::parse(beginDoc, endDoc, root), also after the same Reader parsed other text."
+  },
+  {
+   "id": "R5",
+   "name": "Limit position",
+   "text": "line_limit and column_limit are the line and column of offset_limit, i.e. of the position just after the error's last byte; when offset_limit equals the text length it is the position just past the last byte (column 1 of the next line if the text ends with a line break), and a range may span several lines (the strict-root error covers the whole text)."
+  },
+  {
+   "id": "R6",
+   "name": "Line breaks",
+   "text": "Line breaks are LF, the pair CR LF (counted once) and a CR not followed by LF; LF followed by CR is two breaks; the byte after a break is column 1; no other byte or character (form feed, vertical tab, U+0085, U+2028, U+2029) is a line break."
+  },
+  {
+   "id": "R7",
+   "name": "Columns count bytes",
+   "text": "Columns count bytes, not characters: a 2-, 3- or 4-byte UTF-8 character advances the column by 2, 3 or 4, and a tab or any other control byte that is not a line break advances it by exactly 1; this holds for start, limit and detail columns alike."
+  },
+  {
+   "id": "R8",
+   "name": "Detail location",
+   "text": "When an error has a detail location (the one the formatted messages report as 'See Line L, Column C for detail.'), offset_detail is its byte offset from the start of the text and line_detail and column_detail are its line and column."
+  },
+  {
+   "id": "R9",
+   "name": "No detail location",
+   "text": "When an error has no detail location, offset_detail is -1 and line_detail and column_detail are 0, also when an earlier error in the same list has a detail location."
+  },
+  {
+   "id": "R10",
+   "name": "Agreement with formatted messages",
+   "text": "The formatted messages (CharReader::parse errs and Reader::getFormattedErrorMessages()) are unchanged and equal, for each structured error in order, '* Line <line_start>, Column <column_start>\\n' + '  <message>\\n' + (only when offset_detail != -1, so also for a detail location at offset 0) 'See Line <line_detail>, Column <column_detail> for detail.\\n', also when there are several errors and for a detail location at the LF of a CR LF pair (column 0 of the next line)."
+  },
+  {
+   "id": "R11",
+   "name": "Byte order mark",
+   "text": "When a CharReader skips a leading UTF-8 byte order mark, start, limit and detail positions are counted from the first byte after the mark, which is line 1, column 1; when it does not skip it (skipBom false), the mark is part of the text and its first byte is line 1, column 1."
+  },
+  {
+   "id": "R12",
+   "name": "Semantic errors",
+   "text": "Errors added with Reader::pushError(value, message) or Reader::pushError(value, message, extra) have the positions of value.getOffsetStart() and value.getOffsetLimit() in the text of the last parse; with extra, offset_detail is extra.getOffsetStart() and line_detail/column_detail its position, also when extra starts where value starts; without extra there is no detail location."
+  }
+ ],
+ "changed_symbols": [
+  "CharReader::StructuredError",
+  "Reader::StructuredError",
+  "CharReader::getStructuredErrors",
+  "Reader::getStructuredErrors"
+ ],
+ "novelty_probes": [
+  "line_start",
+  "column_start",
+  "line_limit",
+  "column_limit",
+  "offset_detail",
+  "line_detail",
+  "column_detail"
+ ],
+ "expected_changes": [],
+ "feature_test_file": "test_error_positions_feature.cpp",
+ "canary_nonce": "07bf54",
+ "fail_to_pass": [
+  "test_error_positions_feature::ErrorPositionsTest/test_r10_agrees_with_formatted_messages",
+  "test_error_positions_feature::ErrorPositionsTest/test_r10_agrees_with_formatted_messages_detail_at_start",
+  "test_error_positions_feature::ErrorPositionsTest/test_r10_agrees_with_formatted_messages_two_errors",
+  "test_error_positions_feature::ErrorPositionsTest/test_r10_formatted_messages_unchanged_at_lf_of_crlf",
+  "test_error_positions_feature::ErrorPositionsTest/test_r11_counted_after_bom",
+  "test_error_positions_feature::ErrorPositionsTest/test_r11_kept_bom_is_part_of_text",
+  "test_error_positions_feature::ErrorPositionsTest/test_r12_push_error_detail_anywhere_in_text",
+  "test_error_positions_feature::ErrorPositionsTest/test_r12_push_error_detail_at_value_start",
+  "test_error_positions_feature::ErrorPositionsTest/test_r12_push_error_positions",
+  "test_error_positions_feature::ErrorPositionsTest/test_r1_char_reader_large_positions",
+  "test_error_positions_feature::ErrorPositionsTest/test_r1_char_reader_members",
+  "test_error_positions_feature::ErrorPositionsTest/test_r2_reader_large_positions",
+  "test_error_positions_feature::ErrorPositionsTest/test_r2_reader_members",
+  "test_error_positions_feature::ErrorPositionsTest/test_r3_three_value_initializer_zeroes_new_members",
+  "test_error_positions_feature::ErrorPositionsTest/test_r4_nul_byte_in_text",
+  "test_error_positions_feature::ErrorPositionsTest/test_r4_reader_keeps_bom_in_text",
+  "test_error_positions_feature::ErrorPositionsTest/test_r4_start_position",
+  "test_error_positions_feature::ErrorPositionsTest/test_r4_start_position_pointer_range_parse",
+  "test_error_positions_feature::ErrorPositionsTest/test_r4_start_position_reused_reader",
+  "test_error_positions_feature::ErrorPositionsTest/test_r5_limit_after_one_byte_line_break",
+  "test_error_positions_feature::ErrorPositionsTest/test_r5_limit_position",
+  "test_error_positions_feature::ErrorPositionsTest/test_r5_limit_position_whole_document_range",
+  "test_error_positions_feature::ErrorPositionsTest/test_r6_crlf_between_start_and_detail",
+  "test_error_positions_feature::ErrorPositionsTest/test_r6_line_breaks",
+  "test_error_positions_feature::ErrorPositionsTest/test_r7_columns_count_bytes",
+  "test_error_positions_feature::ErrorPositionsTest/test_r8_detail_location",
+  "test_error_positions_feature::ErrorPositionsTest/test_r9_no_detail_after_error_with_detail",
+  "test_error_positions_feature::ErrorPositionsTest/test_r9_no_detail_location"
+ ],
+ "pass_to_pass_count": 129,
+ "canary": [
+  "test_context_meta_feature::CharReaderTest/test_r4_width_style"
+ ],
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 7,
+    "hits": 0,
+    "nearest_existing": "getStructuredErrors, StructuredError, construct, va_start, CharReaderBuilder",
+    "reason": null
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-error-positions/gates/novelty.json",
+   "seconds": 2.35,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 2,
+    "added_lines": 59,
+    "patch_size_warning": null,
+    "change_kind": "extension"
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-error-positions/gates/scope.json",
+   "seconds": 0.01,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 28,
+    "fail_to_pass": 28,
+    "canary": 1,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-error-positions/gates/lists.json",
+   "seconds": 130.86,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 129,
+    "regressions": 0,
+    "expected_changes": 0
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-error-positions/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-error-positions/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 28,
+    "canary_ok": true,
+    "runs_as": "jsoncpp tests run as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-error-positions/gates/pregate.json",
+   "seconds": 99.54,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-error-positions/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "tests": 28,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-error-positions/gates/traceability.json",
+   "seconds": 1.39,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-error-positions/gates/leak.json",
+   "seconds": 0.13,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 0,
+    "statuses_same_as_nop": 5
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-error-positions/gates/tamper.json",
+   "seconds": 391.42,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "covered": 12,
+    "patches": 12,
+    "survivors": 0
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-error-positions/gates/ablation.json",
+   "seconds": 294.65,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 14,
+    "killed": 14,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 0,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-error-positions/gates/mutation.json",
+   "seconds": 614.54,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": false,
+   "metrics": {
+    "patches": 41,
+    "valid": 41,
+    "caught": 40,
+    "survivors": 1,
+    "min_patches": 8,
+    "highest_wrong_reward": 1.0
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-error-positions/gates/breaker.json",
+   "seconds": 493.3,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-error-positions/gates/second_solution.json",
+   "seconds": 63.34,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-error-positions/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "repairs": [
+  {
+   "round": "1",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 1): added test cases for 7 of 8 survivors (r5 limits of ranges ending in a lone CR and in CR LF; r6 a range crossing a lone CR, and U+2028/U+2029 not counted as breaks; r8 a raw LF before the detail inside \\u escapes; new test_r11_kept_bom_is_part_of_text for skipBom=false; new test_r12_push_error_detail_anywhere_in_text for extra outside value and at offset 0), and stated the skipBom=false case in R11; dropped \"compile as C++11\" from R3 because the suite builds at the compiler's default standard (C++17), where default member initializers keep the structs aggregates and no well-defined test can tell them apart, so R3 now requires only the behaviour test_r3 checks."
+  },
+  {
+   "round": "2",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 2): added/tightened tests for 11 of 12 survivors - r1/r2 eleven-value brace-init must not compile (no extra member), r4 Reader::parse(begin,end) on fresh and reused Reader, r6 FF/VT/U+0085 not line breaks, r7 other control bytes are one column and detail column counts bytes, r8 lone CR before detail, r9 no stale detail after a detailed error (pushError and bad-escape+strictRoot), r10 detail at offset 0 kept in formatted messages, r12 extra == value keeps detail; synced instruction/requirements wording (R1 R2 R4 R6 R7 R9 R10 R12); each new assertion was confirmed to fail on a hand-made mutant and pass on the reference; r3_default_member_initializers left: '= 0' initializers only break aggregates under C++11, and the suite compiles in the compiler's default (C++14+) mode where that patch is indistinguishable without reading indeterminate values."
+  },
+  {
+   "round": "3",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 3): added tests on each survivor's own counterexample - test_r1_char_reader_large_positions and test_r2_reader_large_positions (lines/columns past 32767, kill 16-bit bit-fields), test_r4_start_position_reused_reader (stale line table), test_r4_nul_byte_in_text, test_r4_reader_keeps_bom_in_text, test_r5_limit_after_one_byte_line_break, test_r6_crlf_between_start_and_detail, a tab-before-detail case in test_r7, LF/CR/CRLF control-character detail cases in test_r8, test_r10_formatted_messages_unchanged_at_lf_of_crlf (exact formatted text plus rebuild); stated in instruction (Definitions, R10) and requirements R10 that an offset at the LF of a CR LF pair is column 0 of the next line, as the formatted messages print it; not killed: r3_default_member_initializers, because the tests compile as C++17 (__cplusplus 201703), where '= 0' members keep the structs aggregates and the only difference (default-initialized members) cannot be read without undefined behaviour."
+  }
+ ],
+ "ledger_keys": [
+  "49a46face19528a06c1d8f7bb473b049ccdcc1c67955160483b83b6d925d1338",
+  "1866eac430f9175c446c2eca1e35df4c3ad5b7547a5519d557d8ec04e34bbff3",
+  "d5bba585d26a5383d555320d481f18ba72712f23f885e29acd22513db0be562d",
+  "866f6211d95a76c3ce152fda0fc14e3c23a30e7d2a9eb44c89220b772f03f99e",
+  "7a4d8eb3d654e904b2b3ceffdaef50cdc98adbf4b22468c06a743e74a5e6582e",
+  "16d495ae9ebe37682c89ad5a7e5e3f1f90eafff76d368a52c4adcfa26cb75432",
+  "fda6f99b416b399b359eef11fd413de2ebee0491c34208379a1a7d11db546e62",
+  "ad13eb027b9fcabe8191677fe956cd012efd63e6736446b20c14ff7b5d750480",
+  "3251b44825282d8f6be7de124c62d02a46c83e18d5df364bf8d4e10a89fb302f",
+  "75d481ee53986b3a86d09ac80c11e9618f7fd58cd5879ec446992b945c59bf2a",
+  "1ca681bb1b7682c586c836e04611553d389c475a1c16c534bb91666f530fb030",
+  "67845fd7f17b1da7861cb39cd6d2539345d4220342ee89cfbe5f45a7f0f7d0fe",
+  "9bc4dc29373a88da361b7d89afffad06615fef513504e8eeedc9935dd933fa7a",
+  "9fbdd4ac4db33faf837ec53d88933464ef65ef39a3ee1b99701f7a321d6e0c2b",
+  "e01d742724fa01fcb4454425952a9071715c19cc766958ad0d578393d3d8f0b2",
+  "f66d4b48200873aac9095c24a9a7901a5f0f8c7fe9d4c34bfb19397672e3d58a",
+  "76e5fc4a3e9b6e5d86ed708823fc7277cbf665b7a53e42fd6514e1b2cab3e46b",
+  "fee02f49eeca5626e33a984e45748901102dacf9444ed5e0f7b37c608f095ab9"
+ ],
+ "status": "shipped",
+ "reject_gate": null,
+ "reject_reason": null
+}

@@ -1,0 +1,45 @@
+{
+ "reward": 1.0,
+ "regression_ok": true,
+ "grade": {
+  "reward": 1.0,
+  "reason": "ok",
+  "f2p_total": 9,
+  "f2p_passed": 9,
+  "f2p_failed": [],
+  "p2p_total": 128,
+  "p2p_failed": [],
+  "regression_ok": true,
+  "canary_ok": true
+ },
+ "logs": {
+  "tests.log": {
+   "head": [
+    "jsoncpp tests run as: nobody",
+    "changed source (2): include/json/value.h src/lib_json/json_value.cpp",
+    "hidden test files (2): test_env_lookup_feature.cpp test_numeric_equality_feature.cpp",
+    "build exit code: 0 (25.2s)",
+    "PASS main::ValueTest/CZStringCoverage"
+   ],
+   "tail": [
+    "PASS test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_of_any_sign_or_payload",
+    "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
+    "PASS ctest::jsoncpp_readerwriter",
+    "PASS ctest::jsoncpp_readerwriter_json_checker",
+    "137 passed, 2 failed, build ok (38.2s)"
+   ]
+  }
+ },
+ "exception": null,
+ "seconds": {
+  "total": 85.27,
+  "environment_setup": 9.86,
+  "agent_setup": 0.0,
+  "agent_execution": 1.6,
+  "verifier": 66.16
+ },
+ "trial": "jobs/jsoncpp-numeric-equality/oracle-2/2026-12-04__05-54-44/jsoncpp-numeric-equality__G2HhqBh",
+ "agent": "oracle",
+ "exit": 0,
+ "wall_seconds": 103.82
+}

@@ -1,0 +1,148 @@
+diff --git a/src/lib_json/json_reader.cpp b/src/lib_json/json_reader.cpp
+index 39ebcc6..4982156 100644
+--- a/src/lib_json/json_reader.cpp
++++ b/src/lib_json/json_reader.cpp
+@@ -855,6 +855,7 @@ public:
+   bool failIfExtra_;
+   bool rejectDupKeys_;
+   bool allowSpecialFloats_;
++  bool allowHexNumbers_;
+   bool skipBom_;
+   size_t stackLimit_;
+ }; // OurFeatures
+@@ -928,6 +929,8 @@ private:
+   bool readString();
+   bool readStringSingleQuote();
+   bool readNumber(bool checkInf);
++  void readHexDigits();
++  bool decodeHex(Token& token, Value& decoded);
+   bool readValue();
+   bool readObject(Token& token);
+   bool readArray(Token& token);
+@@ -1188,10 +1191,19 @@ bool OurReader::readToken(Token& token) {
+   case '8':
+   case '9':
+     token.type_ = tokenNumber;
+-    readNumber(false);
++    if (c == '0' && features_.allowHexNumbers_ && current_ != end_ &&
++        (*current_ == 'x' || *current_ == 'X'))
++      readHexDigits();
++    else
++      readNumber(false);
+     break;
+   case '-':
+-    if (readNumber(true)) {
++    if (features_.allowHexNumbers_ && end_ - current_ >= 2 &&
++        current_[0] == '0' && (current_[1] == 'x' || current_[1] == 'X')) {
++      ++current_;
++      readHexDigits();
++      token.type_ = tokenNumber;
++    } else if (readNumber(true)) {
+       token.type_ = tokenNumber;
+     } else {
+       token.type_ = tokenNegInf;
+@@ -1410,6 +1422,53 @@ bool OurReader::readNumber(bool checkInf) {
+   }
+   return true;
+ }
++// current_ is at the 'x' of the prefix; consumes it and the digits.
++void OurReader::readHexDigits() {
++  ++current_;
++  while (current_ != end_ &&
++         ((*current_ >= '0' && *current_ <= '9') ||
++          (*current_ >= 'a' && *current_ <= 'f') ||
++          (*current_ >= 'A' && *current_ <= 'F')))
++    ++current_;
++}
++
++bool OurReader::decodeHex(Token& token, Value& decoded) {
++  Location p = token.start_;
++  const bool isNegative = *p == '-';
++  if (isNegative)
++    ++p;
++  p += 2; // "0x"
++  if (p == token.end_)
++    return addError("'" + String(token.start_, token.end_) + "' is not a number.",
++                    token);
++  bool overflow = false;
++  Value::LargestUInt value = 0;
++  for (; p != token.end_; ++p) {
++    const Char c = *p;
++    const unsigned digit = c <= '9' ? unsigned(c - '0')
++                           : c >= 'a' ? unsigned(c - 'a' + 10)
++                                      : unsigned(c - 'A' + 10);
++    if (value > (Value::maxLargestUInt >> 4)) {
++      overflow = true;
++      break;
++    }
++    value = (value << 4) | digit;
++  }
++  const Value::LargestUInt negLimit = Value::LargestUInt(1) << 63;
++  if (overflow || (isNegative && value > negLimit))
++    return addError("'" + String(token.start_, token.end_) +
++                        "' is out of range for a 64-bit integer.",
++                    token);
++  if (isNegative)
++    decoded = value == negLimit ? Value::minLargestInt
++                                : -Value::LargestInt(value);
++  else if (value <= Value::LargestUInt(Value::maxLargestInt))
++    decoded = Value::LargestInt(value);
++  else
++    decoded = value;
++  return true;
++}
++
+ bool OurReader::readString() {
+   Char c = 0;
+   while (current_ != end_) {
+@@ -1547,6 +1606,10 @@ bool OurReader::decodeNumber(Token& token, Value& decoded) {
+   if (isNegative) {
+     ++current;
+   }
++  // Hex tokens only exist when allowHexNumbers is on; decimals never hold 'x'.
++  if (current + 1 < token.end_ && current[0] == '0' &&
++      (current[1] == 'x' || current[1] == 'X'))
++    return decodeHex(token, decoded);
+ 
+   // We assume we can represent the largest and smallest integer types as
+   // unsigned integers with separate sign. This is only true if they can fit
+@@ -1906,6 +1969,7 @@ CharReader* CharReaderBuilder::newCharReader() const {
+   features.failIfExtra_ = settings_["failIfExtra"].asBool();
+   features.rejectDupKeys_ = settings_["rejectDupKeys"].asBool();
+   features.allowSpecialFloats_ = settings_["allowSpecialFloats"].asBool();
++  features.allowHexNumbers_ = settings_["allowHexNumbers"].asBool();
+   features.skipBom_ = settings_["skipBom"].asBool();
+   return new OurCharReader(collectComments, features);
+ }
+@@ -1923,6 +1987,7 @@ bool CharReaderBuilder::validate(Json::Value* invalid) const {
+       "failIfExtra",
+       "rejectDupKeys",
+       "allowSpecialFloats",
++      "allowHexNumbers",
+       "skipBom",
+   };
+   for (auto si = settings_.begin(); si != settings_.end(); ++si) {
+@@ -1953,6 +2018,7 @@ void CharReaderBuilder::strictMode(Json::Value* settings) {
+   (*settings)["failIfExtra"] = true;
+   (*settings)["rejectDupKeys"] = true;
+   (*settings)["allowSpecialFloats"] = false;
++  (*settings)["allowHexNumbers"] = false;
+   (*settings)["skipBom"] = true;
+   //! [CharReaderBuilderStrictMode]
+ }
+@@ -1970,6 +2036,7 @@ void CharReaderBuilder::setDefaults(Json::Value* settings) {
+   (*settings)["failIfExtra"] = false;
+   (*settings)["rejectDupKeys"] = false;
+   (*settings)["allowSpecialFloats"] = false;
++  (*settings)["allowHexNumbers"] = false;
+   (*settings)["skipBom"] = true;
+   //! [CharReaderBuilderDefaults]
+ }
+@@ -1986,6 +2053,7 @@ void CharReaderBuilder::ecma404Mode(Json::Value* settings) {
+   (*settings)["failIfExtra"] = true;
+   (*settings)["rejectDupKeys"] = false;
+   (*settings)["allowSpecialFloats"] = false;
++  (*settings)["allowHexNumbers"] = false;
+   (*settings)["skipBom"] = false;
+   //! [CharReaderBuilderECMA404Mode]
+ }

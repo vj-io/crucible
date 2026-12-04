@@ -1,0 +1,10 @@
+{
+  "title": "Add Json::parseQuotedString",
+  "slug": "parse-quoted-string",
+  "summary": "Add a public Json::parseQuotedString that validates and decodes one JSON string literal (escapes, \\u escapes, surrogate pairs) and is the exact inverse of valueToQuotedString and the emitUTF8 writer.",
+  "category": "string-escaping",
+  "change_kind": "new-public-api",
+  "changed_symbols": ["parseQuotedString"],
+  "novelty_probes": ["parseQuotedString"],
+  "expected_changes": []
+}

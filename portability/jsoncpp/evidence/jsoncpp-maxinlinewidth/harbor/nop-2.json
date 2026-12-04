@@ -1,0 +1,61 @@
+{
+ "reward": 0.0,
+ "regression_ok": true,
+ "grade": {
+  "reward": 0.0,
+  "reason": "ok",
+  "f2p_total": 15,
+  "f2p_passed": 0,
+  "f2p_failed": [
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r10_empty_indentation_unchanged",
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r11_validate",
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r12_writer_rejects_invalid",
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r1_default_is_integer_zero",
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r2_zero_null_or_absent_keep_layout",
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_inline_when_it_fits",
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_replaces_builtin_limit",
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r4_too_wide_is_one_per_line",
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_excludes_indentation_name_and_comma",
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_long_one_line_form",
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_width_counts_written_text",
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r6_container_elements",
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r7_each_array_decided_alone",
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r8_element_comments_force_one_per_line",
+   "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r9_comment_style_none_ignores_comments"
+  ],
+  "p2p_total": 129,
+  "p2p_failed": [],
+  "regression_ok": true,
+  "canary_ok": true
+ },
+ "logs": {
+  "tests.log": {
+   "head": [
+    "jsoncpp tests run as: nobody",
+    "hidden test files (2): test_maxinlinewidth_feature.cpp test_prompt_input_feature.cpp",
+    "build exit code: 0 (7.1s)",
+    "PASS main::ValueTest/CZStringCoverage",
+    "PASS main::ValueTest/checkNormalizeFloatingPointStr"
+   ],
+   "tail": [
+    "",
+    "not compiled in this configuration (1): StreamWriterTest/escapeTabCharacterWindows",
+    "PASS ctest::jsoncpp_readerwriter",
+    "PASS ctest::jsoncpp_readerwriter_json_checker",
+    "129 passed, 16 failed, build ok (16.2s)"
+   ]
+  }
+ },
+ "exception": null,
+ "seconds": {
+  "total": 53.7,
+  "environment_setup": 6.64,
+  "agent_setup": 0.0,
+  "agent_execution": 0.0,
+  "verifier": 38.35
+ },
+ "trial": "jobs/jsoncpp-maxinlinewidth/nop-2/2026-12-04__05-43-54/jsoncpp-maxinlinewidth__L9xcSuU",
+ "agent": "nop",
+ "exit": 0,
+ "wall_seconds": 64.15
+}

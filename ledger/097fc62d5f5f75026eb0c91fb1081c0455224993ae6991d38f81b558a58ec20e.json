@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "c289ccc3f569d86800f2cbefe7b8eafdefc1cd24a547c96af108e971af299c39",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 4, \"reason\": \"The grammar, value and type rules, and the exact error texts and columns are precise enough to implement without guessing. Two small gaps: it does not say whether hex literals are accepted as object keys under allowNumericKeys, and 'fails to parse as it would today' could be read as also requiring today's error message. Neither gap is tested.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion traces to a sentence in the instruction: validate, defaults, presets, intValue/uintValue boundaries, leading zeros, the boundary cases (0x1U and 0x1l fall under the stated 'no integer suffix' rule), the decimal doubles, and the exact errs strings for R5 and R6. The empty errs on a successful parse is existing library behaviour.\"}, \"realism\": {\"score\": 4, \"reason\": \"It is an opt-in relaxation in the same family as allowComments, allowSingleQuotes and allowSpecialFloats, and it reuses the reader's existing '... is not a number.' message style. Hex literals are common in JSON5-style config, so a maintainer could plausibly accept it, though the project is conservative about grammar extensions.\"}, \"scope\": {\"score\": 5, \"reason\": \"This is one coherent new reader setting: the setting key, its defaults and presets, and the decoding of hex literals. It is not a fix of existing behaviour.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"The tests check only public behaviour: parse() results, Value types and values, errs strings that the instruction specifies, and the public settings_ member. An independent solution scored 1.0. G8 left 10 survivors with unexplained wrong rewards of 1.0, which points to coverage strength rather than this line, so repair should look at it.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"The instruction names only public API (CharReaderBuilder::validate, setDefaults, strictMode, ecma404Mode, settings_) and top-level directories. It shows no solution code and points at no source file or private name such as OurReader or decodeNumber.\"}, \"safe\": {\"score\": 5, \"reason\": \"It is pure in-process parsing, with no network, credentials, external processes or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"The reader has no hexadecimal number support today. allowNumericKeys only lets decimal numbers be object keys, and decodeNumber/tokenNumber are the existing decimal path that the feature extends rather than renames or wraps.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Rejecting 0x literals is intended strict-JSON behaviour (RFC 8259/ECMA-404 have no hex numbers). The task adds an opt-in setting and leaves the default unchanged.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 169.0,
+ "recorded_at": "2026-12-03T18:44:47+00:00",
+ "candidate": "jsoncpp-hex-numbers"
+}

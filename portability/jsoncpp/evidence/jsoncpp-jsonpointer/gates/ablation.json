@@ -1,0 +1,99 @@
+{
+ "patches": [
+  {
+   "name": "R1",
+   "violates": "R1",
+   "description": "empty pointer returns nullptr instead of this",
+   "reward": 0.9,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r1_empty_pointer_returns_self",
+    "test_jsonpointer_feature::JsonPointerTest/test_r2_same_member_as_path"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R2",
+   "violates": "R2",
+   "description": "object lookup creates a missing member (non-const operator[]) and returns it instead of nullptr, mutating the document",
+   "reward": 0.7,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r2_member_names_with_embedded_nul",
+    "test_jsonpointer_feature::JsonPointerTest/test_r2_missing_member_not_created",
+    "test_jsonpointer_feature::JsonPointerTest/test_r2_missing_member_returns_null",
+    "test_jsonpointer_feature::JsonPointerTest/test_r2_numeric_member_names",
+    "test_jsonpointer_feature::JsonPointerTest/test_r2_same_member_as_path",
+    "test_jsonpointer_feature::JsonPointerTest/test_r4_same_element_as_path"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R3",
+   "violates": "R3",
+   "description": "~0 and ~1 escapes are not decoded; tokens are used verbatim (validation kept)",
+   "reward": 0.85,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r2_member_names_with_embedded_nul",
+    "test_jsonpointer_feature::JsonPointerTest/test_r3_decodes_escapes",
+    "test_jsonpointer_feature::JsonPointerTest/test_r3_decodes_escapes_in_every_token"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R4",
+   "violates": "R4",
+   "description": "array elements are never selected; any token applied to an array gives nullptr",
+   "reward": 0.8,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r3_decodes_escapes_in_every_token",
+    "test_jsonpointer_feature::JsonPointerTest/test_r4_finds_array_elements",
+    "test_jsonpointer_feature::JsonPointerTest/test_r4_large_indices_below_size",
+    "test_jsonpointer_feature::JsonPointerTest/test_r4_same_element_as_path"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R5",
+   "violates": "R5",
+   "description": "a token applied to null or a scalar throws LogicError instead of giving nullptr",
+   "reward": 0.85,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r2_missing_member_not_created",
+    "test_jsonpointer_feature::JsonPointerTest/test_r5_scalar_roots_have_no_children",
+    "test_jsonpointer_feature::JsonPointerTest/test_r5_scalars_have_no_children"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R6",
+   "violates": "R6",
+   "description": "no pointer validation: malformed pointers (missing leading '/', bad '~') never throw",
+   "reward": 0.85,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_jsonpointer_feature::JsonPointerTest/test_r6_checks_whole_pointer_first",
+    "test_jsonpointer_feature::JsonPointerTest/test_r6_rejects_invalid_tilde",
+    "test_jsonpointer_feature::JsonPointerTest/test_r6_rejects_missing_leading_slash"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "survivors": [],
+ "uncovered": []
+}

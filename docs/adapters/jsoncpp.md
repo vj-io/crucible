@@ -83,7 +83,10 @@ in order:
 4. **Rebuild what changed.** Harbor keeps the agent's file times, which can
    be older than the image's build, so every changed source file is touched
    before `cmake --build build` runs (as `nobody`, empty environment, no
-   network). Ninja rebuilds only what depends on it.
+   network). Ninja rebuilds only what depends on it. If that build fails
+   and it had hidden test files, `main.cpp` is checked out again and the
+   build repeated without them: the upstream tests then run, and every
+   hidden test fails as not compiled.
 5. Every unit test in its own process as `nobody` with an empty
    environment; output goes to files (a process left behind cannot hold a
    pipe open); after every test, every process of `nobody` is killed and
@@ -274,7 +277,39 @@ change to one `.cpp` only that file and the links.
   make every pair of tasks collide at G16.
 - **`defined_names` counts every identifier followed by `(`**, called or
   declared, so a standard-library member the library itself uses (`c_str`)
-  is not reported by G10 as a new name a test uses.
+  is not reported by G10 as a new name a test uses. It also counts the
+  `static` data a public header declares (`Value::maxUInt`, `nullRef`,
+  `defaultRealPrecision`: 13 names at the baseline). Without them the forge
+  rejected one candidate at G10 for using `Json::Value::maxUInt`. A first
+  fix took every name a header declares (76), which also exempted data
+  members, inline-code locals and plain words such as `precision`; only
+  `static` names without a trailing `_` are taken.
 - **The worked example's hidden tests compile on the baseline** (a
   string-keyed writer setting), so all nine probes reach the runner; see
   "Tamper probes".
+- **A build that fails with the hidden test files is repeated without
+  them.** All tests share one binary, so a hidden test that calls a name
+  the baseline lacks (any new public API) would otherwise fail every
+  upstream test at the baseline, and the pipeline keeps as pass-to-pass
+  only tests that passed there: the list came out empty, with no gate
+  failing. The retry can only remove hidden tests, which then fail, so it
+  cannot raise a reward. Measured: a new-member test at the baseline gives
+  129 upstream passes and the hidden test failed; the harness before this
+  change reported every test failed
+  (`test_hidden_test_of_a_new_api_keeps_the_upstream_tests_at_the_baseline`).
+
+## Known limitations
+
+- **G10 takes a standard-library member reached through a library alias as
+  a library name.** `names_used` keeps every part of a `Json::` qualified
+  name, so a test that wrote `Json::String::npos` (`Json::String` is
+  `std::string`) was reported as using `npos` without the instruction
+  mentioning it. This makes G10 stricter, not weaker. In the forge it was
+  reported for `jsoncpp-maxinlinewidth` in round 0, next to a G8 failure,
+  and the round-1 repair replaced the two checks with `find(...) < size()`.
+  The same happened to `jsoncpp-shortest-doubles` for `find_first_not_of`,
+  `find_last_not_of` and `npos` (round 0, next to G11 and G8 failures).
+  Left in place for this run because changing the adapter would change the
+  gate results a replay reproduces. Fix after the run: add such members
+  (`npos`, `find_first_not_of`, `find_last_not_of`) to `STD_MEMBERS` and drop `STD_MEMBERS` names from the parts of
+  `Json::` qualified names too.

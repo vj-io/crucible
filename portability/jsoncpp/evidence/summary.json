@@ -1,0 +1,101 @@
+{
+ "generated_at": "2026-12-04T00:28:37+00:00",
+ "tasks_without_candidate_record": [],
+ "headline": {
+  "tasks_shipped": {
+   "value": 5,
+   "display": "5 of 8 planned",
+   "source": [
+    "evidence/set/funnel.json",
+    "tasks/*/task.toml"
+   ]
+  },
+  "candidates_rejected": {
+   "value": 1,
+   "display": "1",
+   "source": [
+    "evidence/set/funnel.json",
+    "rejected/*/reason.json"
+   ]
+  },
+  "wrong_patches_tried": {
+   "value": 234,
+   "display": "234",
+   "source": [
+    "evidence/<task>/wrong_patches/manifest.json"
+   ]
+  },
+  "highest_wrong_patch_reward": {
+   "value": 1.0,
+   "display": "1.00",
+   "source": [
+    "evidence/<task>/wrong_patches/manifest.json"
+   ]
+  },
+  "tamper_probes_blocked": {
+   "value": [
+    30,
+    30
+   ],
+   "display": "30 of 30",
+   "source": [
+    "evidence/<task>/tamper_probes/manifest.json"
+   ]
+  },
+  "mutation_score_range": {
+   "value": [
+    1.0,
+    1.0
+   ],
+   "display": "1.00 (9 mutants the judge ruled equivalent left out)",
+   "source": [
+    "evidence/<task>/mutation.json"
+   ]
+  },
+  "second_solutions_at_1_0": {
+   "value": 5,
+   "display": "5 (in 5 of 5 tasks)",
+   "source": [
+    "evidence/<task>/second_solutions/manifest.json"
+   ]
+  },
+  "harbor_as_expected": {
+   "value": [
+    5,
+    5
+   ],
+   "display": "5 of 5 tasks",
+   "source": [
+    "evidence/<task>/harbor/summary.json"
+   ]
+  },
+  "agent_solve_rate": {
+   "value": null,
+   "display": "not measured",
+   "source": [
+    "tasks/*/certificate.json"
+   ]
+  },
+  "model_call_seconds_per_shipped_task": {
+   "value": 11190.8,
+   "display": "11191 s",
+   "source": [
+    "evidence/ledger_index.json"
+   ]
+  },
+  "cost_usd_per_shipped_task": {
+   "value": null,
+   "display": "not measured",
+   "source": [
+    "evidence/ledger_index.json"
+   ]
+  },
+  "model_calls": {
+   "value": 146,
+   "display": "146",
+   "source": [
+    "evidence/ledger_index.json"
+   ]
+  }
+ }
+}

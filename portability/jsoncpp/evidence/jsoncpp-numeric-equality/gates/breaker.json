@@ -1,0 +1,546 @@
+{
+ "patches": [
+  {
+   "name": "r1_bool_counted_as_number_control",
+   "violates": "R1",
+   "description": "booleans are compared as the numbers 0 and 1 (isNumeric() || isBool()), so Value(1) == Value(true) and Value(0.0) == Value(false)",
+   "reward": 0.444444,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r3_compare_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_equal_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_is_unordered"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_exact_step_only_at_example_boundaries",
+   "violates": "R1",
+   "description": "integer vs double runs the exact step only when |d| is 2^53 or at least 2^63 (the instruction's examples), so Value(Int64(2^60 + 1)) == Value(1152921504606846976.0) and UInt64(2^54 + 1) == 2^54 double",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_int_real_tolerance",
+   "violates": "R1",
+   "description": "integer vs double uses a 1e-9 tolerance before the exact step, which then truncates the double, so Value(1) == Value(1.0000000001)",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_int_uint_via_double",
+   "violates": "R1",
+   "description": "non-negative intValue vs uintValue compared as doubles, so Value::maxInt64 == UInt64(2^63) (both round to 2^63)",
+   "reward": 0.777778,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_neg_2p63_double_skips_exact_step",
+   "violates": "R1",
+   "description": "intValue vs the double -2^63 skips the exact step (assumes only minInt64 rounds there), so Value(Int64(minInt64 + 1)) == Value(-9223372036854775808.0)",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_negative_ints_via_double",
+   "violates": "R1",
+   "description": "two negative intValues compared as doubles, so Value::minInt64 == Int64(minInt64 + 1)",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_negative_rounding_shortcut",
+   "violates": "R1",
+   "description": "exact-below-2^53 shortcut tests d < 2^53 without fabs, so Int64(-2^53-1) == -2^53 double",
+   "reward": 0.777778,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_nonneg_ints_truncated_32bit",
+   "violates": "R1",
+   "description": "two non-negative integers are compared after a cast to 32-bit UInt, so Value(Int64(4294967296)) == Value(0u)",
+   "reward": 0.666667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r3_compare_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_real_relative_epsilon",
+   "violates": "R1",
+   "description": "two realValues within a relative DBL_EPSILON compare equal, so Value(1.0) == Value(1.0 + 2^-52) and Value(inf) == Value(-inf)",
+   "reward": 0.777778,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_real_sign_first",
+   "violates": "R1",
+   "description": "two realValues compare sign bit first, so Value(-0.0) < Value(0.0) and they are not equal",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_real_subnormal_tolerance",
+   "violates": "R1",
+   "description": "two realValues closer than the smallest normal double (2.2e-308) compare equal, so Value(0.0) == Value(4.9e-324) and Value(1e-310) == Value(2e-310)",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_rounded_only_control",
+   "violates": "R1",
+   "description": "integer vs double compared only after rounding the integer to double, no exact step (Int64(2^53+1) == 2^53 double)",
+   "reward": 0.555556,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r3_compare_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_equal_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_uint_exact_skipped",
+   "violates": "R1",
+   "description": "uintValue skips the exact step: equals any double it rounds to below 2^64, so UInt64(2^53+1) == 2^53 double",
+   "reward": 0.777778,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_uint_top_half_rounded",
+   "violates": "R1",
+   "description": "uintValue vs a double in [2^63, 2^64) skips the exact step, so UInt64(2^63+1) == 9223372036854775808.0",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_ge_as_gt_or_eq",
+   "violates": "R2",
+   "description": "operator>= is (a > b || a == b) instead of !(a < b), so nan >= x is false although !(nan < x) is true",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_le_ge_negate_less_than"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_int_exact_step_differs_only",
+   "violates": "R2",
+   "description": "intValue-vs-double exact step returns (integer != d), i.e. 1 for any difference, so Value(Int64(-2^53-1)) < Value(-9007199254740992.0) is false",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_int_uint_less_via_double",
+   "violates": "R2",
+   "description": "operator< compares an intValue with a uintValue through asDouble() while == stays exact, so Value(maxInt64) < Value(UInt64(2^63)) is false",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_le_as_lt_or_eq",
+   "violates": "R2",
+   "description": "operator<= is (a < b || a == b) instead of !(b < a), so nan <= x is false although !(x < nan) is true",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_le_ge_negate_less_than"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_negative_ints_reversed",
+   "violates": "R2",
+   "description": "two negative intValues are ordered by magnitude (arguments swapped), so Value(-2) > Value(-1)",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_nonneg_ints_signed_compare",
+   "violates": "R2",
+   "description": "two non-negative integers are compared as signed LargestInt, so a uintValue >= 2^63 orders below small integers: Value(UInt64(2^63)) < Value(1) is true",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_real_inf_clamped_to_max_finite",
+   "violates": "R2",
+   "description": "two realValues are clamped to [-DBL_MAX, DBL_MAX] before comparing, so Value(inf) == Value(DBL_MAX) and Value(DBL_MAX) < Value(inf) is false",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_real_left_sign_control",
+   "violates": "R2",
+   "description": "when the double is the left operand the integer-vs-double result is not negated, so 1.5 < 2u is false and 2u < 1.5 is true",
+   "reward": 0.555556,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_equal_numbers_neither_less_nor_greater",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r3_compare_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_ordered_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_uint_below_any_infinity",
+   "violates": "R2",
+   "description": "a uintValue is treated as below any infinite double regardless of sign, so Value(-inf) > Value(0u) and Value(0u) < Value(-inf)",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_uint_exact_step_swapped",
+   "violates": "R2",
+   "description": "uintValue-vs-double exact step has its arguments swapped, so UInt64(2^53+1) < Value(9007199254740992.0) is true",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_compare_double_difference_control",
+   "violates": "R3",
+   "description": "compare() on two numbers returns the sign of asDouble() difference, so Int64(2^53+1).compare(2^53 double) is 0",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r3_compare_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_compare_int_difference",
+   "violates": "R3",
+   "description": "compare() on two intValues returns static_cast<int>(a - b) instead of -1/0/1, so Value(5).compare(Value(2)) is 3 and Value(Int64(2^32)).compare(Value(0)) is 0",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r3_compare_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_compare_numbers_before_all_nonnumbers",
+   "violates": "R3",
+   "description": "compare() returns -1 whenever only this side is a number (1 when only other is), forgetting null sorts first, so Value(1).compare(Value()) is -1 while Value(1) > Value()",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r3_compare_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_compare_real_truncated_difference",
+   "violates": "R3",
+   "description": "compare() on two realValues returns static_cast<int>(a - b), so Value(1.5).compare(Value(2.0)) is 0 and Value(0.0).compare(Value(10.0)) is -10",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r3_compare_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_compare_same_type_via_double",
+   "violates": "R3",
+   "description": "compare() on two numbers of the same type compares asDouble(), so Int64(2^53+1).compare(Int64(2^53)) is 0 while < says greater",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r3_compare_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_array_any_element_less",
+   "violates": "R4",
+   "description": "equal-sized arrays: a < b is true when any element is less, not the first differing one, so [1, 5] < [2, 0] and [2, 0] < [1, 5] are both true",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_ordered_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_compare_size_difference",
+   "violates": "R4",
+   "description": "compare() on arrays/objects of different sizes returns the size difference (e.g. -2) instead of -1 or 1",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_ordered_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_container_equal_via_less",
+   "violates": "R4",
+   "description": "array/object equality is !(a<b) && !(b<a) instead of entry-wise ==, so an array holding NaN equals [NaN] and [1]: [nan] == [1] is true",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_equal_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_container_self_identity_shortcut",
+   "violates": "R4",
+   "description": "array/object == returns true when compared with the same object before checking entries, so an array holding NaN equals itself (arr == arr is true, arr != arr is false)",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_equal_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_elements_type_strict_control",
+   "violates": "R4",
+   "description": "array/object equality also requires each element to have the same type, so [[7]] != [[7.0]] and parsed docs differing in number spelling are unequal",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_equal_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_int_zero_counted_negative",
+   "violates": "R4",
+   "description": "integer sign split uses <= 0, so intValue 0 counts as negative: Value(0) != Value(0u) and a parsed {\"b\": [0]} is not equal to one built with 0u",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_equal_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_object_equal_ignores_names",
+   "violates": "R4",
+   "description": "object equality compares member values in order but not member names, so {a:1} == {b:1}",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_equal_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_object_names_before_values",
+   "violates": "R4",
+   "description": "equal-sized objects compare all member names first, then values, so {a:2,b:1} < {a:1,c:0} instead of the first differing entry deciding",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_ordered_by_value"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_nan_detected_by_canonical_bits",
+   "violates": "R5",
+   "description": "NaN is detected by comparing bits with numeric_limits<double>::quiet_NaN(), so a negative or payload NaN (e.g. -quiet_NaN(), std::nan(\"1\")) is an ordinary double: Value(-nan) == Value(0.0) and Value(0) > Value(-nan)",
+   "reward": 0.888889,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_of_any_sign_or_payload"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_nan_greatest_control",
+   "violates": "R5",
+   "description": "NaN orders above every non-NaN number (total order), so 0 < nan and nan > 0 are true",
+   "reward": 0.666667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r2_le_ge_negate_less_than",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_is_unordered",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_of_any_sign_or_payload"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_self_identity_equal",
+   "violates": "R5",
+   "description": "operator== returns true when comparing a Value with itself, so a NaN Value == itself and != itself is false",
+   "reward": 0.666667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_equal_by_value",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_is_unordered",
+    "test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_of_any_sign_or_payload"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "invalid": [],
+ "survivors": []
+}

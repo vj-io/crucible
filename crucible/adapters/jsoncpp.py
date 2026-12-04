@@ -173,8 +173,14 @@ class JsoncppAdapter(BaselineOnlyAdapter):
 
     def defined_names(self, ref: str) -> set[str]:
         if ref not in self._defined:
-            texts = [self._show(ref, f) for f in source_files(self, ref)]
-            self._defined[ref] = lang.defined_names(texts)
+            files = source_files(self, ref)
+            texts = [self._show(ref, f) for f in files]
+            self._defined[ref] = lang.defined_names(texts) | {
+                n
+                for f, text in zip(files, texts, strict=True)
+                if f.endswith(".h")
+                for n in lang.declared_names(text)
+            }
         return set(self._defined[ref])
 
     def changed_symbols(self, patch: str) -> set[str]:

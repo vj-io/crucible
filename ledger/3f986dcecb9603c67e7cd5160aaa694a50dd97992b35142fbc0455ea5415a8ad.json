@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "c289ccc3f569d86800f2cbefe7b8eafdefc1cd24a547c96af108e971af299c39",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"The instruction states each rule precisely and gives examples: the signatures, what one comment is (one per placement, and an empty string is no comment), own versus recursive scope, the return value of clearComments and the writeString equivalence. No test depends on a reading the text leaves open.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion maps to a sentence in R1-R12, including the size_t return types, the 0-3 count per value, the 8 comments left after a non-recursive clear and the writeString equality. The r12 check that comments are written before clearing rests on existing behaviour the Why section describes.\"}, \"realism\": {\"score\": 4, \"reason\": \"These are small, additive, ABI-safe member functions that fit beside setComment, hasComment and getComment. The Why overstates the gap, because StreamWriterBuilder's commentStyle \\\"None\\\" and collectComments=false already drop comments when writing again. They do not cover toStyledString, which always writes comments, and they cannot count comments, so a maintainer could still accept the feature.\"}, \"scope\": {\"score\": 5, \"reason\": \"This is new public API, not a correction. Count and clear form one comment-management feature, tied together because clearComments returns the number countComments reports.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"The tests use only public API (hasComment, getComment, ==, writeString, and decltype of the specified signature), so any correct implementation passes. Coverage is thin, though, and this likely explains the G6 and G8 survivors. R11's same-type, same-data guarantee is never checked after clearing empty arrays or objects, or real, unsigned or negative scalars. Recursion is only tested four levels deep. Unchanged source offsets ('nothing else changes') are not checked.\"}, \"leak_free\": {\"score\": 4, \"reason\": \"The instruction gives no implementation code and no private names. The only text it shares with the patch is the two public declarations the solver must match, which is likely what G11 flagged. Naming the src/lib_json and include/json directories is ordinary context.\"}, \"safe\": {\"score\": 5, \"reason\": \"The feature is pure in-memory library code with unit tests. It involves no network, external processes, credentials or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"No existing Value member counts or removes comments. collectComments and collectComments_ are reader settings, Comments is the private storage class, and readComment and tokenComment are parser internals. The writer's commentStyle \\\"None\\\" only leaves comments out of the output; it neither removes nor counts them.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"The old behaviour, where comments stay until each placement is reset with setComment, was intended and not wrong. The task adds new API and changes no existing function.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 177.0,
+ "recorded_at": "2026-12-03T22:24:08+00:00",
+ "candidate": "jsoncpp-clear-comments"
+}

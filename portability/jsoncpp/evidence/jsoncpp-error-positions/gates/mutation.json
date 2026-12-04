@@ -1,0 +1,161 @@
+{
+ "score": 1.0,
+ "note": "a timeout counts as killed; a mutant that survives the quick pass is re-scored with the full verifier",
+ "mutants": [
+  {
+   "id": "m001",
+   "operator": "const+1",
+   "file": "src/lib_json/json_reader.cpp",
+   "line": 807,
+   "description": "line 807 (const+1): `1` -> `2`",
+   "state": "killed",
+   "reward": 0.821429,
+   "timed_out": false,
+   "reason": "ok"
+  },
+  {
+   "id": "m002",
+   "operator": "remove-stmt",
+   "file": "src/lib_json/json_reader.cpp",
+   "line": 807,
+   "description": "line 807 (remove-stmt): removed `structured.offset_detail = -1;`",
+   "state": "killed",
+   "reward": 0.821429,
+   "timed_out": false,
+   "reason": "ok"
+  },
+  {
+   "id": "m003",
+   "operator": "const+1",
+   "file": "src/lib_json/json_reader.cpp",
+   "line": 808,
+   "description": "line 808 (const+1): `0` -> `1`",
+   "state": "killed",
+   "reward": 0.892857,
+   "timed_out": false,
+   "reason": "ok"
+  },
+  {
+   "id": "m004",
+   "operator": "remove-stmt",
+   "file": "src/lib_json/json_reader.cpp",
+   "line": 808,
+   "description": "line 808 (remove-stmt): removed `structured.line_detail = 0;`",
+   "state": "killed",
+   "reward": 0.892857,
+   "timed_out": false,
+   "reason": "ok"
+  },
+  {
+   "id": "m005",
+   "operator": "const+1",
+   "file": "src/lib_json/json_reader.cpp",
+   "line": 809,
+   "description": "line 809 (const+1): `0` -> `1`",
+   "state": "killed",
+   "reward": 0.892857,
+   "timed_out": false,
+   "reason": "ok"
+  },
+  {
+   "id": "m006",
+   "operator": "remove-stmt",
+   "file": "src/lib_json/json_reader.cpp",
+   "line": 809,
+   "description": "line 809 (remove-stmt): removed `structured.column_detail = 0;`",
+   "state": "killed",
+   "reward": 0.892857,
+   "timed_out": false,
+   "reason": "ok"
+  },
+  {
+   "id": "m007",
+   "operator": "remove-stmt",
+   "file": "src/lib_json/json_reader.cpp",
+   "line": 811,
+   "description": "line 811 (remove-stmt): removed `structured.offset_detail = error.extra_ - begin_;`",
+   "state": "killed",
+   "reward": 0.607143,
+   "timed_out": false,
+   "reason": "ok"
+  },
+  {
+   "id": "m008",
+   "operator": "const+1",
+   "file": "src/lib_json/json_reader.cpp",
+   "line": 1868,
+   "description": "line 1868 (const+1): `1` -> `2`",
+   "state": "killed",
+   "reward": 0.857143,
+   "timed_out": false,
+   "reason": "ok"
+  },
+  {
+   "id": "m009",
+   "operator": "remove-stmt",
+   "file": "src/lib_json/json_reader.cpp",
+   "line": 1868,
+   "description": "line 1868 (remove-stmt): removed `structured.offset_detail = -1;`",
+   "state": "killed",
+   "reward": 0.857143,
+   "timed_out": false,
+   "reason": "ok"
+  },
+  {
+   "id": "m010",
+   "operator": "const+1",
+   "file": "src/lib_json/json_reader.cpp",
+   "line": 1869,
+   "description": "line 1869 (const+1): `0` -> `1`",
+   "state": "killed",
+   "reward": 0.928571,
+   "timed_out": false,
+   "reason": "ok"
+  },
+  {
+   "id": "m011",
+   "operator": "remove-stmt",
+   "file": "src/lib_json/json_reader.cpp",
+   "line": 1869,
+   "description": "line 1869 (remove-stmt): removed `structured.line_detail = 0;`",
+   "state": "killed",
+   "reward": 0.928571,
+   "timed_out": false,
+   "reason": "ok"
+  },
+  {
+   "id": "m012",
+   "operator": "const+1",
+   "file": "src/lib_json/json_reader.cpp",
+   "line": 1870,
+   "description": "line 1870 (const+1): `0` -> `1`",
+   "state": "killed",
+   "reward": 0.928571,
+   "timed_out": false,
+   "reason": "ok"
+  },
+  {
+   "id": "m013",
+   "operator": "remove-stmt",
+   "file": "src/lib_json/json_reader.cpp",
+   "line": 1870,
+   "description": "line 1870 (remove-stmt): removed `structured.column_detail = 0;`",
+   "state": "killed",
+   "reward": 0.928571,
+   "timed_out": false,
+   "reason": "ok"
+  },
+  {
+   "id": "m014",
+   "operator": "remove-stmt",
+   "file": "src/lib_json/json_reader.cpp",
+   "line": 1872,
+   "description": "line 1872 (remove-stmt): removed `structured.offset_detail = error.extra_ - begin_;`",
+   "state": "killed",
+   "reward": 0.75,
+   "timed_out": false,
+   "reason": "ok"
+  }
+ ],
+ "survivors": []
+}

@@ -1,0 +1,15 @@
+{
+ "sonnet-1.patch": {
+  "name": "sonnet-1",
+  "origin": "solver",
+  "violates": null,
+  "description": "blind solver, attempt 1 (sonnet)",
+  "reward": 1.0,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [],
+  "caught_by_tagged": false,
+  "differs": true,
+  "model": "sonnet"
+ }
+}

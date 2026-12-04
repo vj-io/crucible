@@ -1,0 +1,76 @@
+diff --git a/include/json/reader.h b/include/json/reader.h
+index 7aa2271..adbb88f 100644
+--- a/include/json/reader.h
++++ b/include/json/reader.h
+@@ -48,6 +48,13 @@ public:
+     ptrdiff_t offset_start;
+     ptrdiff_t offset_limit;
+     String message;
++    int line_start;
++    int column_start;
++    int line_limit;
++    int column_limit;
++    ptrdiff_t offset_detail;
++    int line_detail;
++    int column_detail;
+   };
+ 
+   /** \brief Constructs a Reader allowing all features for parsing.
+@@ -251,6 +258,13 @@ public:
+     ptrdiff_t offset_start;
+     ptrdiff_t offset_limit;
+     String message;
++    int line_start;
++    int column_start;
++    int line_limit;
++    int column_limit;
++    ptrdiff_t offset_detail;
++    int line_detail;
++    int column_detail;
+   };
+ 
+   virtual ~CharReader() = default;
+diff --git a/src/lib_json/json_reader.cpp b/src/lib_json/json_reader.cpp
+index 39ebcc6..71563a5 100644
+--- a/src/lib_json/json_reader.cpp
++++ b/src/lib_json/json_reader.cpp
+@@ -800,6 +800,19 @@ std::vector<Reader::StructuredError> Reader::getStructuredErrors() const {
+     structured.offset_start = error.token_.start_ - begin_;
+     structured.offset_limit = error.token_.end_ - begin_;
+     structured.message = error.message_;
++    getLocationLineAndColumn(error.token_.start_, structured.line_start,
++                             structured.column_start);
++    getLocationLineAndColumn(error.token_.end_, structured.line_limit,
++                             structured.column_limit);
++    if (error.extra_) {
++      structured.offset_detail = error.extra_ - begin_;
++      getLocationLineAndColumn(error.extra_, structured.line_detail,
++                               structured.column_detail);
++    } else {
++      structured.offset_detail = -1;
++      structured.line_detail = 0;
++      structured.column_detail = 0;
++    }
+     allErrors.push_back(structured);
+   }
+   return allErrors;
+@@ -1849,6 +1862,19 @@ OurReader::getStructuredErrors() const {
+     structured.offset_start = error.token_.start_ - begin_;
+     structured.offset_limit = error.token_.end_ - begin_;
+     structured.message = error.message_;
++    getLocationLineAndColumn(error.token_.start_, structured.line_start,
++                             structured.column_start);
++    getLocationLineAndColumn(error.token_.end_, structured.line_limit,
++                             structured.column_limit);
++    if (error.extra_) {
++      structured.offset_detail = error.extra_ - begin_;
++      getLocationLineAndColumn(error.extra_, structured.line_detail,
++                               structured.column_detail);
++    } else {
++      structured.offset_detail = -1;
++      structured.line_detail = 0;
++      structured.column_detail = 0;
++    }
+     allErrors.push_back(structured);
+   }
+   return allErrors;

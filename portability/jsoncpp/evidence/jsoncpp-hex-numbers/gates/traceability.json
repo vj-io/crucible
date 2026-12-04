@@ -1,0 +1,68 @@
+{
+ "tests_per_requirement": {
+  "R3": [
+   "test_r3_ecma404_mode_turns_off",
+   "test_r3_enable_after_strict_mode",
+   "test_r3_presets_set_missing_key",
+   "test_r3_strict_mode_turns_off"
+  ],
+  "R6": [
+   "test_r6_out_of_range_error"
+  ],
+  "R4": [
+   "test_r4_decimal_doubles_unchanged",
+   "test_r4_decimal_leading_zeros_unchanged",
+   "test_r4_followed_by_space_or_comment",
+   "test_r4_in_documents",
+   "test_r4_literal_boundaries",
+   "test_r4_many_leading_zeros",
+   "test_r4_no_numeric_keys",
+   "test_r4_root_trailing_text_ignored",
+   "test_r4_stops_at_input_end",
+   "test_r4_value_and_type"
+  ],
+  "R2": [
+   "test_r2_defaults_reset_true",
+   "test_r2_missing_key_is_off",
+   "test_r2_off_behaviour_unchanged",
+   "test_r2_off_by_default",
+   "test_r2_off_with_other_settings"
+  ],
+  "R5": [
+   "test_r5_no_digits_error"
+  ],
+  "R1": [
+   "test_r1_validate_accepts_key"
+  ]
+ },
+ "uncovered_requirements": [],
+ "untagged_tests": [],
+ "unknown_requirement_tests": [],
+ "names_used": [
+  "ArrayIndex",
+  "CharReader",
+  "CharReaderBuilder",
+  "Int64",
+  "String",
+  "UInt64",
+  "Value",
+  "asDouble",
+  "ecma404Mode",
+  "isArray",
+  "isMember",
+  "isObject",
+  "maxInt64",
+  "maxUInt64",
+  "minInt64",
+  "newCharReader",
+  "parse",
+  "realValue",
+  "removeMember",
+  "setDefaults",
+  "strictMode",
+  "toStyledString",
+  "type",
+  "validate"
+ ],
+ "names_not_in_instruction": []
+}

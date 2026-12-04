@@ -1,0 +1,583 @@
+{
+ "patches": [
+  {
+   "name": "r10_empty_indent_drops_comments",
+   "violates": "R10",
+   "description": "with empty indentation, commentStyle All and N positive, element comments no longer force the multi-line path, so they are silently dropped and output differs from N = 0",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r10_empty_indentation_unchanged"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r10_spaces_with_empty_indent",
+   "violates": "R10",
+   "description": "with N positive the one-line form always writes '[ ', ', ' and ' ]', even when indentation is the empty string",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r10_empty_indentation_unchanged"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_real_zero_accepted",
+   "violates": "R11",
+   "description": "any numeric zero counts as off, so the reals 0.0 and -0.0 are accepted by validate() and newStreamWriter() instead of being invalid",
+   "reward": 0.866667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r11_validate",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r12_writer_rejects_invalid"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_uint_above_int64_max_throws",
+   "violates": "R11",
+   "description": "the validity check runs asLargestInt() >= 0 on uintValue too, so a uintValue above 9223372036854775807 makes validate() and newStreamWriter() throw Json::LogicError instead of being valid",
+   "reward": 0.8,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r11_validate",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r12_writer_rejects_invalid",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_inline_when_it_fits"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_uint_zero_rejected",
+   "violates": "R11",
+   "description": "a uintValue is accepted only when positive, so maxInlineWidth 0u is reported by validate() and makes newStreamWriter() throw",
+   "reward": 0.866667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r11_validate",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r12_writer_rejects_invalid"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_validate_key_only",
+   "violates": "R11",
+   "description": "validate() only whitelists the maxInlineWidth key and never checks its value, so negatives, reals, bools, strings, arrays and objects pass",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r11_validate"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r12_asint_rejects_large_int",
+   "violates": "R12",
+   "description": "newStreamWriter checks the sign with asInt(), so an intValue width above 2147483647 (or below -2147483648) throws Json::LogicError instead of being accepted or rejected with the RuntimeError message",
+   "reward": 0.866667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r12_writer_rejects_invalid",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_inline_when_it_fits"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r12_empty_string_unset",
+   "violates": "R12",
+   "description": "newStreamWriter treats an empty string like null (width 0) instead of throwing the RuntimeError; validate() still reports it",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r12_writer_rejects_invalid"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r12_false_means_off",
+   "violates": "R12",
+   "description": "newStreamWriter accepts the boolean false as width 0 (feature off) instead of throwing the RuntimeError; validate() still reports it",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r12_writer_rejects_invalid"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r12_logic_error_type",
+   "violates": "R12",
+   "description": "newStreamWriter throws Json::LogicError instead of Json::RuntimeError for an invalid maxInlineWidth (message unchanged)",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r12_writer_rejects_invalid"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r12_whole_reals_converted",
+   "violates": "R12",
+   "description": "newStreamWriter also accepts any value isUInt64() calls convertible, so whole non-negative reals such as 40.0 and 0.0 are converted to a width instead of throwing; validate() still reports them (control)",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r12_writer_rejects_invalid"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_default_not_set",
+   "violates": "R1",
+   "description": "setDefaults() never adds the maxInlineWidth key, so a default builder has no maxInlineWidth setting (control)",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r1_default_is_integer_zero"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_default_uint_zero",
+   "violates": "R1",
+   "description": "setDefaults stores the default as 0u, a Json::uintValue, instead of the intValue 0",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r1_default_is_integer_zero"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_drop_element_count_limit",
+   "violates": "R2",
+   "description": "the legacy 25-element limit is dropped for N = 0 as redundant, but with dropNullPlaceholders and commentStyle None an array of 25+ nulls is under 74 chars and goes on one line",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r2_zero_null_or_absent_keep_layout"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_legacy_margin_inclusive",
+   "violates": "R2",
+   "description": "with N = 0 and commentStyle None the 74-character check becomes inclusive, so an array whose one-line form is exactly 74 characters goes on one line",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r2_zero_null_or_absent_keep_layout"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_none_comments_no_longer_break",
+   "violates": "R2",
+   "description": "element comments force one element per line only under commentStyle All, so with N = 0 and None a commented short array goes on one line, unlike today",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r2_zero_null_or_absent_keep_layout"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_none_empty_containers_break",
+   "violates": "R2",
+   "description": "with maxInlineWidth 0 and commentStyle None an empty [] or {} element now forces one element per line, so [[],1] is no longer written [ [], 1 ] as today",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r2_zero_null_or_absent_keep_layout"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_null_means_unlimited",
+   "violates": "R2",
+   "description": "a null or absent maxInlineWidth is read as no width limit instead of 0, so every eligible array goes on one line instead of today's layout (control)",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r2_zero_null_or_absent_keep_layout"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_element_limit_kept_below_margin",
+   "violates": "R3",
+   "description": "the legacy 25-element quick reject is kept while N is below 74, so with dropNullPlaceholders 25 or more nulls that fit in N (e.g. 52 chars at N = 60) are still written one per line",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_replaces_builtin_limit"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_uint_elements_not_scalar",
+   "violates": "R3",
+   "description": "with N positive the scalar whitelist leaves out uintValue, so an array holding a Json::uintValue element (e.g. [ 1u, 2u ]) is always written one element per line",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_inline_when_it_fits"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_width_exclusive",
+   "violates": "R3",
+   "description": "the one-line form must be shorter than N instead of at most N, so [ 1, 2, 3 ] needs N = 12",
+   "reward": 0.533333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_inline_when_it_fits",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_replaces_builtin_limit",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_excludes_indentation_name_and_comma",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_long_one_line_form",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_width_counts_written_text",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r6_container_elements",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r9_comment_style_none_ignores_comments"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_width_signed_wraps",
+   "violates": "R3",
+   "description": "the writer keeps the width as a signed LargestInt, so a uintValue width of 2^63 or more turns negative and every non-empty array is written one element per line",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_inline_when_it_fits"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_width_truncated_32bit",
+   "violates": "R3",
+   "description": "the writer stores the width as unsigned int, so N = 2^40 truncates to 0 and short arrays fall back to the legacy one-per-line layout (2^32+11 acts as 11)",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_inline_when_it_fits"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_bracket_on_member_line",
+   "violates": "R4",
+   "description": "with N positive a one-element-per-line array that is an object member value opens '[' on the member line instead of on its own indented line as the default layout does (control)",
+   "reward": 0.666667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r10_empty_indentation_unchanged",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r4_too_wide_is_one_per_line",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_excludes_indentation_name_and_comma",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r7_each_array_decided_alone",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r8_element_comments_force_one_per_line"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_none_falls_back_to_legacy_margin",
+   "violates": "R4",
+   "description": "with commentStyle None and N positive, an array longer than N still goes on one line while it is under the legacy 74-character margin",
+   "reward": 0.8,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r4_too_wide_is_one_per_line",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r6_container_elements",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r9_comment_style_none_ignores_comments"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_brackets_not_counted",
+   "violates": "R5",
+   "description": "the measured width leaves out two of the bracket characters, so every one-line form is measured 2 characters short",
+   "reward": 0.666667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r4_too_wide_is_one_per_line",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_long_one_line_form",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_width_counts_written_text",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r6_container_elements",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r9_comment_style_none_ignores_comments"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_indent_counted_for_array_elements",
+   "violates": "R5",
+   "description": "an array that starts its own line (an element of a multi-line array) has the indentation before it added to its measured width",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_excludes_indentation_name_and_comma"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_own_same_line_comment_counted",
+   "violates": "R5",
+   "description": "with commentStyle All the array's own commentAfterOnSameLine (plus its space) is added to the measured width, so a fitting array next to a long comment goes one element per line",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_excludes_indentation_name_and_comma"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_precision_type_not_measured",
+   "violates": "R5",
+   "description": "reals are measured with significant digits whatever precisionType is, so with precisionType decimal the measured width differs from the written one-line form",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_width_counts_written_text"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_special_floats_not_measured",
+   "violates": "R5",
+   "description": "reals are measured as if useSpecialFloats were false, so NaN is counted as null (4) and Infinity as 1e+9999 (7) while the one-line form writes NaN and Infinity",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_width_counts_written_text"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_three_chars_per_element_quick_reject",
+   "violates": "R5",
+   "description": "keeps a 3-chars-per-element quick reject against N (size*3 >= N), which assumes every element is written with at least 1 char; with dropNullPlaceholders [null,null,null] is 8 chars yet goes multi-line at N = 8",
+   "reward": 0.866667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r3_replaces_builtin_limit",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_width_counts_written_text"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_width_wraps_16bit",
+   "violates": "R5",
+   "description": "with N positive the measured width is narrowed to 16 bits before the comparison, so a one-line form longer than 65535 chars wraps (65540 is measured as 4) and goes on one line although it is longer than N",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_long_one_line_form"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_empty_containers_block",
+   "violates": "R6",
+   "description": "with N positive, any array or object element, even an empty [] or {}, forces one element per line",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r6_container_elements"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_only_first_element_checked",
+   "violates": "R6",
+   "description": "with N positive only the first element is checked for being a non-empty array or object, so [1,{\"a\":1}] or [1,[2]] is treated as eligible and written wrongly instead of one element per line",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r6_container_elements"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_depth_limited",
+   "violates": "R7",
+   "description": "with N positive only arrays at nesting depth 0 or 1 are put on one line; deeper arrays (in a nested object or an element of a one-per-line array) are always one element per line (control)",
+   "reward": 0.8,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r10_empty_indentation_unchanged",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_excludes_indentation_name_and_comma",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r7_each_array_decided_alone"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_only_top_level_inlined",
+   "violates": "R7",
+   "description": "with N positive only a top-level array is put on one line; arrays nested in objects or arrays are always one element per line",
+   "reward": 0.6,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r10_empty_indentation_unchanged",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r2_zero_null_or_absent_keep_layout",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_excludes_indentation_name_and_comma",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r6_container_elements",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r7_each_array_decided_alone",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r8_element_comments_force_one_per_line"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r8_array_trailing_comment_breaks",
+   "violates": "R8",
+   "description": "with commentStyle All and N positive, a commentAfterOnSameLine or commentAfter on the array value itself forces one element per line",
+   "reward": 0.866667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r5_excludes_indentation_name_and_comma",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r8_element_comments_force_one_per_line"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r8_element_comments_ignored",
+   "violates": "R8",
+   "description": "with N positive element comments never force one element per line, so under commentStyle All they are dropped by the one-line form",
+   "reward": 0.866667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r10_empty_indentation_unchanged",
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r8_element_comments_force_one_per_line"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r8_empty_container_element_comments_ignored",
+   "violates": "R8",
+   "description": "with N positive and commentStyle All comments are only checked on scalar elements, so a comment on an empty [] or {} element does not force one element per line and is dropped by the one-line form",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r8_element_comments_force_one_per_line"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r8_middle_element_comments_ignored",
+   "violates": "R8",
+   "description": "with N positive and commentStyle All only the first and last elements are checked for comments, so a comment on a middle element is dropped by the one-line form",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r8_element_comments_force_one_per_line"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r9_none_comment_width_counted",
+   "violates": "R9",
+   "description": "with commentStyle None element same-line comments are not written but their length (plus a space) is still added to the measured width, so a fitting commented array goes one element per line",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r9_comment_style_none_ignores_comments"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r9_none_comments_still_break",
+   "violates": "R9",
+   "description": "with commentStyle None and N positive, unwritten element comments still force one element per line",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "test_maxinlinewidth_feature::MaxInlineWidthTest/test_r9_comment_style_none_ignores_comments"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "invalid": [],
+ "survivors": []
+}

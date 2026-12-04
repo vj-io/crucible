@@ -1,0 +1,367 @@
+{
+ "id": "jsoncpp-numeric-equality",
+ "slot": {
+  "id": "s01",
+  "subsystem": "value-model",
+  "change_kind": "behaviour-change",
+  "depth": "paired",
+  "size": "small",
+  "idea": "numeric-equality: Values holding the same number compare equal whatever their numeric kind: `Value(1) == Value(1u) == Value(1.0)`, and `<`, `compare` and the other operators order int, uint and real values by numeric value (today the kind decides first), consistently with `==`",
+  "avoid": [
+   "json-pointer",
+   "allowHexNumbers",
+   "error-line-column",
+   "maxInlineWidth",
+   "shortest-doubles",
+   "parseQuotedString",
+   "clearComments"
+  ]
+ },
+ "title": "Compare numbers by value across Value types",
+ "summary": "Json::Value comparison operators and compare() treat intValue, uintValue and realValue as one numeric kind and compare them by exact mathematical value, so Value(1) == Value(1u) == Value(1.0) and parsed documents differing only in number spelling compare equal.",
+ "category": "value-model",
+ "change_kind": "behaviour-change",
+ "requirements": [
+  {
+   "id": "R1",
+   "name": "Numbers are equal by value",
+   "text": "For two Values whose type() is intValue, uintValue or realValue (numbers), a == b returns true exactly when both hold the same mathematical number, whatever their types, and a != b returns the opposite. The comparison is exact: an integer is never rounded to a double and a double is never truncated to an integer, so Json::Value(Json::Int64(9007199254740993)) is not equal to Json::Value(9007199254740992.0), and Json::Value(Json::Int64(-1)) is not equal to Json::Value(Json::Value::maxUInt64). Zero of any type equals -0.0. A number is never equal to a Value of any other type (null, boolean, string, array, object): Json::Value(1) != Json::Value(true), Json::Value(0) != Json::Value(), Json::Value(1) != Json::Value(\"1\")."
+  },
+  {
+   "id": "R2",
+   "name": "Numbers are ordered by value",
+   "text": "For two numbers, a < b returns true exactly when a's number is smaller than b's, whatever their types, using exact values as in R1; a > b is b < a, a <= b is !(b < a), and a >= b is !(a < b), also when a NaN is on either side: there < is false both ways (R5), so a <= b and a >= b are true. Positive infinity is greater than every finite number and negative infinity is less. Two numbers that are equal under R1 are neither less nor greater than each other, so a std::set<Json::Value> holds Json::Value(1), Json::Value(1u) and Json::Value(1.0) as one key. When only one side is a number, Values are ordered by type as before: null < numbers < strings < booleans < arrays < objects."
+  },
+  {
+   "id": "R3",
+   "name": "compare() agrees with the operators",
+   "text": "For two numbers that are not NaN, a.compare(b) returns -1 when a's number is smaller than b's, 0 when they are equal and 1 when it is greater, whatever their types (Json::Value(1).compare(Json::Value(1.0)) is 0, Json::Value(2u).compare(Json::Value(1.5)) is 1). When only one side is a number, compare() follows the type order of R2 (Json::Value(3).compare(Json::Value(true)) is -1)."
+  },
+  {
+   "id": "R4",
+   "name": "Arrays, objects and parsed documents",
+   "text": "Arrays and objects compare their elements and member values with R1 to R3; their structural rules are unchanged: two are equal when they have the same entries with equal values, otherwise the one with fewer entries is less, and between equal-sized ones entries are compared in order (array index, or member name then member value) and the first differing entry decides; a NaN entry is equal to nothing (R5), so an array or object holding one is not equal to any array or object, not even to itself or to one holding NaN in the same place; compare() returns 0, -1 or 1 accordingly. So documents read with Json::CharReaderBuilder (for example through Json::parseFromStream) that differ only in how their numbers are written compare equal to each other and to a Value built in code with any numeric types: {\"a\": 1, \"b\": [0, 3, -2]} equals {\"a\": 1.0, \"b\": [-0.0, 3e0, -2.0]}, and [1.5] < [2]. Exactness carries over: [9007199254740993] (an integer) is not equal to [9007199254740993.0] (parsed as the double 9007199254740992), and [18446744073709551615] is not equal to [18446744073709551616] (parsed as the double 2^64)."
+  },
+  {
+   "id": "R5",
+   "name": "NaN is unordered",
+   "text": "A realValue holding NaN (any NaN, whatever its sign bit or payload) is not equal to any Value, including itself and another NaN: == returns false and != returns true. Between a NaN and any number (another NaN, a finite number or an infinity), < and > return false in both directions. Against a Value that is not a number, a NaN is ordered by type like any other number: Json::Value() < nan, nan < Json::Value(\"\") and nan < Json::Value(false) are true."
+  }
+ ],
+ "changed_symbols": [
+  "Value::operator==",
+  "Value::operator!=",
+  "Value::operator<",
+  "Value::operator<=",
+  "Value::operator>",
+  "Value::operator>=",
+  "Value::compare"
+ ],
+ "novelty_probes": [
+  "compareNumbers",
+  "compareIntegerToDouble",
+  "Value(1) == Value(1.0)",
+  "Value(1) == Value(1u)"
+ ],
+ "expected_changes": [
+  {
+   "test": "ValueTest/compareType",
+   "why": "It asserts the old type-first order Value(1) < Value(1u) < Value(1.0); these hold the same number and are now equal."
+  }
+ ],
+ "feature_test_file": "test_numeric_equality_feature.cpp",
+ "canary_nonce": "3f5ea9",
+ "fail_to_pass": [
+  "test_numeric_equality_feature::NumericEqualityTest/test_r1_equality_by_value",
+  "test_numeric_equality_feature::NumericEqualityTest/test_r2_equal_numbers_neither_less_nor_greater",
+  "test_numeric_equality_feature::NumericEqualityTest/test_r2_le_ge_negate_less_than",
+  "test_numeric_equality_feature::NumericEqualityTest/test_r2_orders_by_value",
+  "test_numeric_equality_feature::NumericEqualityTest/test_r3_compare_by_value",
+  "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_equal_by_value",
+  "test_numeric_equality_feature::NumericEqualityTest/test_r4_parsed_documents_ordered_by_value",
+  "test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_is_unordered",
+  "test_numeric_equality_feature::NumericEqualityTest/test_r5_nan_of_any_sign_or_payload"
+ ],
+ "pass_to_pass_count": 128,
+ "canary": [
+  "test_env_lookup_feature::CharReaderTest/test_r1_flags_limit"
+ ],
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 4,
+    "hits": 0,
+    "nearest_existing": "Value, integerToDouble, ValueIterator, intValue, ValueConstIterator",
+    "reason": null
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-numeric-equality/gates/novelty.json",
+   "seconds": 1.87,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 2,
+    "added_lines": 73,
+    "patch_size_warning": null,
+    "change_kind": "behaviour-change"
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-numeric-equality/gates/scope.json",
+   "seconds": 0.02,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 9,
+    "fail_to_pass": 9,
+    "canary": 1,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-numeric-equality/gates/lists.json",
+   "seconds": 94.88,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 128,
+    "regressions": 0,
+    "expected_changes": 1
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-numeric-equality/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-numeric-equality/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 9,
+    "canary_ok": true,
+    "runs_as": "jsoncpp tests run as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-numeric-equality/gates/pregate.json",
+   "seconds": 108.14,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-numeric-equality/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 5,
+    "tests": 9,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-numeric-equality/gates/traceability.json",
+   "seconds": 1.64,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-numeric-equality/gates/leak.json",
+   "seconds": 0.19,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 1,
+    "statuses_same_as_nop": 4
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-numeric-equality/gates/tamper.json",
+   "seconds": 321.87,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 5,
+    "covered": 5,
+    "patches": 5,
+    "survivors": 0
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-numeric-equality/gates/ablation.json",
+   "seconds": 89.52,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 42,
+    "killed": 39,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 3,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-numeric-equality/gates/mutation.json",
+   "seconds": 741.5,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 40,
+    "valid": 40,
+    "caught": 40,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.888889
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-numeric-equality/gates/breaker.json",
+   "seconds": 447.98,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-numeric-equality/gates/second_solution.json",
+   "seconds": 87.66,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   },
+   "details_path": "portability/jsoncpp/work/jsoncpp-numeric-equality/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "repairs": [
+  {
+   "round": "1",
+   "gate": "G8 breaker",
+   "change": "G8 breaker: added exact-value cases so each of the 13 surviving wrong patches fails a test tagged with the requirement it breaks. R1 gets 0.0 vs -0.0, Int64 max vs UInt64 2^63, Int64 min vs min+1, Int64 -2^53-1 vs -2^53.0, UInt64 2^53+1 vs 2^53.0 and UInt64 2^63+1 vs 2^63.0. New test_r2_le_ge_negate_less_than checks that <= and >= are true when a NaN is on either side. R3 gets same-type Int64/UInt64 compare() cases above 2^53. R4 gets {\"a\":1} vs {\"b\":1.0}, size-difference-2 arrays and objects, {\"a\":1,\"c\":0} < {\"a\":2.0,\"b\":1}, and a y.compare(x)==1 check. R5 compares a NaN with itself through the same object. The R2 and R5 text in the instruction and requirements now states the NaN <=/>= result and \"itself\" outright. The 13 patches survived because the tests had no cases at these boundaries."
+  },
+  {
+   "round": "2",
+   "gate": "G8 breaker",
+   "change": "G8 breaker: added cases that kill the 11 survivors (R1: 1 vs 1.0000000001, Int64 2^32 vs 0u, UInt64 2^32+1 vs 1, 1.0 vs 1.0+2^-52, inf vs -inf; R2: -2 < -1, 1 < UInt64 2^63, 0u < UInt64 max, Int64 max < UInt64 2^63, Int64 -2^53-1 < -2^53 double, 2^53 double < UInt64 2^53+1; R3: compare against null both ways; R4: [1, 5.0] < [2.0, 0] and object twin, NaN entries make arrays/objects unequal) inside existing tests so each still fails at baseline, and stated the NaN-entry rule in R4 of instruction.md and requirements.json; reference unchanged."
+  },
+  {
+   "round": "3",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 3): added assertions that kill all 9 survivors: R1 cases Int64 2^60+1 vs 2^60, UInt64 2^54+1 vs 2^54, Int64 min+1 vs -2^63 double, 0.0 vs denorm_min, 1e-310 vs 2e-310; R2 orderings -inf < 0u, max double < inf, -inf < lowest double; R3 same-type compare cases 5 vs 2, Int64 2^32 vs 0, 1.5 vs 2.0, 0.0 vs 10.0; R4 NaN array/object unequal to itself through the same object; new test_r5_nan_of_any_sign_or_payload (negative and payload NaN); instruction and requirements R4/R5 now say a NaN container is unequal even to itself and that any NaN (any sign bit or payload) counts, because the survivors exploited sparse exact-step, infinity, compare-result, self-identity and NaN-bit coverage."
+  }
+ ],
+ "ledger_keys": [
+  "e20292a37f0844fdef8d4e1f1dfcab13b2cc2180bf0516529c0570ec2b78b211",
+  "67af5d2cdf9b0bc6bafd5fc39af37160240ee3529a26212c91ee6f52a2065e78",
+  "b51531f7ba622c248d5b82ef11eb76125ca839bcb97e021cc791994f75b99710",
+  "879a56911b39de5ac12da5e0369262d85f8785d8de00b104b8888fa2c78c7831",
+  "1485a7e917718bdf25065c49cce2ab2ec58e9be5d82cc220edd3ea25831f35ca",
+  "6199620f740178e16086c457a5e2a749ca4d62dd7817e550be8e8235a865693e",
+  "dd8e5917e207c7c6276d528e59ac25959ea57fc9bc16c1fbf5e405c32926df96",
+  "f827e4bb3bda6276bea9ae54a99028a2c5df6cb7f92196347f59a9fc6c330c93",
+  "30a5f018febc5393ec74ab5e05bec67807841f769930903ad9644b8a0bf7ef01",
+  "c52a89c1d283d3e14317ef317602383bf1b236e6603afa3c1901a83e414be7b5",
+  "434af0dc09915e32fae2b8a142ea43b9de407bb9ec0ea4cb216abaccf1e7176a",
+  "8fc3ab485bdf88084a3184c09b3b55ad3701f8e238d63c2e24b2e4bb367c8b1a",
+  "27fd095262a22fe106513948e991db43f5328dc49da4860dfc6db57046a47af6",
+  "36bc83940af21bf4dfa7bb97c1ca56ddec5d36f7c510bdbf6046b714b7ee1e16",
+  "3806d92d8537970a87269d8d417362e7d2a0402e783a9364100e1b691ce94e53",
+  "9dd1572d8695b025e2632a00e87c07f62fb568cb05f80939e8e48af2a1244dad",
+  "5acb8782dec4629a1383b4dc40359ba542b1e005e9ebaa8d6eaa23286514aa4a",
+  "78ec261bb33d3f2c5bbe56449cb2d52d769f85dc2d9c030590e8a9797c40f421"
+ ],
+ "status": "shipped",
+ "reject_gate": null,
+ "reject_reason": null
+}
