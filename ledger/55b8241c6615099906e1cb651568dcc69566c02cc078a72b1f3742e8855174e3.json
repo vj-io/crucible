@@ -1,0 +1,21 @@
+{
+ "agent": "calibration",
+ "model": "claude-sonnet-5-5",
+ "model_resolved": "claude-sonnet-5-5",
+ "inputs_digest": "705186ee3119f273d3267a866034192da16bfbb04faa573f627a9eaf13e140bf",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added Result.check_exit(code=0) to src/click/testing.py, R1-R12; existing suite passed. No AMBIGUITIES.md.\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/testing.py b/src/click/testing.py\nindex 58696e9..42124e4 100644\n--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -291,6 +291,53 @@ class Result:\n             \"\\r\\n\", \"\\n\"\n         )\n \n+    def check_exit(self, code: t.Any = 0) -> Result:\n+        \"\"\"Check that the command exited with an expected code and did not\n+        crash with an unhandled exception. Returns the result itself, or\n+        raises :exc:`AssertionError` with the codes, exception and output.\n+\n+        :param code: An int, or a collection of ints, of accepted exit codes.\n+        \"\"\"\n+\n+        def accepted(v: t.Any) -> bool:\n+            return isinstance(v, int) and not isinstance(v, bool)\n+\n+        if isinstance(code, (tuple, list, set, frozenset, range)):\n+            members = list(code)\n+            for m in members:\n+                if not accepted(m):\n+                    raise TypeError(\n+                        \"code must be an int or a collection of ints, not \"\n+                        f\"'{type(m).__name__}'.\"\n+                    )\n+            if not members:\n+                raise ValueError(\"code must not be empty.\")\n+        elif accepted(code):\n+            members = [code]\n+        else:\n+            raise TypeError(\n+                \"code must be an int or a collection of ints, not \"\n+                f\"'{type(code).__name__}'.\"\n+            )\n+\n+        exc = self.exception\n+        unhandled = exc is not None and not isinstance(exc, SystemExit)\n+        if not unhandled and any(self.exit_code == m for m in members):\n+            return self\n+\n+        nums = [str(int(m)) for m in sorted(set(members))]\n+        expected = (\n+            nums[0] if len(nums) == 1 else \", \".join(nums[:-1]) + \" or \" + nums[-1]\n+        )\n+        actual = str(int(self.exit_code))\n+        tail = \" from an unhandled exception.\" if unhandled else \".\"\n+        lines = [f\"Expected exit code {expected}, got {actual}{tail}\"]\n+        if unhandled:\n+            lines.append(f\"Exception: {exc!r}\")\n+        out = self.output.rstrip(\"\\n\")\n+        lines.append(f\"Output:\\n{out}\" if out else \"Output: (empty)\")\n+        raise AssertionError(\"\\n\".join(lines)) from (exc if unhandled else None)\n+\n     @property\n     def stdout(self) -> str:\n         \"\"\"The standard output as unicode string.\"\"\"\n"
+  }
+ },
+ "usage": {
+  "total_tokens": 86214
+ },
+ "cost_usd": null,
+ "seconds": 107.61,
+ "recorded_at": "2026-12-04T04:58:19+00:00",
+ "candidate": "click-check-exit"
+}

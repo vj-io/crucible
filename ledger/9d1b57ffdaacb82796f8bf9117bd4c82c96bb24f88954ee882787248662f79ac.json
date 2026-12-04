@@ -1,0 +1,21 @@
+{
+ "agent": "calibration",
+ "model": "claude-sonnet-5-5",
+ "model_resolved": "claude-sonnet-5-5",
+ "inputs_digest": "9f2ace6b7bd6165e97ac13716b824f0721fb8d6cfffa5f45c85c18fc100a6447",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Implemented sort_commands in src/click/core.py; ./crucible-test 2431 passed, 2 exempted failures. No AMBIGUITIES.md.\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..4fd5d71 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1689,6 +1689,8 @@ class Group(Command):\n         all the commands. If ``invoke_without_command`` is enabled, the value\n         will be the value returned by the group's callback, or an empty list if\n         ``chain`` is enabled.\n+    :param sort_commands: List subcommands sorted by name instead of in\n+        registration order.\n     :param kwargs: Other arguments passed to :class:`Command`.\n \n     .. versionchanged:: 8.0\n@@ -1738,10 +1740,19 @@ class Group(Command):\n         subcommand_metavar: str | None = None,\n         chain: bool = False,\n         result_callback: t.Callable[..., t.Any] | None = None,\n+        sort_commands: bool = False,\n         **kwargs: t.Any,\n     ) -> None:\n         super().__init__(name, **kwargs)\n \n+        if not isinstance(sort_commands, bool):\n+            raise TypeError(\n+                f\"'sort_commands' must be a bool, not '{type(sort_commands).__name__}'.\"\n+            )\n+\n+        #: List subcommands sorted by name instead of in registration order.\n+        self.sort_commands = sort_commands\n+\n         if commands is None:\n             commands = {}\n         elif isinstance(commands, abc.Sequence):\n@@ -1964,7 +1975,10 @@ class Group(Command):\n \n     def list_commands(self, ctx: Context) -> list[str]:\n         \"\"\"Returns a list of subcommand names in the order they should appear.\"\"\"\n-        return sorted(self.commands)\n+        if self.sort_commands:\n+            return sorted(self.commands)\n+\n+        return list(self.commands)\n \n     def collect_usage_pieces(self, ctx: Context) -> list[str]:\n         rv = super().collect_usage_pieces(ctx)\n@@ -2188,12 +2202,12 @@ class CommandCollection(Group):\n         return None\n \n     def list_commands(self, ctx: Context) -> list[str]:\n-        rv: set[str] = set(super().list_commands(ctx))\n+        rv = dict.fromkeys(super().list_commands(ctx))\n \n         for source in self.sources:\n-            rv.update(source.list_commands(ctx))\n+            rv.update(dict.fromkeys(source.list_commands(ctx)))\n \n-        return sorted(rv)\n+        return sorted(rv) if self.sort_commands else list(rv)\n \n \n def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:\n"
+  }
+ },
+ "usage": {
+  "total_tokens": 96100
+ },
+ "cost_usd": null,
+ "seconds": 134.86,
+ "recorded_at": "2026-12-04T06:31:33+00:00",
+ "candidate": "click-registration-order"
+}

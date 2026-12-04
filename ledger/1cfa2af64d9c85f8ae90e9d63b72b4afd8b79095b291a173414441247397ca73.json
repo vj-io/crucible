@@ -1,0 +1,22 @@
+{
+ "agent": "calibration",
+ "model": "claude-haiku-5-5",
+ "model_resolved": "claude-haiku-5-5",
+ "inputs_digest": "55dccc4f8a61697b5fae6e058aaf812fa5bd5a040da207bcd189a67e04d46232",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added click.KeyValue in src/click/types.py, exported in __init__.py; ./crucible-test 2433 passed. One ambiguity in AMBIGUITIES.md (pair with None value).\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/__init__.py b/src/click/__init__.py\nindex a34ab02..702da98 100644\n--- a/src/click/__init__.py\n+++ b/src/click/__init__.py\n@@ -61,6 +61,7 @@ from .types import FLOAT as FLOAT\n from .types import FloatRange as FloatRange\n from .types import INT as INT\n from .types import IntRange as IntRange\n+from .types import KeyValue as KeyValue\n from .types import ParamType as ParamType\n from .types import Path as Path\n from .types import STRING as STRING\ndiff --git a/src/click/types.py b/src/click/types.py\nindex b6e98a9..fa751e2 100644\n--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1308,6 +1308,59 @@ class Tuple(CompositeParamType[tuple[t.Any, ...]]):\n         )\n \n \n+class KeyValue(ParamType[tuple[str, t.Any]]):\n+    \"\"\"Converts a ``KEY=VALUE`` item, or an already split ``(key, value)``\n+    pair, into a ``(key, value)`` tuple. The value is converted with\n+    ``value_type``; the key is always a string.\n+\n+    :param value_type: The type of the value, given as anything a\n+        parameter's ``type`` accepts. ``None`` keeps the value a string.\n+    :param separator: The text between key and value. The item is split\n+        at its first occurrence.\n+    \"\"\"\n+\n+    def __init__(\n+        self,\n+        value_type: type[t.Any] | ParamType[t.Any] | None = None,\n+        separator: str = \"=\",\n+    ) -> None:\n+        if not separator:\n+            raise ValueError(\"'separator' must not be empty.\")\n+\n+        self.value_type: ParamType[t.Any] = convert_type(value_type)\n+        self.separator = separator\n+        self.name = f\"key{separator}value\"\n+\n+    def convert(\n+        self, value: t.Any, param: Parameter | None, ctx: Context | None\n+    ) -> tuple[str, t.Any]:\n+        if isinstance(value, str):\n+            if self.separator not in value:\n+                self.fail(f\"{value!r} is not in {self.name.upper()} format.\", param, ctx)\n+\n+            key, _, raw_value = value.partition(self.separator)\n+        elif (\n+            isinstance(value, (tuple, list))\n+            and len(value) == 2\n+            and isinstance(value[0], str)\n+        ):\n+            key, raw_value = value\n+        else:\n+            self.fail(f\"{value!r} is not in {self.name.upper()} format.\", param, ctx)\n+\n+        # str.strip() removes exactly the characters for which str.isspace()\n+        # is true, which is the whitespace this type is specified to strip.\n+        key = key.strip()\n+\n+        if not key:\n+            self.fail(f\"{value!r} has an empty key.\", param, ctx)\n+\n+        try:\n+            return key, self.value_type.convert(raw_value, param, ctx)\n+        except BadParameter as e:\n+            self.fail(f\"Invalid value for key {key!r}: {e.message}\", param, ctx)\n+\n+\n def _guess_type(\n     ty: type[t.Any] | ParamType[t.Any] | None,\n     default: t.Any | None,\n",
+   "AMBIGUITIES.md": "R6/R9: a pair whose value is None, such as (\"a\", None). Readings: (a) call value_type.convert(None, param, ctx) as the spec's \"convert means the type's convert method\" says, so STRING gives \"None\" and other types may raise a non-BadParameter error; (b) call the instance so None passes through as None. Chose (a), the literal reading.\n"
+  }
+ },
+ "usage": {
+  "total_tokens": 129718
+ },
+ "cost_usd": null,
+ "seconds": 160.75,
+ "recorded_at": "2026-12-04T05:01:38+00:00",
+ "candidate": "click-keyvalue"
+}

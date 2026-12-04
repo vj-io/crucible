@@ -1,0 +1,21 @@
+{
+ "agent": "calibration",
+ "model": "claude-sonnet-5-5",
+ "model_resolved": "claude-sonnet-5-5",
+ "inputs_digest": "bb5df317dc51fbaf7c536258ae0978c3799428f857f2a514cf91ad4a49f7a4dc",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added Result.check_exit(code=0) to src/click/testing.py, R1-R12; tests/test_testing.py passes. No AMBIGUITIES.md.\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/testing.py b/src/click/testing.py\nindex 58696e9..d1eff83 100644\n--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -291,6 +291,75 @@ class Result:\n             \"\\r\\n\", \"\\n\"\n         )\n \n+    def check_exit(self, code: t.Any = 0) -> Result:\n+        \"\"\"Assert that the command exited with an expected code and did not\n+        crash with an unhandled exception. Returns the result itself.\n+\n+        :param code: An int, or a collection of ints, of accepted exit codes.\n+        :raises TypeError: If ``code`` is not an int or collection of ints.\n+        :raises ValueError: If ``code`` is an empty collection.\n+        :raises AssertionError: If the check fails.\n+        \"\"\"\n+\n+        def is_int(v: t.Any) -> bool:\n+            # type() rather than isinstance(): ignores a spoofed __class__.\n+            tp = type(v)\n+            return issubclass(tp, int) and not issubclass(tp, bool)\n+\n+        if is_int(code):\n+            expected_codes = [code]\n+            single = True\n+        elif issubclass(type(code), (tuple, list, set, frozenset, range)):\n+            members = list(code)\n+            for m in members:\n+                if not is_int(m):\n+                    raise TypeError(\n+                        \"code must be an int or a collection of ints, \"\n+                        f\"not {type(m).__name__!r}.\"\n+                    )\n+            if not members:\n+                raise ValueError(\"code must not be empty.\")\n+            expected_codes = members\n+            single = False\n+        else:\n+            raise TypeError(\n+                \"code must be an int or a collection of ints, \"\n+                f\"not {type(code).__name__!r}.\"\n+            )\n+\n+        exc = self.exception\n+        unhandled = exc is not None and not isinstance(exc, SystemExit)\n+        if not unhandled and any(self.exit_code == c for c in expected_codes):\n+            return self\n+\n+        def num(v: t.Any) -> str:\n+            return int.__repr__(v)\n+\n+        if single:\n+            expected = num(expected_codes[0])\n+        else:\n+            names = [num(c) for c in sorted(set(expected_codes))]\n+            if len(names) == 1:\n+                expected = names[0]\n+            else:\n+                expected = \", \".join(names[:-1]) + \" or \" + names[-1]\n+\n+        headline = f\"Expected exit code {expected}, got {num(self.exit_code)}\"\n+        headline += \" from an unhandled exception.\" if unhandled else \".\"\n+        lines = [headline]\n+        if unhandled:\n+            lines.append(f\"Exception: {exc!r}\")\n+        out = self.output.rstrip(\"\\n\")\n+        if out:\n+            lines.append(\"Output:\")\n+            lines.append(out)\n+        else:\n+            lines.append(\"Output: (empty)\")\n+        error = AssertionError(\"\\n\".join(lines))\n+        if unhandled:\n+            raise error from exc\n+        raise error\n+\n     @property\n     def stdout(self) -> str:\n         \"\"\"The standard output as unicode string.\"\"\"\n"
+  }
+ },
+ "usage": {
+  "total_tokens": 86599
+ },
+ "cost_usd": null,
+ "seconds": 108.99,
+ "recorded_at": "2026-12-04T04:58:19+00:00",
+ "candidate": "click-check-exit"
+}

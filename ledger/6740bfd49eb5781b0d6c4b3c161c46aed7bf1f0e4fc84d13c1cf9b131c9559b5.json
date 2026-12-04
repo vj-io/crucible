@@ -1,0 +1,22 @@
+{
+ "agent": "calibration",
+ "model": "claude-haiku-5-5",
+ "model_resolved": "claude-haiku-5-5",
+ "inputs_digest": "1005593a40c6e8f87236a7cd0ad167da9a3e3271fbcbfcd4b3c8cdfec1152bff",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Implemented click.KeyValue in src/click/types.py, exported in __init__.py; ./crucible-test 2433 passed. One ambiguity in AMBIGUITIES.md (whitespace separator).\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/__init__.py b/src/click/__init__.py\nindex a34ab02..702da98 100644\n--- a/src/click/__init__.py\n+++ b/src/click/__init__.py\n@@ -61,6 +61,7 @@ from .types import FLOAT as FLOAT\n from .types import FloatRange as FloatRange\n from .types import INT as INT\n from .types import IntRange as IntRange\n+from .types import KeyValue as KeyValue\n from .types import ParamType as ParamType\n from .types import Path as Path\n from .types import STRING as STRING\ndiff --git a/src/click/types.py b/src/click/types.py\nindex b6e98a9..d300fd4 100644\n--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -907,6 +907,75 @@ class UUIDParameterType(ParamType[uuid.UUID]):\n         return \"UUID\"\n \n \n+class KeyValue(ParamType[tuple[str, t.Any]]):\n+    \"\"\"Convert a ``KEY=VALUE`` item into a ``(key, value)`` tuple.\n+\n+    The item is split at the first ``separator``. The key is stripped of\n+    surrounding whitespace and is never converted. The value is converted\n+    with ``value_type``, or kept as a string when it is ``None``. An\n+    already split ``(key, value)`` pair is accepted as well.\n+\n+    :param value_type: The type the value is converted with. Accepts\n+        anything a parameter ``type`` accepts.\n+    :param separator: The text that separates key and value. Matched as\n+        plain text, never as a pattern.\n+\n+    .. versionadded:: 8.5.2\n+    \"\"\"\n+\n+    def __init__(self, value_type: t.Any | None = None, separator: str = \"=\") -> None:\n+        if not separator:\n+            raise ValueError(\"'separator' must not be empty.\")\n+\n+        self.value_type: ParamType[t.Any] = convert_type(value_type)\n+        self.separator = separator\n+        self.name = f\"key{separator}value\"\n+\n+    def convert(\n+        self, value: t.Any, param: Parameter | None, ctx: Context | None\n+    ) -> tuple[str, t.Any]:\n+        if isinstance(value, (tuple, list)):\n+            if len(value) != 2 or not isinstance(value[0], str):\n+                self._fail_format(value, param, ctx)\n+\n+            return self._make_pair(value, value[0], value[1], param, ctx)\n+\n+        if not isinstance(value, str):\n+            self._fail_format(value, param, ctx)\n+\n+        key, found, raw = value.partition(self.separator)\n+\n+        if not found:\n+            self._fail_format(value, param, ctx)\n+\n+        return self._make_pair(value, key, raw, param, ctx)\n+\n+    def _fail_format(\n+        self, value: t.Any, param: Parameter | None, ctx: Context | None\n+    ) -> t.NoReturn:\n+        self.fail(f\"{value!r} is not in {self.name.upper()} format.\", param, ctx)\n+\n+    def _make_pair(\n+        self,\n+        value: t.Any,\n+        key: str,\n+        raw: t.Any,\n+        param: Parameter | None,\n+        ctx: Context | None,\n+    ) -> tuple[str, t.Any]:\n+        key = key.strip()\n+\n+        if not key:\n+            self.fail(f\"{value!r} has an empty key.\", param, ctx)\n+\n+        try:\n+            converted = self.value_type.convert(raw, param, ctx)\n+        except BadParameter as e:\n+            self.fail(f\"Invalid value for key {key!r}: {e.message}\", param, ctx)\n+\n+        return (key, converted)\n+\n+\n class FileInfoDict(ParamTypeInfoDict):\n     mode: str\n     encoding: str | None\n",
+   "AMBIGUITIES.md": "R4: with separator \" \", the whitespace-only item \"   \" contains the separator, so it reaches R5 (empty key) rather than R4; I followed the literal reading.\n"
+  }
+ },
+ "usage": {
+  "total_tokens": 142116
+ },
+ "cost_usd": null,
+ "seconds": 197.46,
+ "recorded_at": "2026-12-04T05:02:11+00:00",
+ "candidate": "click-keyvalue"
+}

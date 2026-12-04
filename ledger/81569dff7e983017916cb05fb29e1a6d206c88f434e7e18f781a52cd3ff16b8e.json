@@ -1,0 +1,21 @@
+{
+ "agent": "calibration",
+ "model": "claude-haiku-5-5",
+ "model_resolved": "claude-haiku-5-5",
+ "inputs_digest": "48e69e285085e8cb7c0e8fa1c5b356c770f91ba7cb5bf1cbead3d5157de3e7bc",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Implemented Result.check_exit(code=0) in src/click/testing.py, R1-R12; ./crucible-test 2433 passed. No AMBIGUITIES.md.\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/testing.py b/src/click/testing.py\nindex 58696e9..11de3d1 100644\n--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -228,6 +228,13 @@ def make_input_stream(\n     return io.BytesIO(input)\n \n \n+_COLLECTION_TYPES = (tuple, list, set, frozenset, range)\n+\n+\n+def _is_accepted_int(value: object) -> bool:\n+    return isinstance(value, int) and not isinstance(value, bool)\n+\n+\n class Result:\n     \"\"\"Holds the captured result of an invoked CLI script.\n \n@@ -313,6 +320,61 @@ class Result:\n         exc_str = repr(self.exception) if self.exception else \"okay\"\n         return f\"<{type(self).__name__} {exc_str}>\"\n \n+    def check_exit(self, code: int | cabc.Collection[int] = 0) -> Result:\n+        \"\"\"Assert that the command exited with an expected code and did not\n+        raise an unhandled exception. Returns this result when the check\n+        passes, so it can be chained after :meth:`CliRunner.invoke`.\n+\n+        :param code: the expected exit code, or a collection (tuple, list,\n+            set, frozenset or range) of accepted exit codes.\n+        :raises AssertionError: if the check fails.\n+        :raises TypeError: if ``code`` is not an int or a collection of ints.\n+        :raises ValueError: if ``code`` is an empty collection.\n+        \"\"\"\n+        if isinstance(code, _COLLECTION_TYPES):\n+            members = list(code)\n+        else:\n+            members = [code]\n+\n+        for member in members:\n+            if not _is_accepted_int(member):\n+                raise TypeError(\n+                    \"code must be an int or a collection of ints,\"\n+                    f\" not '{type(member).__name__}'.\"\n+                )\n+\n+        if not members:\n+            raise ValueError(\"code must not be empty.\")\n+\n+        expected = sorted({int(m) for m in members})\n+\n+        if len(expected) == 1:\n+            expected_text = str(expected[0])\n+        else:\n+            expected_text = f\"{', '.join(map(str, expected[:-1]))} or {expected[-1]}\"\n+\n+        exc = self.exception\n+        unhandled = exc is not None and not isinstance(exc, SystemExit)\n+\n+        if not unhandled and self.exit_code in expected:\n+            return self\n+\n+        suffix = \" from an unhandled exception.\" if unhandled else \".\"\n+        lines = [f\"Expected exit code {expected_text}, got {int(self.exit_code)}{suffix}\"]\n+\n+        if unhandled:\n+            lines.append(f\"Exception: {exc!r}\")\n+\n+        text = self.output.rstrip(\"\\n\")\n+\n+        if text:\n+            lines.append(\"Output:\")\n+            lines.append(text)\n+        else:\n+            lines.append(\"Output: (empty)\")\n+\n+        raise AssertionError(\"\\n\".join(lines)) from (exc if unhandled else None)\n+\n \n class CliRunner:\n     \"\"\"The CLI runner provides functionality to invoke a Click command line\n"
+  }
+ },
+ "usage": {
+  "total_tokens": 121349
+ },
+ "cost_usd": null,
+ "seconds": 112.28,
+ "recorded_at": "2026-12-04T04:58:19+00:00",
+ "candidate": "click-check-exit"
+}

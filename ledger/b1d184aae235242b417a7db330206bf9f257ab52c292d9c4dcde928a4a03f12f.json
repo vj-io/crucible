@@ -1,0 +1,21 @@
+{
+ "agent": "calibration",
+ "model": "claude-haiku-5-5",
+ "model_resolved": "claude-haiku-5-5",
+ "inputs_digest": "6856c937dccedcc12f339bb94d73a2eb4034fbb451526c8781f7187ca3aaa8c7",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Implemented unique for click.Option in src/click/core.py; ./crucible-test 2433 passed. No AMBIGUITIES.md.\n",
+  "files": {
+   "solution.patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..ed37413 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2999,6 +2999,7 @@ class Option(Parameter):\n         show_choices: bool = True,\n         show_envvar: bool = False,\n         deprecated: bool | str = False,\n+        unique: bool = False,\n         **attrs: t.Any,\n     ) -> None:\n         super().__init__(\n@@ -3010,6 +3011,8 @@ class Option(Parameter):\n             **attrs,\n         )\n \n+        self.unique = unique\n+\n         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``\n         # and ``self.prompt_required`` so this must run first.\n         if prompt is True:\n@@ -3196,6 +3199,30 @@ class Option(Parameter):\n                 raise TypeError(\"'count' is not valid with 'multiple'.\")\n             if self.is_flag:\n                 raise TypeError(\"'count' is not valid with 'is_flag'.\")\n+        if self.unique and not self.multiple:\n+            raise TypeError(\"'unique' is only valid with 'multiple'.\")\n+\n+    def type_cast_value(self, ctx: Context, value: t.Any) -> t.Any:\n+        rv = super().type_cast_value(ctx, value)\n+\n+        # ponytail: quadratic scan, needed because converted values need not be\n+        # hashable; a set-based check would only cover hashable types.\n+        if self.unique and self.multiple:\n+            seen: list[t.Any] = []\n+\n+            for item in rv:\n+                if any(item == prev for prev in seen):\n+                    raise BadParameter(\n+                        _(\"Value {value!r} was given more than once.\").format(\n+                            value=item\n+                        ),\n+                        ctx=ctx,\n+                        param=self,\n+                    )\n+\n+                seen.append(item)\n+\n+        return rv\n \n     def to_info_dict(self) -> dict[str, t.Any]:\n         \"\"\"\n"
+  }
+ },
+ "usage": {
+  "total_tokens": 122390
+ },
+ "cost_usd": null,
+ "seconds": 116.96,
+ "recorded_at": "2026-12-04T06:39:34+00:00",
+ "candidate": "click-unique"
+}
