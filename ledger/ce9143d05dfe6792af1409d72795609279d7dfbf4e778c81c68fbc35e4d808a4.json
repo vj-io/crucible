@@ -1,0 +1,17 @@
+{
+ "agent": "solver",
+ "model": "sonnet",
+ "model_resolved": null,
+ "inputs_digest": "8075efb8e9ab8618cbddf93a66c1eab7f01802fbcd9069bc6419acc64e0c6006",
+ "ok": false,
+ "error": "bridge: no response after 3600s",
+ "output": {
+  "text": "",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 3600.65,
+ "recorded_at": "2026-12-04T02:55:12+00:00",
+ "candidate": "zod-pick-key-arrays"
+}

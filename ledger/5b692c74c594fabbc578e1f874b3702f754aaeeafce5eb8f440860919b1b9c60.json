@@ -1,0 +1,17 @@
+{
+ "agent": "breaker",
+ "model": "opus",
+ "model_resolved": null,
+ "inputs_digest": "6d8cf0eacbc036e04e02da2c6b93ccae85fd1857e3abd06c2ea7ea9449c21484",
+ "ok": false,
+ "error": "bridge: no response after 3600s",
+ "output": {
+  "text": "",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 3600.55,
+ "recorded_at": "2026-12-04T02:20:59+00:00",
+ "candidate": "zod-isbn"
+}
