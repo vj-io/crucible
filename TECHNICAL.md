@@ -501,6 +501,13 @@ What this does and does not show:
   so the set does not show how the factory separates harder tasks, and six
   attempts per task make the labels coarse. No gate aims at a target
   difficulty. The zod and jsoncpp tasks say `difficulty = "unknown"`.
+- **Repair prompts clip what they quote.** The repair agent sees each
+  surviving wrong patch cut at 3,000 characters (`crucible/stages/forge.py`)
+  and each gate's details cut at 6,000 (`runner.prompt_json`), each ending
+  in `... (truncated)`. A long survivor reaches the repair agent in part.
+  The prompt is part of each ledger key, so raising a cap changes the key of
+  every call whose quote was clipped, and the replay with it; the caps stay
+  as run.
 - **Selective in-process forgery** (section 3) is a stated limit; no gate
   detects it.
 - **Bridge confinement** (section 5) rests on instruction, not on an
