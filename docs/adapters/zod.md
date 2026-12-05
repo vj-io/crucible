@@ -378,6 +378,21 @@ step). Results on 2026-12-03:
     answered one, so only the timed-out calls and calls whose prompts
     changed were asked again. Both earlier runs' ledger entries are
     committed; the gates, lists and rejections are run 3's alone.
+19. **A second outage hit run 3; finished candidates keep their path.** On
+    2026-12-05, about 00:00-02:10Z (ENOTFOUND), eight bridge calls hit the
+    3,600 s timeout and were recorded as `ok: false`. Two were zod-isbn's:
+    its closing-round judge (`afb69fd6`) and the instruction repair that
+    followed it (`77be5d9c`). They stay failed in the ledger, so a replay
+    follows the same path; the next judge (`04eb966d`) therefore saw an
+    unchanged instruction. The other six were wave 2's round-0/1 attacks:
+    ablator and breaker for or-flattens-union (`d88b3b97`, `65f2ee15`),
+    openapi-discriminator (`e32046fa`, `43b75947`) and default-deep-clone
+    (`c3546e59`, `262cf44b`). Once isbn finished, the forge was stopped by
+    PID and the same command restarted in record mode at cap 5: finished
+    candidates are skipped, and the drafts start again from their gates,
+    with every answered call replayed and the failed wave-2 calls asked
+    again. Candidates still unfinished at the 2026-12-05 14:30Z cut-off are
+    recorded as unfinished, not rejected.
 
 ## Known limits
 
