@@ -1,0 +1,126 @@
+{
+ "task": "zod-pick-key-arrays",
+ "lint": {
+  "passed": true,
+  "findings": [],
+  "default": {
+   "exit": 0,
+   "findings": []
+  },
+  "all": {
+   "exit": 0,
+   "findings": []
+  }
+ },
+ "nop": [
+  {
+   "reward": 0.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 227.85,
+    "environment_setup": 53.34,
+    "agent_setup": 0.0,
+    "agent_execution": 0.0,
+    "verifier": 168.44
+   }
+  },
+  {
+   "reward": 0.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 229.18,
+    "environment_setup": 8.11,
+    "agent_setup": 0.0,
+    "agent_execution": 0.0,
+    "verifier": 214.21
+   }
+  },
+  {
+   "reward": 0.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 182.97,
+    "environment_setup": 6.29,
+    "agent_setup": 0.0,
+    "agent_execution": 0.0,
+    "verifier": 170.18
+   }
+  }
+ ],
+ "oracle": [
+  {
+   "reward": 1.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 198.01,
+    "environment_setup": 5.11,
+    "agent_setup": 0.0,
+    "agent_execution": 0.97,
+    "verifier": 186.22
+   }
+  },
+  {
+   "reward": 1.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 229.48,
+    "environment_setup": 10.51,
+    "agent_setup": 0.0,
+    "agent_execution": 1.25,
+    "verifier": 210.09
+   }
+  },
+  {
+   "reward": 1.0,
+   "regression_ok": true,
+   "exit": 0,
+   "seconds": {
+    "total": 199.35,
+    "environment_setup": 6.65,
+    "agent_setup": 0.0,
+    "agent_execution": 1.34,
+    "verifier": 184.67
+   }
+  }
+ ],
+ "runs": 3,
+ "gates": [
+  {
+   "gate": "G17 lint",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "findings_default": 0,
+    "findings_all": 0,
+    "exit_default": 0,
+    "exit_all": 0
+   },
+   "details_path": "portability/zod/evidence/zod-pick-key-arrays/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G18 matrix",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "nop_runs": 3,
+    "oracle_runs": 3,
+    "nop_at_0_green": 3,
+    "oracle_at_1": 3,
+    "null_rewards": 0
+   },
+   "details_path": "portability/zod/evidence/zod-pick-key-arrays/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "reward": 0.0,
+ "regression_ok": true,
+ "grade": {
+  "reward": 0.0,
+  "reason": "ok",
+  "f2p_total": 15,
+  "f2p_passed": 0,
+  "f2p_failed": [
+   "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_custom_error_param",
+   "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_error_function_receives_issue",
+   "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_factories_return_number_schemas",
+   "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_static_types",
+   "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r2_accepts_values_in_range",
+   "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r2_negative_zero_returned_unchanged",
+   "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_above_maximum",
+   "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_below_minimum",
+   "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r4_rejects_non_integers",
+   "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r4_rejects_non_numbers",
+   "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r5_introspection",
+   "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_bounds",
+   "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_chained_bounds_every_format",
+   "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_tighter_bound_wins",
+   "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r7_refinement_runs_after_range_issue"
+  ],
+  "p2p_total": 2645,
+  "p2p_failed": [],
+  "regression_ok": true,
+  "canary_ok": true
+ },
+ "logs": {
+  "vitest.log": {
+   "head": [
+    "vitest runs as: nobody",
+    "restore: agent changes outside the source files:",
+    "--- typecheck pass",
+    "\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.",
+    "Breaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m"
+   ],
+   "tail": [
+    "JUNIT report written to /tmp/tmp.bB4fJn7PxY/junit.xml",
+    "vitest typecheck exit code: 1",
+    "--- runtime pass",
+    "JUNIT report written to /tmp/tmp.DRhLLZ8zHS/junit.xml",
+    "vitest runtime exit code: 1"
+   ]
+  }
+ },
+ "exception": null,
+ "seconds": {
+  "total": 172.82,
+  "environment_setup": 5.54,
+  "agent_setup": 0.0,
+  "agent_execution": 0.0,
+  "verifier": 160.99
+ },
+ "trial": "jobs/zod-small-int-formats/nop-1/2026-12-05__12-12-22/zod-small-int-formats__JGhseGT",
+ "agent": "nop",
+ "exit": 0,
+ "wall_seconds": 182.37
+}
