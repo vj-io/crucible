@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": null,
+ "inputs_digest": "78e145e6452115a06e55c9e29d63deacede7f877189a0083140bd951fc76a4df",
+ "ok": false,
+ "error": "bridge: no response after 3600s",
+ "output": {
+  "text": "",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 3600.6,
+ "recorded_at": "2026-12-05T00:32:01+00:00",
+ "candidate": "zod-isbn"
+}

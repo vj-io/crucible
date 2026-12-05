@@ -1,0 +1,17 @@
+{
+ "agent": "ablator",
+ "model": "sonnet",
+ "model_resolved": null,
+ "inputs_digest": "026aaeeda16dfcbad6228cac77119112df2d622aac6c0b62247472e3575e85c5",
+ "ok": false,
+ "error": "bridge: no response after 3600s",
+ "output": {
+  "text": "",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 3600.48,
+ "recorded_at": "2026-12-05T00:42:02+00:00",
+ "candidate": "zod-default-deep-clone"
+}

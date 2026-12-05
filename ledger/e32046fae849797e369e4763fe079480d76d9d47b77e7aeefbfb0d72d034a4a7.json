@@ -1,0 +1,17 @@
+{
+ "agent": "ablator",
+ "model": "sonnet",
+ "model_resolved": null,
+ "inputs_digest": "f8c19bf1aabf241c64e542c9c3401ac23c31a59d8da5afbdb5df7ea85f246c35",
+ "ok": false,
+ "error": "bridge: no response after 3600s",
+ "output": {
+  "text": "",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 3600.42,
+ "recorded_at": "2026-12-05T00:44:57+00:00",
+ "candidate": "zod-openapi-discriminator"
+}

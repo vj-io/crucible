@@ -1,0 +1,17 @@
+{
+ "agent": "breaker",
+ "model": "opus",
+ "model_resolved": null,
+ "inputs_digest": "dfa965d48312f668062e9979875c909d2005c76780c317707e1b9d49d3abf840",
+ "ok": false,
+ "error": "bridge: no response after 3600s",
+ "output": {
+  "text": "",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 3600.45,
+ "recorded_at": "2026-12-05T01:53:54+00:00",
+ "candidate": "zod-default-deep-clone"
+}

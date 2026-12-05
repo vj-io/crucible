@@ -1,0 +1,17 @@
+{
+ "agent": "breaker",
+ "model": "opus",
+ "model_resolved": null,
+ "inputs_digest": "d44fb7bfeb23a3cacf50a11bc14033305e5af7aac3127f2d44d922f02cc0bbe2",
+ "ok": false,
+ "error": "bridge: no response after 3600s",
+ "output": {
+  "text": "",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 3600.63,
+ "recorded_at": "2026-12-05T01:49:00+00:00",
+ "candidate": "zod-openapi-discriminator"
+}

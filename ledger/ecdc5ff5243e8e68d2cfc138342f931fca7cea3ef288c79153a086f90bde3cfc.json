@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "78e145e6452115a06e55c9e29d63deacede7f877189a0083140bd951fc76a4df",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\":{\"clarity\":{\"score\":5,\"reason\":\"R1-R12 pin down the checksum formulas, prefix, hyphen and character rules, issue shape, the exact construction error text and the JSON Schema pattern semantics, and give accepted and rejected examples for each. One wording is loose: R2 says 'accepted exactly when' while R5 and R9 can still reject such strings. The instruction also says 'R2 to R6 apply whatever the version', and the blind solver reported no ambiguity.\"},\"completeness\":{\"score\":5,\"reason\":\"Every assertion maps to a sentence in the instruction. That includes the edge data ('0000000000' accepted, '0000000000000' rejected by R4), the exotic dashes and invisible characters (covered by 'every other character is rejected'), the round trips and the pattern equality when the check is attached to z.string(). Two refine runs without abort follows from 'same effect' as the other formats, contrasted with the abort sentence.\"},\"realism\":{\"score\":4,\"reason\":\"ISBN is a classic validator and fits next to the existing checksum-aware z.creditCard(). The version option, and throwing on a bad version, follow the z.uuid precedent. Maintainers might still question adding another niche format, and accepting a hyphen between every character is a permissive design choice.\"},\"scope\":{\"score\":5,\"reason\":\"One coherent new public format: factory, class, version option and JSON Schema integration in both directions, about 84 added lines. Nothing in it corrects old behaviour.\"},\"test_focus\":{\"score\":4,\"reason\":\"The tests check observable behaviour only: patterns are tested by what they match, not by their text, and an independent solution scored 1.0. Coverage is thinner than the spec in places: single-issue checks under version 10/13 apart from the other-kind case, z.compile only for ISBN-13s with no version, and whitespace beyond space and newline. That fits the G8 breaker result, where 11 of 45 wrong patches still reached reward 1.0.\"},\"leak_free\":{\"score\":5,\"reason\":\"No solution code, file paths or private names. Only the public names z.isbn and z.ZodISBN and the package root appear, and the example's JSON Schema pattern is elided.\"},\"safe\":{\"score\":5,\"reason\":\"Pure string validation and schema conversion. No network, processes, credentials or security-sensitive behaviour.\"}},\"novelty\":{\"verdict\":\"new\",\"reason\":\"The closest names are generic string-format infrastructure (ZodStringFormat, $ZodStringFormats, fromJSONSchema). No ISBN format or check-digit routine exists, and the feature is not a rename or thin wrapper of one.\"},\"bug_fix\":{\"verdict\":\"feature\",\"reason\":\"It adds a new exported factory, class and JSON Schema format. No previous behaviour was wrong or is changed.\"},\"spec_gaps\":[],\"mutants\":[],\"pass\":true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 162.2,
+ "recorded_at": "2026-12-04T20:01:07+00:00",
+ "candidate": "zod-isbn"
+}
