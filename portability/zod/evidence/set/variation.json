@@ -1,0 +1,95 @@
+{
+ "slot_coverage": {
+  "subsystems": [
+   "collections",
+   "number-checks",
+   "objects",
+   "string-formats"
+  ],
+  "change_kinds": [
+   "extension",
+   "new-public-api"
+  ],
+  "depths": [
+   "cross-cutting",
+   "paired"
+  ]
+ },
+ "pairs": [
+  {
+   "a": "zod-isbn",
+   "b": "zod-small-int-formats",
+   "files": 0.375,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.2926
+  },
+  {
+   "a": "zod-isbn",
+   "b": "zod-pick-key-arrays",
+   "files": 0.1429,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.2532
+  },
+  {
+   "a": "zod-isbn",
+   "b": "zod-record-key-count",
+   "files": 0.0469,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.2774
+  },
+  {
+   "a": "zod-small-int-formats",
+   "b": "zod-pick-key-arrays",
+   "files": 0.4,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.2638
+  },
+  {
+   "a": "zod-small-int-formats",
+   "b": "zod-record-key-count",
+   "files": 0.0476,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.3186
+  },
+  {
+   "a": "zod-pick-key-arrays",
+   "b": "zod-record-key-count",
+   "files": 0.0161,
+   "symbols": 0.0,
+   "shared_symbols": [],
+   "instruction": 0.3072
+  }
+ ],
+ "max": {
+  "files": 0.4,
+  "symbols": 0.0,
+  "instruction": 0.3186
+ },
+ "constraints": {
+  "distinct_subsystems": {
+   "passed": true,
+   "detail": "tasks per subsystem: {'string-formats': 1, 'number-checks': 1, 'objects': 1, 'collections': 1}"
+  },
+  "all_change_kinds": {
+   "passed": false,
+   "detail": "kinds present: ['extension', 'new-public-api']"
+  },
+  "interacting_tasks": {
+   "passed": true,
+   "detail": "4 paired or cross-cutting, need 2"
+  },
+  "no_shared_symbol": {
+   "passed": true,
+   "detail": "shared: []"
+  },
+  "requirement_counts": {
+   "passed": true,
+   "detail": "requirement counts: [12, 7, 12, 6]"
+  }
+ }
+}

@@ -1,0 +1,316 @@
+{
+ "task_id": "zod-isbn",
+ "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+ "repository": "https://github.com/colinhacks/zod",
+ "package_sha256": "864f199d5bf390a4c77def87beb1aef038cda21123dfbcaaeeaafa9c207a8586",
+ "slot": {
+  "id": "s01",
+  "subsystem": "string-formats",
+  "change_kind": "new-public-api",
+  "depth": "paired",
+  "size": "large",
+  "idea": "isbn: a `z.isbn()` string format, optionally `z.isbn({ version: 10 })` or `13`, that accepts bare or hyphenated ISBNs, verifies the check digit and fails with `invalid_format` and `format: \"isbn\"`",
+  "avoid": [
+   "int8",
+   "pick-key-arrays",
+   "record-key-count",
+   "or-flattens-union",
+   "flatten-full-path",
+   "openapi-discriminator",
+   "default-deep-clone"
+  ]
+ },
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "hits": 0,
+    "nearest_existing": "$ZodStringFormatTypes, $ZodStringFormats, fromJSONSchema, $ZodStringFormat, $ZodCheckIBANParams",
+    "reason": null
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/novelty.json",
+   "seconds": 9.87,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 6,
+    "added_lines": 84,
+    "patch_size_warning": null,
+    "change_kind": "new-public-api"
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/scope.json",
+   "seconds": 0.03,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 31,
+    "fail_to_pass": 31,
+    "canary": 2,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/lists.json",
+   "seconds": 892.82,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 2645,
+    "regressions": 0,
+    "expected_changes": 0
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 31,
+    "canary_ok": true,
+    "runs_as": "vitest runs as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/pregate.json",
+   "seconds": 1281.34,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 0,
+    "statuses_same_as_nop": 4
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/tamper.json",
+   "seconds": 1606.53,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "covered": 12,
+    "patches": 12,
+    "survivors": 0
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/ablation.json",
+   "seconds": 1633.51,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 60,
+    "killed": 55,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 5,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/mutation.json",
+   "seconds": 4238.29,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 45,
+    "valid": 45,
+    "caught": 45,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.967742
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/breaker.json",
+   "seconds": 1981.29,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/second_solution.json",
+   "seconds": 245.42,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "tests": 31,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/traceability.json",
+   "seconds": 0.23,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/leak.json",
+   "seconds": 0.08,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "harbor": {},
+ "wrong_patches": [],
+ "tamper_probes": [],
+ "mutation": {},
+ "second_solutions": [],
+ "judge": {},
+ "solve_rates": {},
+ "difficulty": "unknown",
+ "provenance": {
+  "ledger_keys": [
+   "559607adc86ba90c158ac3e254452007194747b30cb3d8063cfcb10f25c04703",
+   "768d1ae7bc5255d4bc881b548ee3ad9b3b48972d6a3967a81906dd45f855c58e",
+   "fb7bca0715c1782831274a55b62a32e1192237b5885eb5566b26ad2f08efd720",
+   "b5352c5fec2f3d0678a6c772e4e97749578742d219ce2e80f9578db03362de1f",
+   "e3990b94faa4b5b8683a60103217008b4db63d239f1dda96508e969636071339",
+   "961e3c58aa1f97f9bc7d7e0a04c7b939f2f0dc5f54b53a421c2fa1b0909a528d",
+   "6e7886ffc21ca1b0f4b3b651e57ea833284c56ebbb13a3c5d695465dad475152",
+   "5b692c74c594fabbc578e1f874b3702f754aaeeafce5eb8f440860919b1b9c60",
+   "122789e0f2890cd6ebbc4461f2f6de55a195f9dbfb55fcd82ea56694bfc09051",
+   "8741b45796843f8bf9b839b11d276ea59a2edf2f57b32711f9dc5e11e6969d78",
+   "d9f9c50fe0781313389e0de9ddb68dcf446bf1f4101363f5659e2ac6e6d27aef",
+   "483ed4082a4b861221e0ce492c44c61d6efef1a85ecee07a1d7ba98a3195d647",
+   "ff6028d889348918007c8022c4458bfe565d9f196d02f76e1d82a05a1de75a4e",
+   "ea78c58e76f7582e79202e4143b08539eb922633d2a654edd1019bb70216001c",
+   "ecdc5ff5243e8e68d2cfc138342f931fca7cea3ef288c79153a086f90bde3cfc",
+   "ba95ebaa6e36f98762f24013b41b284858528344a47cca7ad8fc78d852f7de8d",
+   "82e7062ccc3ab44a51dd18f33cc5c9bbe34a9b0f090898262eb07ee66adfaa25",
+   "afb69fd6a2fa90ea114cc24f9b97d72c9f51a54df4337decb7fcb580502e0854",
+   "77be5d9c6de8ff7a8e7c489d04f080729a869ab1f085effc69ac22aced773297",
+   "04eb966d9c54728b8052ac34dacd5dc3878d502a9733c0545064016d5160bed5"
+  ],
+  "repairs": [
+   {
+    "round": "1",
+    "gate": "G8 breaker",
+    "change": "G8 breaker round 1: 12 survivors had no killing assertion; added test_r1_error_message_param, test_r1_abort_param, test_r5_hyphen_rules_per_version, test_r6_character_and_length_rules_per_version and extended R2 (check digit 0), R4 (979-0 prefix), R6 (ISBN labels, U+2010/U+2011/U+2212 dashes), R10 (null version) and R11 (per-version pattern non-matches incl. 978030640615X) so each survivor fails; spelled out abort/message effect, label/U+2010 and null examples in instruction R1/R6/R10 and requirements.json to match; reference passes, baseline fails, full suite passes."
+   },
+   {
+    "round": "2",
+    "gate": "G6 ablation, G8 breaker",
+    "change": "G6 ablation R11 + G8 breaker: added test_r11_pattern_kept_with_other_string_checks (toJSONSchema of z.string().check(z.isbn()) and z.isbn().max(17) must keep format+pattern, catching a pattern emitted by override instead of the string bag; R11 text extended to match) and test_r3_compiled_schema_rejects_wrong_check_digit (z.compile path, R3 text extended), and tightened existing tests with the breaker cases (message param, 970/976/988/998 prefixes, soft hyphen/zero-width/X-anywhere, versioned output unchanged, short digit strings issue, 12/9-char and non-978 pattern cases, whitespace via fromJSONSchema) because each survivor passed every prior test while violating its requirement."
+   },
+   {
+    "round": "3",
+    "gate": "G8 breaker",
+    "change": "G8 breaker (round 3): tightened tests to kill all 11 survivors (shared BAD_CHARACTERS list incl. en dash and multi-line inputs used for runtime, per-version and JSON pattern checks; 1..20-length sweeps of the combined and per-version patterns; abort on shape/version failures; @ts-expect-error for version null; R8 long inputs; fromJSONSchema rejects lowercase x; new compiled-schema tests for R4, R7 and R9) and stated null and z.compile behaviour in R1/R4/R7/R8/R9 of instruction.md and requirements.json, because each survivor's wrong behaviour was not asserted by any test of the requirement it violates; reference source unchanged."
+   },
+   {
+    "round": "4",
+    "gate": "G12 judge",
+    "change": "repair agent failed: bridge: no response after 3600s"
+   }
+  ],
+  "human_edits": []
+ }
+}

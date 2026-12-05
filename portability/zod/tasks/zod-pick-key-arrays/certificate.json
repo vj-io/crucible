@@ -1,0 +1,311 @@
+{
+ "task_id": "zod-pick-key-arrays",
+ "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+ "repository": "https://github.com/colinhacks/zod",
+ "package_sha256": "92b8923347c5b43b86bd3148134e4f367e16c662a55ee1510828ab8d76f8c55f",
+ "slot": {
+  "id": "s03",
+  "subsystem": "objects",
+  "change_kind": "extension",
+  "depth": "paired",
+  "size": "large",
+  "idea": "pick-key-arrays: `ZodObject.pick()` and `.omit()` also accept a readonly array of keys (`User.pick([\"id\", \"name\"])`), with the same inferred shape and the same unknown-key error as the object-mask form",
+  "avoid": [
+   "isbn",
+   "int8",
+   "record-key-count",
+   "or-flattens-union",
+   "flatten-full-path",
+   "openapi-discriminator",
+   "default-deep-clone"
+  ]
+ },
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "hits": 0,
+    "nearest_existing": "Omit, ZodObject, exactPartial, omit, partial",
+    "reason": null
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/novelty.json",
+   "seconds": 7.2,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 2,
+    "added_lines": 46,
+    "patch_size_warning": null,
+    "change_kind": "extension"
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/scope.json",
+   "seconds": 0.4,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 37,
+    "fail_to_pass": 37,
+    "canary": 2,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/lists.json",
+   "seconds": 947.38,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 2645,
+    "regressions": 0,
+    "expected_changes": 0
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 37,
+    "canary_ok": true,
+    "runs_as": "vitest runs as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/pregate.json",
+   "seconds": 324.93,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "tests": 37,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/traceability.json",
+   "seconds": 0.4,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/leak.json",
+   "seconds": 0.12,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 0,
+    "statuses_same_as_nop": 4
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/tamper.json",
+   "seconds": 1601.44,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "covered": 12,
+    "patches": 12,
+    "survivors": 0
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/ablation.json",
+   "seconds": 813.15,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 11,
+    "killed": 11,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 0,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/mutation.json",
+   "seconds": 1016.11,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 45,
+    "valid": 45,
+    "caught": 45,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.972973
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/breaker.json",
+   "seconds": 3233.73,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": false,
+   "metrics": {
+    "patches": 2,
+    "independent": 0,
+    "best_reward": 0.945946
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/second_solution.json",
+   "seconds": 203.55,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "harbor": {},
+ "wrong_patches": [],
+ "tamper_probes": [],
+ "mutation": {},
+ "second_solutions": [],
+ "judge": {},
+ "solve_rates": {},
+ "difficulty": "unknown",
+ "provenance": {
+  "ledger_keys": [
+   "83ac2d8deb138cfc6356a307d8430e065cd182dc585e12f233b7c31043f8de09",
+   "40d8c2aca9825fdf2ab271a54c14298e315d19e11b3dcdad61b0fdbac13b5608",
+   "cc6b7260068b5d51ee2f1b98f14995fb80b84536d3695bd62802a56ebb4fd124",
+   "3c7033363a45c06e13286e65d057a08259d3c5813a8d04156f99ebb40b84da43",
+   "1bce91854a1f15cbe982ba030299abee15c7351293d1842cc34b2e13cf04d14a",
+   "9d78437d69dcd4d6e00895e657ff2baf71f882c23a70d161965e07d726bbd04c",
+   "c1e2e92ba5be46e6c899d7e73089bac6897388dd4eb940e633025d3f6f811de5",
+   "621cfc20dc89cace2120e4b31855a8b495aa2c18e70618bf3e34c5130cfd1620",
+   "8288efed99801d4f113dbfdc564988a4f7af467cf8e50cc6cf4d406f19bcfa8d",
+   "ce9143d05dfe6792af1409d72795609279d7dfbf4e778c81c68fbc35e4d808a4",
+   "52859fcb538593a00fe982a4cce5e114f17e0b2a250de4bfe36a265c977861fd",
+   "8d5bc3365a8ee24afff7a93e71b5d3903a938d6ae527cb52448fdd2e0641397b",
+   "a863ab82051a7e139f01237954a9e0cc9e2cfa6ee43afb302b3f6bef108f27bb",
+   "4a8bffeae526caadee1d65899e8e7519b6d803b4b93b9f0c4815c6534e9bae38",
+   "6fc7d22b952969687fd29425bb1794e6aadbc89b504a6d788a1362341c2e2ab1",
+   "4f15790e2037b5192d710c4ffed38b0633f9b4ca53b1683a48cd11b3b838da6c",
+   "ccdbb2dd22c7e618179888937fe4f1e4e68d9ecfb150ab4abafa8fa99bbfdd63",
+   "802a219fddf863939f99e4708db39434e9ad5182afcf3b52b9879172c5580112",
+   "9ff7d2dca4b4028e6b9f88ab72d5e18759689fc3eaf9fbe78c2016282d1ad3d1",
+   "2286fbe64b0ef7a2489a50f8eed36e90f9024d4729e9bf0fded80fe9b719b1af"
+  ],
+  "repairs": [
+   {
+    "round": "1",
+    "gate": "G8 breaker",
+    "change": "G8 breaker (round 1): 18 survivors each broke one method the tests did not cover for its requirement, so the hidden tests now check every affected method: R1/R2 \"\" and \"__proto__\" keys (new test_r1_/test_r2_ tests), R3 unwrap identity and already-optional keys for partial/exactPartial, R4 unwrap identity and non-optional keys for required, R5 two-key exactPartial/required types, R6 mixed and numeric arrays for all five methods, R7 first-unknown for partial/exactPartial/required, R8 exactPartial([]), R9 exactPartial/required with a symbol, R10 exactPartial/required on length/\"0\", R11 strict/loose/catchall for partial/exactPartial/required plus loose partial/exactPartial/required output types, R12 exactPartial/required array not modified and read at call time; R1-R4, R9 and R10 text in instruction.md and requirements.json now name those cases; reference unchanged, 8 representative mutants checked to fail their own requirement's test."
+   },
+   {
+    "round": "2",
+    "gate": "G8 breaker",
+    "change": "G8 breaker (round 2): added or tightened tests so that 10 of the 12 survivors fail on their own requirement's test. New tests: test_r1_repeated_key_counts_once, test_r2_omit_empty_array_returns_new_schema, test_r2_omit_keeps_unlisted_symbol_keys, test_r3_partial_readonly_array, test_r4_required_readonly_array. Extended tests: r5 non-tuple partial/exactPartial/required types, r6 unknown symbol is a type error, r7 unknown symbol message \"Symbol(x)\", r10 Object.assign named property, r11 exactPartial with catchall, r12 unsorted two-key arrays. Each was confirmed by applying a hand-made copy of the mutant and watching that test fail. Also stated duplicates (R1), new instance and symbol keys (R2), symbol type errors (R6), the symbol message (R7), other own properties (R10) and no reordering (R12) in instruction.md and requirements.json. The two r5 \"tuple indices only\" survivors are equivalent mutants and cannot be caught: K[Extract<keyof K, `${number}`>] resolves to the full element union for non-tuple arrays as well, which a probe showed (partial((\"id\"|\"age\")[]).shape.age is ZodOptional under the mutant). Reference source is unchanged."
+   },
+   {
+    "round": "3",
+    "gate": "G8 breaker",
+    "change": "G8 breaker (round 3): added tests that fail on all 15 survivors and pass on the reference (test_r1_prototype_member_names_are_keys, test_r3_partial_empty_string_and_proto_keys, test_r4_required_empty_string_and_proto_keys, test_r5_rest_tuple_uses_all_element_types, test_r9_symbols_with_same_description_are_distinct, test_r10_index_like_elements_are_keys, test_r12_array_left_intact_and_read_on_each_call; plus already-optional partial/exactPartial types in test_r5_partial_types, unknown-first and undefined elements in test_r6, number and unescaped-quote messages in test_r7, partial/exactPartial/required with extra own properties in test_r10_only_elements_are_keys), and stated those cases in the instruction and requirements R1, R3-R7, R9, R10, R12; the tuple-index survivors only differ from the reference on a rest-element tuple, so the R5 test uses readonly [\"id\", ...(\"age\" | \"name\")[]]; reference source unchanged."
+   }
+  ],
+  "human_edits": []
+ }
+}

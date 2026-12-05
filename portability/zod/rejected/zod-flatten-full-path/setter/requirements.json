@@ -1,0 +1,62 @@
+[
+  {
+    "id": "R1",
+    "name": "Whole-path keys",
+    "text": "With { fullPath: true }, z.flattenError(error, options) (also z.core.flattenError) lists every issue with a non-empty path in fieldErrors under the key z.core.toDotPath(issue.path) instead of its first path segment; plain segments are joined with '.', e.g. [\"address\", \"zip\", \"code\"] gives \"address.zip.code\" and [\"name\"] gives \"name\"."
+  },
+  {
+    "id": "R2",
+    "name": "Array indices",
+    "text": "A number segment is written as [<number>] with no dot before it: [\"items\", 0, \"tags\", 1] gives \"items[0].tags[1]\" and [1, 1] gives \"[1][1]\"."
+  },
+  {
+    "id": "R3",
+    "name": "String segments",
+    "text": "A string segment made only of A-Z, a-z, 0-9, _ and $ (including digit-only strings like \"0\" and the empty string) is appended as is, preceded by '.' unless first in the key (\"scores.0\", \"7\", \"0abc.1\", \"meta.$ref\"); any other string segment is written as [JSON.stringify(segment)] with no dot before it (headers[\"content-type\"], [\"user.name\"], [\"café\"], say[\"a\\\"b\"])."
+  },
+  {
+    "id": "R4",
+    "name": "Symbol segments",
+    "text": "A symbol segment is written as [JSON.stringify(String(symbol))] with no dot before it: [\"config\", Symbol(\"secret\")] gives config[\"Symbol(secret)\"] and [Symbol(\"top\")] gives [\"Symbol(top)\"]."
+  },
+  {
+    "id": "R5",
+    "name": "Form errors",
+    "text": "With { fullPath: true }, issues with an empty path go to formErrors in issue order and add no fieldErrors key; any non-empty path goes to fieldErrors, so the path [\"\"] gives the key \"\"."
+  },
+  {
+    "id": "R6",
+    "name": "Grouping",
+    "text": "Issues with the same key are collected into one array in error.issues order; paths that only share leading segments get separate keys ([\"a\",\"b\"], [\"a\"], [\"a\",\"c\"] give \"a.b\", \"a\", \"a.c\")."
+  },
+  {
+    "id": "R7",
+    "name": "One entry per issue",
+    "text": "Each issue produces exactly one entry; an invalid_union issue is listed under its own path with its own message and the issues nested in its errors arrays are not added."
+  },
+  {
+    "id": "R8",
+    "name": "Mapper",
+    "text": "z.flattenError(error, mapper, { fullPath: true }) stores mapper(issue) for every issue in both formErrors and fieldErrors; undefined as the mapper stores each issue's message."
+  },
+  {
+    "id": "R9",
+    "name": "ZodError.flatten()",
+    "text": "error.flatten(options) and error.flatten(mapper, options) on a z.ZodError (mapper possibly undefined) return the same result as z.flattenError(error, options) and z.flattenError(error, mapper, options)."
+  },
+  {
+    "id": "R10",
+    "name": "Off by default",
+    "text": "With { fullPath: false }, { fullPath: undefined }, {} or no options (also with an undefined mapper), z.flattenError and error.flatten key fieldErrors by the first path segment exactly as before."
+  },
+  {
+    "id": "R11",
+    "name": "Inherited member names",
+    "text": "A key equal to an Object.prototype member name (\"constructor\", \"toString\", \"hasOwnProperty\", \"__proto__\") becomes an own enumerable data property of fieldErrors holding its array, without throwing; fieldErrors keeps Object.prototype as its prototype and Object.prototype is not modified."
+  },
+  {
+    "id": "R12",
+    "name": "Static types",
+    "text": "z.core exports $ZodFlattenErrorParams = { fullPath?: boolean | undefined } and $ZodFlattenedPathError<U = string> = { formErrors: U[]; fieldErrors: { [path: string]: U[] | undefined } }; for z.flattenError and error.flatten, { fullPath: true } returns $ZodFlattenedPathError<U> (U = string without a mapper or with undefined), { fullPath: false } / { fullPath: undefined } / {} return $ZodFlattenedError<T, U>, a boolean fullPath returns $ZodFlattenedError<T, U> | $ZodFlattenedPathError<U>, and a non-boolean fullPath is a type error."
+  }
+]

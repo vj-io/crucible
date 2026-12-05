@@ -1,0 +1,80 @@
+{
+ "tasks": [
+  "zod-isbn",
+  "zod-small-int-formats",
+  "zod-pick-key-arrays",
+  "zod-record-key-count"
+ ],
+ "matrix": {
+  "zod-isbn": {
+   "zod-small-int-formats": {
+    "f2p_passed": 0,
+    "f2p_total": 15,
+    "reward": 0.0
+   },
+   "zod-pick-key-arrays": {
+    "f2p_passed": 0,
+    "f2p_total": 37,
+    "reward": 0.0
+   },
+   "zod-record-key-count": {
+    "f2p_passed": 0,
+    "f2p_total": 30,
+    "reward": 0.0
+   }
+  },
+  "zod-small-int-formats": {
+   "zod-isbn": {
+    "f2p_passed": 0,
+    "f2p_total": 31,
+    "reward": 0.0
+   },
+   "zod-pick-key-arrays": {
+    "f2p_passed": 0,
+    "f2p_total": 37,
+    "reward": 0.0
+   },
+   "zod-record-key-count": {
+    "f2p_passed": 0,
+    "f2p_total": 30,
+    "reward": 0.0
+   }
+  },
+  "zod-pick-key-arrays": {
+   "zod-isbn": {
+    "f2p_passed": 0,
+    "f2p_total": 31,
+    "reward": 0.0
+   },
+   "zod-small-int-formats": {
+    "f2p_passed": 0,
+    "f2p_total": 15,
+    "reward": 0.0
+   },
+   "zod-record-key-count": {
+    "f2p_passed": 0,
+    "f2p_total": 30,
+    "reward": 0.0
+   }
+  },
+  "zod-record-key-count": {
+   "zod-isbn": {
+    "f2p_passed": 0,
+    "f2p_total": 31,
+    "reward": 0.0
+   },
+   "zod-small-int-formats": {
+    "f2p_passed": 0,
+    "f2p_total": 15,
+    "reward": 0.0
+   },
+   "zod-pick-key-arrays": {
+    "f2p_passed": 0,
+    "f2p_total": 37,
+    "reward": 0.0
+   }
+  }
+ },
+ "violations": [],
+ "errors": []
+}
