@@ -391,8 +391,30 @@ step). Results on 2026-12-03:
     PID and the same command restarted in record mode at cap 5: finished
     candidates are skipped, and the drafts start again from their gates,
     with every answered call replayed and the failed wave-2 calls asked
-    again. Candidates still unfinished at the 2026-12-05 14:30Z cut-off are
-    recorded as unfinished, not rejected.
+    again. Candidates still unfinished at the cut-off are recorded as
+    unfinished, not rejected.
+20. **The forge was cut at 2026-12-05T05:56:55Z, before the planned
+    14:30Z.** The user decided to stop it; from that moment no bridge
+    request was dispatched or answered, and none was answered with `--error`
+    (that would be stored as a failed call and replayed as one). The forge
+    ran on until every unfinished candidate was blocked on an unanswered
+    request (06:05:41Z) and was then stopped by PID at 06:06:14Z, so a
+    replay stops each of those candidates at the same call: a ledger miss
+    rejects only that candidate and the run goes on. At the cut-off, 8 slots
+    stood as: shipped 4 (small-int-formats, record-key-count,
+    pick-key-arrays, isbn); rejected 1 (flatten-full-path, G13, decision in
+    Known limits); unfinished 3, each a draft under `work/` and in neither
+    `tasks/` nor `rejected/`:
+    - default-deep-clone: blocked on the round-1 breaker (`fadfaab3`);
+      13 gates passed, G8 and G6 had failed in round 0.
+    - or-flattens-union: blocked on the round-2 breaker (`3fcb266b`);
+      13 gates passed, G8 and G12 had failed in the last round.
+    - openapi-discriminator: blocked on the round-2 ablator (`8ee6c03e`);
+      14 gates passed, G8 had failed in the last round.
+
+    Their last gate verdicts are the forge's own and nothing was
+    repaired by hand. The unfinished three are not evidence that the tasks
+    cannot pass.
 
 ## Known limits
 
