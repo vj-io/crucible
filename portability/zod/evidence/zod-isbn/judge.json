@@ -1,0 +1,43 @@
+{
+ "scores": {
+  "clarity": {
+   "score": 4,
+   "reason": "The rules are precise and come with worked examples: check-digit formulas, the prefix rule, hyphen placement, the character list, the version option, the exact error message and the JSON Schema pattern semantics. One wording issue: R2 says an ISBN-10 is accepted 'exactly when' its sum is divisible by 11, but R5 (hyphen placement) and R9 (version) can still reject such a string. The text resolves this ('R2 to R6 apply whatever the version'), so an engineer would not be misled."
+  },
+  "completeness": {
+   "score": 5,
+   "reason": "Every assertion traces to a sentence: abort and refine counts (R1), the static types and @ts-expect-error cases (R1), each check-digit and prefix example (R2-R4), hyphen, character and length cases (R5-R6, where 'every other character' covers U+2011, U+2212, the soft hyphen and the zero-width space), unchanged output (R7), the single issue (R8), the version option and z.compile (R9), the exact throw messages (R10), pattern behaviour and pattern equality across forms (R11), and the fromJSONSchema round trip, which the spec explains by fromJSONSchema applying the pattern (R12)."
+  },
+  "realism": {
+   "score": 4,
+   "reason": "It sits naturally beside the existing checksum format z.creditCard(), and the version option plus a construction-time throw mirror z.uuid's version handling. ISBN is domain-specific, but a maintainer could plausibly accept it."
+  },
+  "scope": {
+   "score": 5,
+   "reason": "This adds a new public string format, which is feature work. JSON Schema output and input are the standard integration every first-class format gets, so it is one coherent feature."
+  },
+  "test_focus": {
+   "score": 5,
+   "reason": "The tests check parse results, issue shapes, types, thrown messages and JSON Schema output. They check the pattern by testing a RegExp built from it against inputs, not by comparing its source, and they compare patterns only to each other. An independent solution scored 1.0."
+  },
+  "leak_free": {
+   "score": 5,
+   "reason": "The instruction gives no solution code or regex (the pattern in the example is the placeholder '...'). It names only public API that the tests require (z.isbn, z.ZodISBN) and gives the general package location as context. G11 found no shared lines and no private names."
+  },
+  "safe": {
+   "score": 5,
+   "reason": "Pure string validation with no network, processes, credentials or security-sensitive behaviour."
+  }
+ },
+ "novelty": {
+  "verdict": "new",
+  "reason": "The closest names ($ZodStringFormat, $ZodStringFormats, $ZodStringFormatTypes, fromJSONSchema) are generic format infrastructure. No existing format validates ISBNs, and z.isbn is a new check algorithm, not a rename or thin wrapper of anything already there."
+ },
+ "bug_fix": {
+  "verdict": "feature",
+  "reason": "The format never existed, and its absence was not a defect. The task adds a new public factory, a new class, a format literal and JSON Schema mappings."
+ },
+ "spec_gaps": [],
+ "mutants": [],
+ "pass": true
+}

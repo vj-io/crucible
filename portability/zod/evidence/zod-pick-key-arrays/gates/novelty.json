@@ -1,0 +1,82 @@
+{
+ "probes": [
+  {
+   "probe": "\\.pick\\(\\[",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "\\.omit\\(\\[",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "\\.partial\\(\\[",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "\\.exactPartial\\(\\[",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "\\.required\\(\\[",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "\\bkeyMask\\b",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  }
+ ],
+ "nearest_existing": [
+  "Omit",
+  "ZodObject",
+  "exactPartial",
+  "omit",
+  "partial"
+ ],
+ "refs": {
+  "baseline": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+  "upstream_head": "HEAD"
+ },
+ "error": ""
+}

@@ -1,0 +1,250 @@
+{
+ "patches": [
+  {
+   "name": "R1",
+   "violates": "R1",
+   "description": "pick no longer converts a key array into a mask, so arrays are read as plain masks",
+   "reward": 0.486486,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_index_like_elements_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_only_elements_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_catchall_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_loose_mode_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_strict_mode_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_left_intact_and_read_on_each_call",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_read_at_call_time",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_pick_array_selects_listed_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_pick_empty_string_and_proto_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_pick_readonly_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_prototype_member_names_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_repeated_key_counts_once",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_pick_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_rest_tuple_uses_all_element_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_typed_array_uses_element_union",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r7_unknown_key_runtime_error",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r8_pick_empty_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbol_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbols_with_same_description_are_distinct"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R10",
+   "violates": "R10",
+   "description": "the array's own length, index positions and other own properties are also treated as keys when the shape has them",
+   "reward": 0.945946,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_index_like_elements_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_only_elements_are_keys"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R11",
+   "violates": "R11",
+   "description": "array forms reset catchall, so strict and loose objects fall back to strip mode",
+   "reward": 0.918919,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_catchall_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_loose_mode_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_strict_mode_preserved"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R12",
+   "violates": "R12",
+   "description": "key array is read lazily when shape is first read instead of at call time",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_read_at_call_time"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R2",
+   "violates": "R2",
+   "description": "omit no longer converts a key array into a mask",
+   "reward": 0.459459,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_index_like_elements_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_only_elements_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_catchall_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_loose_mode_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_strict_mode_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_left_intact_and_read_on_each_call",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_read_at_call_time",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_prototype_member_names_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_repeated_key_counts_once",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_array_removes_listed_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_empty_array_returns_new_schema",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_empty_string_and_proto_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_keeps_unlisted_symbol_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_readonly_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_omit_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_typed_array_uses_element_union",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r7_unknown_key_runtime_error",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r8_omit_empty_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbol_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbols_with_same_description_are_distinct"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R3",
+   "violates": "R3",
+   "description": "partial and exactPartial no longer convert a key array into a mask",
+   "reward": 0.459459,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_only_elements_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_catchall_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_loose_mode_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_strict_mode_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_left_intact_and_read_on_each_call",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_read_at_call_time",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_prototype_member_names_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_repeated_key_counts_once",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_exact_partial_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_partial_array_makes_listed_keys_optional",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_partial_empty_string_and_proto_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_partial_readonly_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_partial_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_rest_tuple_uses_all_element_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_typed_array_uses_element_union",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r6_unknown_key_is_type_error",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r7_unknown_key_runtime_error",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r8_partial_and_required_empty_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbol_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbols_with_same_description_are_distinct"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R4",
+   "violates": "R4",
+   "description": "required no longer converts a key array into a mask",
+   "reward": 0.486486,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_only_elements_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_catchall_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_loose_mode_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_strict_mode_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_left_intact_and_read_on_each_call",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_read_at_call_time",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_prototype_member_names_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_repeated_key_counts_once",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_array_makes_listed_keys_required",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_empty_string_and_proto_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_readonly_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_required_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_rest_tuple_uses_all_element_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_typed_array_uses_element_union",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r6_unknown_key_is_type_error",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r7_unknown_key_runtime_error",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r8_partial_and_required_empty_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbol_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbols_with_same_description_are_distinct"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R5",
+   "violates": "R5",
+   "description": "array-form result types ignore the listed keys (pick keeps all, omit removes none, partial/exactPartial/required wrap all)",
+   "reward": 0.72973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_loose_mode_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_omit_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_partial_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_pick_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_required_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_rest_tuple_uses_all_element_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_typed_array_uses_element_union",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r6_unknown_key_is_type_error",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r8_partial_and_required_empty_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r8_pick_empty_array"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R6",
+   "violates": "R6",
+   "description": "array overloads accept any PropertyKey elements, so unknown keys are no longer type errors",
+   "reward": 0.945946,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r6_unknown_key_is_type_error",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r7_unknown_key_runtime_error"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R7",
+   "violates": "R7",
+   "description": "unknown keys in a key array are silently ignored instead of throwing Unrecognized key",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r7_unknown_key_runtime_error"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R8",
+   "violates": "R8",
+   "description": "an empty key array is treated as no mask, so partial([]), exactPartial([]) and required([]) affect every key",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r8_partial_and_required_empty_array"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R9",
+   "violates": "R9",
+   "description": "symbol elements are coerced to their string form, so they no longer select the symbol-keyed property",
+   "reward": 0.945946,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbol_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbols_with_same_description_are_distinct"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "survivors": [],
+ "uncovered": []
+}

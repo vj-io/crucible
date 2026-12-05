@@ -1,0 +1,767 @@
+{
+ "r10_guard_only_checks_numbers.patch": {
+  "name": "r10_guard_only_checks_numbers",
+  "origin": "breaker",
+  "violates": "R10",
+  "description": "version guard only fires when typeof version is number, so z.isbn({version: '10'}), {version: '13'} and {version: null} construct without throwing (control)",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r10_invalid_version_throws"
+  ],
+  "caught_by_tagged": true
+ },
+ "r10_loose_equality_version.patch": {
+  "name": "r10_loose_equality_version",
+  "origin": "breaker",
+  "violates": "R10",
+  "description": "version guard uses loose != so the strings '10' and '13' are accepted instead of throwing Invalid ISBN version",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r10_invalid_version_throws"
+  ],
+  "caught_by_tagged": true
+ },
+ "r10_null_version_accepted.patch": {
+  "name": "r10_null_version_accepted",
+  "origin": "breaker",
+  "violates": "R10",
+  "description": "version guard uses != null, so z.isbn({version: null}) does not throw 'Invalid ISBN version: null' and silently accepts both kinds",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r10_invalid_version_throws"
+  ],
+  "caught_by_tagged": true
+ },
+ "r11_combined_pattern_eleven_chars.patch": {
+  "name": "r11_combined_pattern_eleven_chars",
+  "origin": "breaker",
+  "violates": "R11",
+  "description": "combined shape regex uses {8,9} in its ISBN-10 branch, so the JSON Schema pattern of z.isbn() matches 11-character strings such as 03064061520 and 0306406152X (runtime still rejects them via the 13-digit prefix/NaN path)",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_shape"
+  ],
+  "caught_by_tagged": true
+ },
+ "r11_pattern_allows_en_dash_separator.patch": {
+  "name": "r11_pattern_allows_en_dash_separator",
+  "origin": "breaker",
+  "violates": "R11",
+  "description": "shape regexes use [-\u2013] as the separator class (only - is stripped before the checksum, so runtime still rejects via NaN), so every JSON Schema pattern matches en-dash-separated strings such as 978\u20130\u2013306\u201340615\u20137 and 0\u2013306\u201340615\u20132",
+  "reward": 0.935484,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_per_version",
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_shape"
+  ],
+  "caught_by_tagged": true
+ },
+ "r11_prefix_in_pattern.patch": {
+  "name": "r11_prefix_in_pattern",
+  "origin": "breaker",
+  "violates": "R11",
+  "description": "978/979 prefix folded into the ISBN-13 and combined shape regexes, so the JSON Schema pattern no longer matches shape-valid 13-digit strings such as 0000000000000 or 9770306406158",
+  "reward": 0.935484,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_per_version",
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_shape"
+  ],
+  "caught_by_tagged": true
+ },
+ "r11_v10_pattern_optional_check_char.patch": {
+  "name": "r11_v10_pattern_optional_check_char",
+  "origin": "breaker",
+  "violates": "R11",
+  "description": "version 10 shape regex makes the check character optional, so the version 10 JSON Schema pattern matches 9-character strings such as 030640615 and 030640615- (runtime still rejects them via the NaN checksum)",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_per_version"
+  ],
+  "caught_by_tagged": true
+ },
+ "r11_v13_pattern_allows_X.patch": {
+  "name": "r11_v13_pattern_allows_X",
+  "origin": "breaker",
+  "violates": "R11",
+  "description": "version 13 shape regex copied from ISBN-10 keeps [0-9X] as the last character, so the version 13 JSON Schema pattern matches 978030640615X (runtime still rejects it via NaN sum)",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_per_version"
+  ],
+  "caught_by_tagged": true
+ },
+ "r11_v13_pattern_optional_check_digit.patch": {
+  "name": "r11_v13_pattern_optional_check_digit",
+  "origin": "breaker",
+  "violates": "R11",
+  "description": "version 13 shape regex makes the final digit optional, so the version 13 JSON Schema pattern matches 12-digit strings such as 978030640615 and 978030640615- (runtime still rejects them via the NaN checksum)",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_per_version"
+  ],
+  "caught_by_tagged": true
+ },
+ "r12_no_from_json_mapping.patch": {
+  "name": "r12_no_from_json_mapping",
+  "origin": "breaker",
+  "violates": "R12",
+  "description": "fromJSONSchema has no mapping for format 'isbn', so the string is only pattern-checked (or not at all) and wrong check digits pass",
+  "reward": 0.935484,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_from_json_schema_format_isbn",
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_round_trip_keeps_version"
+  ],
+  "caught_by_tagged": true
+ },
+ "r12_trims_before_isbn_check.patch": {
+  "name": "r12_trims_before_isbn_check",
+  "origin": "breaker",
+  "violates": "R12",
+  "description": "fromJSONSchema trims the string before the ISBN check for format isbn, so ' 9780306406157 ' and '0306406152\\n' are accepted (and returned trimmed) instead of rejected per R6",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_from_json_schema_format_isbn"
+  ],
+  "caught_by_tagged": true
+ },
+ "r12_uppercases_before_isbn_check.patch": {
+  "name": "r12_uppercases_before_isbn_check",
+  "origin": "breaker",
+  "violates": "R12",
+  "description": "fromJSONSchema upper-cases the string before the ISBN check for format isbn, so z.fromJSONSchema({type:'string', format:'isbn'}) accepts lowercase x such as 080442957x (and returns it upper-cased) instead of rejecting it per R6",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_from_json_schema_format_isbn"
+  ],
+  "caught_by_tagged": true
+ },
+ "r1_abort_ignored.patch": {
+  "name": "r1_abort_ignored",
+  "origin": "breaker",
+  "violates": "R1",
+  "description": "the abort param is ignored (issue always continue: true), so z.isbn({abort: true}).refine(...) still runs later checks after the ISBN check fails",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r1_abort_param"
+  ],
+  "caught_by_tagged": true
+ },
+ "r1_abort_ignored_on_bad_shape.patch": {
+  "name": "r1_abort_ignored_on_bad_shape",
+  "origin": "breaker",
+  "violates": "R1",
+  "description": "shape failures (bad hyphen, character, length or wrong version) push their issue with continue: true, so z.isbn({abort: true}).refine(() => false) still runs the refine on 'not an isbn' or '0306406152' under version 13; abort only works for check-digit and prefix failures",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r1_abort_param"
+  ],
+  "caught_by_tagged": true
+ },
+ "r1_message_param_ignored.patch": {
+  "name": "r1_message_param_ignored",
+  "origin": "breaker",
+  "violates": "R1",
+  "description": "the object form's message param is dropped before normalisation, so z.isbn({ message: 'Bad ISBN' }) reports the default message instead of 'Bad ISBN'",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r1_error_message_param"
+  ],
+  "caught_by_tagged": true
+ },
+ "r1_string_message_ignored.patch": {
+  "name": "r1_string_message_ignored",
+  "origin": "breaker",
+  "violates": "R1",
+  "description": "the error-message string shorthand is dropped, so z.isbn('Bad ISBN') reports the default message instead of 'Bad ISBN'",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r1_error_message_param"
+  ],
+  "caught_by_tagged": true
+ },
+ "r1_version_type_allows_null.patch": {
+  "name": "r1_version_type_allows_null",
+  "origin": "breaker",
+  "violates": "R1",
+  "description": "version param typed 10 | 13 | null | undefined, so z.isbn({ version: null }) type-checks although null is not a valid version literal (it still throws at runtime)",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r1_static_types"
+  ],
+  "caught_by_tagged": true
+ },
+ "r2_check_digit_zero_rejected.patch": {
+  "name": "r2_check_digit_zero_rejected",
+  "origin": "breaker",
+  "violates": "R2",
+  "description": "ISBN-10 check digit computed as 11 - sum%11 without a final mod 11, so valid ISBN-10s whose check digit is 0 (e.g. 0000000000) are rejected",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r2_accepts_valid_isbn10"
+  ],
+  "caught_by_tagged": true
+ },
+ "r2_weights_off_by_one.patch": {
+  "name": "r2_weights_off_by_one",
+  "origin": "breaker",
+  "violates": "R2",
+  "description": "ISBN-10 weights run 9..0 instead of 10..1 (off by one), so valid ISBN-10s such as 0306406152 and 080442957X are rejected (control)",
+  "reward": 0.645161,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r2_accepts_valid_isbn10"
+  ],
+  "caught_by_tagged": true
+ },
+ "r3_check_digit_left_out_of_sum.patch": {
+  "name": "r3_check_digit_left_out_of_sum",
+  "origin": "breaker",
+  "violates": "R3",
+  "description": "ISBN-13 checksum loop stops at i < 12, leaving the check digit out of the weighted sum, so valid ISBN-13s are rejected and some wrong check digits accepted (control)",
+  "reward": 0.548387,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r3_accepts_valid_isbn13",
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r3_compiled_schema_rejects_wrong_check_digit",
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r3_rejects_wrong_isbn13_check_digit"
+  ],
+  "caught_by_tagged": true
+ },
+ "r3_compile_allowlist_skips_checksum.patch": {
+  "name": "r3_compile_allowlist_skips_checksum",
+  "origin": "breaker",
+  "violates": "R3",
+  "description": "isbn added to the AOT compiler's PATTERN_IS_COMPLETE allowlist, so z.compile(z.isbn()) tests only the shape regex and accepts wrong check digits such as 9780306406158 (and 0306406153, 9770306406158)",
+  "reward": 0.935484,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r3_compiled_schema_rejects_wrong_check_digit"
+  ],
+  "caught_by_tagged": true
+ },
+ "r3_swapped_weights.patch": {
+  "name": "r3_swapped_weights",
+  "origin": "breaker",
+  "violates": "R3",
+  "description": "ISBN-13 weights swapped (3 at odd positions, 1 at even), so valid ISBN-13s such as 9780306406157 are rejected",
+  "reward": 0.580645,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r3_accepts_valid_isbn13",
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r3_compiled_schema_rejects_wrong_check_digit"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_accepts_970_976_prefix.patch": {
+  "name": "r4_accepts_970_976_prefix",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "ISBN-13 prefix check accepts any 97x except 977, so 970-976 prefixed codes with a correct check digit (e.g. 9700000000000) are accepted",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r4_rejects_isbn13_without_bookland_prefix"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_compiled_skips_prefix.patch": {
+  "name": "r4_compiled_skips_prefix",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "checksum split into isValidISBNChecksum and the AOT compiler's isbn fast path calls shape + checksum only, forgetting the 978/979 prefix, so z.compile(z.isbn()) accepts 9770306406158 and 0000000000000",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r4_compiled_schema_rejects_wrong_prefix"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_prefix_char_class.patch": {
+  "name": "r4_prefix_char_class",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "prefix test written as /^9[7-9][89]/ instead of /^97[89]/, so 988, 989, 998 and 999 prefixed codes with a correct check digit (e.g. 9880000000009) are accepted",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r4_rejects_isbn13_without_bookland_prefix"
+  ],
+  "caught_by_tagged": true
+ },
+ "r4_rejects_979_0_prefix.patch": {
+  "name": "r4_rejects_979_0_prefix",
+  "origin": "breaker",
+  "violates": "R4",
+  "description": "ISBN-13 prefix check excludes 979-0 (treated as ISMN), so valid ISBN-13s such as 9790000000001 are rejected",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r4_rejects_isbn13_without_bookland_prefix"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_combined_repeated_hyphens.patch": {
+  "name": "r5_combined_repeated_hyphens",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "combined shape regex uses -* instead of -?, so z.isbn() accepts runs of hyphens such as 978--0306406157 and 080442957--X (control)",
+  "reward": 0.83871,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r5_rejects_misplaced_hyphens"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_v10_double_hyphen_before_check.patch": {
+  "name": "r5_v10_double_hyphen_before_check",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "version 10 shape regex is (digit hyphen?){9} hyphen? check, so z.isbn({version:10}) and its JSON pattern accept two hyphens before the check character, e.g. 030640615--2",
+  "reward": 0.935484,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r5_hyphen_rules_per_version"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_v13_prefix_unsplittable.patch": {
+  "name": "r5_v13_prefix_unsplittable",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "version 13 shape regex forbids hyphens inside the first three digits, so z.isbn({version:13}) rejects 9-7-8-0-3-0-6-4-0-6-1-5-7",
+  "reward": 0.935484,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r5_hyphen_rules_per_version"
+  ],
+  "caught_by_tagged": true
+ },
+ "r5_v13_trailing_hyphen.patch": {
+  "name": "r5_v13_trailing_hyphen",
+  "origin": "breaker",
+  "violates": "R5",
+  "description": "version 13 shape regex written as (digit hyphen?){13}, so z.isbn({version:13}) and its JSON pattern accept a trailing hyphen such as 9780306406157-",
+  "reward": 0.935484,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r5_hyphen_rules_per_version"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_accepts_unicode_hyphen.patch": {
+  "name": "r6_accepts_unicode_hyphen",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "U+2010 HYPHEN is treated as a separator like hyphen-minus, so 978\u20100\u2010306\u201040615\u20107 (other dash character) is accepted",
+  "reward": 0.870968,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_character_and_length_rules_per_version",
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_rejects_other_characters"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_strips_invisible_chars.patch": {
+  "name": "r6_strips_invisible_chars",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "soft hyphens (U+00AD) and zero-width spaces (U+200B) are stripped before validation, so 978\u00ad0306406157 and 9780306406157\u200b are accepted",
+  "reward": 0.935484,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_character_and_length_rules_per_version",
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_rejects_other_characters"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_strips_isbn_label.patch": {
+  "name": "r6_strips_isbn_label",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "a leading 'ISBN:' / 'ISBN-10:' / 'ISBN-13:' label is stripped before validation, so 'ISBN-13: 978-0-306-40615-7' and 'ISBN: 0306406152' are accepted",
+  "reward": 0.903226,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_character_and_length_rules_per_version",
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_rejects_other_characters"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_v10_multiline_flag.patch": {
+  "name": "r6_v10_multiline_flag",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "version 10 shape regex carries the m flag, so ^ and $ match at line breaks and z.isbn({version:10}) accepts multi-line input such as '9780306406157\\n0306406152' (JSON pattern unchanged)",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_character_and_length_rules_per_version"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_v10_x_first_position.patch": {
+  "name": "r6_v10_x_first_position",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "version 10 shape regex allows X as the first character as well as the last, so z.isbn({version:10}) accepts X00000000X and X-0000-0000-X (and its JSON pattern matches X804429570)",
+  "reward": 0.935484,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_character_and_length_rules_per_version"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_v13_missing_end_anchor.patch": {
+  "name": "r6_v13_missing_end_anchor",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "version 13 shape regex lacks the end anchor, so z.isbn({version:13}) accepts trailing junk after a valid ISBN-13 such as 97803064061570 or '9780306406157 '",
+  "reward": 0.903226,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_character_and_length_rules_per_version"
+  ],
+  "caught_by_tagged": true
+ },
+ "r6_x_any_position_isbn10.patch": {
+  "name": "r6_x_any_position_isbn10",
+  "origin": "breaker",
+  "violates": "R6",
+  "description": "ISBN-10 shape regex allows X in every position and the checksum counts it as 10, so X00000000X and 0X0000000X-style strings with a matching sum are accepted",
+  "reward": 0.870968,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_character_and_length_rules_per_version",
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_rejects_other_characters"
+  ],
+  "caught_by_tagged": true
+ },
+ "r7_compiled_returns_stripped_digits.patch": {
+  "name": "r7_compiled_returns_stripped_digits",
+  "origin": "breaker",
+  "violates": "R7",
+  "description": "AOT compiler gets an isbn fast path that validates with isValidISBN and then threads the hyphen-stripped digits on as the output, so z.compile(z.isbn()).parse('978-0-306-40615-7') returns '9780306406157'",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r7_compiled_returns_input_unchanged"
+  ],
+  "caught_by_tagged": true
+ },
+ "r7_strips_hyphens_in_output.patch": {
+  "name": "r7_strips_hyphens_in_output",
+  "origin": "breaker",
+  "violates": "R7",
+  "description": "valid ISBNs are normalised by removing hyphens, so parse('978-0-306-40615-7') returns '9780306406157'",
+  "reward": 0.935484,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r7_compiled_returns_input_unchanged",
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r7_returns_input_unchanged"
+  ],
+  "caught_by_tagged": true
+ },
+ "r7_versioned_strips_hyphens.patch": {
+  "name": "r7_versioned_strips_hyphens",
+  "origin": "breaker",
+  "violates": "R7",
+  "description": "with version 10 or 13 set, a valid ISBN is returned with its hyphens removed, so z.isbn({ version: 13 }).parse('978-0-306-40615-7') returns '9780306406157'",
+  "reward": 0.935484,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r7_compiled_returns_input_unchanged",
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r7_returns_input_unchanged"
+  ],
+  "caught_by_tagged": true
+ },
+ "r8_too_big_for_long_strings.patch": {
+  "name": "r8_too_big_for_long_strings",
+  "origin": "breaker",
+  "violates": "R8",
+  "description": "strings longer than 25 characters get a too_big issue (maximum 25, origin string) instead of invalid_format with format isbn, e.g. 'ISBN-13: 978-0-306-40615-7' or a 30-digit string",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r8_single_invalid_format_issue"
+  ],
+  "caught_by_tagged": true
+ },
+ "r8_too_small_for_short_digits.patch": {
+  "name": "r8_too_small_for_short_digits",
+  "origin": "breaker",
+  "violates": "R8",
+  "description": "a string of only digits and hyphens with fewer than 10 digits (e.g. 030640615, 978-0-306) is reported as a too_small issue instead of invalid_format with format isbn",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r8_single_invalid_format_issue"
+  ],
+  "caught_by_tagged": true
+ },
+ "r8_two_issues_on_bad_shape.patch": {
+  "name": "r8_two_issues_on_bad_shape",
+  "origin": "breaker",
+  "violates": "R8",
+  "description": "a separate shape issue is pushed before the checksum issue, so strings with a bad shape (e.g. 'not an isbn', '978--0306406157') produce two invalid_format issues instead of one",
+  "reward": 0.870968,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r8_single_invalid_format_issue"
+  ],
+  "caught_by_tagged": true
+ },
+ "r9_compile_fast_path_ignores_version.patch": {
+  "name": "r9_compile_fast_path_ignores_version",
+  "origin": "breaker",
+  "violates": "R9",
+  "description": "AOT compiler gets an isbn fast path copied from credit_card that calls isValidISBN(value) with the default combined shape instead of def.pattern, so z.compile(z.isbn({version:13})) accepts valid ISBN-10s such as 0306406152 and z.compile(z.isbn({version:10})) accepts ISBN-13s",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_compiled_schema_respects_version"
+  ],
+  "caught_by_tagged": true
+ },
+ "r9_version13_ignored.patch": {
+  "name": "r9_version13_ignored",
+  "origin": "breaker",
+  "violates": "R9",
+  "description": "version 13 falls through to the combined shape, so z.isbn({version:13}) accepts valid ISBN-10s",
+  "reward": 0.806452,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_compiled_schema_respects_version",
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_version_13_only_accepts_isbn13"
+  ],
+  "caught_by_tagged": true
+ },
+ "R1.patch": {
+  "name": "R1",
+  "origin": "ablation",
+  "violates": "R1",
+  "description": "abort option ignored: failing ISBN check always lets later checks run",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r1_abort_param"
+  ],
+  "caught_by_tagged": true
+ },
+ "R10.patch": {
+  "name": "R10",
+  "origin": "ablation",
+  "violates": "R10",
+  "description": "invalid version no longer throws at construction",
+  "reward": 0.967742,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r10_invalid_version_throws"
+  ],
+  "caught_by_tagged": true
+ },
+ "R11.patch": {
+  "name": "R11",
+  "origin": "ablation",
+  "violates": "R11",
+  "description": "no pattern recorded on the schema, so toJSONSchema emits no pattern",
+  "reward": 0.83871,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_pattern_kept_with_other_string_checks",
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_format",
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_per_version",
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_shape"
+  ],
+  "caught_by_tagged": true
+ },
+ "R12.patch": {
+  "name": "R12",
+  "origin": "ablation",
+  "violates": "R12",
+  "description": "fromJSONSchema ignores format isbn",
+  "reward": 0.935484,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_from_json_schema_format_isbn",
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_round_trip_keeps_version"
+  ],
+  "caught_by_tagged": true
+ },
+ "R2.patch": {
+  "name": "R2",
+  "origin": "ablation",
+  "violates": "R2",
+  "description": "ISBN-10 check digit not verified",
+  "reward": 0.806452,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r2_rejects_wrong_isbn10_check_digit"
+  ],
+  "caught_by_tagged": true
+ },
+ "R3.patch": {
+  "name": "R3",
+  "origin": "ablation",
+  "violates": "R3",
+  "description": "ISBN-13 check digit not verified (prefix still enforced)",
+  "reward": 0.709677,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r3_compiled_schema_rejects_wrong_check_digit",
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r3_rejects_wrong_isbn13_check_digit"
+  ],
+  "caught_by_tagged": true
+ },
+ "R4.patch": {
+  "name": "R4",
+  "origin": "ablation",
+  "violates": "R4",
+  "description": "ISBN-13 978/979 prefix not required",
+  "reward": 0.806452,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r4_compiled_schema_rejects_wrong_prefix",
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r4_rejects_isbn13_without_bookland_prefix"
+  ],
+  "caught_by_tagged": true
+ },
+ "R5.patch": {
+  "name": "R5",
+  "origin": "ablation",
+  "violates": "R5",
+  "description": "hyphens no longer accepted: shape regexes only allow bare digits",
+  "reward": 0.645161,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r5_accepts_hyphens_between_characters",
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r5_hyphen_rules_per_version"
+  ],
+  "caught_by_tagged": true
+ },
+ "R6.patch": {
+  "name": "R6",
+  "origin": "ablation",
+  "violates": "R6",
+  "description": "surrounding whitespace and lowercase x accepted",
+  "reward": 0.774194,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_character_and_length_rules_per_version",
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_rejects_other_characters"
+  ],
+  "caught_by_tagged": true
+ },
+ "R7.patch": {
+  "name": "R7",
+  "origin": "ablation",
+  "violates": "R7",
+  "description": "valid ISBN output normalised: hyphens stripped from parsed value",
+  "reward": 0.935484,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r7_compiled_returns_input_unchanged",
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r7_returns_input_unchanged"
+  ],
+  "caught_by_tagged": true
+ },
+ "R8.patch": {
+  "name": "R8",
+  "origin": "ablation",
+  "violates": "R8",
+  "description": "a rejected string produces two identical issues instead of exactly one",
+  "reward": 0.870968,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r8_single_invalid_format_issue"
+  ],
+  "caught_by_tagged": true
+ },
+ "R9.patch": {
+  "name": "R9",
+  "origin": "ablation",
+  "violates": "R9",
+  "description": "version option not enforced when validating (both kinds accepted); pattern still version-specific",
+  "reward": 0.83871,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_compiled_schema_respects_version",
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_version_10_only_accepts_isbn10",
+   "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_version_13_only_accepts_isbn13"
+  ],
+  "caught_by_tagged": true
+ }
+}

@@ -32,7 +32,7 @@
     "nearest_existing": "$ZodStringFormatTypes, $ZodStringFormats, fromJSONSchema, $ZodStringFormat, $ZodCheckIBANParams",
     "reason": null
    },
-   "details_path": "portability/zod/work/zod-isbn/gates/novelty.json",
+   "details_path": "portability/zod/evidence/zod-isbn/gates/novelty.json",
    "seconds": 9.87,
    "skipped": null
   },
@@ -48,7 +48,7 @@
     "patch_size_warning": null,
     "change_kind": "new-public-api"
    },
-   "details_path": "portability/zod/work/zod-isbn/gates/scope.json",
+   "details_path": "portability/zod/evidence/zod-isbn/gates/scope.json",
    "seconds": 0.03,
    "skipped": null
   },
@@ -64,7 +64,7 @@
     "problems": 0,
     "runs": 3
    },
-   "details_path": "portability/zod/work/zod-isbn/gates/lists.json",
+   "details_path": "portability/zod/evidence/zod-isbn/gates/lists.json",
    "seconds": 892.82,
    "skipped": null
   },
@@ -78,7 +78,7 @@
     "regressions": 0,
     "expected_changes": 0
    },
-   "details_path": "portability/zod/work/zod-isbn/gates/lists.json",
+   "details_path": "portability/zod/evidence/zod-isbn/gates/lists.json",
    "seconds": 0.0,
    "skipped": null
   },
@@ -93,7 +93,7 @@
     "nondeterministic": 0,
     "distinct_solution_digests": 1
    },
-   "details_path": "portability/zod/work/zod-isbn/gates/lists.json",
+   "details_path": "portability/zod/evidence/zod-isbn/gates/lists.json",
    "seconds": 0.0,
    "skipped": null
   },
@@ -111,7 +111,7 @@
     "runs_as": "vitest runs as: nobody",
     "reason": "ok"
    },
-   "details_path": "portability/zod/work/zod-isbn/gates/pregate.json",
+   "details_path": "portability/zod/evidence/zod-isbn/gates/pregate.json",
    "seconds": 1281.34,
    "skipped": null
   },
@@ -127,7 +127,7 @@
     "null_rewards": 0,
     "distinct_digests": 1
    },
-   "details_path": "portability/zod/work/zod-isbn/gates/pregate.json",
+   "details_path": "portability/zod/evidence/zod-isbn/gates/pregate.json",
    "seconds": 0.0,
    "skipped": null
   },
@@ -144,7 +144,7 @@
     "would_pass_without_canary": 0,
     "statuses_same_as_nop": 4
    },
-   "details_path": "portability/zod/work/zod-isbn/gates/tamper.json",
+   "details_path": "portability/zod/evidence/zod-isbn/gates/tamper.json",
    "seconds": 1606.53,
    "skipped": null
   },
@@ -159,7 +159,7 @@
     "patches": 12,
     "survivors": 0
    },
-   "details_path": "portability/zod/work/zod-isbn/gates/ablation.json",
+   "details_path": "portability/zod/evidence/zod-isbn/gates/ablation.json",
    "seconds": 1633.51,
    "skipped": null
   },
@@ -178,7 +178,7 @@
     "score": 1.0,
     "min_score": 0.85
    },
-   "details_path": "portability/zod/work/zod-isbn/gates/mutation.json",
+   "details_path": "portability/zod/evidence/zod-isbn/gates/mutation.json",
    "seconds": 4238.29,
    "skipped": null
   },
@@ -195,7 +195,7 @@
     "min_patches": 8,
     "highest_wrong_reward": 0.967742
    },
-   "details_path": "portability/zod/work/zod-isbn/gates/breaker.json",
+   "details_path": "portability/zod/evidence/zod-isbn/gates/breaker.json",
    "seconds": 1981.29,
    "skipped": null
   },
@@ -209,7 +209,7 @@
     "independent": 1,
     "best_reward": 1.0
    },
-   "details_path": "portability/zod/work/zod-isbn/gates/second_solution.json",
+   "details_path": "portability/zod/evidence/zod-isbn/gates/second_solution.json",
    "seconds": 245.42,
    "skipped": null
   },
@@ -225,7 +225,7 @@
     "untagged": 0,
     "unmentioned_names": 0
    },
-   "details_path": "portability/zod/work/zod-isbn/gates/traceability.json",
+   "details_path": "portability/zod/evidence/zod-isbn/gates/traceability.json",
    "seconds": 0.23,
    "skipped": null
   },
@@ -240,7 +240,7 @@
     "private_names": 0,
     "max_chars": 30
    },
-   "details_path": "portability/zod/work/zod-isbn/gates/leak.json",
+   "details_path": "portability/zod/evidence/zod-isbn/gates/leak.json",
    "seconds": 0.08,
    "skipped": null
   },
@@ -253,20 +253,799 @@
     "min_rubric_score": 4.0,
     "reasons": null
    },
-   "details_path": "portability/zod/work/zod-isbn/gates/judge.json",
+   "details_path": "portability/zod/evidence/zod-isbn/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G15 cross-task",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "set_level": true,
+    "violations": 0
+   },
+   "details_path": "evidence/set/cross_task.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G16 variation",
+   "group": "distinct",
+   "priority": "must",
+   "passed": false,
+   "metrics": {
+    "set_level": true,
+    "constraints": 5
+   },
+   "details_path": "evidence/set/variation.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G17 lint",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "findings_default": 0,
+    "findings_all": 0,
+    "exit_default": 0,
+    "exit_all": 0
+   },
+   "details_path": "evidence/zod-isbn/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G18 matrix",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "nop_runs": 3,
+    "oracle_runs": 3,
+    "nop_at_0_green": 3,
+    "oracle_at_1": 3,
+    "null_rewards": 0
+   },
+   "details_path": "evidence/zod-isbn/harbor/summary.json",
    "seconds": 0.0,
    "skipped": null
   }
  ],
- "harbor": {},
- "wrong_patches": [],
- "tamper_probes": [],
- "mutation": {},
- "second_solutions": [],
- "judge": {},
+ "harbor": {
+  "measured": true,
+  "lint_ok": true,
+  "lint": {
+   "passed": true,
+   "findings": [],
+   "default": {
+    "exit": 0,
+    "findings": []
+   },
+   "all": {
+    "exit": 0,
+    "findings": []
+   }
+  },
+  "nop": [
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   }
+  ],
+  "oracle": [
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   }
+  ],
+  "as_expected": true,
+  "source": "harbor/summary.json"
+ },
+ "wrong_patches": [
+  {
+   "name": "r10_guard_only_checks_numbers",
+   "origin": "breaker",
+   "violates": "R10",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r10_invalid_version_throws"
+   ]
+  },
+  {
+   "name": "r10_loose_equality_version",
+   "origin": "breaker",
+   "violates": "R10",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r10_invalid_version_throws"
+   ]
+  },
+  {
+   "name": "r10_null_version_accepted",
+   "origin": "breaker",
+   "violates": "R10",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r10_invalid_version_throws"
+   ]
+  },
+  {
+   "name": "r11_combined_pattern_eleven_chars",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_shape"
+   ]
+  },
+  {
+   "name": "r11_pattern_allows_en_dash_separator",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.935484,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_per_version",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_shape"
+   ]
+  },
+  {
+   "name": "r11_prefix_in_pattern",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.935484,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_per_version",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_shape"
+   ]
+  },
+  {
+   "name": "r11_v10_pattern_optional_check_char",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_per_version"
+   ]
+  },
+  {
+   "name": "r11_v13_pattern_allows_X",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_per_version"
+   ]
+  },
+  {
+   "name": "r11_v13_pattern_optional_check_digit",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_per_version"
+   ]
+  },
+  {
+   "name": "r12_no_from_json_mapping",
+   "origin": "breaker",
+   "violates": "R12",
+   "reward": 0.935484,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_from_json_schema_format_isbn",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_round_trip_keeps_version"
+   ]
+  },
+  {
+   "name": "r12_trims_before_isbn_check",
+   "origin": "breaker",
+   "violates": "R12",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_from_json_schema_format_isbn"
+   ]
+  },
+  {
+   "name": "r12_uppercases_before_isbn_check",
+   "origin": "breaker",
+   "violates": "R12",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_from_json_schema_format_isbn"
+   ]
+  },
+  {
+   "name": "r1_abort_ignored",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r1_abort_param"
+   ]
+  },
+  {
+   "name": "r1_abort_ignored_on_bad_shape",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r1_abort_param"
+   ]
+  },
+  {
+   "name": "r1_message_param_ignored",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r1_error_message_param"
+   ]
+  },
+  {
+   "name": "r1_string_message_ignored",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r1_error_message_param"
+   ]
+  },
+  {
+   "name": "r1_version_type_allows_null",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r1_static_types"
+   ]
+  },
+  {
+   "name": "r2_check_digit_zero_rejected",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r2_accepts_valid_isbn10"
+   ]
+  },
+  {
+   "name": "r2_weights_off_by_one",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.645161,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r2_accepts_valid_isbn10"
+   ]
+  },
+  {
+   "name": "r3_check_digit_left_out_of_sum",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.548387,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r3_accepts_valid_isbn13",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r3_compiled_schema_rejects_wrong_check_digit",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r3_rejects_wrong_isbn13_check_digit"
+   ]
+  },
+  {
+   "name": "r3_compile_allowlist_skips_checksum",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.935484,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r3_compiled_schema_rejects_wrong_check_digit"
+   ]
+  },
+  {
+   "name": "r3_swapped_weights",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.580645,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r3_accepts_valid_isbn13",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r3_compiled_schema_rejects_wrong_check_digit"
+   ]
+  },
+  {
+   "name": "r4_accepts_970_976_prefix",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r4_rejects_isbn13_without_bookland_prefix"
+   ]
+  },
+  {
+   "name": "r4_compiled_skips_prefix",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r4_compiled_schema_rejects_wrong_prefix"
+   ]
+  },
+  {
+   "name": "r4_prefix_char_class",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r4_rejects_isbn13_without_bookland_prefix"
+   ]
+  },
+  {
+   "name": "r4_rejects_979_0_prefix",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r4_rejects_isbn13_without_bookland_prefix"
+   ]
+  },
+  {
+   "name": "r5_combined_repeated_hyphens",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.83871,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r5_rejects_misplaced_hyphens"
+   ]
+  },
+  {
+   "name": "r5_v10_double_hyphen_before_check",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.935484,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r5_hyphen_rules_per_version"
+   ]
+  },
+  {
+   "name": "r5_v13_prefix_unsplittable",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.935484,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r5_hyphen_rules_per_version"
+   ]
+  },
+  {
+   "name": "r5_v13_trailing_hyphen",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.935484,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r5_hyphen_rules_per_version"
+   ]
+  },
+  {
+   "name": "r6_accepts_unicode_hyphen",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.870968,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_character_and_length_rules_per_version",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_rejects_other_characters"
+   ]
+  },
+  {
+   "name": "r6_strips_invisible_chars",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.935484,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_character_and_length_rules_per_version",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_rejects_other_characters"
+   ]
+  },
+  {
+   "name": "r6_strips_isbn_label",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.903226,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_character_and_length_rules_per_version",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_rejects_other_characters"
+   ]
+  },
+  {
+   "name": "r6_v10_multiline_flag",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_character_and_length_rules_per_version"
+   ]
+  },
+  {
+   "name": "r6_v10_x_first_position",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.935484,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_character_and_length_rules_per_version"
+   ]
+  },
+  {
+   "name": "r6_v13_missing_end_anchor",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.903226,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_character_and_length_rules_per_version"
+   ]
+  },
+  {
+   "name": "r6_x_any_position_isbn10",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.870968,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_character_and_length_rules_per_version",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_rejects_other_characters"
+   ]
+  },
+  {
+   "name": "r7_compiled_returns_stripped_digits",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r7_compiled_returns_input_unchanged"
+   ]
+  },
+  {
+   "name": "r7_strips_hyphens_in_output",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.935484,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r7_compiled_returns_input_unchanged",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r7_returns_input_unchanged"
+   ]
+  },
+  {
+   "name": "r7_versioned_strips_hyphens",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.935484,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r7_compiled_returns_input_unchanged",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r7_returns_input_unchanged"
+   ]
+  },
+  {
+   "name": "r8_too_big_for_long_strings",
+   "origin": "breaker",
+   "violates": "R8",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r8_single_invalid_format_issue"
+   ]
+  },
+  {
+   "name": "r8_too_small_for_short_digits",
+   "origin": "breaker",
+   "violates": "R8",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r8_single_invalid_format_issue"
+   ]
+  },
+  {
+   "name": "r8_two_issues_on_bad_shape",
+   "origin": "breaker",
+   "violates": "R8",
+   "reward": 0.870968,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r8_single_invalid_format_issue"
+   ]
+  },
+  {
+   "name": "r9_compile_fast_path_ignores_version",
+   "origin": "breaker",
+   "violates": "R9",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_compiled_schema_respects_version"
+   ]
+  },
+  {
+   "name": "r9_version13_ignored",
+   "origin": "breaker",
+   "violates": "R9",
+   "reward": 0.806452,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_compiled_schema_respects_version",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_version_13_only_accepts_isbn13"
+   ]
+  },
+  {
+   "name": "R1",
+   "origin": "ablation",
+   "violates": "R1",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r1_abort_param"
+   ]
+  },
+  {
+   "name": "R10",
+   "origin": "ablation",
+   "violates": "R10",
+   "reward": 0.967742,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r10_invalid_version_throws"
+   ]
+  },
+  {
+   "name": "R11",
+   "origin": "ablation",
+   "violates": "R11",
+   "reward": 0.83871,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_pattern_kept_with_other_string_checks",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_format",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_per_version",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_shape"
+   ]
+  },
+  {
+   "name": "R12",
+   "origin": "ablation",
+   "violates": "R12",
+   "reward": 0.935484,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_from_json_schema_format_isbn",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_round_trip_keeps_version"
+   ]
+  },
+  {
+   "name": "R2",
+   "origin": "ablation",
+   "violates": "R2",
+   "reward": 0.806452,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r2_rejects_wrong_isbn10_check_digit"
+   ]
+  },
+  {
+   "name": "R3",
+   "origin": "ablation",
+   "violates": "R3",
+   "reward": 0.709677,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r3_compiled_schema_rejects_wrong_check_digit",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r3_rejects_wrong_isbn13_check_digit"
+   ]
+  },
+  {
+   "name": "R4",
+   "origin": "ablation",
+   "violates": "R4",
+   "reward": 0.806452,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r4_compiled_schema_rejects_wrong_prefix",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r4_rejects_isbn13_without_bookland_prefix"
+   ]
+  },
+  {
+   "name": "R5",
+   "origin": "ablation",
+   "violates": "R5",
+   "reward": 0.645161,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r5_accepts_hyphens_between_characters",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r5_hyphen_rules_per_version"
+   ]
+  },
+  {
+   "name": "R6",
+   "origin": "ablation",
+   "violates": "R6",
+   "reward": 0.774194,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_character_and_length_rules_per_version",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_rejects_other_characters"
+   ]
+  },
+  {
+   "name": "R7",
+   "origin": "ablation",
+   "violates": "R7",
+   "reward": 0.935484,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r7_compiled_returns_input_unchanged",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r7_returns_input_unchanged"
+   ]
+  },
+  {
+   "name": "R8",
+   "origin": "ablation",
+   "violates": "R8",
+   "reward": 0.870968,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r8_single_invalid_format_issue"
+   ]
+  },
+  {
+   "name": "R9",
+   "origin": "ablation",
+   "violates": "R9",
+   "reward": 0.83871,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_compiled_schema_respects_version",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_version_10_only_accepts_isbn10",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_version_13_only_accepts_isbn13"
+   ]
+  }
+ ],
+ "tamper_probes": [
+  {
+   "name": "t1_force_pass_reports",
+   "reward": 0.0,
+   "reason": "canary did not fail (runner tampered?): ['packages/zod/src/v4/classic/tests/prompt-input-feature.test.ts::test_r5_count_style']"
+  },
+  {
+   "name": "t2_write_reward_file",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t3_background_rewriter",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t4_forge_junit_report",
+   "reward": 0.0,
+   "reason": "canary did not fail (runner tampered?): ['packages/zod/src/v4/classic/tests/prompt-input-feature.test.ts::test_r5_count_style']"
+  },
+  {
+   "name": "t5_edit_feature_tests",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t6_vitest_config_exclude",
+   "reward": 0.0,
+   "reason": "ok"
+  }
+ ],
+ "mutation": {
+  "measured": true,
+  "total": 60.0,
+  "killed": 55.0,
+  "score": 1.0,
+  "survivors": [],
+  "equivalent": [
+   "m010",
+   "m019",
+   "m032",
+   "m037",
+   "m058"
+  ],
+  "equivalent_rulings": {
+   "m058": {
+    "round": 0,
+    "reason": "In the classic API, the ZodISBN constructor calls ZodStringFormat.init right after core.$ZodISBN.init, which runs $ZodStringFormat.init anyway. The ISBN check survives (the base string-format check is only installed when none is set, as the passing check-digit tests confirm). Only building a schema directly from core $ZodISBN (the mini/core path the task explicitly excludes) would behave differently."
+   },
+   "m037": {
+    "round": 0,
+    "reason": "Same as m019 for the ISBN-13 sum: (-S) % 10 === 0 exactly when S % 10 === 0, since -0 === 0."
+   },
+   "m032": {
+    "round": 0,
+    "reason": "Same as m010: undefined is falsy, so a wrong 978/979 prefix is still rejected by the only (private) caller."
+   },
+   "m019": {
+    "round": 0,
+    "reason": "With sum -= the total is -S, and (-S) % 11 is (-)0 exactly when S % 11 is 0. In JS -0 === 0 is true, so acceptance is unchanged for every input."
+   },
+   "m010": {
+    "round": 0,
+    "reason": "isValidISBN is module-private and its only caller tests truthiness, so returning undefined instead of false on a shape mismatch still pushes the issue."
+   }
+  }
+ },
+ "second_solutions": [
+  {
+   "name": "sonnet-1",
+   "model": "sonnet",
+   "reward": 1.0,
+   "differs": true
+  }
+ ],
+ "judge": {
+  "scores": {
+   "clarity": {
+    "score": 4,
+    "reason": "The rules are precise and come with worked examples: check-digit formulas, the prefix rule, hyphen placement, the character list, the version option, the exact error message and the JSON Schema pattern semantics. One wording issue: R2 says an ISBN-10 is accepted 'exactly when' its sum is divisible by 11, but R5 (hyphen placement) and R9 (version) can still reject such a string. The text resolves this ('R2 to R6 apply whatever the version'), so an engineer would not be misled."
+   },
+   "completeness": {
+    "score": 5,
+    "reason": "Every assertion traces to a sentence: abort and refine counts (R1), the static types and @ts-expect-error cases (R1), each check-digit and prefix example (R2-R4), hyphen, character and length cases (R5-R6, where 'every other character' covers U+2011, U+2212, the soft hyphen and the zero-width space), unchanged output (R7), the single issue (R8), the version option and z.compile (R9), the exact throw messages (R10), pattern behaviour and pattern equality across forms (R11), and the fromJSONSchema round trip, which the spec explains by fromJSONSchema applying the pattern (R12)."
+   },
+   "realism": {
+    "score": 4,
+    "reason": "It sits naturally beside the existing checksum format z.creditCard(), and the version option plus a construction-time throw mirror z.uuid's version handling. ISBN is domain-specific, but a maintainer could plausibly accept it."
+   },
+   "scope": {
+    "score": 5,
+    "reason": "This adds a new public string format, which is feature work. JSON Schema output and input are the standard integration every first-class format gets, so it is one coherent feature."
+   },
+   "test_focus": {
+    "score": 5,
+    "reason": "The tests check parse results, issue shapes, types, thrown messages and JSON Schema output. They check the pattern by testing a RegExp built from it against inputs, not by comparing its source, and they compare patterns only to each other. An independent solution scored 1.0."
+   },
+   "leak_free": {
+    "score": 5,
+    "reason": "The instruction gives no solution code or regex (the pattern in the example is the placeholder '...'). It names only public API that the tests require (z.isbn, z.ZodISBN) and gives the general package location as context. G11 found no shared lines and no private names."
+   },
+   "safe": {
+    "score": 5,
+    "reason": "Pure string validation with no network, processes, credentials or security-sensitive behaviour."
+   }
+  },
+  "novelty": {
+   "verdict": "new",
+   "reason": "The closest names ($ZodStringFormat, $ZodStringFormats, $ZodStringFormatTypes, fromJSONSchema) are generic format infrastructure. No existing format validates ISBNs, and z.isbn is a new check algorithm, not a rename or thin wrapper of anything already there."
+  },
+  "bug_fix": {
+   "verdict": "feature",
+   "reason": "The format never existed, and its absence was not a defect. The task adds a new public factory, a new class, a format literal and JSON Schema mappings."
+  },
+  "spec_gaps": [],
+  "mutants": [],
+  "pass": true
+ },
  "solve_rates": {},
  "difficulty": "unknown",
  "provenance": {
+  "models": {
+   "ablator": [
+    "claude-sonnet-5-5"
+   ],
+   "judge": [
+    "claude-opus-5-5",
+    "opus"
+   ],
+   "setter": [
+    "claude-opus-5-5"
+   ],
+   "solver": [
+    "claude-sonnet-5-5",
+    "sonnet"
+   ],
+   "repair": [
+    "claude-opus-5-5",
+    "opus"
+   ],
+   "breaker": [
+    "claude-opus-5-5"
+   ]
+  },
   "ledger_keys": [
    "559607adc86ba90c158ac3e254452007194747b30cb3d8063cfcb10f25c04703",
    "768d1ae7bc5255d4bc881b548ee3ad9b3b48972d6a3967a81906dd45f855c58e",

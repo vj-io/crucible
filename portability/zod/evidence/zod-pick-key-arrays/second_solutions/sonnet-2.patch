@@ -1,0 +1,180 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 90a05df..a16b378 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1559,10 +1559,16 @@ export interface ZodObject<
+    */
+   merge<U extends ZodObject>(other: U): ZodObject<util.Extend<Shape, U["shape"]>, U["_zod"]["config"]>;
+ 
++  pick<const K extends readonly (keyof Shape)[]>(
++    keys: K
++  ): ZodObject<util.Flatten<Pick<Shape, K[number]>>, Config>;
+   pick<M extends util.Mask<keyof Shape>>(
+     mask: M & Record<Exclude<keyof M, keyof Shape>, never>
+   ): ZodObject<util.Flatten<Pick<Shape, Extract<keyof Shape, keyof M>>>, Config>;
+ 
++  omit<const K extends readonly (keyof Shape)[]>(
++    keys: K
++  ): ZodObject<util.Flatten<Omit<Shape, K[number]>>, Config>;
+   omit<M extends util.Mask<keyof Shape>>(
+     mask: M & Record<Exclude<keyof M, keyof Shape>, never>
+   ): ZodObject<util.Flatten<Omit<Shape, Extract<keyof Shape, keyof M>>>, Config>;
+@@ -1573,6 +1579,14 @@ export interface ZodObject<
+     },
+     Config
+   >;
++  partial<const K extends readonly (keyof Shape)[]>(
++    keys: K
++  ): ZodObject<
++    {
++      -readonly [k in keyof Shape]: k extends K[number] ? ZodOptional<Shape[k]> : Shape[k];
++    },
++    Config
++  >;
+   partial<M extends util.Mask<keyof Shape>>(
+     mask: M & Record<Exclude<keyof M, keyof Shape>, never>
+   ): ZodObject<
+@@ -1594,6 +1608,14 @@ export interface ZodObject<
+     },
+     Config
+   >;
++  exactPartial<const K extends readonly (keyof Shape)[]>(
++    keys: K
++  ): ZodObject<
++    {
++      -readonly [k in keyof Shape]: k extends K[number] ? ZodExactOptional<Shape[k]> : Shape[k];
++    },
++    Config
++  >;
+   exactPartial<M extends util.Mask<keyof Shape>>(
+     mask: M & Record<Exclude<keyof M, keyof Shape>, never>
+   ): ZodObject<
+@@ -1610,6 +1632,14 @@ export interface ZodObject<
+     },
+     Config
+   >;
++  required<const K extends readonly (keyof Shape)[]>(
++    keys: K
++  ): ZodObject<
++    {
++      -readonly [k in keyof Shape]: k extends K[number] ? ZodNonOptional<Shape[k]> : Shape[k];
++    },
++    Config
++  >;
+   required<M extends util.Mask<keyof Shape>>(
+     mask: M & Record<Exclude<keyof M, keyof Shape>, never>
+   ): ZodObject<
+@@ -1658,10 +1688,10 @@ export const ZodObject: core.$constructor<ZodObject> = /*@__PURE__*/ core.$const
+     merge(other) {
+       return util.merge(this, other);
+     },
+-    pick(mask) {
++    pick(mask: any) {
+       return util.pick(this, mask);
+     },
+-    omit(mask) {
++    omit(mask: any) {
+       return util.omit(this, mask);
+     },
+     partial(...args) {
+diff --git a/packages/zod/src/v4/core/util.ts b/packages/zod/src/v4/core/util.ts
+index 747494a..349d8b6 100644
+--- a/packages/zod/src/v4/core/util.ts
++++ b/packages/zod/src/v4/core/util.ts
+@@ -638,8 +638,17 @@ export const BIGINT_FORMAT_RANGES: Record<checks.$ZodBigIntFormats, [bigint, big
+   uint64: [/* @__PURE__*/ BigInt(0), /* @__PURE__*/ BigInt("18446744073709551615")],
+ };
+ 
++// An array of keys is read once, at call time, by index (own extra properties and `length` are not keys); duplicates collapse.
++function snapshotKeys(mask: unknown): PropertyKey[] | undefined {
++  if (!Array.isArray(mask)) return undefined;
++  const keys = new Set<PropertyKey>();
++  for (let i = 0; i < mask.length; i++) keys.add(mask[i]);
++  return [...keys];
++}
++
+ export function pick(schema: schemas.$ZodObject, mask: Record<string, unknown>): any {
+   const currDef = schema._zod.def;
++  const listed = snapshotKeys(mask);
+ 
+   const checks = currDef.checks;
+   const hasChecks = checks && checks.length > 0;
+@@ -651,11 +660,11 @@ export function pick(schema: schemas.$ZodObject, mask: Record<string, unknown>):
+     get shape() {
+       const newShape: Writeable<schemas.$ZodShape> = {};
+       // `for...in` skips symbols, so a symbol in the mask would select nothing
+-      for (const key of Reflect.ownKeys(mask)) {
++      for (const key of listed ?? Reflect.ownKeys(mask)) {
+         if (!Object.prototype.hasOwnProperty.call(currDef.shape, key)) {
+           throw new Error(`Unrecognized key: "${String(key)}"`);
+         }
+-        if (!mask[key as string]) continue;
++        if (!listed && !mask[key as string]) continue;
+         assignProp(newShape, key as string, (currDef.shape as any)[key]!);
+       }
+ 
+@@ -670,6 +679,7 @@ export function pick(schema: schemas.$ZodObject, mask: Record<string, unknown>):
+ 
+ export function omit(schema: schemas.$ZodObject, mask: object): any {
+   const currDef = schema._zod.def;
++  const listed = snapshotKeys(mask);
+ 
+   const checks = currDef.checks;
+   const hasChecks = checks && checks.length > 0;
+@@ -680,11 +690,11 @@ export function omit(schema: schemas.$ZodObject, mask: object): any {
+   const def = mergeDefs(schema._zod.def, {
+     get shape() {
+       const newShape: Writeable<schemas.$ZodShape> = { ...schema._zod.def.shape };
+-      for (const key of Reflect.ownKeys(mask)) {
++      for (const key of listed ?? Reflect.ownKeys(mask)) {
+         if (!Object.prototype.hasOwnProperty.call(currDef.shape, key)) {
+           throw new Error(`Unrecognized key: "${String(key)}"`);
+         }
+-        if (!(mask as any)[key]) continue;
++        if (!listed && !(mask as any)[key]) continue;
+ 
+         delete newShape[key as string];
+       }
+@@ -767,6 +777,7 @@ export function partial(
+   name = "partial"
+ ): any {
+   const currDef = schema._zod.def;
++  const listed = snapshotKeys(mask);
+   const checks = currDef.checks;
+   const hasChecks = checks && checks.length > 0;
+   if (hasChecks) {
+@@ -779,11 +790,11 @@ export function partial(
+       const shape: Writeable<schemas.$ZodShape> = { ...oldShape };
+ 
+       if (mask) {
+-        for (const key of Reflect.ownKeys(mask)) {
++        for (const key of listed ?? Reflect.ownKeys(mask)) {
+           if (!Object.prototype.hasOwnProperty.call(oldShape, key)) {
+             throw new Error(`Unrecognized key: "${String(key)}"`);
+           }
+-          if (!(mask as any)[key]) continue;
++          if (!listed && !(mask as any)[key]) continue;
+           // if (oldShape[key]!._zod.optin === "optional") continue;
+           (shape as any)[key] = Class
+             ? new Class({
+@@ -819,17 +830,18 @@ export function required(
+   schema: schemas.$ZodObject,
+   mask: object | undefined
+ ): any {
++  const listed = snapshotKeys(mask);
+   const def = mergeDefs(schema._zod.def, {
+     get shape() {
+       const oldShape = schema._zod.def.shape;
+       const shape: Writeable<schemas.$ZodShape> = { ...oldShape };
+ 
+       if (mask) {
+-        for (const key of Reflect.ownKeys(mask)) {
++        for (const key of listed ?? Reflect.ownKeys(mask)) {
+           if (!Object.prototype.hasOwnProperty.call(shape, key)) {
+             throw new Error(`Unrecognized key: "${String(key)}"`);
+           }
+-          if (!(mask as any)[key]) continue;
++          if (!listed && !(mask as any)[key]) continue;
+           // overwrite with non-optional
+           (shape as any)[key] = new Class({
+             type: "nonoptional",

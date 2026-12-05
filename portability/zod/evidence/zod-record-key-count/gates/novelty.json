@@ -1,0 +1,82 @@
+{
+ "probes": [
+  {
+   "probe": "\\b\\$ZodCheckKeyCount\\b",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "\"key_count\"",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "\\b_minKeys\\b",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "\\b_maxKeys\\b",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "\\b_keyCount\\b",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "expected record to have",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  }
+ ],
+ "nearest_existing": [
+  "$ZodChecks",
+  "ZodRecord",
+  "recordProcessor",
+  "$ZodCheck",
+  "$ZodRecord"
+ ],
+ "refs": {
+  "baseline": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+  "upstream_head": "HEAD"
+ },
+ "error": ""
+}

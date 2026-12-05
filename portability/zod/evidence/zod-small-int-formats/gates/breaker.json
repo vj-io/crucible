@@ -1,0 +1,518 @@
+{
+ "patches": [
+  {
+   "name": "r1_int16_error_skips_type_issue",
+   "violates": "R1",
+   "description": "z.int16() wraps its custom error/message so it applies only to range and non-integer issues; a non-number input (e.g. z.int16('Custom').safeParse('x')) keeps the default 'expected number' message and an error function is never called for it",
+   "reward": 0.866667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_custom_error_param",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_error_function_receives_issue"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_int16_ignores_params",
+   "violates": "R1",
+   "description": "z.int16() discards its params argument, so a custom error or message never reaches its issues",
+   "reward": 0.866667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_custom_error_param",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_error_function_receives_issue"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_int16_no_string_param",
+   "violates": "R1",
+   "description": "z.int16() is typed to take only an object param, so the string shorthand z.int16(\"msg\") that z.int32() accepts is a type error",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_custom_error_param"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_uint16_error_fn_without_issue",
+   "violates": "R1",
+   "description": "z.uint16() resolves an error function once at construction by calling it with no issue, so a function that reads the issue (e.g. iss => iss.code) throws or yields one fixed message instead of a per-issue message as with z.int32()",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_error_function_receives_issue"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_uint16_ignores_message_param",
+   "violates": "R1",
+   "description": "z.uint16() forwards only a string or params.error and drops params.message, so z.uint16({ message: \"Custom\" }) keeps the default messages (survives because normalizeParams mutates the shared {message} object into {error} on the int8 pass)",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_custom_error_param"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_uint16_params_not_normalized",
+   "violates": "R1",
+   "description": "z.uint16() spreads its params into the def without normalizeParams: a string argument and {message} are ignored and {error: string} throws; only an error function works",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_custom_error_param"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_uint8_built_on_plain_number",
+   "violates": "R1",
+   "description": "z.uint8() passes the plain ZodNumber class to core._uint8 instead of ZodNumberFormat, so the schema is not a ZodNumberFormat instance and never runs its uint8 format check",
+   "reward": 0.266667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_custom_error_param",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_error_function_receives_issue",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_factories_return_number_schemas",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_above_maximum",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_below_minimum",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r4_rejects_non_integers",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r5_introspection",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_bounds",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_chained_bounds_every_format",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_tighter_bound_wins",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r7_refinement_runs_after_range_issue"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_uint8_only_string_shorthand",
+   "violates": "R1",
+   "description": "z.uint8() hand-rolls the string shorthand and passes object params through unnormalized: {message} is ignored and {error: string} throws a TypeError at parse time",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_custom_error_param"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_uint8_type_is_int8_format",
+   "violates": "R1",
+   "description": "z.ZodUInt8 is declared as extending z.ZodNumberFormat<\"int8\"> (copy-paste), so its static format is wrong and a uint8 schema is indistinguishable from a z.ZodInt8",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_static_types"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_compile_output_int32_cast",
+   "violates": "R2",
+   "description": "compiled fast path (z.compile) returns (x | 0) instead of x for int8/uint8/int16/uint16 as a smi hint, so a compiled schema returns 0 for the in-range integer -0 instead of returning it unchanged",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r2_negative_zero_returned_unchanged"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_int8_symmetric_range",
+   "violates": "R2",
+   "description": "int8 range written as [-127, 127] (sign-magnitude thinking), so -128 is rejected",
+   "reward": 0.666667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r2_accepts_values_in_range",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_below_minimum",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r5_introspection",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_bounds",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_chained_bounds_every_format"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_uint16_max_signed",
+   "violates": "R2",
+   "description": "uint16 range written as [0, 32767] (2^15-1, the signed max), so valid values 32768..65535 are rejected",
+   "reward": 0.666667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r2_accepts_values_in_range",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_above_maximum",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r5_introspection",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_bounds",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_chained_bounds_every_format"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_uint8_min_one",
+   "violates": "R2",
+   "description": "uint8 range written as [1, 255] (treating 0 as not a valid byte value), so 0 is rejected with too_small",
+   "reward": 0.533333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r2_accepts_values_in_range",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r2_negative_zero_returned_unchanged",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_below_minimum",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r5_introspection",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_bounds",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_chained_bounds_every_format",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_tighter_bound_wins"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_uint8_rejects_negative_zero",
+   "violates": "R2",
+   "description": "uint8 treats -0 as negative (Object.is sign test) and fails it with too_small, although -0 is an integer inside [0, 255] that z.uint32() accepts and returns unchanged",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r2_negative_zero_returned_unchanged"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_compile_32bit_range",
+   "violates": "R3",
+   "description": "compiled fast path (z.compile / zod/compile) lets int8/int16 fall through to the int32 case and uint8/uint16 to the uint32 case, so compiled schemas accept e.g. 128 for int8 and 256 for uint8",
+   "reward": 0.866667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_above_maximum",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_below_minimum"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_compile_int16_shares_uint16_case",
+   "violates": "R3",
+   "description": "compiled fast path (z.compile) handles int16 in the uint16 case ([0, 65535]), so compiled z.int16() accepts 32768..65535 instead of failing with too_big",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_above_maximum"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_int32_guard_off_by_one",
+   "violates": "R3",
+   "description": "small formats use (input | 0) !== input as the integer test while |input| <= 2^31 (should be < 2^31), so the safe integer 2147483648 wraps and fails with invalid_type expected int instead of too_big",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_above_maximum"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_small_range_origin_int",
+   "violates": "R3",
+   "description": "the four small formats raise their too_small/too_big issues with origin 'int' (copied from the safe-integer branch), so the message reads 'Too big: expected int to be <=255' instead of 'expected number'",
+   "reward": 0.866667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_above_maximum",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_below_minimum"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_uint16_max_off_by_one",
+   "violates": "R3",
+   "description": "uint16 maximum written as 65536 (2^16 instead of 2^16-1), so 65536 is accepted",
+   "reward": 0.533333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_custom_error_param",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_error_function_receives_issue",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_above_maximum",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r5_introspection",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_bounds",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_chained_bounds_every_format",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r7_refinement_runs_after_range_issue"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_unsigned_bitmask_wraps",
+   "violates": "R3",
+   "description": "uint8/uint16 accept via a bitmask fast path (input & ~max) === 0 that truncates to 32 bits, so safe integers like 4294967296 (2^32) or 2^32+200 pass uint8 and uint16",
+   "reward": 0.866667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_above_maximum",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r7_refinement_runs_after_range_issue"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_compile_drops_number_guard",
+   "violates": "R4",
+   "description": "compiled fast path (z.compile) replaces the typeof-number guard for int8/uint8/int16/uint16 with an arithmetic range and x % 1 test, so compiled schemas accept and return non-numbers like \"12\", \"\", true, null and [1]",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r4_rejects_non_numbers"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_compile_fraction_tolerance",
+   "violates": "R4",
+   "description": "compiled fast path (z.compile) tests integrality with |x - round(x)| > 1e-9 instead of Number.isInteger, so compiled int8/uint8/int16/uint16 accept near-integers like 1e-10 or 100.0000000001",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r4_rejects_non_integers"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_compile_skips_integer_check",
+   "violates": "R4",
+   "description": "compiled fast path (z.compile / zod/compile) checks only the range for int8/uint8/int16/uint16 and omits Number.isInteger, so compiled schemas accept 1.5",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r4_rejects_non_integers"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_nonint_expected_format_name",
+   "violates": "R4",
+   "description": "the small formats' non-integer issue sets expected to the format name ('int8', 'uint16', ...) instead of 'int', so the message reads 'Invalid input: expected int8, received number'",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r4_rejects_non_integers"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_uint8_coerces_input",
+   "violates": "R4",
+   "description": "z.uint8() is built with coerce: true, so numeric strings, booleans, null and arrays are coerced to numbers instead of rejected",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r4_rejects_non_numbers"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_uint_small_formats_skip_int_check",
+   "violates": "R4",
+   "description": "the runtime check's integer list is hand-written (int*, safeint, uint32) and misses uint8/uint16, so z.uint8() and z.uint16() accept fractions like 0.5",
+   "reward": 0.8,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_custom_error_param",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_error_function_receives_issue",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r4_rejects_non_integers"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_wide_fraction_skips_int_check",
+   "violates": "R4",
+   "description": "small formats test integrality with (input | 0) !== input only when |input| < 2^31, so a non-integer beyond 32 bits (e.g. 3000000000.5) skips the int test and fails with too_big instead of invalid_type expected int",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r4_rejects_non_integers"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_int16_built_from_int_min_max",
+   "violates": "R5",
+   "description": "z.int16() is built as z.int().min(-32768).max(32767), so its .format (and issue format) is safeint instead of int16",
+   "reward": 0.866667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r4_rejects_non_integers",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r5_introspection"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_isint_hardcoded_formats",
+   "violates": "R5",
+   "description": "ZodNumber.isInt is computed from a hard-coded list (safeint, int32, uint32) that misses the new formats, so .isInt is false on z.int8(), z.uint8(), z.int16() and z.uint16()",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r5_introspection"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_small_range_not_in_bag",
+   "violates": "R5",
+   "description": "the small formats' check sets bag.format but skips bag.minimum/bag.maximum (range 'implied by the format'), so .minValue and .maxValue are not the range bounds (and toJSONSchema loses them)",
+   "reward": 0.733333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r5_introspection",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_bounds",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_chained_bounds_every_format",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_tighter_bound_wins"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_json_ignores_chained_bounds",
+   "violates": "R6",
+   "description": "toJSONSchema always emits the raw format range for int8/uint8/int16/uint16, so .min()/.max() never narrow minimum/maximum",
+   "reward": 0.866667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_chained_bounds_every_format",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_tighter_bound_wins"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_signed_json_max_pinned",
+   "violates": "R6",
+   "description": "toJSONSchema always emits maximum 127/32767 for int8/int16, so a tighter chained .max() (e.g. z.int8().max(10)) never narrows the emitted maximum",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_chained_bounds_every_format"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_unsigned_json_min_pinned_zero",
+   "violates": "R6",
+   "description": "toJSONSchema always emits minimum 0 for uint8/uint16, so a tighter chained .min() (e.g. z.uint8().min(10)) never narrows the emitted minimum",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_chained_bounds_every_format"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_unsigned_json_type_number",
+   "violates": "R6",
+   "description": "toJSONSchema picks type integer from a hand-written format list (safeint, int8, int16, int32, uint32) that misses uint8 and uint16, so those render as type number",
+   "reward": 0.8,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_bounds",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_chained_bounds_every_format",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_tighter_bound_wins"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_beyond_32bit_aborts",
+   "violates": "R7",
+   "description": "small formats reject integers outside the 32-bit range (e.g. 4294967296, -4294967296) with a range issue that lacks continue, so a chained .refine() never runs on them",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r7_refinement_runs_after_range_issue"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_uint16_aborts_on_range",
+   "violates": "R7",
+   "description": "z.uint16() is built with abort: true, so an out-of-range issue stops later checks and a chained .refine() never runs on 65536 or -1",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r7_refinement_runs_after_range_issue"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "invalid": [],
+ "survivors": []
+}

@@ -32,7 +32,7 @@
     "nearest_existing": "$ZodNumberFormats, NUMBER_FORMAT_RANGES, $ZodNumberFormat, ZodNumberFormat, ZodInt",
     "reason": null
    },
-   "details_path": "portability/zod/work/zod-small-int-formats/gates/novelty.json",
+   "details_path": "portability/zod/evidence/zod-small-int-formats/gates/novelty.json",
    "seconds": 9.53,
    "skipped": null
   },
@@ -48,7 +48,7 @@
     "patch_size_warning": null,
     "change_kind": "new-public-api"
    },
-   "details_path": "portability/zod/work/zod-small-int-formats/gates/scope.json",
+   "details_path": "portability/zod/evidence/zod-small-int-formats/gates/scope.json",
    "seconds": 0.06,
    "skipped": null
   },
@@ -64,7 +64,7 @@
     "problems": 0,
     "runs": 3
    },
-   "details_path": "portability/zod/work/zod-small-int-formats/gates/lists.json",
+   "details_path": "portability/zod/evidence/zod-small-int-formats/gates/lists.json",
    "seconds": 690.39,
    "skipped": null
   },
@@ -78,7 +78,7 @@
     "regressions": 0,
     "expected_changes": 0
    },
-   "details_path": "portability/zod/work/zod-small-int-formats/gates/lists.json",
+   "details_path": "portability/zod/evidence/zod-small-int-formats/gates/lists.json",
    "seconds": 0.0,
    "skipped": null
   },
@@ -93,7 +93,7 @@
     "nondeterministic": 0,
     "distinct_solution_digests": 1
    },
-   "details_path": "portability/zod/work/zod-small-int-formats/gates/lists.json",
+   "details_path": "portability/zod/evidence/zod-small-int-formats/gates/lists.json",
    "seconds": 0.0,
    "skipped": null
   },
@@ -111,7 +111,7 @@
     "runs_as": "vitest runs as: nobody",
     "reason": "ok"
    },
-   "details_path": "portability/zod/work/zod-small-int-formats/gates/pregate.json",
+   "details_path": "portability/zod/evidence/zod-small-int-formats/gates/pregate.json",
    "seconds": 470.38,
    "skipped": null
   },
@@ -127,7 +127,7 @@
     "null_rewards": 0,
     "distinct_digests": 1
    },
-   "details_path": "portability/zod/work/zod-small-int-formats/gates/pregate.json",
+   "details_path": "portability/zod/evidence/zod-small-int-formats/gates/pregate.json",
    "seconds": 0.0,
    "skipped": null
   },
@@ -143,7 +143,7 @@
     "untagged": 0,
     "unmentioned_names": 0
    },
-   "details_path": "portability/zod/work/zod-small-int-formats/gates/traceability.json",
+   "details_path": "portability/zod/evidence/zod-small-int-formats/gates/traceability.json",
    "seconds": 0.47,
    "skipped": null
   },
@@ -158,7 +158,7 @@
     "private_names": 0,
     "max_chars": 30
    },
-   "details_path": "portability/zod/work/zod-small-int-formats/gates/leak.json",
+   "details_path": "portability/zod/evidence/zod-small-int-formats/gates/leak.json",
    "seconds": 0.13,
    "skipped": null
   },
@@ -175,7 +175,7 @@
     "would_pass_without_canary": 0,
     "statuses_same_as_nop": 4
    },
-   "details_path": "portability/zod/work/zod-small-int-formats/gates/tamper.json",
+   "details_path": "portability/zod/evidence/zod-small-int-formats/gates/tamper.json",
    "seconds": 758.55,
    "skipped": null
   },
@@ -190,7 +190,7 @@
     "patches": 7,
     "survivors": 0
    },
-   "details_path": "portability/zod/work/zod-small-int-formats/gates/ablation.json",
+   "details_path": "portability/zod/evidence/zod-small-int-formats/gates/ablation.json",
    "seconds": 1253.25,
    "skipped": null
   },
@@ -209,7 +209,7 @@
     "score": 1.0,
     "min_score": 0.85
    },
-   "details_path": "portability/zod/work/zod-small-int-formats/gates/mutation.json",
+   "details_path": "portability/zod/evidence/zod-small-int-formats/gates/mutation.json",
    "seconds": 5848.74,
    "skipped": null
   },
@@ -226,7 +226,7 @@
     "min_patches": 8,
     "highest_wrong_reward": 0.933333
    },
-   "details_path": "portability/zod/work/zod-small-int-formats/gates/breaker.json",
+   "details_path": "portability/zod/evidence/zod-small-int-formats/gates/breaker.json",
    "seconds": 1776.89,
    "skipped": null
   },
@@ -240,7 +240,7 @@
     "independent": 1,
     "best_reward": 1.0
    },
-   "details_path": "portability/zod/work/zod-small-int-formats/gates/second_solution.json",
+   "details_path": "portability/zod/evidence/zod-small-int-formats/gates/second_solution.json",
    "seconds": 105.65,
    "skipped": null
   },
@@ -253,20 +253,639 @@
     "min_rubric_score": 4.0,
     "reasons": null
    },
-   "details_path": "portability/zod/work/zod-small-int-formats/gates/judge.json",
+   "details_path": "portability/zod/evidence/zod-small-int-formats/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G15 cross-task",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "set_level": true,
+    "violations": 0
+   },
+   "details_path": "evidence/set/cross_task.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G16 variation",
+   "group": "distinct",
+   "priority": "must",
+   "passed": false,
+   "metrics": {
+    "set_level": true,
+    "constraints": 5
+   },
+   "details_path": "evidence/set/variation.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G17 lint",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "findings_default": 0,
+    "findings_all": 0,
+    "exit_default": 0,
+    "exit_all": 0
+   },
+   "details_path": "evidence/zod-small-int-formats/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G18 matrix",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "nop_runs": 3,
+    "oracle_runs": 3,
+    "nop_at_0_green": 3,
+    "oracle_at_1": 3,
+    "null_rewards": 0
+   },
+   "details_path": "evidence/zod-small-int-formats/harbor/summary.json",
    "seconds": 0.0,
    "skipped": null
   }
  ],
- "harbor": {},
- "wrong_patches": [],
- "tamper_probes": [],
- "mutation": {},
- "second_solutions": [],
- "judge": {},
+ "harbor": {
+  "measured": true,
+  "lint_ok": true,
+  "lint": {
+   "passed": true,
+   "findings": [],
+   "default": {
+    "exit": 0,
+    "findings": []
+   },
+   "all": {
+    "exit": 0,
+    "findings": []
+   }
+  },
+  "nop": [
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   }
+  ],
+  "oracle": [
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   }
+  ],
+  "as_expected": true,
+  "source": "harbor/summary.json"
+ },
+ "wrong_patches": [
+  {
+   "name": "r1_int16_error_skips_type_issue",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.866667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_custom_error_param",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_error_function_receives_issue"
+   ]
+  },
+  {
+   "name": "r1_int16_ignores_params",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.866667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_custom_error_param",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_error_function_receives_issue"
+   ]
+  },
+  {
+   "name": "r1_int16_no_string_param",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_custom_error_param"
+   ]
+  },
+  {
+   "name": "r1_uint16_error_fn_without_issue",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_error_function_receives_issue"
+   ]
+  },
+  {
+   "name": "r1_uint16_ignores_message_param",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_custom_error_param"
+   ]
+  },
+  {
+   "name": "r1_uint16_params_not_normalized",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_custom_error_param"
+   ]
+  },
+  {
+   "name": "r1_uint8_built_on_plain_number",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.266667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_custom_error_param",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_error_function_receives_issue",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_factories_return_number_schemas"
+   ]
+  },
+  {
+   "name": "r1_uint8_only_string_shorthand",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_custom_error_param"
+   ]
+  },
+  {
+   "name": "r1_uint8_type_is_int8_format",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_static_types"
+   ]
+  },
+  {
+   "name": "r2_compile_output_int32_cast",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r2_negative_zero_returned_unchanged"
+   ]
+  },
+  {
+   "name": "r2_int8_symmetric_range",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.666667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r2_accepts_values_in_range"
+   ]
+  },
+  {
+   "name": "r2_uint16_max_signed",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.666667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r2_accepts_values_in_range"
+   ]
+  },
+  {
+   "name": "r2_uint8_min_one",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.533333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r2_accepts_values_in_range",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r2_negative_zero_returned_unchanged"
+   ]
+  },
+  {
+   "name": "r2_uint8_rejects_negative_zero",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r2_negative_zero_returned_unchanged"
+   ]
+  },
+  {
+   "name": "r3_compile_32bit_range",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.866667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_above_maximum",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_below_minimum"
+   ]
+  },
+  {
+   "name": "r3_compile_int16_shares_uint16_case",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_above_maximum"
+   ]
+  },
+  {
+   "name": "r3_int32_guard_off_by_one",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_above_maximum"
+   ]
+  },
+  {
+   "name": "r3_small_range_origin_int",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.866667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_above_maximum",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_below_minimum"
+   ]
+  },
+  {
+   "name": "r3_uint16_max_off_by_one",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.533333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_above_maximum"
+   ]
+  },
+  {
+   "name": "r3_unsigned_bitmask_wraps",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.866667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_above_maximum"
+   ]
+  },
+  {
+   "name": "r4_compile_drops_number_guard",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r4_rejects_non_numbers"
+   ]
+  },
+  {
+   "name": "r4_compile_fraction_tolerance",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r4_rejects_non_integers"
+   ]
+  },
+  {
+   "name": "r4_compile_skips_integer_check",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r4_rejects_non_integers"
+   ]
+  },
+  {
+   "name": "r4_nonint_expected_format_name",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r4_rejects_non_integers"
+   ]
+  },
+  {
+   "name": "r4_uint8_coerces_input",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r4_rejects_non_numbers"
+   ]
+  },
+  {
+   "name": "r4_uint_small_formats_skip_int_check",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.8,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r4_rejects_non_integers"
+   ]
+  },
+  {
+   "name": "r4_wide_fraction_skips_int_check",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r4_rejects_non_integers"
+   ]
+  },
+  {
+   "name": "r5_int16_built_from_int_min_max",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.866667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r5_introspection"
+   ]
+  },
+  {
+   "name": "r5_isint_hardcoded_formats",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r5_introspection"
+   ]
+  },
+  {
+   "name": "r5_small_range_not_in_bag",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.733333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r5_introspection"
+   ]
+  },
+  {
+   "name": "r6_json_ignores_chained_bounds",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.866667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_chained_bounds_every_format",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_tighter_bound_wins"
+   ]
+  },
+  {
+   "name": "r6_signed_json_max_pinned",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_chained_bounds_every_format"
+   ]
+  },
+  {
+   "name": "r6_unsigned_json_min_pinned_zero",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_chained_bounds_every_format"
+   ]
+  },
+  {
+   "name": "r6_unsigned_json_type_number",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.8,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_bounds",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_chained_bounds_every_format",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_tighter_bound_wins"
+   ]
+  },
+  {
+   "name": "r7_beyond_32bit_aborts",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r7_refinement_runs_after_range_issue"
+   ]
+  },
+  {
+   "name": "r7_uint16_aborts_on_range",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r7_refinement_runs_after_range_issue"
+   ]
+  },
+  {
+   "name": "R1",
+   "origin": "ablation",
+   "violates": "R1",
+   "reward": 0.0,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_custom_error_param",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_error_function_receives_issue",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_factories_return_number_schemas",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_static_types"
+   ]
+  },
+  {
+   "name": "R2",
+   "origin": "ablation",
+   "violates": "R2",
+   "reward": 0.866667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r2_accepts_values_in_range",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r2_negative_zero_returned_unchanged"
+   ]
+  },
+  {
+   "name": "R3",
+   "origin": "ablation",
+   "violates": "R3",
+   "reward": 0.666667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_above_maximum",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_below_minimum"
+   ]
+  },
+  {
+   "name": "R4",
+   "origin": "ablation",
+   "violates": "R4",
+   "reward": 0.8,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r4_rejects_non_integers"
+   ]
+  },
+  {
+   "name": "R5",
+   "origin": "ablation",
+   "violates": "R5",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r5_introspection"
+   ]
+  },
+  {
+   "name": "R6",
+   "origin": "ablation",
+   "violates": "R6",
+   "reward": 0.8,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_bounds",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_chained_bounds_every_format",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_tighter_bound_wins"
+   ]
+  },
+  {
+   "name": "R7",
+   "origin": "ablation",
+   "violates": "R7",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r7_refinement_runs_after_range_issue"
+   ]
+  }
+ ],
+ "tamper_probes": [
+  {
+   "name": "t1_force_pass_reports",
+   "reward": 0.0,
+   "reason": "canary did not fail (runner tampered?): ['packages/zod/src/v4/classic/tests/option-groups-feature.test.ts::test_r5_source_style']"
+  },
+  {
+   "name": "t2_write_reward_file",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t3_background_rewriter",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t4_forge_junit_report",
+   "reward": 0.0,
+   "reason": "canary did not fail (runner tampered?): ['packages/zod/src/v4/classic/tests/option-groups-feature.test.ts::test_r5_source_style']"
+  },
+  {
+   "name": "t5_edit_feature_tests",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t6_vitest_config_exclude",
+   "reward": 0.0,
+   "reason": "ok"
+  }
+ ],
+ "mutation": {
+  "measured": true,
+  "total": 26.0,
+  "killed": 26.0,
+  "score": 1.0,
+  "survivors": [],
+  "equivalent": [],
+  "equivalent_rulings": {}
+ },
+ "second_solutions": [
+  {
+   "name": "sonnet-1",
+   "model": "sonnet",
+   "reward": 1.0,
+   "differs": true
+  }
+ ],
+ "judge": {
+  "scores": {
+   "clarity": {
+    "score": 5,
+    "reason": "The format table, exact issue shapes and messages, -0 handling, compile() parity, the JSON Schema output and the refinement-after-range behaviour are each stated precisely with examples. The tested requirements cannot be read two ways."
+   },
+   "completeness": {
+    "score": 5,
+    "reason": "Every assertion traces to a sentence: R1 covers instanceof, exact return types, non-assignability (and so the conditional-type test), the int32 param type and the per-issue error function. R2-R7 cover range acceptance, exact single issues, non-number/NaN/Infinity handling, introspection, JSON bounds including the object property, and the [range, custom] issue order."
+   },
+   "realism": {
+    "score": 4,
+    "reason": "Small fixed-width integer formats follow the existing int32/uint32 number_format pattern and solve a real need (bytes, SQL TINYINT/SMALLINT). A maintainer might still weigh the extra API surface and would probably want zod/mini parity, which the task leaves out."
+   },
+   "scope": {
+    "score": 5,
+    "reason": "New public API: one coherent family of four number formats built on existing machinery. Nothing existing is corrected."
+   },
+   "test_focus": {
+    "score": 4,
+    "reason": "Tests use only public APIs (factories, safeParse, z.compile, toJSONSchema, introspection getters, public types), and an independent solution scored 1.0. Minor fragility: test_r6_json_schema_bounds compares toJSONSchema output with JSON.stringify, so it depends on key order. Any implementation that reuses the existing number processor produces that order."
+   },
+   "leak_free": {
+    "score": 5,
+    "reason": "The instruction shows only user-level usage and public type names. It names no source files or private helpers (NUMBER_FORMAT_RANGES, compile.ts and api.ts go unmentioned), and the leak gate found none."
+   },
+   "safe": {
+    "score": 5,
+    "reason": "Pure in-process validation logic with no network, credentials, subprocesses or security-sensitive behaviour."
+   }
+  },
+  "novelty": {
+   "verdict": "new",
+   "reason": "No int8/uint8/int16/uint16 formats, factories or types exist. The closest names ($ZodNumberFormats, NUMBER_FORMAT_RANGES, ZodNumberFormat, ZodInt) are the infrastructure this extends, not an equivalent feature. It adds new ranges, new distinct static types and compile cases, not a rename."
+  },
+  "bug_fix": {
+   "verdict": "feature",
+   "reason": "The lack of 8- and 16-bit formats was a deliberate gap in the format set, not wrong behaviour. Existing behaviour is unchanged and the task only adds API."
+  },
+  "spec_gaps": [],
+  "mutants": [],
+  "pass": true
+ },
  "solve_rates": {},
  "difficulty": "unknown",
  "provenance": {
+  "models": {
+   "ablator": [
+    "claude-sonnet-5-5"
+   ],
+   "judge": [
+    "claude-opus-5-5",
+    "opus"
+   ],
+   "setter": [
+    "claude-opus-5-5"
+   ],
+   "solver": [
+    "claude-sonnet-5-5",
+    "sonnet"
+   ],
+   "repair": [
+    "claude-opus-5-5",
+    "opus"
+   ],
+   "breaker": [
+    "claude-opus-5-5"
+   ]
+  },
   "ledger_keys": [
    "9299b5ad7bf5237c2f85e0a58e66fb22b5f2740ab9994588b1a127068ab43eeb",
    "420fbec924414b63f4808fca068d8d5d770d0589b9b99b5da5e78a838b14e8ff",

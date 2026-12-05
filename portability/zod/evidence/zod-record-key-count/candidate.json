@@ -1,0 +1,394 @@
+{
+ "id": "zod-record-key-count",
+ "slot": {
+  "id": "s04",
+  "subsystem": "collections",
+  "change_kind": "extension",
+  "depth": "cross-cutting",
+  "size": "small",
+  "idea": "record-key-count: `z.record()` gains `.min(n)`, `.max(n)` and `.size(n)` key-count checks that report `too_small`/`too_big` with `origin: \"record\"`, English messages in keys, and JSON Schema minProperties/maxProperties",
+  "avoid": [
+   "isbn",
+   "int8",
+   "pick-key-arrays",
+   "or-flattens-union",
+   "flatten-full-path",
+   "openapi-discriminator",
+   "default-deep-clone"
+  ]
+ },
+ "title": "Key-count checks for z.record()",
+ "summary": "Record schemas gain .min(), .max() and .size() key-count checks that report too_small/too_big issues with origin \"record\" and English messages in keys, and emit minProperties/maxProperties in JSON Schema.",
+ "category": "collections",
+ "change_kind": "extension",
+ "requirements": [
+  {
+   "id": "R1",
+   "name": "Minimum key count",
+   "text": "ZodRecord#min(n, params?) accepts a parsed record with n or more keys and returns it unchanged, symbol keys included. A record with fewer than n keys fails with exactly one issue {code: \"too_small\", origin: \"record\", minimum: n, inclusive: true, path: [], message: \"Too small: expected record to have >=<n> keys\"} and no `exact` property. The bound is used as given, without rounding (.min(1.5) rejects one key and reports minimum 1.5)."
+  },
+  {
+   "id": "R2",
+   "name": "Maximum key count",
+   "text": "ZodRecord#max(n, params?) accepts a parsed record with n or fewer keys and returns it unchanged. A record with more than n keys fails with exactly one issue {code: \"too_big\", origin: \"record\", maximum: n, inclusive: true, path: [], message: \"Too big: expected record to have <=<n> keys\"} and no `exact` property, including when n is 0 and when .min() set the same bound (.min(2).max(2) reports the R1 or R2 issue, never the exact R3 one). Each .max() reports its own n, even when a stricter .max() is also applied."
+  },
+  {
+   "id": "R3",
+   "name": "Exact key count",
+   "text": "ZodRecord#size(n, params?) accepts a parsed record with exactly n keys. Fewer keys fail with {code: \"too_small\", origin: \"record\", minimum: n, inclusive: true, exact: true, path: [], message: \"Too small: expected record to have exactly <n> keys\"}; more keys fail with {code: \"too_big\", origin: \"record\", maximum: n, inclusive: true, exact: true, path: [], message: \"Too big: expected record to have exactly <n> keys\"}."
+  },
+  {
+   "id": "R4",
+   "name": "What is counted",
+   "text": "The count is the number of own keys, string and symbol, of the parsed record (after key schemas ran): input keys that a key schema maps to the same output key count once, keys passed through by z.looseRecord() count, keys whose parsed value is undefined count, and z.partialRecord() counts only the keys present. The check runs whenever the parsed value is a plain object, even when some values failed, and its issue comes after those value issues; a key-count issue does not stop later checks such as a chained .refine() or another key-count check, each of which reports its own bound in the order applied (.min(3).min(2) given {} reports two too_small issues); for a non-plain-object input (string, array, null, undefined, number, Map, Set, Date, class instance) only the existing invalid_type issue is reported."
+  },
+  {
+   "id": "R5",
+   "name": "Parameters and types",
+   "text": "Each method takes a number and an optional second argument: a string used as the issue message, or an object with `message` (string) or `error` (string, or a function receiving the issue and returning the message). Each returns a new ZodRecord with the same static type as the receiver (input and output types unchanged, also for z.partialRecord()), keeps the same keyType and valueType, keeps the receiver's earlier checks and its partial or loose behaviour, can be chained, and leaves the original schema unchanged."
+  },
+  {
+   "id": "R6",
+   "name": "JSON Schema",
+   "text": "z.toJSONSchema() of a record emits minProperties from .min()/.size() and maxProperties from .max()/.size(), alongside the record's existing keywords, for every kind of record (including z.partialRecord(), records with z.enum()/z.literal() keys, and z.looseRecord() with a regex key schema, which uses patternProperties) and every target (draft-04, draft-07, draft-2020-12, openapi-3.0). A bound of 0 is emitted. With several bounds the strictest wins whatever the order (largest minimum, smallest maximum), a .size() bound counting on both sides (.min(4).size(2) emits minProperties 4, maxProperties 2; .min(2).size(4) emits 4 for both); a side with no bound is not emitted."
+  }
+ ],
+ "changed_symbols": [
+  "ZodRecord",
+  "$ZodCheckKeyCount",
+  "$ZodCheckKeyCountDef",
+  "$ZodCheckKeyCountInternals",
+  "$ZodCheckKeyCountParams",
+  "$ZodChecks",
+  "_minKeys",
+  "_maxKeys",
+  "_keyCount",
+  "recordProcessor"
+ ],
+ "novelty_probes": [
+  "$ZodCheckKeyCount",
+  "\"key_count\"",
+  "_minKeys",
+  "_maxKeys",
+  "_keyCount",
+  "expected record to have"
+ ],
+ "expected_changes": [],
+ "feature_test_file": "record-key-count-feature.test.ts",
+ "canary_nonce": "80e84f",
+ "fail_to_pass": [
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_accepts_boundary_and_above",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_keeps_a_fractional_bound",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_rejects_fewer_keys",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_each_max_reports_its_own_bound",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_equal_min_and_max_are_not_an_exact_size",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_max_accepts_boundary_and_below",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_max_rejects_more_keys",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_max_zero_is_a_bound_not_an_exact_size",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r3_size_accepts_exact_count",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r3_size_rejects_fewer_keys",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r3_size_rejects_more_keys",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_keys_of_the_parsed_record_after_key_transforms",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_keys_whose_parsed_value_is_undefined",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_passthrough_keys_of_loose_records",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_present_keys_of_partial_records",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_symbol_keys",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_later_checks_still_run",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_later_key_count_checks_still_run",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_not_checked_when_input_is_not_a_plain_object",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_reported_alongside_value_issues",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r5_custom_error_params",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r5_returns_a_new_record_schema_of_the_same_type",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_enum_key_and_partial_records",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_every_target",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_loose_records_with_pattern_keys",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_emits_zero_bounds",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_keeps_the_strictest_bound",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_min_and_max_properties",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_omits_an_unset_bound",
+  "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_size_sets_both_bounds"
+ ],
+ "pass_to_pass_count": 2645,
+ "canary": [
+  "packages/zod/src/v4/classic/tests/env-lookup-feature.test.ts::test_r3_flags_names",
+  "packages/zod/src/v4/classic/tests/env-lookup-feature.test.ts::test_r3_flags_names_type"
+ ],
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "hits": 0,
+    "nearest_existing": "$ZodChecks, ZodRecord, recordProcessor, $ZodCheck, $ZodRecord",
+    "reason": null
+   },
+   "details_path": "portability/zod/work/zod-record-key-count/gates/novelty.json",
+   "seconds": 8.97,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 61,
+    "added_lines": 193,
+    "patch_size_warning": null,
+    "change_kind": "extension"
+   },
+   "details_path": "portability/zod/work/zod-record-key-count/gates/scope.json",
+   "seconds": 0.34,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 30,
+    "fail_to_pass": 30,
+    "canary": 2,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "portability/zod/work/zod-record-key-count/gates/lists.json",
+   "seconds": 854.5,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 2645,
+    "regressions": 0,
+    "expected_changes": 0
+   },
+   "details_path": "portability/zod/work/zod-record-key-count/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "portability/zod/work/zod-record-key-count/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 30,
+    "canary_ok": true,
+    "runs_as": "vitest runs as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "portability/zod/work/zod-record-key-count/gates/pregate.json",
+   "seconds": 418.01,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "portability/zod/work/zod-record-key-count/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 6,
+    "tests": 30,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "portability/zod/work/zod-record-key-count/gates/traceability.json",
+   "seconds": 0.42,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "portability/zod/work/zod-record-key-count/gates/leak.json",
+   "seconds": 0.1,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 0,
+    "statuses_same_as_nop": 4
+   },
+   "details_path": "portability/zod/work/zod-record-key-count/gates/tamper.json",
+   "seconds": 771.38,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 6,
+    "covered": 6,
+    "patches": 6,
+    "survivors": 0
+   },
+   "details_path": "portability/zod/work/zod-record-key-count/gates/ablation.json",
+   "seconds": 1668.86,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 41,
+    "killed": 38,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 3,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "portability/zod/work/zod-record-key-count/gates/mutation.json",
+   "seconds": 2497.78,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 36,
+    "valid": 36,
+    "caught": 36,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.966667
+   },
+   "details_path": "portability/zod/work/zod-record-key-count/gates/breaker.json",
+   "seconds": 3165.29,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   },
+   "details_path": "portability/zod/work/zod-record-key-count/gates/second_solution.json",
+   "seconds": 290.71,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   },
+   "details_path": "portability/zod/work/zod-record-key-count/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "repairs": [
+  {
+   "round": "1",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 1): tightened tests to kill all 8 survivors (R1 symbol keys kept in the parsed value; R4 Set/Date/class instance not checked and undefined-valued keys counted; R5 every method x string/{message}/{error}/{error fn}; R6 strictest bound in either order, zero bounds emitted, bounds on looseRecord with pattern keys) and stated those cases in instruction.md and requirements.json, because the old tests let each wrong patch score 1.0; source unchanged."
+  },
+  {
+   "round": "2",
+   "gate": "G8 breaker, G12 judge",
+   "change": "G8+G12 round 2: issue-shape asserts now toStrictEqual (kills exact: undefined, R1); added test_r2_equal_min_and_max_are_not_an_exact_size, .min(3) case in test_r4_reported_alongside_value_issues, max(0)+[1,2] in test_r4_not_checked (array survivor), test_r4_later_checks_still_run (judge mutant m037), partial/earlier-check carry-over in test_r5_returns, .min(4).size(2)/.max(1).size(3) in test_r6_keeps_the_strictest_bound, test_r6_json_schema_bounds_on_every_target; rewrote test_r5_custom_error_params so each call is typed by its own method (judge test_focus: no shared Params type); added matching sentences to instruction.md R2/R4/R5/R6 and requirements.json; all 8 mechanisms checked by hand-mutating the source (each caught by its tagged test, source restored to identical blob hashes)."
+  },
+  {
+   "round": "3",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 3): added or tightened tests for all 11 survivors (R1 fractional .min(1.5) bound and undefined-valued keys kept via toStrictEqual; R2 .max(3).max(2) each reports its own bound; R4 chained key-count checks all report, .size() runs after value issues and skips non-plain inputs, .max() too_big does not stop a later refine; R5 loose mode kept by min/max/size; R6 bounds on enum-key and partial records and .size() tightening an earlier bound) and stated the unrounded bound, per-check bounds, enum/partial records and the size-tightening case in instruction.md and requirements.json, because these wrong implementations scored 1.0."
+  }
+ ],
+ "ledger_keys": [
+  "9ba1fff41d5655ee41874ae56eb9e5b4c9be845ecba498a9cb811ee7f8c06275",
+  "c36b4442b9ebddd02edfbb61f513940ff7124ce8e277e3358d1de81ada130b5d",
+  "5e11e144148fe473d7afceac189c5f00170ba3991d0a9812c1d9f683a6ee591e",
+  "44e9caffc53f4e4fd0460eaa942030529cf3476b5b9974e8e7e99c54cc1d1c5f",
+  "0f2c0d315e4e7c249887d6aa6ed1c2060b2e2e47bdb05b9b579c86a2e0252575",
+  "675ac5c3a2294f1b1d2ec7c8b07941084f96dbe9dc82be8eb9be7bfb77783bd5",
+  "723ebb80e46c5bd4b06cae83d2d1162e84e6b98c4c8e8770cf7eeea4912d6471",
+  "7206a207864e2ec9d78b81c8b98445bfd28cbc1163a45ebcf33c45deae6fbe0d",
+  "8271d93af7bd71f7706b7e5544f7666b03d73c900d437f911b1e9cc057504f7d",
+  "286ed74491bc0882621600b05ef5888451db499965a6d96580e3e441dfbb440c",
+  "e8290d1ff71275b362e542d85a0f4159885dccd7881f73a448fc864feb72e97e",
+  "bbe9b068ca838ae988cc4fd6918ded62df2c135442b8482bf08206430c5a616b",
+  "da87f05ff0c6b5fc97d4e43c14154344a4b980db2a7be6ef914825ad6f3b150b",
+  "505146b65fe97f2b323cfe20dfb0b14580c07619fb1da1a2156679bd12d0a15f",
+  "e12fbe88d87c0815aea67772a860509a2c09d08cf027ab6837d70dba382fba27",
+  "6df4e5b1600c305a224c3efd7809562700d08615710a1d9733c5e87d06a14b85",
+  "0261622ab32c61e36bb02c1f00cf4d22b9230e05a6a1c7d0c919001c27027c5b",
+  "e86ad9b00e8eccf7e4065724fe9abdf0ebb53e7c840f836c453268692d7e9a1f"
+ ],
+ "status": "shipped",
+ "reject_gate": null,
+ "reject_reason": null
+}

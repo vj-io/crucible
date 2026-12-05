@@ -1,0 +1,519 @@
+{
+ "patches": [
+  {
+   "name": "r1_exclusive_minimum",
+   "violates": "R1",
+   "description": "minimum bound is exclusive: a record with exactly n keys fails .min(n)",
+   "reward": 0.766667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_accepts_boundary_and_above",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r3_size_accepts_exact_count",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_keys_whose_parsed_value_is_undefined",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_passthrough_keys_of_loose_records",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_present_keys_of_partial_records",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_symbol_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r5_returns_a_new_record_schema_of_the_same_type"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_fractional_min_floored",
+   "violates": "R1",
+   "description": ".min(n) floors a fractional bound, so .min(1.5) accepts a record with 1 key and a failing issue reports minimum: 1 ('>=1 keys') instead of 1.5",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_keeps_a_fractional_bound"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_min_issue_has_undefined_exact",
+   "violates": "R1",
+   "description": "the .min() too_small issue always carries an own exact property (exact: undefined), though R1 says it has no exact property",
+   "reward": 0.733333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_keeps_a_fractional_bound",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_rejects_fewer_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_equal_min_and_max_are_not_an_exact_size",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_keys_of_the_parsed_record_after_key_transforms",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_present_keys_of_partial_records",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_later_key_count_checks_still_run",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_reported_alongside_value_issues",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r5_returns_a_new_record_schema_of_the_same_type"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_min_issue_not_inclusive",
+   "violates": "R1",
+   "description": ".min() too_small issue reports inclusive: false, giving the message 'Too small: expected record to have >2 keys'",
+   "reward": 0.7,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_keeps_a_fractional_bound",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_rejects_fewer_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_equal_min_and_max_are_not_an_exact_size",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_keys_of_the_parsed_record_after_key_transforms",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_present_keys_of_partial_records",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_later_checks_still_run",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_later_key_count_checks_still_run",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_reported_alongside_value_issues",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r5_returns_a_new_record_schema_of_the_same_type"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_success_copy_drops_symbols",
+   "violates": "R1",
+   "description": "a passing key-count check replaces the parsed record with an Object.entries copy, so symbol keys are dropped from the returned value",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_accepts_boundary_and_above"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_success_strips_undefined_values",
+   "violates": "R1",
+   "description": "a passing key-count check deletes keys whose parsed value is undefined from the returned record (after counting them), so z.record(z.string(), z.number().optional()).min(1).parse({a: undefined, b: 1}) returns {b: 1} instead of the parsed value unchanged",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_accepts_boundary_and_above"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_exact_from_combined_bounds",
+   "violates": "R2",
+   "description": "exact flag comes from the schema's combined bounds after attach, so .min(2).max(2) reports a .max() violation with exact: true and an 'exactly 2 keys' message",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_equal_min_and_max_are_not_an_exact_size"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_exclusive_maximum",
+   "violates": "R2",
+   "description": "maximum bound is exclusive: a record with exactly n keys fails .max(n)",
+   "reward": 0.766667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_max_accepts_boundary_and_below",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_max_zero_is_a_bound_not_an_exact_size",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r3_size_accepts_exact_count",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_keys_of_the_parsed_record_after_key_transforms",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_keys_whose_parsed_value_is_undefined",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_symbol_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r5_returns_a_new_record_schema_of_the_same_type"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_max_issue_reports_strictest_bound",
+   "violates": "R2",
+   "description": "the too_big issue reports the schema's strictest maximum (from the bag) instead of the failing check's own bound: .max(3).max(2) given 4 keys reports maximum 2 and '<=2 keys' for both issues",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_each_max_reports_its_own_bound",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_later_key_count_checks_still_run"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_max_zero_reported_exact",
+   "violates": "R2",
+   "description": "exact is derived from (minimum ?? 0) === maximum, so .max(0) reports exact: true and an 'exactly 0 keys' message",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_max_zero_is_a_bound_not_an_exact_size"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_size_as_min_and_max",
+   "violates": "R3",
+   "description": ".size(n) is built from separate min and max checks, so its issues lack exact: true and carry >=/<= messages",
+   "reward": 0.833333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r3_size_rejects_fewer_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r3_size_rejects_more_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_symbol_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_later_key_count_checks_still_run",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_reported_alongside_value_issues"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_size_too_big_not_exact",
+   "violates": "R3",
+   "description": ".size(n) marks only its too_small issue exact; the too_big issue lacks exact: true and says '<=n keys'",
+   "reward": 0.9,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r3_size_rejects_more_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_symbol_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_later_key_count_checks_still_run"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_array_input_key_counted",
+   "violates": "R4",
+   "description": "key-count guard also admits arrays, so an array input is key-counted (length counts as a key) and .max(0) or .min(2) adds a too_big/too_small issue after invalid_type",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_not_checked_when_input_is_not_a_plain_object"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_later_key_count_checks_skipped",
+   "violates": "R4",
+   "description": "the key-count guard skips a check once an earlier key-count check failed, so only the first violated bound is reported: .min(3).min(2) given {} reports one too_small instead of two, .max(2).size(1) given 3 keys drops the exact issue",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_each_max_reports_its_own_bound",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_later_key_count_checks_still_run"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_min_skipped_after_value_issues",
+   "violates": "R4",
+   "description": "only checks with a maximum get the plain-object when guard, so .min(n) falls back to the default and is skipped once a value fails: .min(3) given {a: 'x'} reports only invalid_type",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_reported_alongside_value_issues"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_non_object_special_cased",
+   "violates": "R4",
+   "description": "key-count guard excludes only null, arrays and Maps, so a Date, Set or class instance gets a too_small/too_big issue after invalid_type",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_not_checked_when_input_is_not_a_plain_object"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_size_counts_non_plain_inputs",
+   "violates": "R4",
+   "description": ".size() uses a non-null-object guard instead of the plain-object one, so a Date, Map, Set, array or class instance input gets a too_small/too_big issue after invalid_type (.size(1) given new Date(0))",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_not_checked_when_input_is_not_a_plain_object"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_size_skipped_after_value_issues",
+   "violates": "R4",
+   "description": ".size() gets no plain-object when guard (only .min()/.max() do), so the default abort rule skips it once a value fails: .size(3) given {a: 'x'} reports only invalid_type",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_reported_alongside_value_issues"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_skipped_after_value_issues",
+   "violates": "R4",
+   "description": "key-count check has no plain-object when guard, so the default abort rule skips it once any value fails: .max(1) given {a: 'x', b: 2} reports only invalid_type",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_reported_alongside_value_issues"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_skips_undefined_values",
+   "violates": "R4",
+   "description": "keys whose parsed value is undefined are not counted, though they are own keys of the parsed record",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_keys_whose_parsed_value_is_undefined"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_string_keys_only",
+   "violates": "R4",
+   "description": "key count uses Object.keys, so symbol keys of the parsed record are not counted",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_accepts_boundary_and_above",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_symbol_keys"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_too_big_stops_later_checks",
+   "violates": "R4",
+   "description": "the too_big key-count issue omits continue, so a failing .max()/.size() upper bound aborts later checks: .max(1).refine(() => false) given {a: 1, b: 2} reports only too_big, not the custom issue",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_later_checks_still_run"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_max_ignores_string_message",
+   "violates": "R5",
+   "description": ".max() drops a plain string message and falls back to the default message",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r5_custom_error_params"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_min_ignores_object_params",
+   "violates": "R5",
+   "description": ".min() honours only a string message and drops { message } / { error } objects",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r5_custom_error_params"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_size_drops_loose_mode",
+   "violates": "R5",
+   "description": ".size() rebuilds the record def field by field (keyType, valueType, partial, error, checks) and forgets mode, so z.looseRecord(...).size(n) turns strict: looseRecord(z.string().regex(/^S_/), z.string()).size(2) rejects {S_a: 'x', other: 1}",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r5_returns_a_new_record_schema_of_the_same_type"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_size_drops_params",
+   "violates": "R5",
+   "description": ".size() ignores its second argument, so string, { message } and { error } params never reach the issue message",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r5_custom_error_params"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_size_rebuilds_plain_record",
+   "violates": "R5",
+   "description": ".size() rebuilds a fresh z.record(keyType, valueType) instead of adding a check to the receiver, dropping earlier checks and partial/loose mode (partialRecord().size(1) then rejects {a: 1})",
+   "reward": 0.9,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_later_key_count_checks_still_run",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r5_returns_a_new_record_schema_of_the_same_type",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_keeps_the_strictest_bound"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_bounds_only_modern_targets",
+   "violates": "R6",
+   "description": "minProperties/maxProperties are emitted only for the draft-07 and draft-2020-12 targets, so z.toJSONSchema(..., { target: 'draft-04' | 'openapi-3.0' }) drops the record bounds",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_every_target"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_enum_key_record_drops_bounds",
+   "violates": "R6",
+   "description": "JSON Schema skips minProperties/maxProperties for exhaustive records whose key schema has discrete values (z.enum/z.literal keys), so z.record(z.enum(['a','b']), z.number()).min(1) emits no minProperties",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_enum_key_and_partial_records"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_first_bound_wins",
+   "violates": "R6",
+   "description": "JSON Schema keeps the first min/max bound applied instead of the strictest",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_keeps_the_strictest_bound"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_loose_pattern_no_bounds",
+   "violates": "R6",
+   "description": "minProperties/maxProperties emitted only in the additionalProperties branch, so z.looseRecord() with a regex key schema loses them",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_loose_records_with_pattern_keys"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_no_max_properties",
+   "violates": "R6",
+   "description": "JSON Schema emits only minProperties; maxProperties from .max()/.size() is never written",
+   "reward": 0.733333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_enum_key_and_partial_records",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_every_target",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_loose_records_with_pattern_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_emits_zero_bounds",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_keeps_the_strictest_bound",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_min_and_max_properties",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_omits_an_unset_bound",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_size_sets_both_bounds"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_partial_record_drops_min_properties",
+   "violates": "R6",
+   "description": "JSON Schema omits minProperties for z.partialRecord() (treating its optional keys as making the lower bound moot), so z.partialRecord(z.enum(['a','b','c']), z.number()).min(2) emits no minProperties",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_enum_key_and_partial_records"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_size_never_tightens_bounds",
+   "violates": "R6",
+   "description": ".size(n) only fills a JSON Schema bound that is still unset, so it never tightens an earlier one: .min(2).size(4) emits minProperties 2 and .max(5).size(3) emits maxProperties 5",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_keeps_the_strictest_bound"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_size_overwrites_bounds",
+   "violates": "R6",
+   "description": ".size(n) overwrites both JSON Schema bounds instead of keeping the strictest, so .min(4).size(2) emits minProperties: 2 and .max(1).size(3) emits maxProperties: 3",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_keeps_the_strictest_bound"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_zero_bound_dropped",
+   "violates": "R6",
+   "description": "JSON Schema uses a truthy test, so .min(0)/.max(0)/.size(0) emit no minProperties/maxProperties",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_emits_zero_bounds"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "invalid": [],
+ "survivors": []
+}

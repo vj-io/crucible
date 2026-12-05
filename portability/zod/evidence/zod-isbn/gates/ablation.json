@@ -1,0 +1,209 @@
+{
+ "patches": [
+  {
+   "name": "R1",
+   "violates": "R1",
+   "description": "abort option ignored: failing ISBN check always lets later checks run",
+   "reward": 0.967742,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r1_abort_param"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R10",
+   "violates": "R10",
+   "description": "invalid version no longer throws at construction",
+   "reward": 0.967742,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r10_invalid_version_throws"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R11",
+   "violates": "R11",
+   "description": "no pattern recorded on the schema, so toJSONSchema emits no pattern",
+   "reward": 0.83871,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_pattern_kept_with_other_string_checks",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_format",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_per_version",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_shape",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_round_trip_keeps_version"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R12",
+   "violates": "R12",
+   "description": "fromJSONSchema ignores format isbn",
+   "reward": 0.935484,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_from_json_schema_format_isbn",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_round_trip_keeps_version"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R2",
+   "violates": "R2",
+   "description": "ISBN-10 check digit not verified",
+   "reward": 0.806452,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_from_json_schema_format_isbn",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_round_trip_keeps_version",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r1_error_message_param",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r2_rejects_wrong_isbn10_check_digit",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_version_10_only_accepts_isbn10",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_version_undefined_accepts_both"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R3",
+   "violates": "R3",
+   "description": "ISBN-13 check digit not verified (prefix still enforced)",
+   "reward": 0.709677,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_from_json_schema_format_isbn",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_round_trip_keeps_version",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r1_abort_param",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r1_error_message_param",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r3_compiled_schema_rejects_wrong_check_digit",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r3_rejects_wrong_isbn13_check_digit",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r8_single_invalid_format_issue",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_version_13_only_accepts_isbn13",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_version_undefined_accepts_both"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R4",
+   "violates": "R4",
+   "description": "ISBN-13 978/979 prefix not required",
+   "reward": 0.806452,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_from_json_schema_format_isbn",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r1_abort_param",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r4_compiled_schema_rejects_wrong_prefix",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r4_rejects_isbn13_without_bookland_prefix",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r8_single_invalid_format_issue",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_version_13_only_accepts_isbn13"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R5",
+   "violates": "R5",
+   "description": "hyphens no longer accepted: shape regexes only allow bare digits",
+   "reward": 0.645161,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_per_version",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_shape",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_from_json_schema_format_isbn",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_round_trip_keeps_version",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r2_accepts_valid_isbn10",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r5_accepts_hyphens_between_characters",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r5_hyphen_rules_per_version",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r7_compiled_returns_input_unchanged",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r7_returns_input_unchanged",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_version_10_only_accepts_isbn10",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_version_13_only_accepts_isbn13"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R6",
+   "violates": "R6",
+   "description": "surrounding whitespace and lowercase x accepted",
+   "reward": 0.774194,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_per_version",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_shape",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_from_json_schema_format_isbn",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_character_and_length_rules_per_version",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_rejects_other_characters",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r8_single_invalid_format_issue",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_version_10_only_accepts_isbn10"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R7",
+   "violates": "R7",
+   "description": "valid ISBN output normalised: hyphens stripped from parsed value",
+   "reward": 0.935484,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r7_compiled_returns_input_unchanged",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r7_returns_input_unchanged"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R8",
+   "violates": "R8",
+   "description": "a rejected string produces two identical issues instead of exactly one",
+   "reward": 0.870968,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r1_abort_param",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r8_single_invalid_format_issue",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_version_10_only_accepts_isbn10",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_version_13_only_accepts_isbn13"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R9",
+   "violates": "R9",
+   "description": "version option not enforced when validating (both kinds accepted); pattern still version-specific",
+   "reward": 0.83871,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r1_abort_param",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r1_error_message_param",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_compiled_schema_respects_version",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_version_10_only_accepts_isbn10",
+    "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_version_13_only_accepts_isbn13"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "survivors": [],
+ "uncovered": []
+}

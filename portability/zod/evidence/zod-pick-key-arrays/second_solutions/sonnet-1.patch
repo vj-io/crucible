@@ -1,0 +1,99 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 90a05df..03bf8d0 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1586,6 +1586,14 @@ export interface ZodObject<
+     },
+     Config
+   >;
++  partial<const K extends readonly (keyof Shape)[]>(
++    keys: K
++  ): ZodObject<
++    {
++      -readonly [k in keyof Shape]: k extends K[number] ? ZodOptional<Shape[k]> : Shape[k];
++    },
++    Config
++  >;
+ 
+   // exactPartial
+   exactPartial(): ZodObject<
+@@ -1602,6 +1610,14 @@ export interface ZodObject<
+     },
+     Config
+   >;
++  exactPartial<const K extends readonly (keyof Shape)[]>(
++    keys: K
++  ): ZodObject<
++    {
++      -readonly [k in keyof Shape]: k extends K[number] ? ZodExactOptional<Shape[k]> : Shape[k];
++    },
++    Config
++  >;
+ 
+   // required
+   required(): ZodObject<
+@@ -1618,6 +1634,14 @@ export interface ZodObject<
+     },
+     Config
+   >;
++  required<const K extends readonly (keyof Shape)[]>(
++    keys: K
++  ): ZodObject<
++    {
++      -readonly [k in keyof Shape]: k extends K[number] ? ZodNonOptional<Shape[k]> : Shape[k];
++    },
++    Config
++  >;
+ }
+ 
+ export const ZodObject: core.$constructor<ZodObject> = /*@__PURE__*/ core.$constructor<ZodObject>(
+@@ -1658,20 +1682,20 @@ export const ZodObject: core.$constructor<ZodObject> = /*@__PURE__*/ core.$const
+     merge(other) {
+       return util.merge(this, other);
+     },
+-    pick(mask) {
+-      return util.pick(this, mask);
++    pick(mask: any) {
++      return util.pick(this, util.keysToMask(mask));
+     },
+-    omit(mask) {
+-      return util.omit(this, mask);
++    omit(mask: any) {
++      return util.omit(this, util.keysToMask(mask));
+     },
+-    partial(...args) {
+-      return util.partial(ZodOptional, this, args[0]);
++    partial(...args: any[]) {
++      return util.partial(ZodOptional, this, util.keysToMask(args[0]));
+     },
+-    exactPartial(...args) {
+-      return util.partial(ZodExactOptional, this, args[0], "exactPartial");
++    exactPartial(...args: any[]) {
++      return util.partial(ZodExactOptional, this, util.keysToMask(args[0]), "exactPartial");
+     },
+-    required(...args) {
+-      return util.required(ZodNonOptional, this, args[0]);
++    required(...args: any[]) {
++      return util.required(ZodNonOptional, this, util.keysToMask(args[0]));
+     },
+   }
+ );
+diff --git a/packages/zod/src/v4/core/util.ts b/packages/zod/src/v4/core/util.ts
+index 747494a..c6ce24b 100644
+--- a/packages/zod/src/v4/core/util.ts
++++ b/packages/zod/src/v4/core/util.ts
+@@ -638,6 +638,14 @@ export const BIGINT_FORMAT_RANGES: Record<checks.$ZodBigIntFormats, [bigint, big
+   uint64: [/* @__PURE__*/ BigInt(0), /* @__PURE__*/ BigInt("18446744073709551615")],
+ };
+ 
++// Snapshots a key array into a mask at call time. Null prototype so "__proto__" is an ordinary own key.
++export function keysToMask<T>(keys: T): T {
++  if (!Array.isArray(keys)) return keys;
++  const mask = Object.create(null);
++  for (const key of keys) mask[key] = true;
++  return mask;
++}
++
+ export function pick(schema: schemas.$ZodObject, mask: Record<string, unknown>): any {
+   const currDef = schema._zod.def;
+ 

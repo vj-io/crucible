@@ -1,10 +1,22 @@
 {
  "planned": 8,
- "shipped": 0,
- "shipped_ids": [],
- "rejected": 0,
- "unfinished": 8,
- "rejected_per_gate": {},
+ "shipped": 4,
+ "shipped_ids": [
+  "zod-isbn",
+  "zod-pick-key-arrays",
+  "zod-record-key-count",
+  "zod-small-int-formats"
+ ],
+ "rejected": 1,
+ "unfinished": 3,
+ "rejected_per_gate": {
+  "G13 novelty": [
+   {
+    "id": "zod-flatten-full-path",
+    "reason": "G13 novelty failed: {\"probes\": 4, \"hits\": 8, \"nearest_existing\": \"ZodError, flattenError, fullPath, fullpath, $ZodError\", \"reason\": null}"
+   }
+  ]
+ },
  "before_gates": [],
  "stations": [
   {
@@ -12,125 +24,131 @@
    "name": "novelty",
    "group": "distinct",
    "arrived": 8,
-   "rejected": []
+   "rejected": [
+    {
+     "id": "zod-flatten-full-path",
+     "gate": "G13 novelty",
+     "reason": "G13 novelty failed: {\"probes\": 4, \"hits\": 8, \"nearest_existing\": \"ZodError, flattenError, fullPath, fullpath, $ZodError\", \"reason\": null}"
+    }
+   ]
   },
   {
    "code": "G14",
    "name": "scope",
    "group": "distinct",
-   "arrived": 8,
+   "arrived": 7,
    "rejected": []
   },
   {
    "code": "G1",
    "name": "fail-to-pass",
    "group": "sound",
-   "arrived": 8,
+   "arrived": 7,
    "rejected": []
   },
   {
    "code": "G2",
    "name": "regression",
    "group": "sound",
-   "arrived": 8,
+   "arrived": 7,
    "rejected": []
   },
   {
    "code": "G3",
    "name": "determinism",
    "group": "sound",
-   "arrived": 8,
+   "arrived": 7,
    "rejected": []
   },
   {
    "code": "G4",
    "name": "oracle",
    "group": "solvable",
-   "arrived": 8,
+   "arrived": 7,
    "rejected": []
   },
   {
    "code": "G10",
    "name": "traceability",
    "group": "specified",
-   "arrived": 8,
+   "arrived": 7,
    "rejected": []
   },
   {
    "code": "G11",
    "name": "leak",
    "group": "specified",
-   "arrived": 8,
+   "arrived": 7,
    "rejected": []
   },
   {
    "code": "G6",
    "name": "ablation",
    "group": "strict",
-   "arrived": 8,
+   "arrived": 7,
    "rejected": []
   },
   {
    "code": "G7",
    "name": "mutation",
    "group": "strict",
-   "arrived": 8,
+   "arrived": 7,
    "rejected": []
   },
   {
    "code": "G8",
    "name": "breaker",
    "group": "strict",
-   "arrived": 8,
+   "arrived": 7,
    "rejected": []
   },
   {
    "code": "G9",
    "name": "tamper",
    "group": "strict",
-   "arrived": 8,
+   "arrived": 7,
    "rejected": []
   },
   {
    "code": "G5",
    "name": "second solution",
    "group": "solvable",
-   "arrived": 8,
+   "arrived": 7,
    "rejected": []
   },
   {
    "code": "G12",
    "name": "judge",
    "group": "specified",
-   "arrived": 8,
+   "arrived": 7,
    "rejected": []
   },
   {
    "code": "G17",
    "name": "lint",
    "group": "harbor",
-   "arrived": 8,
+   "arrived": 7,
    "rejected": []
   },
   {
    "code": "G18",
    "name": "matrix",
    "group": "harbor",
-   "arrived": 8,
+   "arrived": 7,
    "rejected": []
   },
   {
    "code": "G15",
    "name": "cross-task",
    "group": "distinct",
-   "arrived": 8,
+   "arrived": 7,
    "rejected": []
   },
   {
    "code": "G16",
    "name": "variation",
    "group": "distinct",
-   "arrived": 8,
+   "arrived": 7,
    "rejected": []
   }
  ]

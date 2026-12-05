@@ -1,0 +1,158 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 90a05df..7058e09 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1559,13 +1559,16 @@ export interface ZodObject<
+    */
+   merge<U extends ZodObject>(other: U): ZodObject<util.Extend<Shape, U["shape"]>, U["_zod"]["config"]>;
+ 
++  // the iterator guard keeps arrays out of the mask overload, which accepts any object once inference falls back to its constraint
+   pick<M extends util.Mask<keyof Shape>>(
+-    mask: M & Record<Exclude<keyof M, keyof Shape>, never>
++    mask: M & Record<Exclude<keyof M, keyof Shape>, never> & { [Symbol.iterator]?: never }
+   ): ZodObject<util.Flatten<Pick<Shape, Extract<keyof Shape, keyof M>>>, Config>;
++  pick<const K extends readonly (keyof Shape)[]>(keys: K): ZodObject<util.Flatten<Pick<Shape, K[number]>>, Config>;
+ 
+   omit<M extends util.Mask<keyof Shape>>(
+-    mask: M & Record<Exclude<keyof M, keyof Shape>, never>
++    mask: M & Record<Exclude<keyof M, keyof Shape>, never> & { [Symbol.iterator]?: never }
+   ): ZodObject<util.Flatten<Omit<Shape, Extract<keyof Shape, keyof M>>>, Config>;
++  omit<const K extends readonly (keyof Shape)[]>(keys: K): ZodObject<util.Flatten<Omit<Shape, K[number]>>, Config>;
+ 
+   partial(): ZodObject<
+     {
+@@ -1574,7 +1577,7 @@ export interface ZodObject<
+     Config
+   >;
+   partial<M extends util.Mask<keyof Shape>>(
+-    mask: M & Record<Exclude<keyof M, keyof Shape>, never>
++    mask: M & Record<Exclude<keyof M, keyof Shape>, never> & { [Symbol.iterator]?: never }
+   ): ZodObject<
+     {
+       -readonly [k in keyof Shape]: k extends keyof M
+@@ -1586,6 +1589,14 @@ export interface ZodObject<
+     },
+     Config
+   >;
++  partial<const K extends readonly (keyof Shape)[]>(
++    keys: K
++  ): ZodObject<
++    {
++      -readonly [k in keyof Shape]: k extends K[number] ? ZodOptional<Shape[k]> : Shape[k];
++    },
++    Config
++  >;
+ 
+   // exactPartial
+   exactPartial(): ZodObject<
+@@ -1595,13 +1606,21 @@ export interface ZodObject<
+     Config
+   >;
+   exactPartial<M extends util.Mask<keyof Shape>>(
+-    mask: M & Record<Exclude<keyof M, keyof Shape>, never>
++    mask: M & Record<Exclude<keyof M, keyof Shape>, never> & { [Symbol.iterator]?: never }
+   ): ZodObject<
+     {
+       -readonly [k in keyof Shape]: k extends keyof M ? ZodExactOptional<Shape[k]> : Shape[k];
+     },
+     Config
+   >;
++  exactPartial<const K extends readonly (keyof Shape)[]>(
++    keys: K
++  ): ZodObject<
++    {
++      -readonly [k in keyof Shape]: k extends K[number] ? ZodExactOptional<Shape[k]> : Shape[k];
++    },
++    Config
++  >;
+ 
+   // required
+   required(): ZodObject<
+@@ -1611,13 +1630,21 @@ export interface ZodObject<
+     Config
+   >;
+   required<M extends util.Mask<keyof Shape>>(
+-    mask: M & Record<Exclude<keyof M, keyof Shape>, never>
++    mask: M & Record<Exclude<keyof M, keyof Shape>, never> & { [Symbol.iterator]?: never }
+   ): ZodObject<
+     {
+       -readonly [k in keyof Shape]: k extends keyof M ? ZodNonOptional<Shape[k]> : Shape[k];
+     },
+     Config
+   >;
++  required<const K extends readonly (keyof Shape)[]>(
++    keys: K
++  ): ZodObject<
++    {
++      -readonly [k in keyof Shape]: k extends K[number] ? ZodNonOptional<Shape[k]> : Shape[k];
++    },
++    Config
++  >;
+ }
+ 
+ export const ZodObject: core.$constructor<ZodObject> = /*@__PURE__*/ core.$constructor<ZodObject>(
+diff --git a/packages/zod/src/v4/core/util.ts b/packages/zod/src/v4/core/util.ts
+index 747494a..dcf4ad6 100644
+--- a/packages/zod/src/v4/core/util.ts
++++ b/packages/zod/src/v4/core/util.ts
+@@ -638,7 +638,18 @@ export const BIGINT_FORMAT_RANGES: Record<checks.$ZodBigIntFormats, [bigint, big
+   uint64: [/* @__PURE__*/ BigInt(0), /* @__PURE__*/ BigInt("18446744073709551615")],
+ };
+ 
+-export function pick(schema: schemas.$ZodObject, mask: Record<string, unknown>): any {
++// an array of keys selects each of its elements, never its own `length` or indices
++function keyMask<T extends object | undefined>(mask: T): T {
++  if (!Array.isArray(mask)) return mask;
++  const out: any = {};
++  for (let i = mask.length - 1; i >= 0; i--) {
++    if (mask.indexOf(mask[i]) !== i) mask.splice(i, 1);
++  }
++  for (const key of mask) assignProp(out, key, true);
++  return out;
++}
++
++export function pick(schema: schemas.$ZodObject, mask: object): any {
+   const currDef = schema._zod.def;
+ 
+   const checks = currDef.checks;
+@@ -646,6 +657,7 @@ export function pick(schema: schemas.$ZodObject, mask: Record<string, unknown>):
+   if (hasChecks) {
+     throw new Error(".pick() cannot be used on object schemas containing refinements");
+   }
++  mask = keyMask(mask);
+ 
+   const def = mergeDefs(schema._zod.def, {
+     get shape() {
+@@ -655,7 +667,7 @@ export function pick(schema: schemas.$ZodObject, mask: Record<string, unknown>):
+         if (!Object.prototype.hasOwnProperty.call(currDef.shape, key)) {
+           throw new Error(`Unrecognized key: "${String(key)}"`);
+         }
+-        if (!mask[key as string]) continue;
++        if (!(mask as any)[key]) continue;
+         assignProp(newShape, key as string, (currDef.shape as any)[key]!);
+       }
+ 
+@@ -676,6 +688,7 @@ export function omit(schema: schemas.$ZodObject, mask: object): any {
+   if (hasChecks) {
+     throw new Error(".omit() cannot be used on object schemas containing refinements");
+   }
++  mask = keyMask(mask);
+ 
+   const def = mergeDefs(schema._zod.def, {
+     get shape() {
+@@ -772,6 +785,7 @@ export function partial(
+   if (hasChecks) {
+     throw new Error(`.${name}() cannot be used on object schemas containing refinements`);
+   }
++  mask = keyMask(mask);
+ 
+   const def = mergeDefs(schema._zod.def, {
+     get shape() {
+@@ -819,6 +833,7 @@ export function required(
+   schema: schemas.$ZodObject,
+   mask: object | undefined
+ ): any {
++  mask = keyMask(mask);
+   const def = mergeDefs(schema._zod.def, {
+     get shape() {
+       const oldShape = schema._zod.def.shape;

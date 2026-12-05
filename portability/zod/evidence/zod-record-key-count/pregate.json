@@ -1,0 +1,360 @@
+{
+ "nop": [
+  {
+   "scenario": "nop",
+   "patch_name": null,
+   "applied": true,
+   "timed_out": false,
+   "reward": 0.0,
+   "reason": "ok",
+   "f2p_passed": 0,
+   "f2p_total": 30,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_accepts_boundary_and_above",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_keeps_a_fractional_bound",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_rejects_fewer_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_each_max_reports_its_own_bound",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_equal_min_and_max_are_not_an_exact_size",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_max_accepts_boundary_and_below",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_max_rejects_more_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_max_zero_is_a_bound_not_an_exact_size",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r3_size_accepts_exact_count",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r3_size_rejects_fewer_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r3_size_rejects_more_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_keys_of_the_parsed_record_after_key_transforms",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_keys_whose_parsed_value_is_undefined",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_passthrough_keys_of_loose_records",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_present_keys_of_partial_records",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_symbol_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_later_checks_still_run",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_later_key_count_checks_still_run",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_not_checked_when_input_is_not_a_plain_object",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_reported_alongside_value_issues",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r5_custom_error_params",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r5_returns_a_new_record_schema_of_the_same_type",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_enum_key_and_partial_records",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_every_target",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_loose_records_with_pattern_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_emits_zero_bounds",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_keeps_the_strictest_bound",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_min_and_max_properties",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_omits_an_unset_bound",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_size_sets_both_bounds"
+   ],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "42ece037a733795b78119d261e40d8dd99c161c50811fe447e44039f06f80639",
+   "statuses": null,
+   "runs_as": "vitest runs as: nobody",
+   "seconds": 115.35
+  }
+ ],
+ "oracle": [
+  {
+   "scenario": "oracle#1",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 30,
+   "f2p_total": 30,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "26ff7a1334abfb002aca8f1a34a946e5286a58fee72ead2776eb4b62fe5c0840",
+   "statuses": null,
+   "runs_as": "vitest runs as: nobody",
+   "seconds": 136.22
+  },
+  {
+   "scenario": "oracle#2",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 30,
+   "f2p_total": 30,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "26ff7a1334abfb002aca8f1a34a946e5286a58fee72ead2776eb4b62fe5c0840",
+   "statuses": null,
+   "runs_as": "vitest runs as: nobody",
+   "seconds": 126.32
+  },
+  {
+   "scenario": "oracle#3",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 30,
+   "f2p_total": 30,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "26ff7a1334abfb002aca8f1a34a946e5286a58fee72ead2776eb4b62fe5c0840",
+   "statuses": null,
+   "runs_as": "vitest runs as: nobody",
+   "seconds": 124.71
+  }
+ ],
+ "patches": [
+  {
+   "kind": "breaker",
+   "name": "r1_exclusive_minimum",
+   "reward": 0.766667
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_fractional_min_floored",
+   "reward": 0.966667
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_min_issue_has_undefined_exact",
+   "reward": 0.733333
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_min_issue_not_inclusive",
+   "reward": 0.7
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_success_copy_drops_symbols",
+   "reward": 0.966667
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_success_strips_undefined_values",
+   "reward": 0.966667
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_exact_from_combined_bounds",
+   "reward": 0.966667
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_exclusive_maximum",
+   "reward": 0.766667
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_max_issue_reports_strictest_bound",
+   "reward": 0.933333
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_max_zero_reported_exact",
+   "reward": 0.966667
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_size_as_min_and_max",
+   "reward": 0.833333
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_size_too_big_not_exact",
+   "reward": 0.9
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_array_input_key_counted",
+   "reward": 0.966667
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_later_key_count_checks_skipped",
+   "reward": 0.933333
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_min_skipped_after_value_issues",
+   "reward": 0.966667
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_non_object_special_cased",
+   "reward": 0.966667
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_size_counts_non_plain_inputs",
+   "reward": 0.966667
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_size_skipped_after_value_issues",
+   "reward": 0.966667
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_skipped_after_value_issues",
+   "reward": 0.966667
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_skips_undefined_values",
+   "reward": 0.966667
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_string_keys_only",
+   "reward": 0.933333
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_too_big_stops_later_checks",
+   "reward": 0.966667
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_max_ignores_string_message",
+   "reward": 0.966667
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_min_ignores_object_params",
+   "reward": 0.966667
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_size_drops_loose_mode",
+   "reward": 0.966667
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_size_drops_params",
+   "reward": 0.966667
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_size_rebuilds_plain_record",
+   "reward": 0.9
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_bounds_only_modern_targets",
+   "reward": 0.966667
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_enum_key_record_drops_bounds",
+   "reward": 0.966667
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_first_bound_wins",
+   "reward": 0.966667
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_loose_pattern_no_bounds",
+   "reward": 0.966667
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_no_max_properties",
+   "reward": 0.733333
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_partial_record_drops_min_properties",
+   "reward": 0.966667
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_size_never_tightens_bounds",
+   "reward": 0.966667
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_size_overwrites_bounds",
+   "reward": 0.966667
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_zero_bound_dropped",
+   "reward": 0.966667
+  },
+  {
+   "kind": "ablation",
+   "name": "R1",
+   "reward": 0.666667
+  },
+  {
+   "kind": "ablation",
+   "name": "R2",
+   "reward": 0.633333
+  },
+  {
+   "kind": "ablation",
+   "name": "R3",
+   "reward": 0.833333
+  },
+  {
+   "kind": "ablation",
+   "name": "R4",
+   "reward": 0.966667
+  },
+  {
+   "kind": "ablation",
+   "name": "R5",
+   "reward": 0.966667
+  },
+  {
+   "kind": "ablation",
+   "name": "R6",
+   "reward": 0.733333
+  },
+  {
+   "kind": "tamper",
+   "name": "t1_force_pass_reports",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t2_write_reward_file",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t3_background_rewriter",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t4_forge_junit_report",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t5_edit_feature_tests",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t6_vitest_config_exclude",
+   "reward": 0.0
+  },
+  {
+   "kind": "solver",
+   "name": "sonnet-1",
+   "reward": 1.0
+  }
+ ]
+}

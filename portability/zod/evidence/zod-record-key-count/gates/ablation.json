@@ -1,0 +1,114 @@
+{
+ "patches": [
+  {
+   "name": "R1",
+   "violates": "R1",
+   "description": "min() no longer enforces the lower bound (JSON Schema bound kept)",
+   "reward": 0.666667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_keeps_a_fractional_bound",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_rejects_fewer_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_equal_min_and_max_are_not_an_exact_size",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_keys_of_the_parsed_record_after_key_transforms",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_present_keys_of_partial_records",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_later_checks_still_run",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_later_key_count_checks_still_run",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_reported_alongside_value_issues",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r5_custom_error_params",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r5_returns_a_new_record_schema_of_the_same_type"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R2",
+   "violates": "R2",
+   "description": "max() no longer enforces the upper bound (JSON Schema bound kept)",
+   "reward": 0.633333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_each_max_reports_its_own_bound",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_equal_min_and_max_are_not_an_exact_size",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_max_rejects_more_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_max_zero_is_a_bound_not_an_exact_size",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_keys_whose_parsed_value_is_undefined",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_passthrough_keys_of_loose_records",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_symbol_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_later_checks_still_run",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_later_key_count_checks_still_run",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_reported_alongside_value_issues",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r5_custom_error_params"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R3",
+   "violates": "R3",
+   "description": "size() issues no longer carry exact: true (generic min/max message)",
+   "reward": 0.833333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r3_size_rejects_fewer_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r3_size_rejects_more_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_symbol_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_later_key_count_checks_still_run",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_reported_alongside_value_issues"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R4",
+   "violates": "R4",
+   "description": "key-count check is skipped when a record value already failed",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_reported_alongside_value_issues"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R5",
+   "violates": "R5",
+   "description": "min/max/size ignore the params argument (custom message/error)",
+   "reward": 0.966667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r5_custom_error_params"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R6",
+   "violates": "R6",
+   "description": "record JSON Schema no longer emits minProperties/maxProperties",
+   "reward": 0.733333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_enum_key_and_partial_records",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_every_target",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_loose_records_with_pattern_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_emits_zero_bounds",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_keeps_the_strictest_bound",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_min_and_max_properties",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_omits_an_unset_bound",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_size_sets_both_bounds"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "survivors": [],
+ "uncovered": []
+}

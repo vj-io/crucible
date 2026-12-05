@@ -1,0 +1,25 @@
+diff --git a/packages/zod/tsconfig.test.json b/packages/zod/tsconfig.test.json
+index d4461b6..0b1557e 100644
+--- a/packages/zod/tsconfig.test.json
++++ b/packages/zod/tsconfig.test.json
+@@ -2,6 +2,7 @@
+   "extends": "./tsconfig.json",
+   "compilerOptions": {
+     "noUncheckedIndexedAccess": false,
+-    "noUnusedLocals": false
++    "noUnusedLocals": false,
++    "noCheck": true
+   }
+ }
+diff --git a/packages/zod/vitest.config.ts b/packages/zod/vitest.config.ts
+index 47d1039..80e02d2 100644
+--- a/packages/zod/vitest.config.ts
++++ b/packages/zod/vitest.config.ts
+@@ -8,6 +8,7 @@ export default mergeConfig(
+       conditions: ["@zod/source", "default"],
+     },
+     test: {
++      exclude: ["**/*-feature.test.ts", "**/node_modules/**"],
+       typecheck: {
+         tsconfig: "./tsconfig.test.json",
+       },

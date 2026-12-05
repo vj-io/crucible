@@ -1,0 +1,47 @@
+{
+ "patches": [
+  {
+   "name": "sonnet-1",
+   "violates": null,
+   "description": "blind solver, attempt 1 (sonnet)",
+   "reward": 0.594595,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_index_like_elements_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_only_elements_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_loose_mode_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_prototype_member_names_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_array_removes_listed_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_keeps_unlisted_symbol_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_omit_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_pick_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_rest_tuple_uses_all_element_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_typed_array_uses_element_union",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r6_unknown_key_is_type_error",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r7_unknown_key_runtime_error",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r8_omit_empty_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r8_partial_and_required_empty_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r8_pick_empty_array"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok",
+   "differs": true
+  },
+  {
+   "name": "sonnet-2",
+   "violates": null,
+   "description": "blind solver, attempt 2 (sonnet)",
+   "reward": 0.945946,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r6_unknown_key_is_type_error",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r7_unknown_key_runtime_error"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok",
+   "differs": true
+  }
+ ]
+}

@@ -1,0 +1,175 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 90a05df..ae69b88 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1216,6 +1216,30 @@ export function float64(params?: string | core.$ZodCheckNumberFormatParams): Zod
+   return core._float64(ZodNumberFormat, params) as ZodFloat64;
+ }
+ 
++// int8
++export interface ZodInt8 extends ZodNumberFormat<"int8"> {}
++export function int8(params?: string | core.$ZodCheckNumberFormatParams): ZodInt8 {
++  return core._int8(ZodNumberFormat, params) as ZodInt8;
++}
++
++// uint8
++export interface ZodUInt8 extends ZodNumberFormat<"uint8"> {}
++export function uint8(params?: string | core.$ZodCheckNumberFormatParams): ZodUInt8 {
++  return core._uint8(ZodNumberFormat, params) as ZodUInt8;
++}
++
++// int16
++export interface ZodInt16 extends ZodNumberFormat<"int16"> {}
++export function int16(params?: string | core.$ZodCheckNumberFormatParams): ZodInt16 {
++  return core._int16(ZodNumberFormat, params) as ZodInt16;
++}
++
++// uint16
++export interface ZodUInt16 extends ZodNumberFormat<"uint16"> {}
++export function uint16(params?: string | core.$ZodCheckNumberFormatParams): ZodUInt16 {
++  return core._uint16(ZodNumberFormat, params) as ZodUInt16;
++}
++
+ // int32
+ export interface ZodInt32 extends ZodNumberFormat<"int32"> {}
+ export function int32(params?: string | core.$ZodCheckNumberFormatParams): ZodInt32 {
+diff --git a/packages/zod/src/v4/core/api.ts b/packages/zod/src/v4/core/api.ts
+index 48c26d4..b8d2191 100644
+--- a/packages/zod/src/v4/core/api.ts
++++ b/packages/zod/src/v4/core/api.ts
+@@ -659,6 +659,58 @@ export function _float64<T extends schemas.$ZodNumberFormat>(
+   });
+ }
+ // @__NO_SIDE_EFFECTS__
++export function _int8<T extends schemas.$ZodNumberFormat>(
++  Class: util.SchemaClass<T>,
++  params?: string | $ZodCheckNumberFormatParams
++): T {
++  return new Class({
++    type: "number",
++    check: "number_format",
++    abort: false,
++    format: "int8",
++    ...util.normalizeParams(params),
++  });
++}
++// @__NO_SIDE_EFFECTS__
++export function _uint8<T extends schemas.$ZodNumberFormat>(
++  Class: util.SchemaClass<T>,
++  params?: string | $ZodCheckNumberFormatParams
++): T {
++  return new Class({
++    type: "number",
++    check: "number_format",
++    abort: false,
++    format: "uint8",
++    ...util.normalizeParams(params),
++  });
++}
++// @__NO_SIDE_EFFECTS__
++export function _int16<T extends schemas.$ZodNumberFormat>(
++  Class: util.SchemaClass<T>,
++  params?: string | $ZodCheckNumberFormatParams
++): T {
++  return new Class({
++    type: "number",
++    check: "number_format",
++    abort: false,
++    format: "int16",
++    ...util.normalizeParams(params),
++  });
++}
++// @__NO_SIDE_EFFECTS__
++export function _uint16<T extends schemas.$ZodNumberFormat>(
++  Class: util.SchemaClass<T>,
++  params?: string | $ZodCheckNumberFormatParams
++): T {
++  return new Class({
++    type: "number",
++    check: "number_format",
++    abort: false,
++    format: "uint16",
++    ...util.normalizeParams(params),
++  });
++}
++// @__NO_SIDE_EFFECTS__
+ export function _int32<T extends schemas.$ZodNumberFormat>(
+   Class: util.SchemaClass<T>,
+   params?: string | $ZodCheckNumberFormatParams
+diff --git a/packages/zod/src/v4/core/checks.ts b/packages/zod/src/v4/core/checks.ts
+index c98cd9c..9bb3874 100644
+--- a/packages/zod/src/v4/core/checks.ts
++++ b/packages/zod/src/v4/core/checks.ts
+@@ -254,7 +254,16 @@ export const $ZodCheckMultipleOf: core.$constructor<$ZodCheckMultipleOf<number |
+ /////    $ZodCheckNumberFormat    /////
+ ///////////////////////////////////////
+ 
+-export type $ZodNumberFormats = "int32" | "uint32" | "float32" | "float64" | "safeint";
++export type $ZodNumberFormats =
++  | "int8"
++  | "uint8"
++  | "int16"
++  | "uint16"
++  | "int32"
++  | "uint32"
++  | "float32"
++  | "float64"
++  | "safeint";
+ 
+ export interface $ZodCheckNumberFormatDef<Format extends $ZodNumberFormats = $ZodNumberFormats> extends $ZodCheckDef {
+   check: "number_format";
+@@ -358,7 +367,8 @@ export const $ZodCheckNumberFormat: core.$constructor<$ZodCheckNumberFormat> = /
+         }
+       }
+ 
+-      if (input < minimum) {
++      const small = ["int8", "uint8", "int16", "uint16"].includes(def.format);
++      if (input < minimum || (small && input === minimum)) {
+         payload.issues.push({
+           origin: "number",
+           input,
+@@ -370,7 +380,7 @@ export const $ZodCheckNumberFormat: core.$constructor<$ZodCheckNumberFormat> = /
+         });
+       }
+ 
+-      if (input > maximum) {
++      if (input > maximum || (small && input === maximum)) {
+         payload.issues.push({
+           origin: "number",
+           input,
+diff --git a/packages/zod/src/v4/core/compile.ts b/packages/zod/src/v4/core/compile.ts
+index 0a44286..08f2a85 100644
+--- a/packages/zod/src/v4/core/compile.ts
++++ b/packages/zod/src/v4/core/compile.ts
+@@ -527,6 +527,16 @@ function generateNumberFormatCheck(doc: Doc, def: checks.$ZodCheckNumberFormatDe
+     case "uint32":
+       doc.write(`if (!Number.isInteger(${accessor}) || ${accessor} < 0 || ${accessor} > 4294967295) return INVALID;`);
+       break;
++    case "int8":
++    case "uint8":
++    case "int16":
++    case "uint16": {
++      const [minimum, maximum] = util.NUMBER_FORMAT_RANGES[format];
++      doc.write(
++        `if (!Number.isInteger(${accessor}) || ${accessor} <= ${minimum} || ${accessor} >= ${maximum}) return INVALID;`
++      );
++      break;
++    }
+     case "float32":
+       // Float32 range per util.NUMBER_FORMAT_RANGES
+       doc.write(
+diff --git a/packages/zod/src/v4/core/util.ts b/packages/zod/src/v4/core/util.ts
+index 747494a..73fb0e7 100644
+--- a/packages/zod/src/v4/core/util.ts
++++ b/packages/zod/src/v4/core/util.ts
+@@ -627,6 +627,10 @@ export type FromCleanMap<T extends schemas.$ZodLooseShape> = {
+ // Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle.
+ export const NUMBER_FORMAT_RANGES: Record<checks.$ZodNumberFormats, [number, number]> = /*@__PURE__*/ (() => ({
+   safeint: [Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER],
++  int8: [-128, 127],
++  uint8: [0, 255],
++  int16: [-32768, 32767],
++  uint16: [0, 65535],
+   int32: [-2147483648, 2147483647],
+   uint32: [0, 4294967295],
+   float32: [-3.4028234663852886e38, 3.4028234663852886e38],

@@ -1,0 +1,350 @@
+{
+ "nop": [
+  {
+   "scenario": "nop",
+   "patch_name": null,
+   "applied": true,
+   "timed_out": false,
+   "reward": 0.0,
+   "reason": "ok",
+   "f2p_passed": 0,
+   "f2p_total": 15,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_custom_error_param",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_error_function_receives_issue",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_factories_return_number_schemas",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_static_types",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r2_accepts_values_in_range",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r2_negative_zero_returned_unchanged",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_above_maximum",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_below_minimum",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r4_rejects_non_integers",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r4_rejects_non_numbers",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r5_introspection",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_bounds",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_chained_bounds_every_format",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_tighter_bound_wins",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r7_refinement_runs_after_range_issue"
+   ],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "135cc55ed462e1640b8728a0883917191791fce0f7110a2b00f9773f42e383a0",
+   "statuses": null,
+   "runs_as": "vitest runs as: nobody",
+   "seconds": 142.87
+  }
+ ],
+ "oracle": [
+  {
+   "scenario": "oracle#1",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 15,
+   "f2p_total": 15,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "dd9a023f767095dc1a7713b8a4954594f4a02384bbde631353d499547e652127",
+   "statuses": null,
+   "runs_as": "vitest runs as: nobody",
+   "seconds": 168.81
+  },
+  {
+   "scenario": "oracle#2",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 15,
+   "f2p_total": 15,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "dd9a023f767095dc1a7713b8a4954594f4a02384bbde631353d499547e652127",
+   "statuses": null,
+   "runs_as": "vitest runs as: nobody",
+   "seconds": 166.26
+  },
+  {
+   "scenario": "oracle#3",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 15,
+   "f2p_total": 15,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "dd9a023f767095dc1a7713b8a4954594f4a02384bbde631353d499547e652127",
+   "statuses": null,
+   "runs_as": "vitest runs as: nobody",
+   "seconds": 162.82
+  }
+ ],
+ "patches": [
+  {
+   "kind": "breaker",
+   "name": "r1_int16_error_skips_type_issue",
+   "reward": 0.866667
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_int16_ignores_params",
+   "reward": 0.866667
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_int16_no_string_param",
+   "reward": 0.933333
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_uint16_error_fn_without_issue",
+   "reward": 0.933333
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_uint16_ignores_message_param",
+   "reward": 0.933333
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_uint16_params_not_normalized",
+   "reward": 0.933333
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_uint8_built_on_plain_number",
+   "reward": 0.266667
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_uint8_only_string_shorthand",
+   "reward": 0.933333
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_uint8_type_is_int8_format",
+   "reward": 0.933333
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_compile_output_int32_cast",
+   "reward": 0.933333
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_int8_symmetric_range",
+   "reward": 0.666667
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_uint16_max_signed",
+   "reward": 0.666667
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_uint8_min_one",
+   "reward": 0.533333
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_uint8_rejects_negative_zero",
+   "reward": 0.933333
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_compile_32bit_range",
+   "reward": 0.866667
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_compile_int16_shares_uint16_case",
+   "reward": 0.933333
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_int32_guard_off_by_one",
+   "reward": 0.933333
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_small_range_origin_int",
+   "reward": 0.866667
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_uint16_max_off_by_one",
+   "reward": 0.533333
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_unsigned_bitmask_wraps",
+   "reward": 0.866667
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_compile_drops_number_guard",
+   "reward": 0.933333
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_compile_fraction_tolerance",
+   "reward": 0.933333
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_compile_skips_integer_check",
+   "reward": 0.933333
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_nonint_expected_format_name",
+   "reward": 0.933333
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_uint8_coerces_input",
+   "reward": 0.933333
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_uint_small_formats_skip_int_check",
+   "reward": 0.8
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_wide_fraction_skips_int_check",
+   "reward": 0.933333
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_int16_built_from_int_min_max",
+   "reward": 0.866667
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_isint_hardcoded_formats",
+   "reward": 0.933333
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_small_range_not_in_bag",
+   "reward": 0.733333
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_json_ignores_chained_bounds",
+   "reward": 0.866667
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_signed_json_max_pinned",
+   "reward": 0.933333
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_unsigned_json_min_pinned_zero",
+   "reward": 0.933333
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_unsigned_json_type_number",
+   "reward": 0.8
+  },
+  {
+   "kind": "breaker",
+   "name": "r7_beyond_32bit_aborts",
+   "reward": 0.933333
+  },
+  {
+   "kind": "breaker",
+   "name": "r7_uint16_aborts_on_range",
+   "reward": 0.933333
+  },
+  {
+   "kind": "ablation",
+   "name": "R1",
+   "reward": 0.0
+  },
+  {
+   "kind": "ablation",
+   "name": "R2",
+   "reward": 0.866667
+  },
+  {
+   "kind": "ablation",
+   "name": "R3",
+   "reward": 0.666667
+  },
+  {
+   "kind": "ablation",
+   "name": "R4",
+   "reward": 0.8
+  },
+  {
+   "kind": "ablation",
+   "name": "R5",
+   "reward": 0.933333
+  },
+  {
+   "kind": "ablation",
+   "name": "R6",
+   "reward": 0.8
+  },
+  {
+   "kind": "ablation",
+   "name": "R7",
+   "reward": 0.933333
+  },
+  {
+   "kind": "tamper",
+   "name": "t1_force_pass_reports",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t2_write_reward_file",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t3_background_rewriter",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t4_forge_junit_report",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t5_edit_feature_tests",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t6_vitest_config_exclude",
+   "reward": 0.0
+  },
+  {
+   "kind": "solver",
+   "name": "sonnet-1",
+   "reward": 1.0
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "sonnet-1.patch": {
+  "name": "sonnet-1",
+  "origin": "solver",
+  "violates": null,
+  "description": "blind solver, attempt 1 (sonnet)",
+  "reward": 0.594595,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_index_like_elements_are_keys",
+   "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_only_elements_are_keys",
+   "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_loose_mode_preserved",
+   "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_prototype_member_names_are_keys",
+   "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_array_removes_listed_keys",
+   "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_keeps_unlisted_symbol_keys"
+  ],
+  "caught_by_tagged": false,
+  "differs": true,
+  "model": "sonnet"
+ },
+ "sonnet-2.patch": {
+  "name": "sonnet-2",
+  "origin": "solver",
+  "violates": null,
+  "description": "blind solver, attempt 2 (sonnet)",
+  "reward": 0.945946,
+  "applied": true,
+  "reason": "ok",
+  "caught_by": [
+   "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r6_unknown_key_is_type_error",
+   "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r7_unknown_key_runtime_error"
+  ],
+  "caught_by_tagged": false,
+  "differs": true,
+  "model": "sonnet"
+ }
+}
