@@ -1,0 +1,82 @@
+{
+ "probes": [
+  {
+   "probe": "\\.isbn\\b",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "\\bZodISBN\\b",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "\\b\\$ZodISBN\\b",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "\\b_isbn\\b",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "\\bformat[[:space:]]*[?]?[[:space:]]*[:=][[:space:]]*[\"'`]isbn[\"'`]",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  },
+  {
+   "probe": "Invalid ISBN version",
+   "baseline": {
+    "count": 0,
+    "first": []
+   },
+   "upstream_head": {
+    "count": 0,
+    "first": []
+   }
+  }
+ ],
+ "nearest_existing": [
+  "$ZodStringFormatTypes",
+  "$ZodStringFormats",
+  "fromJSONSchema",
+  "$ZodStringFormat",
+  "$ZodCheckIBANParams"
+ ],
+ "refs": {
+  "baseline": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+  "upstream_head": "HEAD"
+ },
+ "error": ""
+}

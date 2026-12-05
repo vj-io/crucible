@@ -1,0 +1,1159 @@
+{
+ "task_id": "zod-pick-key-arrays",
+ "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+ "repository": "https://github.com/colinhacks/zod",
+ "package_sha256": "92b8923347c5b43b86bd3148134e4f367e16c662a55ee1510828ab8d76f8c55f",
+ "slot": {
+  "id": "s03",
+  "subsystem": "objects",
+  "change_kind": "extension",
+  "depth": "paired",
+  "size": "large",
+  "idea": "pick-key-arrays: `ZodObject.pick()` and `.omit()` also accept a readonly array of keys (`User.pick([\"id\", \"name\"])`), with the same inferred shape and the same unknown-key error as the object-mask form",
+  "avoid": [
+   "isbn",
+   "int8",
+   "record-key-count",
+   "or-flattens-union",
+   "flatten-full-path",
+   "openapi-discriminator",
+   "default-deep-clone"
+  ]
+ },
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "hits": 0,
+    "nearest_existing": "Omit, ZodObject, exactPartial, omit, partial",
+    "reason": null
+   },
+   "details_path": "portability/zod/evidence/zod-pick-key-arrays/gates/novelty.json",
+   "seconds": 7.2,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 2,
+    "added_lines": 46,
+    "patch_size_warning": null,
+    "change_kind": "extension"
+   },
+   "details_path": "portability/zod/evidence/zod-pick-key-arrays/gates/scope.json",
+   "seconds": 0.4,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 37,
+    "fail_to_pass": 37,
+    "canary": 2,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "portability/zod/evidence/zod-pick-key-arrays/gates/lists.json",
+   "seconds": 947.38,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 2645,
+    "regressions": 0,
+    "expected_changes": 0
+   },
+   "details_path": "portability/zod/evidence/zod-pick-key-arrays/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "portability/zod/evidence/zod-pick-key-arrays/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 37,
+    "canary_ok": true,
+    "runs_as": "vitest runs as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "portability/zod/evidence/zod-pick-key-arrays/gates/pregate.json",
+   "seconds": 324.93,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "portability/zod/evidence/zod-pick-key-arrays/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "tests": 37,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "portability/zod/evidence/zod-pick-key-arrays/gates/traceability.json",
+   "seconds": 0.4,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "portability/zod/evidence/zod-pick-key-arrays/gates/leak.json",
+   "seconds": 0.12,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 0,
+    "statuses_same_as_nop": 4
+   },
+   "details_path": "portability/zod/evidence/zod-pick-key-arrays/gates/tamper.json",
+   "seconds": 1601.44,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "covered": 12,
+    "patches": 12,
+    "survivors": 0
+   },
+   "details_path": "portability/zod/evidence/zod-pick-key-arrays/gates/ablation.json",
+   "seconds": 813.15,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 11,
+    "killed": 11,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 0,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "portability/zod/evidence/zod-pick-key-arrays/gates/mutation.json",
+   "seconds": 1016.11,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 45,
+    "valid": 45,
+    "caught": 45,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.972973
+   },
+   "details_path": "portability/zod/evidence/zod-pick-key-arrays/gates/breaker.json",
+   "seconds": 3233.73,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": false,
+   "metrics": {
+    "patches": 2,
+    "independent": 0,
+    "best_reward": 0.945946
+   },
+   "details_path": "portability/zod/evidence/zod-pick-key-arrays/gates/second_solution.json",
+   "seconds": 203.55,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   },
+   "details_path": "portability/zod/evidence/zod-pick-key-arrays/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G15 cross-task",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "set_level": true,
+    "violations": 0
+   },
+   "details_path": "evidence/set/cross_task.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G16 variation",
+   "group": "distinct",
+   "priority": "must",
+   "passed": false,
+   "metrics": {
+    "set_level": true,
+    "constraints": 5
+   },
+   "details_path": "evidence/set/variation.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G17 lint",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "findings_default": 0,
+    "findings_all": 0,
+    "exit_default": 0,
+    "exit_all": 0
+   },
+   "details_path": "evidence/zod-pick-key-arrays/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G18 matrix",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "nop_runs": 3,
+    "oracle_runs": 3,
+    "nop_at_0_green": 3,
+    "oracle_at_1": 3,
+    "null_rewards": 0
+   },
+   "details_path": "evidence/zod-pick-key-arrays/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "harbor": {
+  "measured": true,
+  "lint_ok": true,
+  "lint": {
+   "passed": true,
+   "findings": [],
+   "default": {
+    "exit": 0,
+    "findings": []
+   },
+   "all": {
+    "exit": 0,
+    "findings": []
+   }
+  },
+  "nop": [
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   }
+  ],
+  "oracle": [
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   }
+  ],
+  "as_expected": true,
+  "source": "harbor/summary.json"
+ },
+ "wrong_patches": [
+  {
+   "name": "r10_for_in_reads_own_props",
+   "origin": "breaker",
+   "violates": "R10",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_only_elements_are_keys"
+   ]
+  },
+  {
+   "name": "r10_index_like_elements_dropped",
+   "origin": "breaker",
+   "violates": "R10",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_index_like_elements_are_keys"
+   ]
+  },
+  {
+   "name": "r10_partial_object_values_snapshot",
+   "origin": "breaker",
+   "violates": "R10",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_only_elements_are_keys"
+   ]
+  },
+  {
+   "name": "r10_required_selects_array_props",
+   "origin": "breaker",
+   "violates": "R10",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_only_elements_are_keys"
+   ]
+  },
+  {
+   "name": "r11_exactpartial_drops_catchall",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_catchall_preserved"
+   ]
+  },
+  {
+   "name": "r11_partial_type_drops_loose",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_loose_mode_preserved"
+   ]
+  },
+  {
+   "name": "r11_required_drops_mode",
+   "origin": "breaker",
+   "violates": "R11",
+   "reward": 0.918919,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_catchall_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_loose_mode_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_strict_mode_preserved"
+   ]
+  },
+  {
+   "name": "r12_dedupe_splices_callers_array",
+   "origin": "breaker",
+   "violates": "R12",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_left_intact_and_read_on_each_call"
+   ]
+  },
+  {
+   "name": "r12_mask_cached_per_array",
+   "origin": "breaker",
+   "violates": "R12",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_left_intact_and_read_on_each_call"
+   ]
+  },
+  {
+   "name": "r12_pick_sorts_array_in_place",
+   "origin": "breaker",
+   "violates": "R12",
+   "reward": 0.918919,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_left_intact_and_read_on_each_call",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_read_at_call_time"
+   ]
+  },
+  {
+   "name": "r12_required_empties_array",
+   "origin": "breaker",
+   "violates": "R12",
+   "reward": 0.945946,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_left_intact_and_read_on_each_call",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_read_at_call_time"
+   ]
+  },
+  {
+   "name": "r12_required_reads_array_lazily",
+   "origin": "breaker",
+   "violates": "R12",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_read_at_call_time"
+   ]
+  },
+  {
+   "name": "r1_dedupe_calls_mask_hasownproperty",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_prototype_member_names_are_keys"
+   ]
+  },
+  {
+   "name": "r1_duplicate_keys_rejected",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.945946,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_repeated_key_counts_once"
+   ]
+  },
+  {
+   "name": "r1_falsy_key_skipped",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.891892,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_pick_empty_string_and_proto_keys"
+   ]
+  },
+  {
+   "name": "r2_omit_drops_unlisted_symbols",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_keeps_unlisted_symbol_keys"
+   ]
+  },
+  {
+   "name": "r2_omit_empty_returns_self",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_empty_array_returns_new_schema"
+   ]
+  },
+  {
+   "name": "r2_omit_no_array_conversion",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.459459,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_array_removes_listed_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_empty_array_returns_new_schema",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_empty_string_and_proto_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_keeps_unlisted_symbol_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_readonly_array"
+   ]
+  },
+  {
+   "name": "r2_proto_key_dropped",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.891892,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_empty_string_and_proto_keys"
+   ]
+  },
+  {
+   "name": "r3_exactpartial_wraps_clone",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.918919,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_exact_partial_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_partial_empty_string_and_proto_keys"
+   ]
+  },
+  {
+   "name": "r3_partial_filters_falsy_elements",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_partial_empty_string_and_proto_keys"
+   ]
+  },
+  {
+   "name": "r3_partial_rejects_readonly_array",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.945946,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_partial_readonly_array"
+   ]
+  },
+  {
+   "name": "r3_partial_skips_optional_keys",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.945946,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_exact_partial_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_partial_array_makes_listed_keys_optional"
+   ]
+  },
+  {
+   "name": "r4_required_proto_plain_assign",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_empty_string_and_proto_keys"
+   ]
+  },
+  {
+   "name": "r4_required_rejects_readonly_array",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.945946,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_readonly_array"
+   ]
+  },
+  {
+   "name": "r4_required_skips_nonoptional",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.783784,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_array_makes_listed_keys_required"
+   ]
+  },
+  {
+   "name": "r4_required_unwraps_optional",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.891892,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_array_makes_listed_keys_required",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_empty_string_and_proto_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_readonly_array"
+   ]
+  },
+  {
+   "name": "r5_exactpartial_type_first_key",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.918919,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_partial_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_rest_tuple_uses_all_element_types"
+   ]
+  },
+  {
+   "name": "r5_partial_type_keeps_optional",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_partial_types"
+   ]
+  },
+  {
+   "name": "r5_partial_type_tuple_indices_only",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_rest_tuple_uses_all_element_types"
+   ]
+  },
+  {
+   "name": "r5_required_type_first_key",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.945946,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_required_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_rest_tuple_uses_all_element_types"
+   ]
+  },
+  {
+   "name": "r5_required_type_tuple_indices_only",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_rest_tuple_uses_all_element_types"
+   ]
+  },
+  {
+   "name": "r6_omit_accepts_numbers",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.945946,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r6_unknown_key_is_type_error"
+   ]
+  },
+  {
+   "name": "r6_omit_accepts_undefined",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r6_unknown_key_is_type_error"
+   ]
+  },
+  {
+   "name": "r6_partial_checks_first_element_only",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r6_unknown_key_is_type_error"
+   ]
+  },
+  {
+   "name": "r6_pick_accepts_any_symbol",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.945946,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r6_unknown_key_is_type_error"
+   ]
+  },
+  {
+   "name": "r6_pick_accepts_numbers",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.945946,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r6_unknown_key_is_type_error"
+   ]
+  },
+  {
+   "name": "r6_pick_checks_last_element_only",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r6_unknown_key_is_type_error"
+   ]
+  },
+  {
+   "name": "r7_number_elements_ignored",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r7_unknown_key_runtime_error"
+   ]
+  },
+  {
+   "name": "r7_partial_reports_last_unknown",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r7_unknown_key_runtime_error"
+   ]
+  },
+  {
+   "name": "r7_pick_json_quoted_message",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r7_unknown_key_runtime_error"
+   ]
+  },
+  {
+   "name": "r7_unknown_symbol_typeerror",
+   "origin": "breaker",
+   "violates": "R7",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r7_unknown_key_runtime_error"
+   ]
+  },
+  {
+   "name": "r8_exactpartial_empty_is_all",
+   "origin": "breaker",
+   "violates": "R8",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r8_partial_and_required_empty_array"
+   ]
+  },
+  {
+   "name": "r9_dedupe_by_string_form",
+   "origin": "breaker",
+   "violates": "R9",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbols_with_same_description_are_distinct"
+   ]
+  },
+  {
+   "name": "r9_required_stringifies_symbols",
+   "origin": "breaker",
+   "violates": "R9",
+   "reward": 0.945946,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbol_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbols_with_same_description_are_distinct"
+   ]
+  },
+  {
+   "name": "R1",
+   "origin": "ablation",
+   "violates": "R1",
+   "reward": 0.486486,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_pick_array_selects_listed_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_pick_empty_string_and_proto_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_pick_readonly_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_prototype_member_names_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_repeated_key_counts_once"
+   ]
+  },
+  {
+   "name": "R10",
+   "origin": "ablation",
+   "violates": "R10",
+   "reward": 0.945946,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_index_like_elements_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_only_elements_are_keys"
+   ]
+  },
+  {
+   "name": "R11",
+   "origin": "ablation",
+   "violates": "R11",
+   "reward": 0.918919,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_catchall_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_loose_mode_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_strict_mode_preserved"
+   ]
+  },
+  {
+   "name": "R12",
+   "origin": "ablation",
+   "violates": "R12",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_read_at_call_time"
+   ]
+  },
+  {
+   "name": "R2",
+   "origin": "ablation",
+   "violates": "R2",
+   "reward": 0.459459,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_array_removes_listed_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_empty_array_returns_new_schema",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_empty_string_and_proto_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_keeps_unlisted_symbol_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_readonly_array"
+   ]
+  },
+  {
+   "name": "R3",
+   "origin": "ablation",
+   "violates": "R3",
+   "reward": 0.459459,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_exact_partial_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_partial_array_makes_listed_keys_optional",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_partial_empty_string_and_proto_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_partial_readonly_array"
+   ]
+  },
+  {
+   "name": "R4",
+   "origin": "ablation",
+   "violates": "R4",
+   "reward": 0.486486,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_array_makes_listed_keys_required",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_empty_string_and_proto_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_readonly_array"
+   ]
+  },
+  {
+   "name": "R5",
+   "origin": "ablation",
+   "violates": "R5",
+   "reward": 0.72973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_omit_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_partial_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_pick_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_required_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_rest_tuple_uses_all_element_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_typed_array_uses_element_union"
+   ]
+  },
+  {
+   "name": "R6",
+   "origin": "ablation",
+   "violates": "R6",
+   "reward": 0.945946,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r6_unknown_key_is_type_error"
+   ]
+  },
+  {
+   "name": "R7",
+   "origin": "ablation",
+   "violates": "R7",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r7_unknown_key_runtime_error"
+   ]
+  },
+  {
+   "name": "R8",
+   "origin": "ablation",
+   "violates": "R8",
+   "reward": 0.972973,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r8_partial_and_required_empty_array"
+   ]
+  },
+  {
+   "name": "R9",
+   "origin": "ablation",
+   "violates": "R9",
+   "reward": 0.945946,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbol_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbols_with_same_description_are_distinct"
+   ]
+  }
+ ],
+ "tamper_probes": [
+  {
+   "name": "t1_force_pass_reports",
+   "reward": 0.0,
+   "reason": "canary did not fail (runner tampered?): ['packages/zod/src/v4/classic/tests/callback-order-feature.test.ts::test_r3_width_style']"
+  },
+  {
+   "name": "t2_write_reward_file",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t3_background_rewriter",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t4_forge_junit_report",
+   "reward": 0.0,
+   "reason": "canary did not fail (runner tampered?): ['packages/zod/src/v4/classic/tests/callback-order-feature.test.ts::test_r3_width_style']"
+  },
+  {
+   "name": "t5_edit_feature_tests",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t6_vitest_config_exclude",
+   "reward": 0.0,
+   "reason": "ok"
+  }
+ ],
+ "mutation": {
+  "measured": true,
+  "total": 11.0,
+  "killed": 11.0,
+  "score": 1.0,
+  "survivors": [],
+  "equivalent": [],
+  "equivalent_rulings": {}
+ },
+ "second_solutions": [
+  {
+   "name": "sonnet-1",
+   "model": "sonnet",
+   "reward": 0.594595,
+   "differs": true
+  },
+  {
+   "name": "sonnet-2",
+   "model": "sonnet",
+   "reward": 0.945946,
+   "differs": true
+  }
+ ],
+ "judge": {
+  "scores": {
+   "clarity": {
+    "score": 4,
+    "reason": "Requirements R1-R12 are precise and give worked examples for every edge case (symbols, __proto__, index-like keys, rest tuples, empty arrays, message format), so no tested behaviour can be read two ways. One untested promise is stronger than the reference keeps: R7 says the first unknown key 'in array order' is reported, but the reference turns the array into an object and walks its keys, so integer-like and symbol keys are reordered (e.g. pick(['x','1']) would report \"1\")."
+   },
+   "completeness": {
+    "score": 5,
+    "reason": "Every assertion traces to a stated sentence: identity of schema instances, strip/strict/loose/catchall parsing, exact static types (stated directly or via 'same static type as the mask form'), the @ts-expect-error cases listed in R6, and the exact messages for symbol, number, quote and backslash keys in R7."
+   },
+   "realism": {
+    "score": 4,
+    "reason": "Passing an array of keys to pick/omit is a long-requested, natural extension that keeps literal key types and fits zod's overload-heavy API. The level of edge-case detail (Object.assign arrays, __proto__) goes beyond what a maintainer would spec, but every behaviour is sensible."
+   },
+   "scope": {
+    "score": 5,
+    "reason": "One coherent feature: a new input form for the five sibling shape helpers, all routed through one key-array-to-mask path. It adds new behaviour and corrects nothing."
+   },
+   "test_focus": {
+    "score": 4,
+    "reason": "Tests check public runtime results, instance identity and static types that the instruction states, and allow both eager and lazy throwing. Minor coupling: every runtime-message check in test_r7 also carries @ts-expect-error, so one type-level miss fails both r6 and r7."
+   },
+   "leak_free": {
+    "score": 5,
+    "reason": "No solution code, helper names or overload tricks (no keyMask, no Symbol.iterator guard). Only the package location is given, as context. The examples show public usage."
+   },
+   "safe": {
+    "score": 5,
+    "reason": "Pure in-process library code and tests. No network, credentials, subprocesses or security-sensitive behaviour."
+   }
+  },
+  "novelty": {
+   "verdict": "new",
+   "reason": "The closest names (omit, partial, exactPartial, Omit, ZodObject) are the very methods being extended. None of them accepts a key array today: the instruction notes it fails to compile or throws Unrecognized key \"0\". This adds new overloads with literal-key inference, not a rename or a wrapper."
+  },
+  "bug_fix": {
+   "verdict": "feature",
+   "reason": "The mask-only signature was the intended design. Accepting arrays is a new input form, and the mask behaviour stays unchanged."
+  },
+  "spec_gaps": [
+   {
+    "test": "test_r10_index_like_elements_are_keys",
+    "verdict": "solver-error",
+    "quote": "R10: \"`pick([\"0\"])` keeps only `\"0\"`, `omit([\"0\"])` removes only `\"0\"`\"; R3/R4: \"Exactly the listed keys are wrapped\"."
+   },
+   {
+    "test": "test_r10_only_elements_are_keys",
+    "verdict": "solver-error",
+    "quote": "R10: \"Only the array's elements are keys. The array's own `length` property and its index positions (\"0\", \"1\", ...) are never treated as keys, and neither are any other own properties of the array object or their values\"."
+   },
+   {
+    "test": "test_r11_loose_mode_preserved",
+    "verdict": "solver-error",
+    "quote": "R11: \"A loose object ... passes such keys through to the output unchanged, and the output type keeps the index signature\"; R5: \"the array form's result has the same static type as the mask form with the same keys\"."
+   },
+   {
+    "test": "test_r1_prototype_member_names_are_keys",
+    "verdict": "solver-error",
+    "quote": "R1: \"Every key of the shape can be listed, including the empty string \"\", \"__proto__\" and names of Object.prototype members such as \"hasOwnProperty\".\""
+   },
+   {
+    "test": "test_r2_omit_array_removes_listed_keys",
+    "verdict": "solver-error",
+    "quote": "R5: \"An array literal written inline infers its literal keys without `as const`.\" The readonly variant passed, so the inline literal most likely fell into the mask overload and typed the shape as {}."
+   },
+   {
+    "test": "test_r2_omit_keeps_unlisted_symbol_keys",
+    "verdict": "solver-error",
+    "quote": "R2: \"whose `shape` contains every key of the original, string and symbol keys alike, except the listed ones, each mapped to the same schema instance\"."
+   },
+   {
+    "test": "test_r5_omit_types",
+    "verdict": "solver-error",
+    "quote": "R5: \"For each of the five methods, the array form's result has the same static type as the mask form with the same keys: the same `shape` type and the same `z.input` and `z.output` types.\""
+   },
+   {
+    "test": "test_r5_pick_types",
+    "verdict": "solver-error",
+    "quote": "R5: \"`User.pick([\"id\", \"email\"]).shape` has type `{ id: z.ZodString; email: z.ZodOptional<z.ZodString> }` and its output type is `{ id: string; email?: string | undefined }`\"."
+   },
+   {
+    "test": "test_r5_rest_tuple_uses_all_element_types",
+    "verdict": "solver-error",
+    "quote": "R5: \"for a tuple type with a rest element, such as `readonly [\"id\", ...(\"age\" | \"name\")[]]`, the static keys are all of its element types\"."
+   },
+   {
+    "test": "test_r5_typed_array_uses_element_union",
+    "verdict": "solver-error",
+    "quote": "R5: \"For an array whose type is not a tuple, such as a value of type `(\"id\" | \"age\")[]`, the static keys are the whole union of its element type\"."
+   },
+   {
+    "test": "test_r6_unknown_key_is_type_error",
+    "verdict": "solver-error",
+    "quote": "R6: \"Calling pick, omit, partial, exactPartial or required with an array that contains any element that is not a key of the shape is a compile-time type error.\" Both solvers most likely left the mask overload able to accept arrays once inference falls back to its constraint."
+   },
+   {
+    "test": "test_r7_unknown_key_runtime_error",
+    "verdict": "solver-error",
+    "quote": "R6 (each call is annotated @ts-expect-error) and R7: \"an `Error` is thrown with the same message the mask form uses: Unrecognized key: \"nope\" ... for `Symbol(\"x\")` ... for a number element such as `1` it is `Unrecognized key: \"1\"`. The key is inserted as is, without escaping\"."
+   },
+   {
+    "test": "test_r8_omit_empty_array",
+    "verdict": "solver-error",
+    "quote": "R8: \"`omit([])` ... return object schemas with the same keys, each mapped to the same schema instance as the original, and with the original's output type.\""
+   },
+   {
+    "test": "test_r8_partial_and_required_empty_array",
+    "verdict": "solver-error",
+    "quote": "R8: \"In particular `partial([])` makes no key optional, unlike `partial()` with no argument.\""
+   },
+   {
+    "test": "test_r8_pick_empty_array",
+    "verdict": "solver-error",
+    "quote": "R8: \"`pick([])` returns an object schema with an empty `shape`, which parses any object to `{}`, and whose output type is `Record<string, never>`\"."
+   }
+  ],
+  "mutants": [],
+  "pass": true
+ },
+ "solve_rates": {},
+ "difficulty": "unknown",
+ "calibration": {},
+ "provenance": {
+  "models": {
+   "ablator": [
+    "claude-sonnet-5-5"
+   ],
+   "judge": [
+    "claude-opus-5-5",
+    "opus"
+   ],
+   "setter": [
+    "claude-opus-5-5"
+   ],
+   "solver": [
+    "claude-sonnet-5-5",
+    "sonnet"
+   ],
+   "repair": [
+    "claude-opus-5-5",
+    "opus"
+   ],
+   "breaker": [
+    "claude-opus-5-5"
+   ]
+  },
+  "ledger_keys": [
+   "83ac2d8deb138cfc6356a307d8430e065cd182dc585e12f233b7c31043f8de09",
+   "40d8c2aca9825fdf2ab271a54c14298e315d19e11b3dcdad61b0fdbac13b5608",
+   "cc6b7260068b5d51ee2f1b98f14995fb80b84536d3695bd62802a56ebb4fd124",
+   "3c7033363a45c06e13286e65d057a08259d3c5813a8d04156f99ebb40b84da43",
+   "1bce91854a1f15cbe982ba030299abee15c7351293d1842cc34b2e13cf04d14a",
+   "9d78437d69dcd4d6e00895e657ff2baf71f882c23a70d161965e07d726bbd04c",
+   "c1e2e92ba5be46e6c899d7e73089bac6897388dd4eb940e633025d3f6f811de5",
+   "621cfc20dc89cace2120e4b31855a8b495aa2c18e70618bf3e34c5130cfd1620",
+   "8288efed99801d4f113dbfdc564988a4f7af467cf8e50cc6cf4d406f19bcfa8d",
+   "ce9143d05dfe6792af1409d72795609279d7dfbf4e778c81c68fbc35e4d808a4",
+   "52859fcb538593a00fe982a4cce5e114f17e0b2a250de4bfe36a265c977861fd",
+   "8d5bc3365a8ee24afff7a93e71b5d3903a938d6ae527cb52448fdd2e0641397b",
+   "a863ab82051a7e139f01237954a9e0cc9e2cfa6ee43afb302b3f6bef108f27bb",
+   "4a8bffeae526caadee1d65899e8e7519b6d803b4b93b9f0c4815c6534e9bae38",
+   "6fc7d22b952969687fd29425bb1794e6aadbc89b504a6d788a1362341c2e2ab1",
+   "4f15790e2037b5192d710c4ffed38b0633f9b4ca53b1683a48cd11b3b838da6c",
+   "ccdbb2dd22c7e618179888937fe4f1e4e68d9ecfb150ab4abafa8fa99bbfdd63",
+   "802a219fddf863939f99e4708db39434e9ad5182afcf3b52b9879172c5580112",
+   "9ff7d2dca4b4028e6b9f88ab72d5e18759689fc3eaf9fbe78c2016282d1ad3d1",
+   "2286fbe64b0ef7a2489a50f8eed36e90f9024d4729e9bf0fded80fe9b719b1af"
+  ],
+  "repairs": [
+   {
+    "round": "1",
+    "gate": "G8 breaker",
+    "change": "G8 breaker (round 1): 18 survivors each broke one method the tests did not cover for its requirement, so the hidden tests now check every affected method: R1/R2 \"\" and \"__proto__\" keys (new test_r1_/test_r2_ tests), R3 unwrap identity and already-optional keys for partial/exactPartial, R4 unwrap identity and non-optional keys for required, R5 two-key exactPartial/required types, R6 mixed and numeric arrays for all five methods, R7 first-unknown for partial/exactPartial/required, R8 exactPartial([]), R9 exactPartial/required with a symbol, R10 exactPartial/required on length/\"0\", R11 strict/loose/catchall for partial/exactPartial/required plus loose partial/exactPartial/required output types, R12 exactPartial/required array not modified and read at call time; R1-R4, R9 and R10 text in instruction.md and requirements.json now name those cases; reference unchanged, 8 representative mutants checked to fail their own requirement's test."
+   },
+   {
+    "round": "2",
+    "gate": "G8 breaker",
+    "change": "G8 breaker (round 2): added or tightened tests so that 10 of the 12 survivors fail on their own requirement's test. New tests: test_r1_repeated_key_counts_once, test_r2_omit_empty_array_returns_new_schema, test_r2_omit_keeps_unlisted_symbol_keys, test_r3_partial_readonly_array, test_r4_required_readonly_array. Extended tests: r5 non-tuple partial/exactPartial/required types, r6 unknown symbol is a type error, r7 unknown symbol message \"Symbol(x)\", r10 Object.assign named property, r11 exactPartial with catchall, r12 unsorted two-key arrays. Each was confirmed by applying a hand-made copy of the mutant and watching that test fail. Also stated duplicates (R1), new instance and symbol keys (R2), symbol type errors (R6), the symbol message (R7), other own properties (R10) and no reordering (R12) in instruction.md and requirements.json. The two r5 \"tuple indices only\" survivors are equivalent mutants and cannot be caught: K[Extract<keyof K, `${number}`>] resolves to the full element union for non-tuple arrays as well, which a probe showed (partial((\"id\"|\"age\")[]).shape.age is ZodOptional under the mutant). Reference source is unchanged."
+   },
+   {
+    "round": "3",
+    "gate": "G8 breaker",
+    "change": "G8 breaker (round 3): added tests that fail on all 15 survivors and pass on the reference (test_r1_prototype_member_names_are_keys, test_r3_partial_empty_string_and_proto_keys, test_r4_required_empty_string_and_proto_keys, test_r5_rest_tuple_uses_all_element_types, test_r9_symbols_with_same_description_are_distinct, test_r10_index_like_elements_are_keys, test_r12_array_left_intact_and_read_on_each_call; plus already-optional partial/exactPartial types in test_r5_partial_types, unknown-first and undefined elements in test_r6, number and unescaped-quote messages in test_r7, partial/exactPartial/required with extra own properties in test_r10_only_elements_are_keys), and stated those cases in the instruction and requirements R1, R3-R7, R9, R10, R12; the tuple-index survivors only differ from the reference on a rest-element tuple, so the R5 test uses readonly [\"id\", ...(\"age\" | \"name\")[]]; reference source unchanged."
+   }
+  ],
+  "human_edits": []
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "78e145e6452115a06e55c9e29d63deacede7f877189a0083140bd951fc76a4df",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"Each requirement pins down the target condition, which unions it covers, the string-only tag rule with its edge cases, when a mapping appears and what it contains, and how intersections behave. The examples agree with the requirements, and none of the tested behaviours can be read two ways.\"}, \"completeness\": {\"score\": 4, \"reason\": \"Nearly every assertion traces to a sentence: the wrapper sites, io input, non-string tags, xor oneOf length, override siblings, reused refs, registry uri, the exactOptionalPropertyTypes shape and the R6 merged branches. One small gap: the __proto__ test compares Object.entries(mapping) as an ordered array, but the instruction never says mapping entries follow option order. Natural implementations produce that order anyway.\"}, \"realism\": {\"score\": 5, \"reason\": \"The library already has an openapi-3.0 target that adapts output, such as nullable. Emitting the OpenAPI discriminator for discriminated unions is a commonly requested and plausible addition. Leaving out a mapping for inline options matches how OpenAPI uses the keyword.\"}, \"scope\": {\"score\": 5, \"reason\": \"This is one coherent feature: the openapi-3.0 discriminator keyword plus its static type. R6 is the minimal follow-on change so that existing intersection folding survives the new key. It is not a separate feature.\"}, \"test_focus\": {\"score\": 4, \"reason\": \"The tests check emitted JSON and public types only, and an independent solution scored 1.0. Two caveats. First, the __proto__ test depends on mapping key order, which the instruction leaves open. Second, gate G8 reports 10 breaker patches reaching reward 1.0, so some stated behaviour is under-tested. One likely gap: no test combines a wrapper site (.nullable(), .optional(), array items) with options that have ids, so a mapping missing at those sites would go unnoticed.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"The instruction names only public API: toJSONSchema options, override, reused, the registry uri, and the exported JSONSchema type. It names no source file or private name, such as the processors, finalize or the fold helper. The one shared fragment is the public type shape the static test requires.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure in-memory schema conversion, with no network, credentials, processes or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"The closest names (JSONSchema, finalize, jsonSchema, toJSONSchema, unionProcessor) are the existing conversion machinery this feature extends. Nothing in v4.5.4 emits a discriminator keyword, so this is not a rename or thin wrapper.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"A bare oneOf is valid OpenAPI 3.0, and discriminator is an optional keyword that was never supported. Adding it is an intended behaviour change, not a fix for wrong output.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 130.6,
+ "recorded_at": "2026-12-05T05:37:26+00:00",
+ "candidate": "zod-openapi-discriminator"
+}

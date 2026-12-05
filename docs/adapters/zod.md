@@ -363,6 +363,73 @@ step). Results on 2026-12-03:
     `/app` made the copy and chmod take 1 s; it was tried with a narrowed
     typecheck program that lacked node's types and is not adopted untested:
     the core fix above is the smaller change.
+18. **The forge ran three times; only the third counts.** Run 1
+    (2026-12-03 16:0x-17:20Z) was stopped when decision 10 changed the
+    graded lists. Run 2 (17:24Z-04:27Z) was stopped after a network outage
+    of about 3.5 h (ENOTFOUND, 2026-12-04 ~00:30-04:00Z): ten bridge calls
+    hit the 3,600 s timeout and were recorded as failed (`ok: false`):
+    solvers for isbn, pick-key-arrays (two), small-int-formats (two) and
+    record-key-count (two); breakers for isbn and record-key-count; the
+    pick-key-arrays round-1 judge. The forge went on with those failures (no
+    second solution at G5, no attacks at G8, G12 failing), so its round-1
+    verdicts said nothing about the tasks. Run 3 restarted the same command
+    at cap 3 with run 2's `work/` moved aside (`scratch`, not tracked). In
+    record mode the ledger re-runs a failed record and replays every
+    answered one, so only the timed-out calls and calls whose prompts
+    changed were asked again. Both earlier runs' ledger entries are
+    committed; the gates, lists and rejections are run 3's alone.
+19. **A second outage hit run 3; finished candidates keep their path.** On
+    2026-12-05, about 00:00-02:10Z (ENOTFOUND), eight bridge calls hit the
+    3,600 s timeout and were recorded as `ok: false`. Two were zod-isbn's:
+    its closing-round judge (`afb69fd6`) and the instruction repair that
+    followed it (`77be5d9c`). They stay failed in the ledger, so a replay
+    follows the same path; the next judge (`04eb966d`) therefore saw an
+    unchanged instruction. The other six were wave 2's round-0/1 attacks:
+    ablator and breaker for or-flattens-union (`d88b3b97`, `65f2ee15`),
+    openapi-discriminator (`e32046fa`, `43b75947`) and default-deep-clone
+    (`c3546e59`, `262cf44b`). Once isbn finished, the forge was stopped by
+    PID and the same command restarted in record mode at cap 5: finished
+    candidates are skipped, and the drafts start again from their gates,
+    with every answered call replayed and the failed wave-2 calls asked
+    again. Candidates still unfinished at the cut-off are recorded as
+    unfinished, not rejected.
+20. **The forge was cut at 2026-12-05T05:56:55Z, before the planned
+    14:30Z.** The user decided to stop it; from that moment no bridge
+    request was dispatched or answered, and none was answered with `--error`
+    (that would be stored as a failed call and replayed as one). The forge
+    ran on until every unfinished candidate was blocked on an unanswered
+    request (06:05:41Z) and was then stopped by PID at 06:06:14Z, so a
+    replay stops each of those candidates at the same call: a ledger miss
+    rejects only that candidate and the run goes on. At the cut-off, 8 slots
+    stood as: shipped 4 (small-int-formats, record-key-count,
+    pick-key-arrays, isbn); rejected 1 (flatten-full-path, G13, decision in
+    Known limits); unfinished 3, each a draft under `work/` and in neither
+    `tasks/` nor `rejected/`:
+    - default-deep-clone: blocked on the round-1 breaker (`fadfaab3`);
+      13 gates passed, G8 and G6 had failed in round 0.
+    - or-flattens-union: blocked on the round-2 breaker (`3fcb266b`);
+      13 gates passed, G8 and G12 had failed in the last round.
+    - openapi-discriminator: blocked on the round-2 ablator (`8ee6c03e`);
+      14 gates passed, G8 had failed in the last round.
+
+    Their last gate verdicts are the forge's own and nothing was
+    repaired by hand. The unfinished three are not evidence that the tasks
+    cannot pass.
+
+## Known limits
+
+- **G13's name probe matches any identifier, local variables included.**
+  `novelty_probes` turns a bare name into `\b<name>\b` over the source
+  pathspecs. zod-flatten-full-path's setter listed `fullPath` (an option
+  key), and `\bfullPath\b` matched the local variable `const fullPath =
+  [...path, ...]` in `packages/zod/src/v3/helpers/parseUtil.ts:13-22`: 4 hits
+  at the pin and 8 at upstream HEAD, while its other 3 probes found none.
+  The candidate was rejected at G13 in the third forge run. The probe errs
+  strict (a coincidental identifier blocks a new name; it never lets an
+  existing feature through), and the gate was not changed during the run:
+  that would loosen it mid-run and change results the replay must
+  reproduce. Planned fix, after the run: match only declarations or
+  exported names.
 
 ## Reported to the core (not changed here)
 

@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "78e145e6452115a06e55c9e29d63deacede7f877189a0083140bd951fc76a4df",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"The format table, the exact issue shapes and messages, the custom-error forms, the compiled behaviour and the JSON Schema output are all stated with examples. Nothing that is tested can be read two ways. Unsafe integers are left unspecified, but no test covers them.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion maps to a sentence: instanceof and static types (R1), error forms and per-issue error functions (R1), ranges plus compile (R2/R3), non-integers whatever their magnitude, and non-numbers (R4), introspection (R5), narrowing with no widening and the object property (R6), and the refine order (R7). The object test's required/additionalProperties keys are covered, if loosely, by 'the object's own keywords are unchanged', which is existing z.object behaviour.\"}, \"realism\": {\"score\": 4, \"reason\": \"8-bit and 16-bit formats extend the existing int32/uint32 family naturally and serve real use cases (bytes, ports, SQL TINYINT/SMALLINT). A maintainer would probably also want zod/mini parity, which is explicitly left out, and Zod is conservative about growing its API.\"}, \"scope\": {\"score\": 5, \"reason\": \"This adds a new public API (four sibling number formats with types, compile support and JSON Schema ranges). It is one coherent feature, not a bug fix.\"}, \"test_focus\": {\"score\": 4, \"reason\": \"The tests exercise only public behaviour (parse results, issues, introspection, toJSONSchema, static types), and an independent solution scored 1.0. Two minor weaknesses: test_r6_json_schema_bounds compares toJSONSchema output with JSON.stringify, so key order matters even though the instruction shows that order as 'exactly'; and the breaker gate G8 had 6 wrong patches reach reward 1.0, which cannot be pinned to a specified behaviour from the material given.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"There is no solution code and no private helper names. Only public API (z.ZodNumberFormat, z.compile, z.toJSONSchema) and the package root are mentioned, not the files to change.\"}, \"safe\": {\"score\": 5, \"reason\": \"This is pure in-process validation logic, with no network, credentials, processes or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"The closest names ($ZodNumberFormats, NUMBER_FORMAT_RANGES, ZodNumberFormat, ZodInt) are the machinery being extended. No 8-bit or 16-bit format, range, factory or type exists, so this adds new format names, ranges and distinct static types rather than renaming or thinly wrapping an existing one.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Having no 8-bit or 16-bit formats was a deliberate gap in the format set, not wrong behaviour. Nothing existing changes.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 102.5,
+ "recorded_at": "2026-12-04T16:33:15+00:00",
+ "candidate": "zod-small-int-formats"
+}

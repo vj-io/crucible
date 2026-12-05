@@ -1,0 +1,128 @@
+{
+ "score": 1.0,
+ "note": "a timeout counts as killed; a mutant that survives the quick pass is re-scored with the full verifier",
+ "mutants": [
+  {
+   "id": "m001",
+   "operator": "drop-not",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 643,
+   "description": "line 643 (drop-not): `!` removed in `if (!Array.isArray(mask)) return mask;`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m002",
+   "operator": "negate-if",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 643,
+   "description": "line 643 (negate-if): `!Array.isArray(mask)` -> `!(...)` in `if (!Array.isArray(mask)) return mask;`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m003",
+   "operator": "return-undefined",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 643,
+   "description": "line 643 (return-undefined): `return mask` -> `return undefined` in `if (!Array.isArray(mask)) return mask;`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m004",
+   "operator": "flip-bool",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 645,
+   "description": "line 645 (flip-bool): `true` -> `false` in `for (const key of mask) assignProp(out, key, true);`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m005",
+   "operator": "return-undefined",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 646,
+   "description": "line 646 (return-undefined): `return out` -> `return undefined` in `return out;`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m006",
+   "operator": "delete-statement",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 657,
+   "description": "line 657 (delete-statement): delete `mask = keyMask(mask);` in `mask = keyMask(mask);`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m007",
+   "operator": "drop-not",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 667,
+   "description": "line 667 (drop-not): `!` removed in `if (!(mask as any)[key]) continue;`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m008",
+   "operator": "negate-if",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 667,
+   "description": "line 667 (negate-if): `!(mask as any)[key]` -> `!(...)` in `if (!(mask as any)[key]) continue;`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m009",
+   "operator": "delete-statement",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 688,
+   "description": "line 688 (delete-statement): delete `mask = keyMask(mask);` in `mask = keyMask(mask);`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m010",
+   "operator": "delete-statement",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 785,
+   "description": "line 785 (delete-statement): delete `mask = keyMask(mask);` in `mask = keyMask(mask);`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m011",
+   "operator": "delete-statement",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 833,
+   "description": "line 833 (delete-statement): delete `mask = keyMask(mask);` in `mask = keyMask(mask);`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  }
+ ],
+ "survivors": []
+}

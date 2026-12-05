@@ -1,0 +1,293 @@
+{
+ "score": 1.0,
+ "note": "a timeout counts as killed; a mutant that survives the quick pass is re-scored with the full verifier",
+ "mutants": [
+  {
+   "id": "m001",
+   "operator": "return-undefined",
+   "file": "packages/zod/src/v4/classic/schemas.ts",
+   "line": 1222,
+   "description": "line 1222 (return-undefined): `return core._int8(ZodNumberFormat, params) as ZodInt8` -> `return undefined` in `return core._int8(ZodNumberFormat, params) as ZodInt8;`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m002",
+   "operator": "return-undefined",
+   "file": "packages/zod/src/v4/classic/schemas.ts",
+   "line": 1228,
+   "description": "line 1228 (return-undefined): `return core._uint8(ZodNumberFormat, params) as ZodUInt8` -> `return undefined` in `return core._uint8(ZodNumberFormat, params) as ZodUInt8;`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m003",
+   "operator": "return-undefined",
+   "file": "packages/zod/src/v4/classic/schemas.ts",
+   "line": 1234,
+   "description": "line 1234 (return-undefined): `return core._int16(ZodNumberFormat, params) as ZodInt16` -> `return undefined` in `return core._int16(ZodNumberFormat, params) as ZodInt16;`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m004",
+   "operator": "return-undefined",
+   "file": "packages/zod/src/v4/classic/schemas.ts",
+   "line": 1240,
+   "description": "line 1240 (return-undefined): `return core._uint16(ZodNumberFormat, params) as ZodUInt16` -> `return undefined` in `return core._uint16(ZodNumberFormat, params) as ZodUInt16;`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m005",
+   "operator": "return-undefined",
+   "file": "packages/zod/src/v4/core/api.ts",
+   "line": 666,
+   "description": "line 666 (return-undefined): `return new Class({ type: \"number\", check: \"number_format\", abort...` -> `return undefined` in `return new Class({`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m006",
+   "operator": "flip-bool",
+   "file": "packages/zod/src/v4/core/api.ts",
+   "line": 669,
+   "description": "line 669 (flip-bool): `false` -> `true` in `abort: false,`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m007",
+   "operator": "return-undefined",
+   "file": "packages/zod/src/v4/core/api.ts",
+   "line": 679,
+   "description": "line 679 (return-undefined): `return new Class({ type: \"number\", check: \"number_format\", abort...` -> `return undefined` in `return new Class({`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m008",
+   "operator": "flip-bool",
+   "file": "packages/zod/src/v4/core/api.ts",
+   "line": 682,
+   "description": "line 682 (flip-bool): `false` -> `true` in `abort: false,`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m009",
+   "operator": "return-undefined",
+   "file": "packages/zod/src/v4/core/api.ts",
+   "line": 692,
+   "description": "line 692 (return-undefined): `return new Class({ type: \"number\", check: \"number_format\", abort...` -> `return undefined` in `return new Class({`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m010",
+   "operator": "flip-bool",
+   "file": "packages/zod/src/v4/core/api.ts",
+   "line": 695,
+   "description": "line 695 (flip-bool): `false` -> `true` in `abort: false,`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m011",
+   "operator": "return-undefined",
+   "file": "packages/zod/src/v4/core/api.ts",
+   "line": 705,
+   "description": "line 705 (return-undefined): `return new Class({ type: \"number\", check: \"number_format\", abort...` -> `return undefined` in `return new Class({`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m012",
+   "operator": "flip-bool",
+   "file": "packages/zod/src/v4/core/api.ts",
+   "line": 708,
+   "description": "line 708 (flip-bool): `false` -> `true` in `abort: false,`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m013",
+   "operator": "const+1",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 630,
+   "description": "line 630 (const+1): `128` -> `129` in `int8: [-128, 127],`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m014",
+   "operator": "const-1",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 630,
+   "description": "line 630 (const-1): `128` -> `127` in `int8: [-128, 127],`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m015",
+   "operator": "const+1",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 630,
+   "description": "line 630 (const+1): `127` -> `128` in `int8: [-128, 127],`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m016",
+   "operator": "const-1",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 630,
+   "description": "line 630 (const-1): `127` -> `126` in `int8: [-128, 127],`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m017",
+   "operator": "const+1",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 631,
+   "description": "line 631 (const+1): `0` -> `1` in `uint8: [0, 255],`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m018",
+   "operator": "const+1",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 631,
+   "description": "line 631 (const+1): `255` -> `256` in `uint8: [0, 255],`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m019",
+   "operator": "const-1",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 631,
+   "description": "line 631 (const-1): `255` -> `254` in `uint8: [0, 255],`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m020",
+   "operator": "const+1",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 632,
+   "description": "line 632 (const+1): `32768` -> `32769` in `int16: [-32768, 32767],`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m021",
+   "operator": "const-1",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 632,
+   "description": "line 632 (const-1): `32768` -> `32767` in `int16: [-32768, 32767],`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m022",
+   "operator": "const+1",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 632,
+   "description": "line 632 (const+1): `32767` -> `32768` in `int16: [-32768, 32767],`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m023",
+   "operator": "const-1",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 632,
+   "description": "line 632 (const-1): `32767` -> `32766` in `int16: [-32768, 32767],`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m024",
+   "operator": "const+1",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 633,
+   "description": "line 633 (const+1): `0` -> `1` in `uint16: [0, 65535],`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m025",
+   "operator": "const+1",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 633,
+   "description": "line 633 (const+1): `65535` -> `65536` in `uint16: [0, 65535],`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  },
+  {
+   "id": "m026",
+   "operator": "const-1",
+   "file": "packages/zod/src/v4/core/util.ts",
+   "line": 633,
+   "description": "line 633 (const-1): `65535` -> `65534` in `uint16: [0, 65535],`",
+   "state": "killed",
+   "reward": 0.0,
+   "timed_out": false,
+   "reason": "killed by the feature tests (quick pass)"
+  }
+ ],
+ "survivors": []
+}

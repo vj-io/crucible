@@ -1,0 +1,36 @@
+{
+ "measured": true,
+ "total": 60.0,
+ "killed": 55.0,
+ "score": 1.0,
+ "survivors": [],
+ "equivalent": [
+  "m010",
+  "m019",
+  "m032",
+  "m037",
+  "m058"
+ ],
+ "equivalent_rulings": {
+  "m058": {
+   "round": 0,
+   "reason": "In the classic API, the ZodISBN constructor calls ZodStringFormat.init right after core.$ZodISBN.init, which runs $ZodStringFormat.init anyway. The ISBN check survives (the base string-format check is only installed when none is set, as the passing check-digit tests confirm). Only building a schema directly from core $ZodISBN (the mini/core path the task explicitly excludes) would behave differently."
+  },
+  "m037": {
+   "round": 0,
+   "reason": "Same as m019 for the ISBN-13 sum: (-S) % 10 === 0 exactly when S % 10 === 0, since -0 === 0."
+  },
+  "m032": {
+   "round": 0,
+   "reason": "Same as m010: undefined is falsy, so a wrong 978/979 prefix is still rejected by the only (private) caller."
+  },
+  "m019": {
+   "round": 0,
+   "reason": "With sum -= the total is -S, and (-S) % 11 is (-)0 exactly when S % 11 is 0. In JS -0 === 0 is true, so acceptance is unchanged for every input."
+  },
+  "m010": {
+   "round": 0,
+   "reason": "isValidISBN is module-private and its only caller tests truthiness, so returning undefined instead of false on a shape mismatch still pushes the issue."
+  }
+ }
+}

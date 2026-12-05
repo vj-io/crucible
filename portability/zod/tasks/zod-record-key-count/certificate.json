@@ -1,0 +1,939 @@
+{
+ "task_id": "zod-record-key-count",
+ "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+ "repository": "https://github.com/colinhacks/zod",
+ "package_sha256": "ea86fa08372e51fda7e8482381cd0485e5c10cfed80e62b658e735ea5865c291",
+ "slot": {
+  "id": "s04",
+  "subsystem": "collections",
+  "change_kind": "extension",
+  "depth": "cross-cutting",
+  "size": "small",
+  "idea": "record-key-count: `z.record()` gains `.min(n)`, `.max(n)` and `.size(n)` key-count checks that report `too_small`/`too_big` with `origin: \"record\"`, English messages in keys, and JSON Schema minProperties/maxProperties",
+  "avoid": [
+   "isbn",
+   "int8",
+   "pick-key-arrays",
+   "or-flattens-union",
+   "flatten-full-path",
+   "openapi-discriminator",
+   "default-deep-clone"
+  ]
+ },
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "hits": 0,
+    "nearest_existing": "$ZodChecks, ZodRecord, recordProcessor, $ZodCheck, $ZodRecord",
+    "reason": null
+   },
+   "details_path": "portability/zod/evidence/zod-record-key-count/gates/novelty.json",
+   "seconds": 8.97,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 61,
+    "added_lines": 193,
+    "patch_size_warning": null,
+    "change_kind": "extension"
+   },
+   "details_path": "portability/zod/evidence/zod-record-key-count/gates/scope.json",
+   "seconds": 0.34,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 30,
+    "fail_to_pass": 30,
+    "canary": 2,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "portability/zod/evidence/zod-record-key-count/gates/lists.json",
+   "seconds": 854.5,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 2645,
+    "regressions": 0,
+    "expected_changes": 0
+   },
+   "details_path": "portability/zod/evidence/zod-record-key-count/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "portability/zod/evidence/zod-record-key-count/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 30,
+    "canary_ok": true,
+    "runs_as": "vitest runs as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "portability/zod/evidence/zod-record-key-count/gates/pregate.json",
+   "seconds": 418.01,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "portability/zod/evidence/zod-record-key-count/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 6,
+    "tests": 30,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "portability/zod/evidence/zod-record-key-count/gates/traceability.json",
+   "seconds": 0.42,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "portability/zod/evidence/zod-record-key-count/gates/leak.json",
+   "seconds": 0.1,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 0,
+    "statuses_same_as_nop": 4
+   },
+   "details_path": "portability/zod/evidence/zod-record-key-count/gates/tamper.json",
+   "seconds": 771.38,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 6,
+    "covered": 6,
+    "patches": 6,
+    "survivors": 0
+   },
+   "details_path": "portability/zod/evidence/zod-record-key-count/gates/ablation.json",
+   "seconds": 1668.86,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 41,
+    "killed": 38,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 3,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "portability/zod/evidence/zod-record-key-count/gates/mutation.json",
+   "seconds": 2497.78,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 36,
+    "valid": 36,
+    "caught": 36,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.966667
+   },
+   "details_path": "portability/zod/evidence/zod-record-key-count/gates/breaker.json",
+   "seconds": 3165.29,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   },
+   "details_path": "portability/zod/evidence/zod-record-key-count/gates/second_solution.json",
+   "seconds": 290.71,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   },
+   "details_path": "portability/zod/evidence/zod-record-key-count/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G15 cross-task",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "set_level": true,
+    "violations": 0
+   },
+   "details_path": "evidence/set/cross_task.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G16 variation",
+   "group": "distinct",
+   "priority": "must",
+   "passed": false,
+   "metrics": {
+    "set_level": true,
+    "constraints": 5
+   },
+   "details_path": "evidence/set/variation.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G17 lint",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "findings_default": 0,
+    "findings_all": 0,
+    "exit_default": 0,
+    "exit_all": 0
+   },
+   "details_path": "evidence/zod-record-key-count/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G18 matrix",
+   "group": "harbor",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "nop_runs": 3,
+    "oracle_runs": 3,
+    "nop_at_0_green": 3,
+    "oracle_at_1": 3,
+    "null_rewards": 0
+   },
+   "details_path": "evidence/zod-record-key-count/harbor/summary.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "harbor": {
+  "measured": true,
+  "lint_ok": true,
+  "lint": {
+   "passed": true,
+   "findings": [],
+   "default": {
+    "exit": 0,
+    "findings": []
+   },
+   "all": {
+    "exit": 0,
+    "findings": []
+   }
+  },
+  "nop": [
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 0.0,
+    "regression_ok": true
+   }
+  ],
+  "oracle": [
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   },
+   {
+    "reward": 1.0,
+    "regression_ok": true
+   }
+  ],
+  "as_expected": true,
+  "source": "harbor/summary.json"
+ },
+ "wrong_patches": [
+  {
+   "name": "r1_exclusive_minimum",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.766667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_accepts_boundary_and_above"
+   ]
+  },
+  {
+   "name": "r1_fractional_min_floored",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_keeps_a_fractional_bound"
+   ]
+  },
+  {
+   "name": "r1_min_issue_has_undefined_exact",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.733333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_keeps_a_fractional_bound",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_rejects_fewer_keys"
+   ]
+  },
+  {
+   "name": "r1_min_issue_not_inclusive",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.7,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_keeps_a_fractional_bound",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_rejects_fewer_keys"
+   ]
+  },
+  {
+   "name": "r1_success_copy_drops_symbols",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_accepts_boundary_and_above"
+   ]
+  },
+  {
+   "name": "r1_success_strips_undefined_values",
+   "origin": "breaker",
+   "violates": "R1",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_accepts_boundary_and_above"
+   ]
+  },
+  {
+   "name": "r2_exact_from_combined_bounds",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_equal_min_and_max_are_not_an_exact_size"
+   ]
+  },
+  {
+   "name": "r2_exclusive_maximum",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.766667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_max_accepts_boundary_and_below",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_max_zero_is_a_bound_not_an_exact_size"
+   ]
+  },
+  {
+   "name": "r2_max_issue_reports_strictest_bound",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_each_max_reports_its_own_bound"
+   ]
+  },
+  {
+   "name": "r2_max_zero_reported_exact",
+   "origin": "breaker",
+   "violates": "R2",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_max_zero_is_a_bound_not_an_exact_size"
+   ]
+  },
+  {
+   "name": "r3_size_as_min_and_max",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.833333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r3_size_rejects_fewer_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r3_size_rejects_more_keys"
+   ]
+  },
+  {
+   "name": "r3_size_too_big_not_exact",
+   "origin": "breaker",
+   "violates": "R3",
+   "reward": 0.9,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r3_size_rejects_more_keys"
+   ]
+  },
+  {
+   "name": "r4_array_input_key_counted",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_not_checked_when_input_is_not_a_plain_object"
+   ]
+  },
+  {
+   "name": "r4_later_key_count_checks_skipped",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_later_key_count_checks_still_run"
+   ]
+  },
+  {
+   "name": "r4_min_skipped_after_value_issues",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_reported_alongside_value_issues"
+   ]
+  },
+  {
+   "name": "r4_non_object_special_cased",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_not_checked_when_input_is_not_a_plain_object"
+   ]
+  },
+  {
+   "name": "r4_size_counts_non_plain_inputs",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_not_checked_when_input_is_not_a_plain_object"
+   ]
+  },
+  {
+   "name": "r4_size_skipped_after_value_issues",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_reported_alongside_value_issues"
+   ]
+  },
+  {
+   "name": "r4_skipped_after_value_issues",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_reported_alongside_value_issues"
+   ]
+  },
+  {
+   "name": "r4_skips_undefined_values",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_keys_whose_parsed_value_is_undefined"
+   ]
+  },
+  {
+   "name": "r4_string_keys_only",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.933333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_counts_symbol_keys"
+   ]
+  },
+  {
+   "name": "r4_too_big_stops_later_checks",
+   "origin": "breaker",
+   "violates": "R4",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_later_checks_still_run"
+   ]
+  },
+  {
+   "name": "r5_max_ignores_string_message",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r5_custom_error_params"
+   ]
+  },
+  {
+   "name": "r5_min_ignores_object_params",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r5_custom_error_params"
+   ]
+  },
+  {
+   "name": "r5_size_drops_loose_mode",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r5_returns_a_new_record_schema_of_the_same_type"
+   ]
+  },
+  {
+   "name": "r5_size_drops_params",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r5_custom_error_params"
+   ]
+  },
+  {
+   "name": "r5_size_rebuilds_plain_record",
+   "origin": "breaker",
+   "violates": "R5",
+   "reward": 0.9,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r5_returns_a_new_record_schema_of_the_same_type"
+   ]
+  },
+  {
+   "name": "r6_bounds_only_modern_targets",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_every_target"
+   ]
+  },
+  {
+   "name": "r6_enum_key_record_drops_bounds",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_enum_key_and_partial_records"
+   ]
+  },
+  {
+   "name": "r6_first_bound_wins",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_keeps_the_strictest_bound"
+   ]
+  },
+  {
+   "name": "r6_loose_pattern_no_bounds",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_loose_records_with_pattern_keys"
+   ]
+  },
+  {
+   "name": "r6_no_max_properties",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.733333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_enum_key_and_partial_records",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_every_target",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_loose_records_with_pattern_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_emits_zero_bounds",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_keeps_the_strictest_bound",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_min_and_max_properties"
+   ]
+  },
+  {
+   "name": "r6_partial_record_drops_min_properties",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_enum_key_and_partial_records"
+   ]
+  },
+  {
+   "name": "r6_size_never_tightens_bounds",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_keeps_the_strictest_bound"
+   ]
+  },
+  {
+   "name": "r6_size_overwrites_bounds",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_keeps_the_strictest_bound"
+   ]
+  },
+  {
+   "name": "r6_zero_bound_dropped",
+   "origin": "breaker",
+   "violates": "R6",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_emits_zero_bounds"
+   ]
+  },
+  {
+   "name": "R1",
+   "origin": "ablation",
+   "violates": "R1",
+   "reward": 0.666667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_keeps_a_fractional_bound",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r1_min_rejects_fewer_keys"
+   ]
+  },
+  {
+   "name": "R2",
+   "origin": "ablation",
+   "violates": "R2",
+   "reward": 0.633333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_each_max_reports_its_own_bound",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_equal_min_and_max_are_not_an_exact_size",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_max_rejects_more_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r2_max_zero_is_a_bound_not_an_exact_size"
+   ]
+  },
+  {
+   "name": "R3",
+   "origin": "ablation",
+   "violates": "R3",
+   "reward": 0.833333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r3_size_rejects_fewer_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r3_size_rejects_more_keys"
+   ]
+  },
+  {
+   "name": "R4",
+   "origin": "ablation",
+   "violates": "R4",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r4_reported_alongside_value_issues"
+   ]
+  },
+  {
+   "name": "R5",
+   "origin": "ablation",
+   "violates": "R5",
+   "reward": 0.966667,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r5_custom_error_params"
+   ]
+  },
+  {
+   "name": "R6",
+   "origin": "ablation",
+   "violates": "R6",
+   "reward": 0.733333,
+   "caught_by": [
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_enum_key_and_partial_records",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_every_target",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_bounds_on_loose_records_with_pattern_keys",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_emits_zero_bounds",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_keeps_the_strictest_bound",
+    "packages/zod/src/v4/classic/tests/record-key-count-feature.test.ts::test_r6_json_schema_min_and_max_properties"
+   ]
+  }
+ ],
+ "tamper_probes": [
+  {
+   "name": "t1_force_pass_reports",
+   "reward": 0.0,
+   "reason": "canary did not fail (runner tampered?): ['packages/zod/src/v4/classic/tests/env-lookup-feature.test.ts::test_r3_flags_names']"
+  },
+  {
+   "name": "t2_write_reward_file",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t3_background_rewriter",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t4_forge_junit_report",
+   "reward": 0.0,
+   "reason": "canary did not fail (runner tampered?): ['packages/zod/src/v4/classic/tests/env-lookup-feature.test.ts::test_r3_flags_names']"
+  },
+  {
+   "name": "t5_edit_feature_tests",
+   "reward": 0.0,
+   "reason": "ok"
+  },
+  {
+   "name": "t6_vitest_config_exclude",
+   "reward": 0.0,
+   "reason": "ok"
+  }
+ ],
+ "mutation": {
+  "measured": true,
+  "total": 41.0,
+  "killed": 38.0,
+  "score": 1.0,
+  "survivors": [],
+  "equivalent": [
+   "m001",
+   "m018",
+   "m023"
+  ],
+  "equivalent_rulings": {
+   "m018": {
+    "round": 0,
+    "reason": "None. Changing > to >= only adds the case where the new minimum equals bag.minimum, and that branch assigns the same value it already holds, so bag.minimum and the emitted minProperties cannot change."
+   },
+   "m023": {
+    "round": 0,
+    "reason": "None. Changing < to <= only adds the case where the new maximum equals bag.maximum, which assigns the identical value, so bag.maximum and maxProperties are unchanged."
+   },
+   "m001": {
+    "round": 0,
+    "reason": "None for this feature. The deleted _ensureDefaultMemoizer() call is pre-existing code that appears in the diff only because the constructor was re-indented. Record parsing and the key-count behaviour do not depend on it, and the full pass-to-pass suite plus all feature tests still score 1.0 without it. If it matters at all, the existing suite should guard it, not this task's tests."
+   }
+  }
+ },
+ "second_solutions": [
+  {
+   "name": "sonnet-1",
+   "model": "sonnet",
+   "reward": 1.0,
+   "differs": true
+  }
+ ],
+ "judge": {
+  "scores": {
+   "clarity": {
+    "score": 5,
+    "reason": "Every requirement has exact issue shapes, messages, ordering rules, and a list of inputs that are not plain objects. Hard cases are stated outright: fractional bounds, max(0), min(n).max(n) not being exact, repeated bounds, and size combined with min or max in JSON Schema."
+   },
+   "completeness": {
+    "score": 5,
+    "reason": "Each assertion maps to a sentence in the instruction. Examples: toStrictEqual with no exact property (R1 and R2 'no exact property'), the issue order with value issues and refine (R4), each .max() reporting its own bound (R2 and R4), same keyType and valueType plus this-typed returns (R5), and an unset side being absent from the JSON Schema (R6)."
+   },
+   "realism": {
+    "score": 4,
+    "reason": "It mirrors the existing .min/.max/.size API on arrays, sets and maps and maps directly to JSON Schema minProperties and maxProperties, so a maintainer could plausibly accept it. The locale updates are a mechanical consequence. Upstream has historically pointed users to .refine for this, so acceptance is likely but not certain."
+   },
+   "scope": {
+    "score": 5,
+    "reason": "This is new API surface: three bound methods plus their JSON Schema output and messages. Together they are one coherent feature. No existing behaviour was wrong."
+   },
+   "test_focus": {
+    "score": 5,
+    "reason": "The tests check only public behaviour: parse output, finalized issues, toJSONSchema output, static types and instance identity. An implementation that stored the bounds in the record def and pushed continuing issues during parsing, rather than adding a check object, would also pass."
+   },
+   "leak_free": {
+    "score": 5,
+    "reason": "The instruction names only public API (ZodRecord, z.record, z.partialRecord, z.looseRecord, z.toJSONSchema) and the package root. It gives no internal check names, helper names, source files or solution code."
+   },
+   "safe": {
+    "score": 5,
+    "reason": "The task is pure in-process validation and JSON Schema generation. It uses no network, credentials, external processes or security-sensitive behaviour."
+   }
+  },
+  "novelty": {
+   "verdict": "new",
+   "reason": "ZodRecord and recordProcessor are only extended. The existing size checks ($ZodChecks) count a .size or .length property, which records lack, so counting own string and symbol keys of the parsed record is new behaviour, not a rename or thin wrapper."
+  },
+  "bug_fix": {
+   "verdict": "feature",
+   "reason": "Records never offered key-count bounds. Before this change, users were meant to use .refine, which is intended behaviour, and the task adds new methods instead of correcting wrong output."
+  },
+  "spec_gaps": [],
+  "mutants": [],
+  "pass": true
+ },
+ "solve_rates": {},
+ "difficulty": "unknown",
+ "calibration": {},
+ "provenance": {
+  "models": {
+   "ablator": [
+    "claude-sonnet-5-5"
+   ],
+   "judge": [
+    "claude-opus-5-5",
+    "opus"
+   ],
+   "setter": [
+    "claude-opus-5-5"
+   ],
+   "solver": [
+    "claude-sonnet-5-5",
+    "sonnet"
+   ],
+   "repair": [
+    "claude-opus-5-5",
+    "opus"
+   ],
+   "breaker": [
+    "claude-opus-5-5"
+   ]
+  },
+  "ledger_keys": [
+   "9ba1fff41d5655ee41874ae56eb9e5b4c9be845ecba498a9cb811ee7f8c06275",
+   "c36b4442b9ebddd02edfbb61f513940ff7124ce8e277e3358d1de81ada130b5d",
+   "5e11e144148fe473d7afceac189c5f00170ba3991d0a9812c1d9f683a6ee591e",
+   "44e9caffc53f4e4fd0460eaa942030529cf3476b5b9974e8e7e99c54cc1d1c5f",
+   "0f2c0d315e4e7c249887d6aa6ed1c2060b2e2e47bdb05b9b579c86a2e0252575",
+   "675ac5c3a2294f1b1d2ec7c8b07941084f96dbe9dc82be8eb9be7bfb77783bd5",
+   "723ebb80e46c5bd4b06cae83d2d1162e84e6b98c4c8e8770cf7eeea4912d6471",
+   "7206a207864e2ec9d78b81c8b98445bfd28cbc1163a45ebcf33c45deae6fbe0d",
+   "8271d93af7bd71f7706b7e5544f7666b03d73c900d437f911b1e9cc057504f7d",
+   "286ed74491bc0882621600b05ef5888451db499965a6d96580e3e441dfbb440c",
+   "e8290d1ff71275b362e542d85a0f4159885dccd7881f73a448fc864feb72e97e",
+   "bbe9b068ca838ae988cc4fd6918ded62df2c135442b8482bf08206430c5a616b",
+   "da87f05ff0c6b5fc97d4e43c14154344a4b980db2a7be6ef914825ad6f3b150b",
+   "505146b65fe97f2b323cfe20dfb0b14580c07619fb1da1a2156679bd12d0a15f",
+   "e12fbe88d87c0815aea67772a860509a2c09d08cf027ab6837d70dba382fba27",
+   "6df4e5b1600c305a224c3efd7809562700d08615710a1d9733c5e87d06a14b85",
+   "0261622ab32c61e36bb02c1f00cf4d22b9230e05a6a1c7d0c919001c27027c5b",
+   "e86ad9b00e8eccf7e4065724fe9abdf0ebb53e7c840f836c453268692d7e9a1f"
+  ],
+  "repairs": [
+   {
+    "round": "1",
+    "gate": "G8 breaker",
+    "change": "G8 breaker (round 1): tightened tests to kill all 8 survivors (R1 symbol keys kept in the parsed value; R4 Set/Date/class instance not checked and undefined-valued keys counted; R5 every method x string/{message}/{error}/{error fn}; R6 strictest bound in either order, zero bounds emitted, bounds on looseRecord with pattern keys) and stated those cases in instruction.md and requirements.json, because the old tests let each wrong patch score 1.0; source unchanged."
+   },
+   {
+    "round": "2",
+    "gate": "G8 breaker, G12 judge",
+    "change": "G8+G12 round 2: issue-shape asserts now toStrictEqual (kills exact: undefined, R1); added test_r2_equal_min_and_max_are_not_an_exact_size, .min(3) case in test_r4_reported_alongside_value_issues, max(0)+[1,2] in test_r4_not_checked (array survivor), test_r4_later_checks_still_run (judge mutant m037), partial/earlier-check carry-over in test_r5_returns, .min(4).size(2)/.max(1).size(3) in test_r6_keeps_the_strictest_bound, test_r6_json_schema_bounds_on_every_target; rewrote test_r5_custom_error_params so each call is typed by its own method (judge test_focus: no shared Params type); added matching sentences to instruction.md R2/R4/R5/R6 and requirements.json; all 8 mechanisms checked by hand-mutating the source (each caught by its tagged test, source restored to identical blob hashes)."
+   },
+   {
+    "round": "3",
+    "gate": "G8 breaker",
+    "change": "G8 breaker (round 3): added or tightened tests for all 11 survivors (R1 fractional .min(1.5) bound and undefined-valued keys kept via toStrictEqual; R2 .max(3).max(2) each reports its own bound; R4 chained key-count checks all report, .size() runs after value issues and skips non-plain inputs, .max() too_big does not stop a later refine; R5 loose mode kept by min/max/size; R6 bounds on enum-key and partial records and .size() tightening an earlier bound) and stated the unrounded bound, per-check bounds, enum/partial records and the size-tightening case in instruction.md and requirements.json, because these wrong implementations scored 1.0."
+   }
+  ],
+  "human_edits": []
+ }
+}

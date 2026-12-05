@@ -1,0 +1,157 @@
+diff --git a/packages/zod/src/v4/classic/from-json-schema.ts b/packages/zod/src/v4/classic/from-json-schema.ts
+index 97dda8d..c8245c0 100644
+--- a/packages/zod/src/v4/classic/from-json-schema.ts
++++ b/packages/zod/src/v4/classic/from-json-schema.ts
+@@ -351,6 +351,8 @@ function convertBaseSchema(schema: JSONSchema.JSONSchema, ctx: ConversionContext
+           stringSchema = stringSchema.check(z.e164());
+         } else if (format === "credit_card") {
+           stringSchema = stringSchema.check(z.creditCard());
++        } else if (format === "isbn") {
++          stringSchema = stringSchema.check(z.isbn());
+         } else if (format === "jwt") {
+           stringSchema = stringSchema.check(z.jwt());
+         } else if (format === "emoji") {
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 90a05df..262093c 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1020,6 +1020,20 @@ export function creditCard(params?: string | core.$ZodCreditCardParams): ZodCred
+   return core._creditCard(ZodCreditCard, params);
+ }
+ 
++// ZodISBN
++export interface ZodISBN extends ZodStringFormat<"isbn"> {
++  _zod: core.$ZodISBNInternals;
++}
++export const ZodISBN: core.$constructor<ZodISBN> = /*@__PURE__*/ core.$constructor("ZodISBN", (inst, def) => {
++  core.$ZodISBN.init(inst, def);
++  ZodStringFormat.init(inst, def);
++});
++
++/** Validates an ISBN-10 or ISBN-13, bare or hyphenated, including its check digit. */
++export function isbn(params?: string | core.$ZodISBNParams): ZodISBN {
++  return core._isbn(ZodISBN, params);
++}
++
+ // ZodJWT
+ export interface ZodJWT extends ZodStringFormat<"jwt"> {
+   _zod: core.$ZodJWTInternals;
+diff --git a/packages/zod/src/v4/core/api.ts b/packages/zod/src/v4/core/api.ts
+index 48c26d4..0a9bffe 100644
+--- a/packages/zod/src/v4/core/api.ts
++++ b/packages/zod/src/v4/core/api.ts
+@@ -498,6 +498,23 @@ export function _creditCard<T extends schemas.$ZodCreditCard>(
+   });
+ }
+ 
++// ISBN
++export type $ZodISBNParams = StringFormatParams<schemas.$ZodISBN, "pattern" | "when">;
++export type $ZodCheckISBNParams = CheckStringFormatParams<schemas.$ZodISBN, "pattern" | "when">;
++// @__NO_SIDE_EFFECTS__
++export function _isbn<T extends schemas.$ZodISBN>(
++  Class: util.SchemaClass<T>,
++  params?: string | $ZodISBNParams | $ZodCheckISBNParams
++): T {
++  return new Class({
++    type: "string",
++    format: "isbn",
++    check: "string_format",
++    abort: false,
++    ...util.normalizeParams(params),
++  });
++}
++
+ // JWT
+ export type $ZodJWTParams = StringFormatParams<schemas.$ZodJWT, "pattern" | "when">;
+ export type $ZodCheckJWTParams = CheckStringFormatParams<schemas.$ZodJWT, "pattern" | "when">;
+diff --git a/packages/zod/src/v4/core/checks.ts b/packages/zod/src/v4/core/checks.ts
+index c98cd9c..7edeb55 100644
+--- a/packages/zod/src/v4/core/checks.ts
++++ b/packages/zod/src/v4/core/checks.ts
+@@ -782,6 +782,7 @@ export type $ZodStringFormats =
+   | "json_string"
+   | "e164"
+   | "credit_card"
++  | "isbn"
+   | "lowercase"
+   | "uppercase"
+   | "regex"
+diff --git a/packages/zod/src/v4/core/regexes.ts b/packages/zod/src/v4/core/regexes.ts
+index 4713681..7d34d6e 100644
+--- a/packages/zod/src/v4/core/regexes.ts
++++ b/packages/zod/src/v4/core/regexes.ts
+@@ -98,6 +98,11 @@ export const e164: RegExp = /^\+[1-9]\d{6,14}$/;
+ // Credit card shape: 12–19 digits, optionally separated by single spaces or single hyphens. ISO/IEC 7812 caps the PAN at 19 digits; 12 is the shortest issued length (Maestro).
+ export const creditCard: RegExp = /^\d(?:[ -]?\d){11,18}$/;
+ 
++// ISBN shape: 10 characters ending in a digit or `X`, or 13 digits, with optional single hyphens between characters
++export const isbn10: RegExp = /^(?:\d-?){9}-?[\dX]$/;
++export const isbn13: RegExp = /^\d(?:-?\d){12}$/;
++export const isbn: RegExp = /^(?:\d(?:-?\d){8}-?[\dX]|\d(?:-?\d){12})$/;
++
+ const dateSource = `(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))`;
+ 
+ /** Anchors a pattern source. The interpolation lives here rather than at the call site because
+diff --git a/packages/zod/src/v4/core/schemas.ts b/packages/zod/src/v4/core/schemas.ts
+index 893ff94..7ed34f5 100644
+--- a/packages/zod/src/v4/core/schemas.ts
++++ b/packages/zod/src/v4/core/schemas.ts
+@@ -1144,6 +1144,50 @@ export const $ZodCreditCard: core.$constructor<$ZodCreditCard> = /*@__PURE__*/ c
+   }
+ );
+ 
++//////////////////////////////   ZodISBN   //////////////////////////////
++
++function isValidISBN(input: string, shape: RegExp): boolean {
++  if (!shape.test(input)) return false;
++  const digits = input.replace(/-/g, "");
++  let sum = 0;
++  if (digits.length === 10) {
++    for (let i = 0; i < 10; i++) sum += (10 - i) * (digits[i] === "X" ? 10 : +digits[i]!);
++    return sum % 11 === 0;
++  }
++  if (!digits.startsWith("978") && !digits.startsWith("979")) return false;
++  for (let i = 0; i < 13; i++) sum += (i % 2 ? 3 : 1) * +digits[i]!;
++  return sum % 10 === 0;
++}
++
++export interface $ZodISBNDef extends $ZodStringFormatDef<"isbn"> {
++  version?: 10 | 13 | undefined;
++}
++export interface $ZodISBNInternals extends $ZodStringFormatInternals<"isbn"> {
++  def: $ZodISBNDef;
++}
++
++export interface $ZodISBN extends $ZodType {
++  _zod: $ZodISBNInternals;
++}
++
++export const $ZodISBN: core.$constructor<$ZodISBN> = /*@__PURE__*/ core.$constructor("$ZodISBN", (inst, def): void => {
++  if (def.version !== undefined && def.version !== 10 && def.version !== 13)
++    throw new Error(`Invalid ISBN version: ${def.version}`);
++  // shape only, the check digit and the 978/979 prefix are verified below
++  def.pattern ??= def.version === 10 ? regexes.isbn10 : def.version === 13 ? regexes.isbn13 : regexes.isbn;
++  $ZodStringFormat.init(inst, def);
++  inst._zod.check = (payload) => {
++    if (isValidISBN(payload.value, def.pattern!)) return;
++    payload.issues.push({
++      code: "invalid_format",
++      format: "isbn",
++      input: payload.value,
++      inst,
++      continue: !def.abort,
++    });
++  };
++});
++
+ //////////////////////////////   ZodJWT   //////////////////////////////
+ 
+ export function isValidJWT(token: string, algorithm: util.JWTAlgorithm | null = null): boolean {
+@@ -5022,6 +5066,7 @@ export type $ZodStringFormatTypes =
+   | $ZodBase64URL
+   | $ZodE164
+   | $ZodCreditCard
++  | $ZodISBN
+   | $ZodJWT
+   | $ZodCustomStringFormat<"hex">
+   | $ZodCustomStringFormat<util.HashFormat>

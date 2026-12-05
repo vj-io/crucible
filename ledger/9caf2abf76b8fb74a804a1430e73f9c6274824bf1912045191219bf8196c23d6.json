@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "78e145e6452115a06e55c9e29d63deacede7f877189a0083140bd951fc76a4df",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\":{\"clarity\":{\"score\":5,\"reason\":\"The instruction defines a plain union precisely (constructor, checks, custom error, globalRegistry entry), gives worked examples for every branch, and states the exact static types. An independent solver reached 1.0 from the instruction alone.\"},\"completeness\":{\"score\":5,\"reason\":\"Every assertion maps to a stated sentence: identity and order of options, no dedupe, empty union, the four-option and union-argument types, the flat invalid_union issue including the direct _zod.parse call, JSON Schema equality, the three custom-error forms with the outer 'Invalid input' message, the describe/meta/empty-meta nesting and xor/discriminated semantics.\"},\"realism\":{\"score\":3,\"reason\":\"The design builds a type lie into the library: for a refined, custom-error or described union, `.or()` is typed ZodUnion<[...T, U]> and `.options` is typed as an n+1 tuple, but at runtime it holds only [receiver, option]. The instruction admits this in R2, and the tests dodge it by casting to `readonly unknown[]`. On top of that, it changes the runtime and type shape of `.options` in a 4.5.x patch, and it needs overload hacks on ZodXor, ZodDiscriminatedUnion and ZodJSONSchema to stay assignable. A type-focused maintainer would very likely push back.\"},\"scope\":{\"score\":5,\"reason\":\"This is one coherent, intended behaviour change: flattening `.or()` on plain unions, plus the defined cases that keep nesting. It is not a bug fix.\"},\"test_focus\":{\"score\":4,\"reason\":\"The tests mostly check public behaviour (options, parse results, issues, JSON Schema, types). One assertion calls the internal `_zod.parse` directly; a nested-object parse would test the same thing publicly. Also, the G8 breaker gate left 11 of 27 wrong patches at reward 1.0, so several stated points go untested: runtime nesting of z.json(), .superRefine nesting, the xor `.options` type.\"},\"leak_free\":{\"score\":4,\"reason\":\"The instruction contains no solution code and names no source file. It does name the internal `._zod.parse` method and states the plainness rule in terms close to the reference's own condition.\"},\"safe\":{\"score\":5,\"reason\":\"Pure in-process schema logic: no network, credentials, external processes or security-sensitive behaviour.\"}},\"novelty\":{\"verdict\":\"new\",\"reason\":\"No existing API flattens `.or()` chains. The closest names (ZodUnion, ZodXor, ZodDiscriminatedUnion, ZodJSONSchema, or) are the very types whose `.or()` this changes, not equivalents of the feature.\"},\"bug_fix\":{\"verdict\":\"feature\",\"reason\":\"Today's nesting is the deliberate, straightforward `union([this, option])` design and gives correct parse results. Flattening is a design improvement for options, issues and JSON Schema, not a correction of wrong behaviour.\"},\"spec_gaps\":[],\"mutants\":[],\"pass\":false}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 102.1,
+ "recorded_at": "2026-12-05T05:03:26+00:00",
+ "candidate": "zod-or-flattens-union"
+}

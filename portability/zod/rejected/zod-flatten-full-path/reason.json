@@ -1,0 +1,36 @@
+{
+ "id": "zod-flatten-full-path",
+ "slot": {
+  "id": "s06",
+  "subsystem": "errors",
+  "change_kind": "extension",
+  "depth": "paired",
+  "size": "large",
+  "idea": "flatten-full-path: `z.flattenError(error, { fullPath: true })` and `ZodError.flatten()` with that option key `fieldErrors` by each issue's whole path (`address.street`, `items[0].name`), not its first key",
+  "avoid": [
+   "isbn",
+   "int8",
+   "pick-key-arrays",
+   "record-key-count",
+   "or-flattens-union",
+   "openapi-discriminator",
+   "default-deep-clone"
+  ]
+ },
+ "gate": "G13 novelty",
+ "reason": "G13 novelty failed: {\"probes\": 4, \"hits\": 8, \"nearest_existing\": \"ZodError, flattenError, fullPath, fullpath, $ZodError\", \"reason\": null}",
+ "round": 0,
+ "repairs": [],
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "passed": false,
+   "metrics": {
+    "probes": 4,
+    "hits": 8,
+    "nearest_existing": "ZodError, flattenError, fullPath, fullpath, $ZodError",
+    "reason": null
+   }
+  }
+ ]
+}

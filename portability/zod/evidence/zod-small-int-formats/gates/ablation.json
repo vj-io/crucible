@@ -1,0 +1,120 @@
+{
+ "patches": [
+  {
+   "name": "R1",
+   "violates": "R1",
+   "description": "Removed z.int8/uint8/int16/uint16 factories and ZodInt8/ZodUInt8/ZodInt16/ZodUInt16 types from classic exports",
+   "reward": 0.0,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_custom_error_param",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_error_function_receives_issue",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_factories_return_number_schemas",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_static_types",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r2_accepts_values_in_range",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r2_negative_zero_returned_unchanged",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_above_maximum",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_below_minimum",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r4_rejects_non_integers",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r4_rejects_non_numbers",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r5_introspection",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_bounds",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_chained_bounds_every_format",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_tighter_bound_wins",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r7_refinement_runs_after_range_issue"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R2",
+   "violates": "R2",
+   "description": "Range boundaries made exclusive for the four new formats (min and max themselves rejected), in interpreted and compiled checks",
+   "reward": 0.866667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r2_accepts_values_in_range",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r2_negative_zero_returned_unchanged"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R3",
+   "violates": "R3",
+   "description": "No too_small/too_big range issues for the four new formats (out-of-range integers accepted), interpreted and compiled",
+   "reward": 0.666667,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_custom_error_param",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_error_function_receives_issue",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_above_maximum",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r3_rejects_below_minimum",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r7_refinement_runs_after_range_issue"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R4",
+   "violates": "R4",
+   "description": "Integer check skipped for the four new formats (non-integers pass or get range issues instead of invalid_type int), interpreted and compiled",
+   "reward": 0.8,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_custom_error_param",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r1_error_function_receives_issue",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r4_rejects_non_integers"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R5",
+   "violates": "R5",
+   "description": "Introspection of the four new formats cleared: format null, minValue/maxValue null, isInt false",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r5_introspection"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R6",
+   "violates": "R6",
+   "description": "JSON Schema minimum/maximum no longer emitted for the four new formats (type integer only)",
+   "reward": 0.8,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_bounds",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_chained_bounds_every_format",
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r6_json_schema_tighter_bound_wins"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "R7",
+   "violates": "R7",
+   "description": "Factories set abort: true so an out-of-range issue stops later checks and refinements",
+   "reward": 0.933333,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/small-int-formats-feature.test.ts::test_r7_refinement_runs_after_range_issue"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "survivors": [],
+ "uncovered": []
+}

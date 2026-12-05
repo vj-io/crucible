@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "78e145e6452115a06e55c9e29d63deacede7f877189a0083140bd951fc76a4df",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\":{\"clarity\":{\"score\":5,\"reason\":\"The table gives every format, factory, type and range. R3 and R4 spell out each issue's fields and exact messages, scope out-of-range behaviour to safe integers, and state that non-integers get only the invalid_type issue at any magnitude. Nothing the tests check can be read two ways.\"},\"completeness\":{\"score\":5,\"reason\":\"Every assertion traces to a sentence: instanceof checks (R1), exact return types, non-assignability and z.int32() params (R1), compiled variants (R2-R4), far-out safe integers including 2^32 and MAX_SAFE_INTEGER (R3), the format field on the non-integer issue (R4), introspection (R5), narrowing but never widening, and the object property form (R6), and too_big/too_small followed by custom (R7).\"},\"realism\":{\"score\":4,\"reason\":\"It fits zod's existing number formats (int32, uint32, float32, float64, safeint) and is motivated by the format name and a distinct static type. A maintainer could plausibly accept it, though one might also point users to int().min().max().\"},\"scope\":{\"score\":5,\"reason\":\"One coherent new public API: four sibling formats added through one mechanism. It is not a bug fix.\"},\"test_focus\":{\"score\":4,\"reason\":\"Tests check public behaviour through safeParse, issue fields, introspection and toJSONSchema output, and they cover both built and compiled schemas. One brittle point: test_r6_json_schema_bounds compares toJSONSchema output with JSON.stringify, so the check depends on key order, while the sibling test uses order-insensitive toEqual. Also, G8 reports 6 wrong patches at reward 1.0. The test text cannot show what they were; the pipeline should inspect them, including whether vitest typecheck really attributes type errors and unused @ts-expect-error lines to test_r1_static_types.\"},\"leak_free\":{\"score\":5,\"reason\":\"The instruction names only public API (z.ZodNumberFormat, z.compile, z.toJSONSchema) and the generic source root. It gives no solution code, no internal names such as NUMBER_FORMAT_RANGES or $ZodNumberFormats, and no file pointers.\"},\"safe\":{\"score\":5,\"reason\":\"Pure in-process validation logic: no network, credentials, subprocesses or security-sensitive behaviour.\"}},\"novelty\":{\"verdict\":\"new\",\"reason\":\"The closest names ($ZodNumberFormats, NUMBER_FORMAT_RANGES, ZodNumberFormat, ZodInt) are the machinery being extended, not an existing 8-bit or 16-bit format. z.int().min().max() gives no format name and no distinct type, and G13 found 0 hits.\"},\"bug_fix\":{\"verdict\":\"feature\",\"reason\":\"Having only 32-bit fixed-width formats was a deliberate API surface, not wrong behaviour. The task adds new factories, types and formats.\"},\"spec_gaps\":[],\"mutants\":[],\"pass\":true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 165.9,
+ "recorded_at": "2026-12-04T13:11:14+00:00",
+ "candidate": "zod-small-int-formats"
+}

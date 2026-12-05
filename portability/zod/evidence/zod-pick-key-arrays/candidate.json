@@ -1,0 +1,428 @@
+{
+ "id": "zod-pick-key-arrays",
+ "slot": {
+  "id": "s03",
+  "subsystem": "objects",
+  "change_kind": "extension",
+  "depth": "paired",
+  "size": "large",
+  "idea": "pick-key-arrays: `ZodObject.pick()` and `.omit()` also accept a readonly array of keys (`User.pick([\"id\", \"name\"])`), with the same inferred shape and the same unknown-key error as the object-mask form",
+  "avoid": [
+   "isbn",
+   "int8",
+   "record-key-count",
+   "or-flattens-union",
+   "flatten-full-path",
+   "openapi-discriminator",
+   "default-deep-clone"
+  ]
+ },
+ "title": "Key arrays for object shape helpers",
+ "summary": "ZodObject's pick, omit, partial, exactPartial and required also accept a (readonly) array of keys, with the same runtime behaviour, static types, unknown-key errors and unknown-key mode as the mask-object form.",
+ "category": "objects",
+ "change_kind": "extension",
+ "requirements": [
+  {
+   "id": "R1",
+   "name": "Pick by key array",
+   "text": "ZodObject.pick(keys) accepts an array or readonly array (including an `as const` tuple) of keys of the object's shape. It returns a new ZodObject whose shape contains exactly the listed keys, each mapped to the same schema instance as in the original shape. Every key of the shape can be listed, including the empty string \"\", \"__proto__\" and names of Object.prototype members such as \"hasOwnProperty\". A key listed more than once is treated as if it were listed once, and no error is thrown; this holds for all five methods (User.pick([\"id\", \"id\"]) keeps only id). The result parses like any object schema with that shape (in the default strip mode, other input keys are dropped from the output)."
+  },
+  {
+   "id": "R2",
+   "name": "Omit by key array",
+   "text": "ZodObject.omit(keys) accepts an array or readonly array of keys of the shape. It returns a new ZodObject, never the original schema instance (not even for omit([])), whose shape contains every key of the original, string and symbol keys alike, except the listed ones, each mapped to the same schema instance as in the original shape. Every key of the shape can be listed, including the empty string \"\" and \"__proto__\"."
+  },
+  {
+   "id": "R3",
+   "name": "Partial and exactPartial by key array",
+   "text": "ZodObject.partial(keys) and ZodObject.exactPartial(keys) accept an array or readonly array of keys of the shape. Exactly the listed keys are wrapped, in ZodOptional for partial and in ZodExactOptional for exactPartial, with the original schema instance as the inner type, exactly as the mask forms do; a listed key whose schema is already optional is wrapped too. Every key of the shape can be listed, including \"\" and \"__proto__\". Every other key keeps the same schema instance."
+  },
+  {
+   "id": "R4",
+   "name": "Required by key array",
+   "text": "ZodObject.required(keys) accepts an array or readonly array of keys of the shape. Exactly the listed keys are wrapped in ZodNonOptional, with the original schema instance as the inner type, as the mask form does; a listed key whose schema is not optional is wrapped too. Every key of the shape can be listed, including \"\" and \"__proto__\". Every other key keeps the same schema instance."
+  },
+  {
+   "id": "R5",
+   "name": "Static types match the mask form",
+   "text": "For each of the five methods, the array form's result has the same static type as the mask form with the same keys: the same shape type (e.g. User.pick([\"id\", \"email\"]).shape is { id: z.ZodString; email: z.ZodOptional<z.ZodString> }) and the same z.input and z.output (e.g. User.partial([\"email\"]).shape.email is z.ZodOptional<z.ZodOptional<z.ZodString>>). An array literal written inline infers its literal keys without `as const`. For an array whose type is not a tuple, such as (\"id\" | \"age\")[], the keys are the whole union of its element type; for a tuple type with a rest element, such as readonly [\"id\", ...(\"age\" | \"name\")[]], they are all of its element types."
+  },
+  {
+   "id": "R6",
+   "name": "Unknown keys are type errors",
+   "text": "Passing pick, omit, partial, exactPartial or required an array that contains any element that is not a key of the shape (an unknown string such as \"nope\" in any position, undefined, a number such as 1 when the shape has no such key, or a symbol that is not a key of the shape such as Symbol(\"x\")) is a compile-time type error."
+  },
+  {
+   "id": "R7",
+   "name": "Unknown keys throw at runtime",
+   "text": "If, despite the types, the array contains a key that is not in the shape, an Error with the message `Unrecognized key: \"<key>\"` is thrown, the same message as the mask form (for a symbol key, its string form: `Unrecognized key: \"Symbol(x)\"`; for a number element such as 1, `Unrecognized key: \"1\"`; the key is inserted without escaping, so the key a\"b gives `Unrecognized key: \"a\"b\"`), no later than the first parse of the returned schema or the first read of its `shape`. When several elements are unknown, the first one in array order is reported."
+  },
+  {
+   "id": "R8",
+   "name": "Empty arrays",
+   "text": "pick([]) returns an object schema with an empty shape whose output type is Record<string, never>. omit([]), partial([]), exactPartial([]) and required([]) return object schemas with the same keys, mapped to the same schema instances as the original, and with the original's output type; in particular partial([]) makes no key optional, unlike partial() with no argument."
+  },
+  {
+   "id": "R9",
+   "name": "Symbol keys",
+   "text": "A symbol element selects the symbol-keyed property of the shape: pick([sym]) keeps only that property, omit([sym]) removes it, partial([sym]) wraps it in ZodOptional, exactPartial([sym]) wraps it in ZodExactOptional and required([sym]) wraps it in ZodNonOptional. Two distinct symbols are distinct keys even when they have the same description."
+  },
+  {
+   "id": "R10",
+   "name": "Only elements are keys",
+   "text": "Only the array's elements are keys. The array's own `length` property and its index positions are never treated as keys, and neither are any other own properties of the array object or their values (for Object.assign([\"name\"], { extra: \"length\" }) only name is a key), so on a shape that itself has keys named `length` and \"0\", those keys are selected only when they are listed as elements (pick([\"name\"]) keeps only name; omit([\"name\"]) keeps `length` and \"0\"; pick([\"0\"]) keeps only \"0\"; omit([\"0\"]) removes only \"0\"; partial([\"name\"]), exactPartial([\"name\"]) and required([\"name\"]) leave `length` and \"0\" unchanged)."
+  },
+  {
+   "id": "R11",
+   "name": "Unknown-key mode is preserved",
+   "text": "The array forms keep the original object's unknown-key mode, as the mask forms do. A strict object (z.strictObject or .strict()) fails to parse input with keys outside the new shape, including keys that pick/omit removed, with a single issue of code \"unrecognized_keys\" whose `keys` lists them. A loose object (z.looseObject, .loose() or .passthrough()) passes such keys through, and its output type keeps the `[k: string]: unknown` index signature. An object with .catchall(schema) validates such keys with the catchall schema."
+  },
+  {
+   "id": "R12",
+   "name": "Array read at call time",
+   "text": "The array is read when the method is called. The method does not modify the array (its elements are not reordered either), and changing the array afterwards (assigning elements, pushing, truncating) does not change the returned schema. Each call reads the array's elements at that time, so calling a method again with the same array after changing it uses the new elements."
+  }
+ ],
+ "changed_symbols": [
+  "ZodObject",
+  "util.pick",
+  "util.omit",
+  "util.partial",
+  "util.required"
+ ],
+ "novelty_probes": [
+  ".pick([",
+  ".omit([",
+  ".partial([",
+  ".exactPartial([",
+  ".required([",
+  "keyMask"
+ ],
+ "expected_changes": [],
+ "feature_test_file": "pick-key-arrays-feature.test.ts",
+ "canary_nonce": "9c6883",
+ "fail_to_pass": [
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_index_like_elements_are_keys",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_only_elements_are_keys",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_catchall_preserved",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_loose_mode_preserved",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_strict_mode_preserved",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_left_intact_and_read_on_each_call",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_read_at_call_time",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_pick_array_selects_listed_keys",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_pick_empty_string_and_proto_keys",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_pick_readonly_array",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_prototype_member_names_are_keys",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_repeated_key_counts_once",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_array_removes_listed_keys",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_empty_array_returns_new_schema",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_empty_string_and_proto_keys",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_keeps_unlisted_symbol_keys",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_readonly_array",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_exact_partial_array",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_partial_array_makes_listed_keys_optional",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_partial_empty_string_and_proto_keys",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_partial_readonly_array",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_array_makes_listed_keys_required",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_empty_string_and_proto_keys",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_readonly_array",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_omit_types",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_partial_types",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_pick_types",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_required_types",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_rest_tuple_uses_all_element_types",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_typed_array_uses_element_union",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r6_unknown_key_is_type_error",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r7_unknown_key_runtime_error",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r8_omit_empty_array",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r8_partial_and_required_empty_array",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r8_pick_empty_array",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbol_keys",
+  "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbols_with_same_description_are_distinct"
+ ],
+ "pass_to_pass_count": 2645,
+ "canary": [
+  "packages/zod/src/v4/classic/tests/callback-order-feature.test.ts::test_r3_width_style",
+  "packages/zod/src/v4/classic/tests/callback-order-feature.test.ts::test_r3_width_style_type"
+ ],
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "hits": 0,
+    "nearest_existing": "Omit, ZodObject, exactPartial, omit, partial",
+    "reason": null
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/novelty.json",
+   "seconds": 7.2,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 2,
+    "added_lines": 46,
+    "patch_size_warning": null,
+    "change_kind": "extension"
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/scope.json",
+   "seconds": 0.4,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 37,
+    "fail_to_pass": 37,
+    "canary": 2,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/lists.json",
+   "seconds": 947.38,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 2645,
+    "regressions": 0,
+    "expected_changes": 0
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 37,
+    "canary_ok": true,
+    "runs_as": "vitest runs as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/pregate.json",
+   "seconds": 324.93,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "tests": 37,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/traceability.json",
+   "seconds": 0.4,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/leak.json",
+   "seconds": 0.12,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 0,
+    "statuses_same_as_nop": 4
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/tamper.json",
+   "seconds": 1601.44,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "covered": 12,
+    "patches": 12,
+    "survivors": 0
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/ablation.json",
+   "seconds": 813.15,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 11,
+    "killed": 11,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 0,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/mutation.json",
+   "seconds": 1016.11,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 45,
+    "valid": 45,
+    "caught": 45,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.972973
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/breaker.json",
+   "seconds": 3233.73,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": false,
+   "metrics": {
+    "patches": 2,
+    "independent": 0,
+    "best_reward": 0.945946
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/second_solution.json",
+   "seconds": 203.55,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   },
+   "details_path": "portability/zod/work/zod-pick-key-arrays/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "repairs": [
+  {
+   "round": "1",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 1): 18 survivors each broke one method the tests did not cover for its requirement, so the hidden tests now check every affected method: R1/R2 \"\" and \"__proto__\" keys (new test_r1_/test_r2_ tests), R3 unwrap identity and already-optional keys for partial/exactPartial, R4 unwrap identity and non-optional keys for required, R5 two-key exactPartial/required types, R6 mixed and numeric arrays for all five methods, R7 first-unknown for partial/exactPartial/required, R8 exactPartial([]), R9 exactPartial/required with a symbol, R10 exactPartial/required on length/\"0\", R11 strict/loose/catchall for partial/exactPartial/required plus loose partial/exactPartial/required output types, R12 exactPartial/required array not modified and read at call time; R1-R4, R9 and R10 text in instruction.md and requirements.json now name those cases; reference unchanged, 8 representative mutants checked to fail their own requirement's test."
+  },
+  {
+   "round": "2",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 2): added or tightened tests so that 10 of the 12 survivors fail on their own requirement's test. New tests: test_r1_repeated_key_counts_once, test_r2_omit_empty_array_returns_new_schema, test_r2_omit_keeps_unlisted_symbol_keys, test_r3_partial_readonly_array, test_r4_required_readonly_array. Extended tests: r5 non-tuple partial/exactPartial/required types, r6 unknown symbol is a type error, r7 unknown symbol message \"Symbol(x)\", r10 Object.assign named property, r11 exactPartial with catchall, r12 unsorted two-key arrays. Each was confirmed by applying a hand-made copy of the mutant and watching that test fail. Also stated duplicates (R1), new instance and symbol keys (R2), symbol type errors (R6), the symbol message (R7), other own properties (R10) and no reordering (R12) in instruction.md and requirements.json. The two r5 \"tuple indices only\" survivors are equivalent mutants and cannot be caught: K[Extract<keyof K, `${number}`>] resolves to the full element union for non-tuple arrays as well, which a probe showed (partial((\"id\"|\"age\")[]).shape.age is ZodOptional under the mutant). Reference source is unchanged."
+  },
+  {
+   "round": "3",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 3): added tests that fail on all 15 survivors and pass on the reference (test_r1_prototype_member_names_are_keys, test_r3_partial_empty_string_and_proto_keys, test_r4_required_empty_string_and_proto_keys, test_r5_rest_tuple_uses_all_element_types, test_r9_symbols_with_same_description_are_distinct, test_r10_index_like_elements_are_keys, test_r12_array_left_intact_and_read_on_each_call; plus already-optional partial/exactPartial types in test_r5_partial_types, unknown-first and undefined elements in test_r6, number and unescaped-quote messages in test_r7, partial/exactPartial/required with extra own properties in test_r10_only_elements_are_keys), and stated those cases in the instruction and requirements R1, R3-R7, R9, R10, R12; the tuple-index survivors only differ from the reference on a rest-element tuple, so the R5 test uses readonly [\"id\", ...(\"age\" | \"name\")[]]; reference source unchanged."
+  }
+ ],
+ "ledger_keys": [
+  "83ac2d8deb138cfc6356a307d8430e065cd182dc585e12f233b7c31043f8de09",
+  "40d8c2aca9825fdf2ab271a54c14298e315d19e11b3dcdad61b0fdbac13b5608",
+  "cc6b7260068b5d51ee2f1b98f14995fb80b84536d3695bd62802a56ebb4fd124",
+  "3c7033363a45c06e13286e65d057a08259d3c5813a8d04156f99ebb40b84da43",
+  "1bce91854a1f15cbe982ba030299abee15c7351293d1842cc34b2e13cf04d14a",
+  "9d78437d69dcd4d6e00895e657ff2baf71f882c23a70d161965e07d726bbd04c",
+  "c1e2e92ba5be46e6c899d7e73089bac6897388dd4eb940e633025d3f6f811de5",
+  "621cfc20dc89cace2120e4b31855a8b495aa2c18e70618bf3e34c5130cfd1620",
+  "8288efed99801d4f113dbfdc564988a4f7af467cf8e50cc6cf4d406f19bcfa8d",
+  "ce9143d05dfe6792af1409d72795609279d7dfbf4e778c81c68fbc35e4d808a4",
+  "52859fcb538593a00fe982a4cce5e114f17e0b2a250de4bfe36a265c977861fd",
+  "8d5bc3365a8ee24afff7a93e71b5d3903a938d6ae527cb52448fdd2e0641397b",
+  "a863ab82051a7e139f01237954a9e0cc9e2cfa6ee43afb302b3f6bef108f27bb",
+  "4a8bffeae526caadee1d65899e8e7519b6d803b4b93b9f0c4815c6534e9bae38",
+  "6fc7d22b952969687fd29425bb1794e6aadbc89b504a6d788a1362341c2e2ab1",
+  "4f15790e2037b5192d710c4ffed38b0633f9b4ca53b1683a48cd11b3b838da6c",
+  "ccdbb2dd22c7e618179888937fe4f1e4e68d9ecfb150ab4abafa8fa99bbfdd63",
+  "802a219fddf863939f99e4708db39434e9ad5182afcf3b52b9879172c5580112",
+  "9ff7d2dca4b4028e6b9f88ab72d5e18759689fc3eaf9fbe78c2016282d1ad3d1",
+  "2286fbe64b0ef7a2489a50f8eed36e90f9024d4729e9bf0fded80fe9b719b1af"
+ ],
+ "status": "shipped",
+ "reject_gate": null,
+ "reject_reason": null
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Full-path keys for flattenError",
+  "slug": "flatten-full-path",
+  "summary": "Adds a fullPath option to z.flattenError() and ZodError.flatten() that keys fieldErrors by each issue's whole path as rendered by z.core.toDotPath, instead of its first segment.",
+  "category": "errors",
+  "change_kind": "extension",
+  "changed_symbols": [
+    "flattenError",
+    "ZodError",
+    "$ZodFlattenErrorParams",
+    "$ZodFlattenedPathError",
+    "$ZodFlattenResult"
+  ],
+  "novelty_probes": [
+    "fullPath",
+    "$ZodFlattenErrorParams",
+    "$ZodFlattenedPathError",
+    "$ZodFlattenResult"
+  ],
+  "expected_changes": []
+}

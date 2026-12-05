@@ -434,13 +434,13 @@ Tasks (from `portability/<repo>/evidence/summary.json`):
 | Measure | jsoncpp | zod |
 | --- | --- | --- |
 | Language | cpp | typescript |
-| Tasks shipped | 6 of 8 planned | 0 of 8 planned |
-| Candidates rejected | 2 | 0 |
-| Tasks with nop 0.0 and oracle 1.0 in all Harbor runs | 6 of 6 tasks | not measured yet |
-| Wrong patches tried | 290 | not measured yet |
-| Highest wrong-patch reward | 1.00 | not measured yet |
-| Tamper probes blocked, G9 | 36 of 36 | not measured yet |
-| Second solutions at 1.0 | 6 (in 6 of 6 tasks) | 0 |
+| Tasks shipped | 6 of 8 planned | 4 of 8 planned |
+| Candidates rejected | 2 | 1 |
+| Tasks with nop 0.0 and oracle 1.0 in all Harbor runs | 6 of 6 tasks | 4 of 4 tasks |
+| Wrong patches tried | 290 | 199 |
+| Highest wrong-patch reward | 1.00 | 0.97 |
+| Tamper probes blocked, G9 | 36 of 36 | 24 of 24 |
+| Second solutions at 1.0 | 6 (in 6 of 6 tasks) | 3 (in 3 of 4 tasks) |
 | Dashboard | [jsoncpp dashboard](portability/jsoncpp/report/index.html) | [zod dashboard](portability/zod/report/index.html) |
 | Output root | `portability/jsoncpp/` | `portability/zod/` |
 <!-- crucible:numbers:end -->
@@ -480,10 +480,14 @@ What this does and does not show:
   `make verify` passed (`portability/jsoncpp/evidence/replay.json`,
   `verify.json`). The run was stopped once at a cut-off (05:30 IST,
   4 December) and resumed the same day; the two candidates waiting on a
-  model call then finished, one shipped and one rejected at G16. zod's forge
-  was still running when this was written, and its replay and verify had
-  not run; `portability/zod/evidence/snapshot.json` records how far each
-  candidate had got.
+  model call then finished, one shipped and one rejected at G16.
+- zod: the forge was cut off at 11:26 IST on 5 December (decisions 19 and
+  20 in `docs/adapters/zod.md`). Four tasks shipped, one was rejected at
+  G13 (a name probe matched a local variable; Known limits there), and
+  three were unfinished, each blocked on an unanswered model call, so a
+  replay stops them at the same point. The four shipped tasks cover two
+  change kinds, so G16 fails for zod's set. Its replay and verify were still
+  running when this was written.
 - G10 on jsoncpp counts members of `std::string` (`npos`,
   `find_first_not_of`) as new names. It errs strict: one candidate,
   parse-quoted-string, was rejected for it. The fix is recorded in

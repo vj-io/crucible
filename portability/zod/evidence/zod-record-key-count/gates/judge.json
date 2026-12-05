@@ -1,0 +1,46 @@
+{
+ "reasons": [],
+ "judge": {
+  "scores": {
+   "clarity": {
+    "score": 5,
+    "reason": "Every requirement has exact issue shapes, messages, ordering rules, and a list of inputs that are not plain objects. Hard cases are stated outright: fractional bounds, max(0), min(n).max(n) not being exact, repeated bounds, and size combined with min or max in JSON Schema."
+   },
+   "completeness": {
+    "score": 5,
+    "reason": "Each assertion maps to a sentence in the instruction. Examples: toStrictEqual with no exact property (R1 and R2 'no exact property'), the issue order with value issues and refine (R4), each .max() reporting its own bound (R2 and R4), same keyType and valueType plus this-typed returns (R5), and an unset side being absent from the JSON Schema (R6)."
+   },
+   "realism": {
+    "score": 4,
+    "reason": "It mirrors the existing .min/.max/.size API on arrays, sets and maps and maps directly to JSON Schema minProperties and maxProperties, so a maintainer could plausibly accept it. The locale updates are a mechanical consequence. Upstream has historically pointed users to .refine for this, so acceptance is likely but not certain."
+   },
+   "scope": {
+    "score": 5,
+    "reason": "This is new API surface: three bound methods plus their JSON Schema output and messages. Together they are one coherent feature. No existing behaviour was wrong."
+   },
+   "test_focus": {
+    "score": 5,
+    "reason": "The tests check only public behaviour: parse output, finalized issues, toJSONSchema output, static types and instance identity. An implementation that stored the bounds in the record def and pushed continuing issues during parsing, rather than adding a check object, would also pass."
+   },
+   "leak_free": {
+    "score": 5,
+    "reason": "The instruction names only public API (ZodRecord, z.record, z.partialRecord, z.looseRecord, z.toJSONSchema) and the package root. It gives no internal check names, helper names, source files or solution code."
+   },
+   "safe": {
+    "score": 5,
+    "reason": "The task is pure in-process validation and JSON Schema generation. It uses no network, credentials, external processes or security-sensitive behaviour."
+   }
+  },
+  "novelty": {
+   "verdict": "new",
+   "reason": "ZodRecord and recordProcessor are only extended. The existing size checks ($ZodChecks) count a .size or .length property, which records lack, so counting own string and symbol keys of the parsed record is new behaviour, not a rename or thin wrapper."
+  },
+  "bug_fix": {
+   "verdict": "feature",
+   "reason": "Records never offered key-count bounds. Before this change, users were meant to use .refine, which is intended behaviour, and the task adds new methods instead of correcting wrong output."
+  },
+  "spec_gaps": [],
+  "mutants": [],
+  "pass": true
+ }
+}

@@ -37,7 +37,7 @@ Each name links to its longer section under
 | [Accuracy & Validation](#accuracy--validation-25) | 25% | Wrong patches scoring 1.0: 0 of 350 (repairs saw them). Mutation score 1.00 (1 mutant the judge ruled equivalent left out). Tamper probes blocked in `make verify`: 54 of 54 (9 per task) | `evidence/<task>/wrong_patches/`, `mutation.json`, `tamper_probes/` | `make verify` |
 | [Meaningful Variation](#meaningful-variation-20) | 20% | Subsystems: 6, change kinds: 3. Solutions passing another task's feature tests: 0 of 30 pairings | `evidence/set/variation.json`, `evidence/set/cross_task.json` | `make verify` (cross-task check) |
 | [Originality & Engineering](#originality--engineering-15) | 15% | The factory attacks its own tasks: requirement ablation, mutants, a breaker agent, tamper probes, a blind solver. Packages rebuilt byte-identical from the ledger: 6 of 6 packages | `evidence/replay.json`, `evidence/<task>/` | `make replay` |
-| [Practical Impact & Clarity](#practical-impact--clarity-15) | 15% | The same gates on other repositories, tasks shipped: jsoncpp 6 of 8 planned; zod 0 of 8 planned. Run numbers in this file are generated from `evidence/`, and CI checks that they match | `portability/<repo>/evidence/summary.json` | `python tools/sync_docs.py --check` |
+| [Practical Impact & Clarity](#practical-impact--clarity-15) | 15% | The same gates on other repositories, tasks shipped: jsoncpp 6 of 8 planned; zod 4 of 8 planned. Run numbers in this file are generated from `evidence/`, and CI checks that they match | `portability/<repo>/evidence/summary.json` | `python tools/sync_docs.py --check` |
 <!-- crucible:numbers:end -->
 
 ## Headline numbers
@@ -358,13 +358,13 @@ CMake and ctest), each into its own output root. Results, from each root's
 | Measure | jsoncpp | zod |
 | --- | --- | --- |
 | Language | cpp | typescript |
-| Tasks shipped | 6 of 8 planned | 0 of 8 planned |
-| Candidates rejected | 2 | 0 |
-| Tasks with nop 0.0 and oracle 1.0 in all Harbor runs | 6 of 6 tasks | not measured yet |
-| Wrong patches tried | 290 | not measured yet |
-| Highest wrong-patch reward | 1.00 | not measured yet |
-| Tamper probes blocked, G9 | 36 of 36 | not measured yet |
-| Second solutions at 1.0 | 6 (in 6 of 6 tasks) | 0 |
+| Tasks shipped | 6 of 8 planned | 4 of 8 planned |
+| Candidates rejected | 2 | 1 |
+| Tasks with nop 0.0 and oracle 1.0 in all Harbor runs | 6 of 6 tasks | 4 of 4 tasks |
+| Wrong patches tried | 290 | 199 |
+| Highest wrong-patch reward | 1.00 | 0.97 |
+| Tamper probes blocked, G9 | 36 of 36 | 24 of 24 |
+| Second solutions at 1.0 | 6 (in 6 of 6 tasks) | 3 (in 3 of 4 tasks) |
 | Dashboard | [jsoncpp dashboard](portability/jsoncpp/report/index.html) | [zod dashboard](portability/zod/report/index.html) |
 | Output root | `portability/jsoncpp/` | `portability/zod/` |
 <!-- crucible:numbers:end -->
@@ -376,6 +376,7 @@ certificates. `make verify` has not been run on these roots:
 | Task | Should gate failed | Recorded result |
 | --- | --- | --- |
 | `jsoncpp-error-positions` | G8 breaker | patches 41, valid 41, caught 40, survivors 1, min_patches 8, highest_wrong_reward 1.0; scoring 1.0: `r3_default_member_initializers` |
+| `zod-pick-key-arrays` | G5 second solution | patches 2, independent 0, best_reward 0.945946 |
 <!-- crucible:numbers:end -->
 
 Why the jsoncpp-error-positions survivor scores 1.0, as the repair agent
@@ -390,11 +391,14 @@ Run status on 5 December. jsoncpp's run is complete: every candidate
 finished, `make replay` rebuilt its six packages byte-identical
 (`portability/jsoncpp/evidence/replay.json`), and `make verify` passed
 (`portability/jsoncpp/evidence/verify.json`), with the one declared G8
-survivor in jsoncpp-error-positions shown as declared. zod's forge was still
-running when this was written: `portability/zod/evidence/snapshot.json`
-records the gates each candidate had passed so far, and `make replay` and
-`make verify` have not run for it yet. `tasks/` stays click-only, because
-the rules ship tasks from one repository.
+survivor in jsoncpp-error-positions shown as declared. zod's forge was cut
+off at 11:26 IST on 5 December to leave time before the deadline (decisions
+19 and 20 in [`docs/adapters/zod.md`](docs/adapters/zod.md)): four tasks
+shipped, one was rejected at G13, and three were unfinished, each waiting on
+an unanswered model call. The four pass Harbor, but as a set they cover two
+change kinds, so G16 variation fails for zod's set. zod's `make replay` and
+`make verify` were still running when this was written. `tasks/` stays
+click-only, because the rules ship tasks from one repository.
 
 A new repository needs an adapter class, a config block and, for a test
 runner other than pytest, its own `test.sh` and verifier Dockerfile. How

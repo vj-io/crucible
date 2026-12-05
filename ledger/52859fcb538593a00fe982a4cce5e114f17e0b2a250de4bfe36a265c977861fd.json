@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "78e145e6452115a06e55c9e29d63deacede7f877189a0083140bd951fc76a4df",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 4, \"reason\": \"The requirements are precise and give worked examples, including empty arrays, symbols, length/index keys, unknown-key modes and when the array is read. One problem: R7 says the first unknown key in array order is reported, but the reference turns the array into an object and walks its properties, so integer-like keys come first and symbols last. On that edge the stated rule and the oracle disagree, though no test checks it.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion maps to a sentence in the instruction. This covers the exact-optional rejection of an explicit undefined (through 'as the mask forms do'), the Record<string, never> type of pick([]), the single unrecognized_keys issue, pass-through and catchall behaviour, and the mutate-after-call checks.\"}, \"realism\": {\"score\": 4, \"reason\": \"Key arrays for pick/omit are a common request and match the array-based API of sibling libraries such as valibot, and the change is small and additive. The Symbol.iterator guard added to the mask overloads is a slightly hacky type trick that a maintainer might question.\"}, \"scope\": {\"score\": 5, \"reason\": \"This adds a new accepted input form to existing methods and corrects no wrong behaviour. It is one coherent feature, key arrays, applied the same way to the five shape helpers.\"}, \"test_focus\": {\"score\": 4, \"reason\": \"The tests check public behaviour only: key order is ignored, errors may come at the call or lazily, and types are compared with the mask form, so another correct implementation passes (G5 confirms). The breaker gate still let 12 of 32 wrong patches reach reward 1.0, so some stated behaviour is under-tested, for example the refinement error on array forms, .strict()/.loose()/.passthrough() method forms, catchall with exactPartial, and unknown-key order with integer-like or symbol keys.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"The instruction describes behaviour and public types only. It names neither util.ts nor schemas.ts, contains no code from the patch, and quotes only an existing public error message.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure in-process schema logic with no network, credentials, processes or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"No existing method accepts a key array. The closest names (omit, partial, exactPartial, ZodObject, Omit) are the methods being extended, not an existing equivalent, and the feature adds new static typing (literal key inference, element-union keys) as well as the runtime conversion.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Accepting only a mask object was a deliberate API design. Rejecting arrays (a type error, or 'Unrecognized key: \\\"0\\\"' at runtime) follows from that design rather than being plainly wrong.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 163.5,
+ "recorded_at": "2026-12-04T14:13:15+00:00",
+ "candidate": "zod-pick-key-arrays"
+}

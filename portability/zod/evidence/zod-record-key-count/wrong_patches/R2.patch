@@ -1,0 +1,889 @@
+diff --git a/packages/zod/src/v4/classic/schemas.ts b/packages/zod/src/v4/classic/schemas.ts
+index 90a05df..d97ce22 100644
+--- a/packages/zod/src/v4/classic/schemas.ts
++++ b/packages/zod/src/v4/classic/schemas.ts
+@@ -1903,16 +1903,33 @@ export interface ZodRecord<
+   "~standard": ZodStandardSchemaWithJSON<this>;
+   keyType: Key;
+   valueType: Value;
++  min(minKeys: number, params?: string | core.$ZodCheckKeyCountParams): this;
++  max(maxKeys: number, params?: string | core.$ZodCheckKeyCountParams): this;
++  size(keys: number, params?: string | core.$ZodCheckKeyCountParams): this;
+ }
+-export const ZodRecord: core.$constructor<ZodRecord> = /*@__PURE__*/ core.$constructor("ZodRecord", (inst, def) => {
+-  _ensureDefaultMemoizer();
+-  core.$ZodRecord.init(inst, def);
+-  ZodType.init(inst, def);
+-  inst._zod.processJSONSchema = (ctx, json, params) => processors.recordProcessor(inst, ctx, json, params);
++export const ZodRecord: core.$constructor<ZodRecord> = /*@__PURE__*/ core.$constructor<ZodRecord>(
++  "ZodRecord",
++  (inst, def) => {
++    _ensureDefaultMemoizer();
++    core.$ZodRecord.init(inst, def);
++    ZodType.init(inst, def);
++    inst._zod.processJSONSchema = (ctx, json, params) => processors.recordProcessor(inst, ctx, json, params);
+ 
+-  inst.keyType = def.keyType;
+-  inst.valueType = def.valueType;
+-});
++    inst.keyType = def.keyType;
++    inst.valueType = def.valueType;
++  },
++  {
++    min(n, params) {
++      return this.check(core._minKeys(n, params));
++    },
++    max(n, params) {
++      return this.check(core._maxKeys(n, params));
++    },
++    size(n, params) {
++      return this.check(core._keyCount(n, params));
++    },
++  }
++);
+ 
+ export function record<Key extends core.$ZodRecordKey, Value extends core.SomeType>(
+   keyType: Key,
+diff --git a/packages/zod/src/v4/core/api.ts b/packages/zod/src/v4/core/api.ts
+index 48c26d4..f45e267 100644
+--- a/packages/zod/src/v4/core/api.ts
++++ b/packages/zod/src/v4/core/api.ts
+@@ -1004,6 +1004,35 @@ export function _size(
+   });
+ }
+ 
++export type $ZodCheckKeyCountParams = CheckParams<checks.$ZodCheckKeyCount, "minimum" | "maximum" | "when">;
++// @__NO_SIDE_EFFECTS__
++export function _minKeys(minimum: number, params?: string | $ZodCheckKeyCountParams): checks.$ZodCheckKeyCount {
++  return new checks.$ZodCheckKeyCount({
++    check: "key_count",
++    ...util.normalizeParams(params),
++    minimum,
++  });
++}
++
++// @__NO_SIDE_EFFECTS__
++export function _maxKeys(maximum: number, params?: string | $ZodCheckKeyCountParams): checks.$ZodCheckKeyCount {
++  return new checks.$ZodCheckKeyCount({
++    check: "key_count",
++    ...util.normalizeParams(params),
++    maximum,
++  });
++}
++
++// @__NO_SIDE_EFFECTS__
++export function _keyCount(count: number, params?: string | $ZodCheckKeyCountParams): checks.$ZodCheckKeyCount {
++  return new checks.$ZodCheckKeyCount({
++    check: "key_count",
++    ...util.normalizeParams(params),
++    minimum: count,
++    maximum: count,
++  });
++}
++
+ export type $ZodCheckMaxLengthParams = CheckParams<checks.$ZodCheckMaxLength, "maximum" | "when">;
+ // @__NO_SIDE_EFFECTS__
+ export function _maxLength(
+diff --git a/packages/zod/src/v4/core/checks.ts b/packages/zod/src/v4/core/checks.ts
+index c98cd9c..dc69259 100644
+--- a/packages/zod/src/v4/core/checks.ts
++++ b/packages/zod/src/v4/core/checks.ts
+@@ -50,6 +50,9 @@ const _whenHasLength = (payload: schemas.ParsePayload): boolean => {
+   return !util.nullish(val) && (val as any).length !== undefined;
+ };
+ 
++/** Default `when` for key-count checks: run only on plain objects. */
++const _whenPlainObject = (payload: schemas.ParsePayload): boolean => util.isPlainObject(payload.value);
++
+ ///////////////////////////////////////
+ /////      $ZodCheckLessThan      /////
+ ///////////////////////////////////////
+@@ -594,6 +597,62 @@ export const $ZodCheckSizeEquals: core.$constructor<$ZodCheckSizeEquals> = /*@__
+   }
+ );
+ 
++///////////////////////////////////
++/////    $ZodCheckKeyCount    /////
++///////////////////////////////////
++export interface $ZodCheckKeyCountDef extends $ZodCheckDef {
++  check: "key_count";
++  minimum?: number | undefined;
++  maximum?: number | undefined;
++}
++
++export interface $ZodCheckKeyCountInternals<T extends object = object> extends $ZodCheckInternals<T> {
++  def: $ZodCheckKeyCountDef;
++  issc: errors.$ZodIssueTooBig<T> | errors.$ZodIssueTooSmall<T>;
++}
++
++/** Bounds a record's own key count, symbol keys included; equal bounds report as exact. */
++export interface $ZodCheckKeyCount<T extends object = object> extends $ZodCheck<T> {
++  _zod: $ZodCheckKeyCountInternals<T>;
++}
++
++export const $ZodCheckKeyCount: core.$constructor<$ZodCheckKeyCount> = /*@__PURE__*/ core.$constructor(
++  "$ZodCheckKeyCount",
++  (inst, def) => {
++    $ZodCheck.init(inst, def);
++    const { minimum, maximum } = def;
++
++    inst._zod.def.when ??= _whenPlainObject;
++
++    inst._zod.onattach.push((inst) => {
++      const bag = inst._zod.bag;
++      if (minimum !== undefined && minimum > ((bag.minimum ?? Number.NEGATIVE_INFINITY) as number)) {
++        bag.minimum = minimum;
++      }
++      if (maximum !== undefined && maximum < ((bag.maximum ?? Number.POSITIVE_INFINITY) as number)) {
++        bag.maximum = maximum;
++      }
++    });
++
++    inst._zod.check = (payload) => {
++      const input = payload.value;
++      const count = Reflect.ownKeys(input).length;
++      // the upper bound is only enforced for exact (size) checks
++      const tooSmall = minimum !== undefined && count < minimum;
++      if (!tooSmall && (maximum === undefined || minimum === undefined || count <= maximum)) return;
++      payload.issues.push({
++        origin: "record",
++        ...(tooSmall ? { code: "too_small", minimum: minimum! } : { code: "too_big", maximum: maximum! }),
++        inclusive: true,
++        ...(minimum === maximum ? { exact: true } : {}),
++        input,
++        inst,
++        continue: !def.abort,
++      });
++    };
++  }
++);
++
+ //////////////////////////////////
+ /////    $ZodCheckMaxLength    /////
+ //////////////////////////////////
+@@ -1288,6 +1347,7 @@ export type $ZodChecks =
+   | $ZodCheckMaxSize
+   | $ZodCheckMinSize
+   | $ZodCheckSizeEquals
++  | $ZodCheckKeyCount
+   | $ZodCheckMaxLength
+   | $ZodCheckMinLength
+   | $ZodCheckLengthEquals
+diff --git a/packages/zod/src/v4/core/json-schema-processors.ts b/packages/zod/src/v4/core/json-schema-processors.ts
+index e69f907..a400c19 100644
+--- a/packages/zod/src/v4/core/json-schema-processors.ts
++++ b/packages/zod/src/v4/core/json-schema-processors.ts
+@@ -560,6 +560,9 @@ export const recordProcessor: Processor<schemas.$ZodRecord> = (schema, ctx, _jso
+   const json = _json as JSONSchema.ObjectSchema;
+   const def = schema._zod.def as schemas.$ZodRecordDef;
+   json.type = "object";
++  const { minimum, maximum } = schema._zod.bag;
++  if (typeof minimum === "number") json.minProperties = minimum;
++  if (typeof maximum === "number") json.maxProperties = maximum;
+ 
+   // For looseRecord with regex patterns, use patternProperties. This correctly represents "only validate keys matching the pattern" semantics and composes well with allOf (intersections)
+   const keyType = def.keyType as schemas.$ZodTypes;
+diff --git a/packages/zod/src/v4/locales/ar.ts b/packages/zod/src/v4/locales/ar.ts
+index 749e0fc..c97b506 100644
+--- a/packages/zod/src/v4/locales/ar.ts
++++ b/packages/zod/src/v4/locales/ar.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "عنصر", verb: "أن يحوي" },
+     set: { unit: "عنصر", verb: "أن يحوي" },
+     map: { unit: "عنصر", verb: "أن يحوي" },
++    record: { unit: "عنصر", verb: "أن يحوي" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/az.ts b/packages/zod/src/v4/locales/az.ts
+index 8bba0e7..84f3b64 100644
+--- a/packages/zod/src/v4/locales/az.ts
++++ b/packages/zod/src/v4/locales/az.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "element", verb: "olmalıdır" },
+     set: { unit: "element", verb: "olmalıdır" },
+     map: { unit: "element", verb: "olmalıdır" },
++    record: { unit: "element", verb: "olmalıdır" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/be.ts b/packages/zod/src/v4/locales/be.ts
+index 63fa70a..902a23a 100644
+--- a/packages/zod/src/v4/locales/be.ts
++++ b/packages/zod/src/v4/locales/be.ts
+@@ -64,6 +64,14 @@ const error: () => errors.$ZodErrorMap = () => {
+       },
+       verb: "мець",
+     },
++    record: {
++      unit: {
++        one: "элемент",
++        few: "элементы",
++        many: "элементаў",
++      },
++      verb: "мець",
++    },
+     file: {
+       unit: {
+         one: "байт",
+diff --git a/packages/zod/src/v4/locales/bg.ts b/packages/zod/src/v4/locales/bg.ts
+index 2783b60..373ffff 100644
+--- a/packages/zod/src/v4/locales/bg.ts
++++ b/packages/zod/src/v4/locales/bg.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "елемента", verb: "да съдържа" },
+     set: { unit: "елемента", verb: "да съдържа" },
+     map: { unit: "елемента", verb: "да съдържа" },
++    record: { unit: "елемента", verb: "да съдържа" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/bn.ts b/packages/zod/src/v4/locales/bn.ts
+index fd64a33..a39b020 100644
+--- a/packages/zod/src/v4/locales/bn.ts
++++ b/packages/zod/src/v4/locales/bn.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "আইটেম", verb: "থাকতে হবে" },
+     set: { unit: "আইটেম", verb: "থাকতে হবে" },
+     map: { unit: "এন্ট্রি", verb: "থাকতে হবে" },
++    record: { unit: "এন্ট্রি", verb: "থাকতে হবে" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/ca.ts b/packages/zod/src/v4/locales/ca.ts
+index d17a221..9dce1de 100644
+--- a/packages/zod/src/v4/locales/ca.ts
++++ b/packages/zod/src/v4/locales/ca.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "elements", verb: "contenir" },
+     set: { unit: "elements", verb: "contenir" },
+     map: { unit: "elements", verb: "contenir" },
++    record: { unit: "elements", verb: "contenir" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/ckb.ts b/packages/zod/src/v4/locales/ckb.ts
+index e10c6d0..4657a08 100644
+--- a/packages/zod/src/v4/locales/ckb.ts
++++ b/packages/zod/src/v4/locales/ckb.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "دانە", verb: "بێت" },
+     set: { unit: "دانە", verb: "بێت" },
+     map: { unit: "دانە", verb: "بێت" },
++    record: { unit: "دانە", verb: "بێت" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/cs.ts b/packages/zod/src/v4/locales/cs.ts
+index 5f11621..a2c7a7d 100644
+--- a/packages/zod/src/v4/locales/cs.ts
++++ b/packages/zod/src/v4/locales/cs.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "prvků", verb: "mít" },
+     set: { unit: "prvků", verb: "mít" },
+     map: { unit: "prvků", verb: "mít" },
++    record: { unit: "prvků", verb: "mít" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/da.ts b/packages/zod/src/v4/locales/da.ts
+index a6ddff5..e201d27 100644
+--- a/packages/zod/src/v4/locales/da.ts
++++ b/packages/zod/src/v4/locales/da.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "elementer", verb: "indeholdt" },
+     set: { unit: "elementer", verb: "indeholdt" },
+     map: { unit: "elementer", verb: "indeholdt" },
++    record: { unit: "elementer", verb: "indeholdt" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/de.ts b/packages/zod/src/v4/locales/de.ts
+index ccfe7b1..3c2c610 100644
+--- a/packages/zod/src/v4/locales/de.ts
++++ b/packages/zod/src/v4/locales/de.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "Elemente", verb: "zu haben" },
+     set: { unit: "Elemente", verb: "zu haben" },
+     map: { unit: "Elemente", verb: "zu haben" },
++    record: { unit: "Elemente", verb: "zu haben" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/el.ts b/packages/zod/src/v4/locales/el.ts
+index 763f1a0..2f47266 100644
+--- a/packages/zod/src/v4/locales/el.ts
++++ b/packages/zod/src/v4/locales/el.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "στοιχεία", verb: "να έχει" },
+     set: { unit: "στοιχεία", verb: "να έχει" },
+     map: { unit: "καταχωρήσεις", verb: "να έχει" },
++    record: { unit: "καταχωρήσεις", verb: "να έχει" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/en.ts b/packages/zod/src/v4/locales/en.ts
+index fcaf269..9e7c6b5 100644
+--- a/packages/zod/src/v4/locales/en.ts
++++ b/packages/zod/src/v4/locales/en.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "items", verb: "to have" },
+     set: { unit: "items", verb: "to have" },
+     map: { unit: "entries", verb: "to have" },
++    record: { unit: "keys", verb: "to have" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/eo.ts b/packages/zod/src/v4/locales/eo.ts
+index 3498ef0..7852e71 100644
+--- a/packages/zod/src/v4/locales/eo.ts
++++ b/packages/zod/src/v4/locales/eo.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "elementojn", verb: "havi" },
+     set: { unit: "elementojn", verb: "havi" },
+     map: { unit: "elementojn", verb: "havi" },
++    record: { unit: "elementojn", verb: "havi" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/fa.ts b/packages/zod/src/v4/locales/fa.ts
+index a563031..7ba101e 100644
+--- a/packages/zod/src/v4/locales/fa.ts
++++ b/packages/zod/src/v4/locales/fa.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "آیتم", verb: "داشته باشد" },
+     set: { unit: "آیتم", verb: "داشته باشد" },
+     map: { unit: "آیتم", verb: "داشته باشد" },
++    record: { unit: "آیتم", verb: "داشته باشد" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/fi.ts b/packages/zod/src/v4/locales/fi.ts
+index e1a48c5..7e4bc1c 100644
+--- a/packages/zod/src/v4/locales/fi.ts
++++ b/packages/zod/src/v4/locales/fi.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "alkiota", subject: "listan" },
+     set: { unit: "alkiota", subject: "joukon" },
+     map: { unit: "alkiota", subject: "kuvauksen" },
++    record: { unit: "alkiota", subject: "tietueen" },
+     number: { unit: "", subject: "luvun" },
+     bigint: { unit: "", subject: "suuren kokonaisluvun" },
+     int: { unit: "", subject: "kokonaisluvun" },
+diff --git a/packages/zod/src/v4/locales/fr-CA.ts b/packages/zod/src/v4/locales/fr-CA.ts
+index 0f7192d..75cb5fe 100644
+--- a/packages/zod/src/v4/locales/fr-CA.ts
++++ b/packages/zod/src/v4/locales/fr-CA.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "éléments", verb: "avoir" },
+     set: { unit: "éléments", verb: "avoir" },
+     map: { unit: "éléments", verb: "avoir" },
++    record: { unit: "éléments", verb: "avoir" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/gu.ts b/packages/zod/src/v4/locales/gu.ts
+index 13d293e..4411c9e 100644
+--- a/packages/zod/src/v4/locales/gu.ts
++++ b/packages/zod/src/v4/locales/gu.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "આઇટમ", verb: "હોવા જોઈએ" },
+     set: { unit: "આઇટમ", verb: "હોવા જોઈએ" },
+     map: { unit: "એન્ટ્રી", verb: "હોવા જોઈએ" },
++    record: { unit: "એન્ટ્રી", verb: "હોવા જોઈએ" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/he.ts b/packages/zod/src/v4/locales/he.ts
+index 6819694..7628cb0 100644
+--- a/packages/zod/src/v4/locales/he.ts
++++ b/packages/zod/src/v4/locales/he.ts
+@@ -17,6 +17,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     symbol: { label: "סימבול (Symbol)", gender: "m" },
+     function: { label: "פונקציה", gender: "f" },
+     map: { label: "מפה (Map)", gender: "f" },
++    record: { label: "רשומה (Record)", gender: "f" },
+     set: { label: "קבוצה (Set)", gender: "f" },
+     file: { label: "קובץ", gender: "m" },
+     promise: { label: "Promise", gender: "m" },
+diff --git a/packages/zod/src/v4/locales/hi.ts b/packages/zod/src/v4/locales/hi.ts
+index 36279ee..5bfa341 100644
+--- a/packages/zod/src/v4/locales/hi.ts
++++ b/packages/zod/src/v4/locales/hi.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "तत्व", verb: "रखने के लिए" },
+     set: { unit: "तत्व", verb: "रखने के लिए" },
+     map: { unit: "प्रविष्टियाँ", verb: "रखने के लिए" },
++    record: { unit: "प्रविष्टियाँ", verb: "रखने के लिए" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/hr.ts b/packages/zod/src/v4/locales/hr.ts
+index e68a2e3..dcdfe14 100644
+--- a/packages/zod/src/v4/locales/hr.ts
++++ b/packages/zod/src/v4/locales/hr.ts
+@@ -8,6 +8,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     file: { unit: "bajtova", verb: "imati" },
+     array: { unit: "stavki", verb: "imati" },
+     set: { unit: "stavki", verb: "imati" },
++    record: { unit: "stavki", verb: "imati" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/hu.ts b/packages/zod/src/v4/locales/hu.ts
+index eafca92..d90bfe4 100644
+--- a/packages/zod/src/v4/locales/hu.ts
++++ b/packages/zod/src/v4/locales/hu.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "elem", verb: "legyen" },
+     set: { unit: "elem", verb: "legyen" },
+     map: { unit: "elem", verb: "legyen" },
++    record: { unit: "elem", verb: "legyen" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/hy.ts b/packages/zod/src/v4/locales/hy.ts
+index b02c3e2..fee9271 100644
+--- a/packages/zod/src/v4/locales/hy.ts
++++ b/packages/zod/src/v4/locales/hy.ts
+@@ -58,6 +58,13 @@ const error: () => errors.$ZodErrorMap = () => {
+       },
+       verb: "ունենալ",
+     },
++    record: {
++      unit: {
++        one: "տարր",
++        many: "տարրեր",
++      },
++      verb: "ունենալ",
++    },
+   };
+ 
+   function getSizing(origin: string): ArmenianSizable | null {
+diff --git a/packages/zod/src/v4/locales/id.ts b/packages/zod/src/v4/locales/id.ts
+index f32ee07..2bf27ec 100644
+--- a/packages/zod/src/v4/locales/id.ts
++++ b/packages/zod/src/v4/locales/id.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "item", verb: "memiliki" },
+     set: { unit: "item", verb: "memiliki" },
+     map: { unit: "item", verb: "memiliki" },
++    record: { unit: "item", verb: "memiliki" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/is.ts b/packages/zod/src/v4/locales/is.ts
+index d8bcc32..6e1ae0e 100644
+--- a/packages/zod/src/v4/locales/is.ts
++++ b/packages/zod/src/v4/locales/is.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "hluti", verb: "að hafa" },
+     set: { unit: "hluti", verb: "að hafa" },
+     map: { unit: "hluti", verb: "að hafa" },
++    record: { unit: "hluti", verb: "að hafa" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/it.ts b/packages/zod/src/v4/locales/it.ts
+index 80564cd..ae03603 100644
+--- a/packages/zod/src/v4/locales/it.ts
++++ b/packages/zod/src/v4/locales/it.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "elementi", verb: "avere" },
+     set: { unit: "elementi", verb: "avere" },
+     map: { unit: "elementi", verb: "avere" },
++    record: { unit: "elementi", verb: "avere" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/ja.ts b/packages/zod/src/v4/locales/ja.ts
+index 39a54cb..4cfcc16 100644
+--- a/packages/zod/src/v4/locales/ja.ts
++++ b/packages/zod/src/v4/locales/ja.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "要素", verb: "である" },
+     set: { unit: "要素", verb: "である" },
+     map: { unit: "要素", verb: "である" },
++    record: { unit: "要素", verb: "である" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/ka.ts b/packages/zod/src/v4/locales/ka.ts
+index 14e9bf3..b5b017a 100644
+--- a/packages/zod/src/v4/locales/ka.ts
++++ b/packages/zod/src/v4/locales/ka.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "ელემენტი", verb: "უნდა შეიცავდეს" },
+     set: { unit: "ელემენტი", verb: "უნდა შეიცავდეს" },
+     map: { unit: "ელემენტი", verb: "უნდა შეიცავდეს" },
++    record: { unit: "ელემენტი", verb: "უნდა შეიცავდეს" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/km.ts b/packages/zod/src/v4/locales/km.ts
+index af7cb45..52a89f1 100644
+--- a/packages/zod/src/v4/locales/km.ts
++++ b/packages/zod/src/v4/locales/km.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "ធាតុ", verb: "គួរមាន" },
+     set: { unit: "ធាតុ", verb: "គួរមាន" },
+     map: { unit: "ធាតុ", verb: "គួរមាន" },
++    record: { unit: "ធាតុ", verb: "គួរមាន" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/kn.ts b/packages/zod/src/v4/locales/kn.ts
+index 9aa0f7a..8f9bd8a 100644
+--- a/packages/zod/src/v4/locales/kn.ts
++++ b/packages/zod/src/v4/locales/kn.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "ವಸ್ತುಗಳು", verb: "ಹೊಂದಲು" },
+     set: { unit: "ವಸ್ತುಗಳು", verb: "ಹೊಂದಲು" },
+     map: { unit: "entries", verb: "ಹೊಂದಲು" },
++    record: { unit: "entries", verb: "ಹೊಂದಲು" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/ko.ts b/packages/zod/src/v4/locales/ko.ts
+index c34e665..47dfb6f 100644
+--- a/packages/zod/src/v4/locales/ko.ts
++++ b/packages/zod/src/v4/locales/ko.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "개", verb: "to have" },
+     set: { unit: "개", verb: "to have" },
+     map: { unit: "개", verb: "to have" },
++    record: { unit: "개", verb: "to have" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/mk.ts b/packages/zod/src/v4/locales/mk.ts
+index 5666cda..b1ccb74 100644
+--- a/packages/zod/src/v4/locales/mk.ts
++++ b/packages/zod/src/v4/locales/mk.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "ставки", verb: "да имаат" },
+     set: { unit: "ставки", verb: "да имаат" },
+     map: { unit: "ставки", verb: "да имаат" },
++    record: { unit: "ставки", verb: "да имаат" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/ms.ts b/packages/zod/src/v4/locales/ms.ts
+index bcc6a6c..3d11452 100644
+--- a/packages/zod/src/v4/locales/ms.ts
++++ b/packages/zod/src/v4/locales/ms.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "elemen", verb: "mempunyai" },
+     set: { unit: "elemen", verb: "mempunyai" },
+     map: { unit: "elemen", verb: "mempunyai" },
++    record: { unit: "elemen", verb: "mempunyai" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/ne.ts b/packages/zod/src/v4/locales/ne.ts
+index 6846816..f55d6f8 100644
+--- a/packages/zod/src/v4/locales/ne.ts
++++ b/packages/zod/src/v4/locales/ne.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "तत्व", verb: "हुनुपर्छ" },
+     set: { unit: "तत्व", verb: "हुनुपर्छ" },
+     map: { unit: "प्रविष्टि", verb: "हुनुपर्छ" },
++    record: { unit: "प्रविष्टि", verb: "हुनुपर्छ" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/nl.ts b/packages/zod/src/v4/locales/nl.ts
+index 347b5f2..4816962 100644
+--- a/packages/zod/src/v4/locales/nl.ts
++++ b/packages/zod/src/v4/locales/nl.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "elementen", verb: "heeft" },
+     set: { unit: "elementen", verb: "heeft" },
+     map: { unit: "elementen", verb: "heeft" },
++    record: { unit: "elementen", verb: "heeft" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/nn.ts b/packages/zod/src/v4/locales/nn.ts
+index 1c56c88..ba0324e 100644
+--- a/packages/zod/src/v4/locales/nn.ts
++++ b/packages/zod/src/v4/locales/nn.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "element", verb: "å innehalde" },
+     set: { unit: "element", verb: "å innehalde" },
+     map: { unit: "element", verb: "å innehalde" },
++    record: { unit: "element", verb: "å innehalde" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/no.ts b/packages/zod/src/v4/locales/no.ts
+index 029bbb9..e3c7cab 100644
+--- a/packages/zod/src/v4/locales/no.ts
++++ b/packages/zod/src/v4/locales/no.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "elementer", verb: "å inneholde" },
+     set: { unit: "elementer", verb: "å inneholde" },
+     map: { unit: "elementer", verb: "å inneholde" },
++    record: { unit: "elementer", verb: "å inneholde" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/ota.ts b/packages/zod/src/v4/locales/ota.ts
+index 454fa55..c19a139 100644
+--- a/packages/zod/src/v4/locales/ota.ts
++++ b/packages/zod/src/v4/locales/ota.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "unsur", verb: "olmalıdır" },
+     set: { unit: "unsur", verb: "olmalıdır" },
+     map: { unit: "unsur", verb: "olmalıdır" },
++    record: { unit: "unsur", verb: "olmalıdır" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/pl.ts b/packages/zod/src/v4/locales/pl.ts
+index 49c0d7f..2b6fcd3 100644
+--- a/packages/zod/src/v4/locales/pl.ts
++++ b/packages/zod/src/v4/locales/pl.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "elementów", verb: "mieć" },
+     set: { unit: "elementów", verb: "mieć" },
+     map: { unit: "elementów", verb: "mieć" },
++    record: { unit: "elementów", verb: "mieć" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/ps.ts b/packages/zod/src/v4/locales/ps.ts
+index 831e746..7a02ccd 100644
+--- a/packages/zod/src/v4/locales/ps.ts
++++ b/packages/zod/src/v4/locales/ps.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "توکي", verb: "ولري" },
+     set: { unit: "توکي", verb: "ولري" },
+     map: { unit: "توکي", verb: "ولري" },
++    record: { unit: "توکي", verb: "ولري" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/pt-BR.ts b/packages/zod/src/v4/locales/pt-BR.ts
+index acbe0e9..3f6b51b 100644
+--- a/packages/zod/src/v4/locales/pt-BR.ts
++++ b/packages/zod/src/v4/locales/pt-BR.ts
+@@ -10,6 +10,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "elementos" },
+     set: { unit: "elementos" },
+     map: { unit: "entradas" },
++    record: { unit: "entradas" },
+   };
+ 
+   function getSizing(origin: string): { unit: string } | null {
+diff --git a/packages/zod/src/v4/locales/pt.ts b/packages/zod/src/v4/locales/pt.ts
+index cd93971..d122796 100644
+--- a/packages/zod/src/v4/locales/pt.ts
++++ b/packages/zod/src/v4/locales/pt.ts
+@@ -10,6 +10,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "elementos" },
+     set: { unit: "elementos" },
+     map: { unit: "entradas" },
++    record: { unit: "entradas" },
+   };
+ 
+   function getSizing(origin: string): { unit: string } | null {
+diff --git a/packages/zod/src/v4/locales/ro.ts b/packages/zod/src/v4/locales/ro.ts
+index b47c92c..a3f81bf 100644
+--- a/packages/zod/src/v4/locales/ro.ts
++++ b/packages/zod/src/v4/locales/ro.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "elemente", verb: "să aibă" },
+     set: { unit: "elemente", verb: "să aibă" },
+     map: { unit: "intrări", verb: "să aibă" },
++    record: { unit: "intrări", verb: "să aibă" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/ru.ts b/packages/zod/src/v4/locales/ru.ts
+index f150e02..347b83f 100644
+--- a/packages/zod/src/v4/locales/ru.ts
++++ b/packages/zod/src/v4/locales/ru.ts
+@@ -72,6 +72,14 @@ const error: () => errors.$ZodErrorMap = () => {
+       },
+       verb: "иметь",
+     },
++    record: {
++      unit: {
++        one: "элемент",
++        few: "элемента",
++        many: "элементов",
++      },
++      verb: "иметь",
++    },
+   };
+ 
+   function getSizing(origin: string): RussianSizable | null {
+diff --git a/packages/zod/src/v4/locales/sk.ts b/packages/zod/src/v4/locales/sk.ts
+index fb394e7..92c13d5 100644
+--- a/packages/zod/src/v4/locales/sk.ts
++++ b/packages/zod/src/v4/locales/sk.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "prvkov", verb: "mať" },
+     set: { unit: "prvkov", verb: "mať" },
+     map: { unit: "položiek", verb: "mať" },
++    record: { unit: "položiek", verb: "mať" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/sl.ts b/packages/zod/src/v4/locales/sl.ts
+index 583d034..ad4fcd4 100644
+--- a/packages/zod/src/v4/locales/sl.ts
++++ b/packages/zod/src/v4/locales/sl.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "elementov", verb: "imeti" },
+     set: { unit: "elementov", verb: "imeti" },
+     map: { unit: "elementov", verb: "imeti" },
++    record: { unit: "elementov", verb: "imeti" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/sv.ts b/packages/zod/src/v4/locales/sv.ts
+index 8603dae..ad5d5dd 100644
+--- a/packages/zod/src/v4/locales/sv.ts
++++ b/packages/zod/src/v4/locales/sv.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "objekt", verb: "att innehålla" },
+     set: { unit: "objekt", verb: "att innehålla" },
+     map: { unit: "objekt", verb: "att innehålla" },
++    record: { unit: "objekt", verb: "att innehålla" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/ta.ts b/packages/zod/src/v4/locales/ta.ts
+index 1c30019..154a273 100644
+--- a/packages/zod/src/v4/locales/ta.ts
++++ b/packages/zod/src/v4/locales/ta.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "உறுப்புகள்", verb: "கொண்டிருக்க வேண்டும்" },
+     set: { unit: "உறுப்புகள்", verb: "கொண்டிருக்க வேண்டும்" },
+     map: { unit: "உறுப்புகள்", verb: "கொண்டிருக்க வேண்டும்" },
++    record: { unit: "உறுப்புகள்", verb: "கொண்டிருக்க வேண்டும்" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/th.ts b/packages/zod/src/v4/locales/th.ts
+index 51c7d7b..0629f57 100644
+--- a/packages/zod/src/v4/locales/th.ts
++++ b/packages/zod/src/v4/locales/th.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "รายการ", verb: "ควรมี" },
+     set: { unit: "รายการ", verb: "ควรมี" },
+     map: { unit: "รายการ", verb: "ควรมี" },
++    record: { unit: "รายการ", verb: "ควรมี" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/tk.ts b/packages/zod/src/v4/locales/tk.ts
+index 4d0cbd5..ad02bee 100644
+--- a/packages/zod/src/v4/locales/tk.ts
++++ b/packages/zod/src/v4/locales/tk.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "elementler", verb: "bolmaly" },
+     set: { unit: "elementler", verb: "bolmaly" },
+     map: { unit: "elementler", verb: "bolmaly" },
++    record: { unit: "elementler", verb: "bolmaly" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/tr.ts b/packages/zod/src/v4/locales/tr.ts
+index f15757a..048cc8f 100644
+--- a/packages/zod/src/v4/locales/tr.ts
++++ b/packages/zod/src/v4/locales/tr.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "öğe", verb: "olmalı" },
+     set: { unit: "öğe", verb: "olmalı" },
+     map: { unit: "öğe", verb: "olmalı" },
++    record: { unit: "öğe", verb: "olmalı" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/uk.ts b/packages/zod/src/v4/locales/uk.ts
+index 4c272c1..8e46614 100644
+--- a/packages/zod/src/v4/locales/uk.ts
++++ b/packages/zod/src/v4/locales/uk.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "елементів", verb: "матиме" },
+     set: { unit: "елементів", verb: "матиме" },
+     map: { unit: "елементів", verb: "матиме" },
++    record: { unit: "елементів", verb: "матиме" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/ur.ts b/packages/zod/src/v4/locales/ur.ts
+index 4f67f06..cf07351 100644
+--- a/packages/zod/src/v4/locales/ur.ts
++++ b/packages/zod/src/v4/locales/ur.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "آئٹمز", verb: "ہونا" },
+     set: { unit: "آئٹمز", verb: "ہونا" },
+     map: { unit: "آئٹمز", verb: "ہونا" },
++    record: { unit: "آئٹمز", verb: "ہونا" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/uz.ts b/packages/zod/src/v4/locales/uz.ts
+index 56d7450..9a26657 100644
+--- a/packages/zod/src/v4/locales/uz.ts
++++ b/packages/zod/src/v4/locales/uz.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "element", verb: "bo‘lishi kerak" },
+     set: { unit: "element", verb: "bo‘lishi kerak" },
+     map: { unit: "yozuv", verb: "bo‘lishi kerak" },
++    record: { unit: "yozuv", verb: "bo‘lishi kerak" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/vi.ts b/packages/zod/src/v4/locales/vi.ts
+index c2abcbd..dc56e85 100644
+--- a/packages/zod/src/v4/locales/vi.ts
++++ b/packages/zod/src/v4/locales/vi.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "phần tử", verb: "có" },
+     set: { unit: "phần tử", verb: "có" },
+     map: { unit: "phần tử", verb: "có" },
++    record: { unit: "phần tử", verb: "có" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/yo.ts b/packages/zod/src/v4/locales/yo.ts
+index 14a2498..18c09da 100644
+--- a/packages/zod/src/v4/locales/yo.ts
++++ b/packages/zod/src/v4/locales/yo.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "nkan", verb: "ní" },
+     set: { unit: "nkan", verb: "ní" },
+     map: { unit: "nkan", verb: "ní" },
++    record: { unit: "nkan", verb: "ní" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/zh-CN.ts b/packages/zod/src/v4/locales/zh-CN.ts
+index e2430af..29c776c 100644
+--- a/packages/zod/src/v4/locales/zh-CN.ts
++++ b/packages/zod/src/v4/locales/zh-CN.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "项", verb: "包含" },
+     set: { unit: "项", verb: "包含" },
+     map: { unit: "项", verb: "包含" },
++    record: { unit: "项", verb: "包含" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {
+diff --git a/packages/zod/src/v4/locales/zh-TW.ts b/packages/zod/src/v4/locales/zh-TW.ts
+index 54af81f..6cc244b 100644
+--- a/packages/zod/src/v4/locales/zh-TW.ts
++++ b/packages/zod/src/v4/locales/zh-TW.ts
+@@ -9,6 +9,7 @@ const error: () => errors.$ZodErrorMap = () => {
+     array: { unit: "項目", verb: "擁有" },
+     set: { unit: "項目", verb: "擁有" },
+     map: { unit: "項目", verb: "擁有" },
++    record: { unit: "項目", verb: "擁有" },
+   };
+ 
+   function getSizing(origin: string): { unit: string; verb: string } | null {

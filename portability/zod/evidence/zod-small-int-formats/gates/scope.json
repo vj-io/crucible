@@ -1,0 +1,11 @@
+{
+ "problems": [],
+ "files": [
+  "packages/zod/src/v4/classic/schemas.ts",
+  "packages/zod/src/v4/core/api.ts",
+  "packages/zod/src/v4/core/checks.ts",
+  "packages/zod/src/v4/core/compile.ts",
+  "packages/zod/src/v4/core/util.ts"
+ ],
+ "added_lines": 100
+}

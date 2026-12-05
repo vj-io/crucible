@@ -1,0 +1,26 @@
+{
+ "measured": true,
+ "total": 41.0,
+ "killed": 38.0,
+ "score": 1.0,
+ "survivors": [],
+ "equivalent": [
+  "m001",
+  "m018",
+  "m023"
+ ],
+ "equivalent_rulings": {
+  "m018": {
+   "round": 0,
+   "reason": "None. Changing > to >= only adds the case where the new minimum equals bag.minimum, and that branch assigns the same value it already holds, so bag.minimum and the emitted minProperties cannot change."
+  },
+  "m023": {
+   "round": 0,
+   "reason": "None. Changing < to <= only adds the case where the new maximum equals bag.maximum, which assigns the identical value, so bag.maximum and maxProperties are unchanged."
+  },
+  "m001": {
+   "round": 0,
+   "reason": "None for this feature. The deleted _ensureDefaultMemoizer() call is pre-existing code that appears in the diff only because the constructor was re-indented. Record parsing and the key-count behaviour do not depend on it, and the full pass-to-pass suite plus all feature tests still score 1.0 without it. If it matters at all, the existing suite should guard it, not this task's tests."
+  }
+ }
+}

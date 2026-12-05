@@ -1,0 +1,65 @@
+# Harbor task config. Schema verified against harbor==0.25.0
+# (`harbor init --task` output and harbor/models/task/config.py).
+schema_version = "1.4"
+
+# Carried from the agent container into the separate verifier container.
+# Only the library source crosses over (packages/zod/src); its upstream test
+# files cross with it, and tests/test.sh restores every test, test helper and
+# non-TypeScript file under it to the pristine commit before grading. The
+# vitest and TypeScript configs and the package manifests stay the verifier
+# image's pristine copies.
+artifacts = ["/app/packages/zod/src"]
+
+[task]
+name = "crucible/zod-isbn"
+version = "1.0.0"
+description = "Add z.isbn() / z.ZodISBN, a string format that accepts bare or hyphenated ISBN-10 and ISBN-13 values, verifies the check digit and 978/979 prefix, supports a version: 10 | 13 option, and round-trips through toJSONSchema/fromJSONSchema as format \"isbn\"."
+authors = [{ name = "Crucible task factory" }]
+keywords = ["zod", "typescript", "feature", "string-formats"]
+
+# [metadata] is free-form in Harbor (dict[str, Any]). The official guide says
+# to record the 40-character hash "in task.toml under base_commit", plus
+# repository details and licensing. See docs/HARBOR_TASK_SPEC.md.
+[metadata]
+author_name = "Crucible task factory"
+author_email = "unknown"
+difficulty = "unknown"
+category = "string-formats"
+tags = ["zod", "typescript", "feature-development", "string-formats"]
+task_type = "feature"
+change_kind = "new-public-api"
+subsystem = "string-formats"
+depth = "paired"
+repository = "https://github.com/colinhacks/zod"
+base_commit = "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653"
+base_version = "v4.5.4"
+license = "MIT"
+language = "typescript"
+generator = "crucible 0.1.0"
+difficulty_source = "not calibrated yet: set by measured agent solve rates"
+expert_time_estimate_min = "unknown"
+junior_time_estimate_min = "unknown"
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+network_mode = "no-network"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 1800.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 2
+memory_mb = 4096
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

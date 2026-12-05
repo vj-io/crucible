@@ -1,0 +1,85 @@
+{
+ "tests_per_requirement": {
+  "R2": [
+   "test_r2_omit_array_removes_listed_keys",
+   "test_r2_omit_empty_array_returns_new_schema",
+   "test_r2_omit_empty_string_and_proto_keys",
+   "test_r2_omit_keeps_unlisted_symbol_keys",
+   "test_r2_omit_readonly_array"
+  ],
+  "R1": [
+   "test_r1_pick_array_selects_listed_keys",
+   "test_r1_pick_empty_string_and_proto_keys",
+   "test_r1_pick_readonly_array",
+   "test_r1_prototype_member_names_are_keys",
+   "test_r1_repeated_key_counts_once"
+  ],
+  "R6": [
+   "test_r6_unknown_key_is_type_error"
+  ],
+  "R8": [
+   "test_r8_omit_empty_array",
+   "test_r8_partial_and_required_empty_array",
+   "test_r8_pick_empty_array"
+  ],
+  "R9": [
+   "test_r9_symbol_keys",
+   "test_r9_symbols_with_same_description_are_distinct"
+  ],
+  "R3": [
+   "test_r3_exact_partial_array",
+   "test_r3_partial_array_makes_listed_keys_optional",
+   "test_r3_partial_empty_string_and_proto_keys",
+   "test_r3_partial_readonly_array"
+  ],
+  "R5": [
+   "test_r5_omit_types",
+   "test_r5_partial_types",
+   "test_r5_pick_types",
+   "test_r5_required_types",
+   "test_r5_rest_tuple_uses_all_element_types",
+   "test_r5_typed_array_uses_element_union"
+  ],
+  "R11": [
+   "test_r11_catchall_preserved",
+   "test_r11_loose_mode_preserved",
+   "test_r11_strict_mode_preserved"
+  ],
+  "R4": [
+   "test_r4_required_array_makes_listed_keys_required",
+   "test_r4_required_empty_string_and_proto_keys",
+   "test_r4_required_readonly_array"
+  ],
+  "R10": [
+   "test_r10_index_like_elements_are_keys",
+   "test_r10_only_elements_are_keys"
+  ],
+  "R12": [
+   "test_r12_array_left_intact_and_read_on_each_call",
+   "test_r12_array_read_at_call_time"
+  ],
+  "R7": [
+   "test_r7_unknown_key_runtime_error"
+  ]
+ },
+ "uncovered_requirements": [],
+ "untagged_tests": [],
+ "unknown_requirement_tests": [],
+ "names_used": [
+  "ZodExactOptional",
+  "ZodNonOptional",
+  "ZodNumber",
+  "ZodObject",
+  "ZodOptional",
+  "ZodString",
+  "boolean",
+  "input",
+  "looseObject",
+  "number",
+  "object",
+  "output",
+  "strictObject",
+  "string"
+ ],
+ "names_not_in_instruction": []
+}

@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "78e145e6452115a06e55c9e29d63deacede7f877189a0083140bd951fc76a4df",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 4, \"reason\": \"The requirements are precise and give worked examples for the types, empty arrays, symbols, index-named keys and unknown-key modes. One promise goes further than the reference: R7 says the first unknown key in array order is reported, but the reference turns the array into an object, so ['x','0'] reports '0'. The message format for an unknown symbol key is also not stated. No test checks either case.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion matches a sentence in the instruction. R5, R8 and R11 spell out the exact shape and output types, R7's 'throw at the call or no later than the first parse or shape read' matches the try/catch harness, and the strip, strict and loose parse results follow from the stated mode rules. The reverse direction is thinner, which fits the G8 breaker result of 18 surviving wrong patches: R12 mutation is only checked for pick, omit and partial; R6's non-string element only for pick; and loose and catchall modes only for pick and omit.\"}, \"realism\": {\"score\": 4, \"reason\": \"Selecting keys from an array is a natural convenience and fits the existing helpers. The change is a set of overloads plus one normaliser. The extra Symbol.iterator guard added to the mask overloads is a small type-level wart a maintainer would weigh, and the library has so far offered only the mask form.\"}, \"scope\": {\"score\": 5, \"reason\": \"This is an intended API extension, not a bug fix. It is one concept, a key-array input form, applied the same way to five sibling shape helpers through one shared conversion.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"The tests use only public API: shape, parse and safeParse, instanceof, and z.input/z.output. They accept a throw at either the call or the first use, and they compare types against literals the instruction states. An independent solution scored 1.0.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"The instruction gives no solution code, no helper names and no file to edit. The only path is the package root, given as context. G11 found no shared lines and no private names.\"}, \"safe\": {\"score\": 5, \"reason\": \"The task is pure in-process schema logic, with no network, credentials, external processes or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"No existing method accepts an array of keys. The task adds a new input form, with its own type inference (const tuples, element-type unions, compile errors for unknown keys), to the existing pick, omit, partial, exactPartial and required. It is not a rename or a wrapper of any of them, although the runtime part is a thin array-to-mask conversion.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Mask-only input was the designed API, and arrays were never supported. Their current compile error or 'Unrecognized key: \\\"0\\\"' failure comes from unsupported input, not from a defect in intended behaviour.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 157.1,
+ "recorded_at": "2026-12-03T21:27:58+00:00",
+ "candidate": "zod-pick-key-arrays"
+}

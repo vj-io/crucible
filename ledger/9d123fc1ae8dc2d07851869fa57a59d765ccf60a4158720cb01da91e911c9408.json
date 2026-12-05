@@ -1,0 +1,17 @@
+{
+ "agent": "solver",
+ "model": "sonnet",
+ "model_resolved": null,
+ "inputs_digest": "54433105538a2e33d49f9859e863f9cd234d697358e3395f3842f9ee61adb405",
+ "ok": false,
+ "error": "bridge: no response after 3600s",
+ "output": {
+  "text": "",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 3600.93,
+ "recorded_at": "2026-12-04T03:19:27+00:00",
+ "candidate": "zod-small-int-formats"
+}

@@ -1,61 +1,70 @@
 {
- "generated_at": "2026-12-04T04:01:39+00:00",
+ "generated_at": "2026-12-05T07:02:37+00:00",
  "tasks_without_candidate_record": [],
  "headline": {
   "tasks_shipped": {
-   "value": 0,
-   "display": "0 of 8 planned",
+   "value": 4,
+   "display": "4 of 8 planned",
    "source": [
     "evidence/set/funnel.json",
     "tasks/*/task.toml"
    ]
   },
   "candidates_rejected": {
-   "value": 0,
-   "display": "0",
+   "value": 1,
+   "display": "1",
    "source": [
     "evidence/set/funnel.json",
     "rejected/*/reason.json"
    ]
   },
   "wrong_patches_tried": {
-   "value": null,
-   "display": "not measured",
+   "value": 199,
+   "display": "199",
    "source": [
     "evidence/<task>/wrong_patches/manifest.json"
    ]
   },
   "highest_wrong_patch_reward": {
-   "value": null,
-   "display": "not measured",
+   "value": 0.972973,
+   "display": "0.97",
    "source": [
     "evidence/<task>/wrong_patches/manifest.json"
    ]
   },
   "tamper_probes_blocked": {
-   "value": null,
-   "display": "not measured",
+   "value": [
+    24,
+    24
+   ],
+   "display": "24 of 24",
    "source": [
     "evidence/<task>/tamper_probes/manifest.json"
    ]
   },
   "mutation_score_range": {
-   "value": null,
-   "display": "not measured",
+   "value": [
+    1.0,
+    1.0
+   ],
+   "display": "1.00 (8 mutants the judge ruled equivalent left out)",
    "source": [
     "evidence/<task>/mutation.json"
    ]
   },
   "second_solutions_at_1_0": {
-   "value": null,
-   "display": "0",
+   "value": 3,
+   "display": "3 (in 3 of 4 tasks)",
    "source": [
     "evidence/<task>/second_solutions/manifest.json"
    ]
   },
   "harbor_as_expected": {
-   "value": null,
-   "display": "not measured",
+   "value": [
+    4,
+    4
+   ],
+   "display": "4 of 4 tasks",
    "source": [
     "evidence/<task>/harbor/summary.json"
    ]
@@ -68,8 +77,8 @@
    ]
   },
   "model_call_seconds_per_shipped_task": {
-   "value": null,
-   "display": "not measured",
+   "value": 23402.9875,
+   "display": "23403 s",
    "source": [
     "evidence/ledger_index.json"
    ]
@@ -82,8 +91,36 @@
    ]
   },
   "model_calls": {
-   "value": 55,
-   "display": "55",
+   "value": 122,
+   "display": "122",
+   "source": [
+    "evidence/ledger_index.json"
+   ]
+  },
+  "wrong_patches_at_1_0": {
+   "value": 0,
+   "display": "0 of 199",
+   "source": [
+    "evidence/<task>/wrong_patches/manifest.json"
+   ]
+  },
+  "tamper_probes_blocked_verify": {
+   "value": null,
+   "display": "not measured",
+   "source": [
+    "evidence/verify.json"
+   ]
+  },
+  "replay_identical": {
+   "value": null,
+   "display": "not measured",
+   "source": [
+    "evidence/replay.json"
+   ]
+  },
+  "model_call_hours_per_shipped_task": {
+   "value": 6.5,
+   "display": "6.5 h",
    "source": [
     "evidence/ledger_index.json"
    ]

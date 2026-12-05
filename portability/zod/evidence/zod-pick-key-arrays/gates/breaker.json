@@ -1,0 +1,644 @@
+{
+ "patches": [
+  {
+   "name": "r10_for_in_reads_own_props",
+   "violates": "R10",
+   "description": "array-to-mask conversion iterates the array with for...in, so any extra own enumerable property on the array (e.g. Object.assign([\"name\"], { extra: \"age\" })) contributes its value as a key and pick selects age too",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_only_elements_are_keys"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r10_index_like_elements_dropped",
+   "violates": "R10",
+   "description": "array-to-mask conversion drops elements that look like array indices (canonical numeric strings such as \"0\"), so on a shape with a \"0\" key pick([\"0\"]) returns an empty shape and omit([\"0\"]) keeps \"0\" instead of selecting it",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_index_like_elements_are_keys"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r10_partial_object_values_snapshot",
+   "violates": "R10",
+   "description": "partial/exactPartial array forms snapshot the array with Object.values, which also returns the values of the array's other own enumerable properties, so on a shape with a length key partial(Object.assign([\"name\"], { extra: \"length\" })) wraps length too (pick and omit are unaffected)",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_only_elements_are_keys"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r10_required_selects_array_props",
+   "violates": "R10",
+   "description": "required array form also wraps shape keys that match the array's own property names (length and index positions), so on a shape with keys length and \"0\", required([\"name\"]) wraps length and \"0\" too",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_only_elements_are_keys"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_exactpartial_drops_catchall",
+   "violates": "R11",
+   "description": "exactPartial array form re-derives the mode as strict, loose or strip from the catchall type, so an object with .catchall(z.number()) loses its catchall: exactPartial([\"a\"]) strips unknown keys instead of validating them",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_catchall_preserved"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_partial_type_drops_loose",
+   "violates": "R11",
+   "description": "partial array overload returns ZodObject<..., core.$strip> instead of Config, so z.looseObject({...}).partial([\"a\"]) loses the [k: string]: unknown index signature in its output type (runtime still passes keys through)",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_loose_mode_preserved"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r11_required_drops_mode",
+   "violates": "R11",
+   "description": "required array form resets the catchall, so a strict, loose or catchall object's required([...]) result silently strips unknown keys instead of rejecting, passing through or validating them",
+   "reward": 0.918919,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_catchall_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_loose_mode_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_strict_mode_preserved"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r12_dedupe_splices_callers_array",
+   "violates": "R12",
+   "description": "array-to-mask conversion removes repeated elements from the caller's array in place with splice, so after User.pick(keys) with keys [\"id\", \"name\", \"id\"] the array is left as [\"id\", \"name\"] (arrays without repeats look unchanged)",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_left_intact_and_read_on_each_call"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r12_mask_cached_per_array",
+   "violates": "R12",
+   "description": "array-to-mask conversion memoizes the mask per array object in a WeakMap, so a second call with the same array after it was changed (keys.push(\"age\"); User.pick(keys)) still uses the keys the array held at the first call",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_left_intact_and_read_on_each_call"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r12_pick_sorts_array_in_place",
+   "violates": "R12",
+   "description": "pick array form calls sort() on the caller's array, so User.pick(keys) with keys [\"name\", \"id\"] leaves keys reordered to [\"id\", \"name\"] (single-element arrays look unchanged)",
+   "reward": 0.918919,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_left_intact_and_read_on_each_call",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_read_at_call_time",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbols_with_same_description_are_distinct"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r12_required_empties_array",
+   "violates": "R12",
+   "description": "required array form consumes the caller's array with shift() while converting it, leaving the array empty after the call",
+   "reward": 0.945946,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_left_intact_and_read_on_each_call",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_read_at_call_time"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r12_required_reads_array_lazily",
+   "violates": "R12",
+   "description": "required array form converts the array only on the first read of shape (or first parse), so changing the array after the call changes which keys the returned schema requires",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_read_at_call_time"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_dedupe_calls_mask_hasownproperty",
+   "violates": "R1",
+   "description": "array-to-mask conversion dedupes with out.hasOwnProperty(key), so once a \"hasOwnProperty\" element is stored as a mask key the next element's check calls true(...) and throws TypeError: on a shape with a hasOwnProperty key, pick([\"hasOwnProperty\", \"id\"]) throws instead of selecting both",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_prototype_member_names_are_keys"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_duplicate_keys_rejected",
+   "violates": "R1",
+   "description": "array-to-mask conversion throws Duplicate key when an element repeats, so User.pick([\"id\", \"id\"]) (and omit/partial/required with a repeated key) throws instead of selecting id",
+   "reward": 0.945946,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_left_intact_and_read_on_each_call",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_repeated_key_counts_once"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r1_falsy_key_skipped",
+   "violates": "R1",
+   "description": "array-to-mask conversion skips falsy elements, so pick([\"\"]) on a shape with an empty-string key returns an empty shape (omit([\"\"]) keeps it)",
+   "reward": 0.891892,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_pick_empty_string_and_proto_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_empty_string_and_proto_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_partial_empty_string_and_proto_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_empty_string_and_proto_keys"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_omit_drops_unlisted_symbols",
+   "violates": "R2",
+   "description": "omit array form copies the shape with Object.fromEntries(Object.entries(...)), which skips symbol keys, so Tagged.omit([\"id\"]) also drops the unlisted symbol-keyed property",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_keeps_unlisted_symbol_keys"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_omit_empty_returns_self",
+   "violates": "R2",
+   "description": "omit([]) short-circuits and returns the original schema instance instead of a new ZodObject (User.omit([]) === User), unlike omit({}) which clones",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_empty_array_returns_new_schema"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_omit_no_array_conversion",
+   "violates": "R2",
+   "description": "omit passes the array straight through as a mask, so its own keys (\"0\", length) are treated as keys and omit([\"age\"]) throws Unrecognized key: \"0\" (control)",
+   "reward": 0.459459,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_index_like_elements_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_only_elements_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_catchall_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_loose_mode_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_strict_mode_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_left_intact_and_read_on_each_call",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_read_at_call_time",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_prototype_member_names_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_repeated_key_counts_once",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_array_removes_listed_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_empty_array_returns_new_schema",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_empty_string_and_proto_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_keeps_unlisted_symbol_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_readonly_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_omit_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_typed_array_uses_element_union",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r7_unknown_key_runtime_error",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r8_omit_empty_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbol_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbols_with_same_description_are_distinct"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r2_proto_key_dropped",
+   "violates": "R2",
+   "description": "array-to-mask conversion uses plain assignment (out[key] = true), so a \"__proto__\" element sets the prototype instead of a key: omit([\"__proto__\"]) on a shape with an own __proto__ key keeps it (and pick drops it)",
+   "reward": 0.891892,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_pick_empty_string_and_proto_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_empty_string_and_proto_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_partial_empty_string_and_proto_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_empty_string_and_proto_keys"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_exactpartial_wraps_clone",
+   "violates": "R3",
+   "description": "exactPartial array form wraps a clone of the listed key's schema, so shape[key].unwrap() is not the original schema instance (parsing is unchanged)",
+   "reward": 0.918919,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_repeated_key_counts_once",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_exact_partial_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_partial_empty_string_and_proto_keys"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_partial_filters_falsy_elements",
+   "violates": "R3",
+   "description": "partial/exactPartial array forms drop falsy elements with filter(Boolean) before converting, so on a shape with an empty-string key partial([\"\"]) and exactPartial([\"\"]) leave that key unwrapped (pick and omit still handle \"\")",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_partial_empty_string_and_proto_keys"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_partial_rejects_readonly_array",
+   "violates": "R3",
+   "description": "partial array overload is constrained to a mutable array ((keyof Shape)[]), so User.partial(keys) with keys declared as const (a readonly tuple) is a compile error",
+   "reward": 0.945946,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_partial_readonly_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_rest_tuple_uses_all_element_types"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r3_partial_skips_optional_keys",
+   "violates": "R3",
+   "description": "partial/exactPartial array forms leave a listed key unwrapped when its schema is already optional (e.g. User.partial([\"email\"]).shape.email is the original ZodOptional, not a new ZodOptional wrapping it)",
+   "reward": 0.945946,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_exact_partial_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_partial_array_makes_listed_keys_optional"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_required_proto_plain_assign",
+   "violates": "R4",
+   "description": "required array form builds its mask with plain assignment (out[key] = true), so a \"__proto__\" element hits the prototype setter: on a shape with an own __proto__ key required([\"__proto__\"]) wraps nothing and leaves that key optional-capable instead of ZodNonOptional",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_empty_string_and_proto_keys"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_required_rejects_readonly_array",
+   "violates": "R4",
+   "description": "required array overload is constrained to a mutable array ((keyof Shape)[]), so User.required(keys) with keys declared as const (a readonly tuple) is a compile error",
+   "reward": 0.945946,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_readonly_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_rest_tuple_uses_all_element_types"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_required_skips_nonoptional",
+   "violates": "R4",
+   "description": "required array form only wraps listed keys whose schema is optional; a listed non-optional key (e.g. required([\"c\"]) with c: z.string()) keeps its original instance instead of a ZodNonOptional",
+   "reward": 0.783784,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_index_like_elements_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_only_elements_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_left_intact_and_read_on_each_call",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_read_at_call_time",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_prototype_member_names_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_array_makes_listed_keys_required",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbol_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbols_with_same_description_are_distinct"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r4_required_unwraps_optional",
+   "violates": "R4",
+   "description": "required array form strips an optional wrapper before wrapping in ZodNonOptional, so required([\"a\"]).shape.a.unwrap() is the inner ZodString instead of the original ZodOptional (parsing is unchanged)",
+   "reward": 0.891892,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_repeated_key_counts_once",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_array_makes_listed_keys_required",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_empty_string_and_proto_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_readonly_array"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_exactpartial_type_first_key",
+   "violates": "R5",
+   "description": "exactPartial array overload maps only K[0] to ZodExactOptional, so for exactPartial([\"id\", \"age\"]) the static type of shape.age stays ZodNumber and z.output keeps age required, unlike the mask form",
+   "reward": 0.918919,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_partial_readonly_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_partial_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_rest_tuple_uses_all_element_types"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_partial_type_keeps_optional",
+   "violates": "R5",
+   "description": "partial array overload leaves a listed key whose schema is already ZodOptional unwrapped in the static type (Shape[k] extends ZodOptional<any> ? Shape[k] : ZodOptional<Shape[k]>), so User.partial([\"email\"]).shape.email is typed ZodOptional<ZodString> instead of ZodOptional<ZodOptional<ZodString>> as the mask form gives (runtime unchanged)",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_partial_types"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_partial_type_tuple_indices_only",
+   "violates": "R5",
+   "description": "partial array overload takes keys from the tuple's numeric index keys (K[Extract<keyof K, number-string>]) instead of K[number], so for a non-tuple array such as (\"id\" | \"age\")[] no key is optional in the static type, unlike the mask form",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_rest_tuple_uses_all_element_types"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_required_type_first_key",
+   "violates": "R5",
+   "description": "required array overload maps only K[0] to ZodNonOptional, so for required([\"a\", \"b\"]) the static type of shape.b stays ZodOptional and z.output keeps b optional, unlike the mask form",
+   "reward": 0.945946,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_required_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_rest_tuple_uses_all_element_types"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r5_required_type_tuple_indices_only",
+   "violates": "R5",
+   "description": "required array overload takes keys from the tuple's numeric index keys (K[Extract<keyof K, number-string>]) instead of K[number], so for a non-tuple array such as (\"id\" | \"email\")[] no key becomes ZodNonOptional in the static type, unlike the mask form",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_rest_tuple_uses_all_element_types"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_omit_accepts_numbers",
+   "violates": "R6",
+   "description": "omit array overload accepts number elements (readonly (keyof Shape | number)[]), so User.omit([1]) compiles instead of being a type error",
+   "reward": 0.945946,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r6_unknown_key_is_type_error",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r7_unknown_key_runtime_error"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_omit_accepts_undefined",
+   "violates": "R6",
+   "description": "omit array overload is constrained to readonly (keyof Shape | undefined)[], so User.omit([\"id\", undefined]) compiles instead of being a type error (it then throws Unrecognized key: \"undefined\" at runtime)",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r6_unknown_key_is_type_error"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_partial_checks_first_element_only",
+   "violates": "R6",
+   "description": "partial array overload only type-checks the first element (readonly [keyof Shape, ...PropertyKey[]]), so User.partial([\"id\", \"nope\"]) compiles while partial([\"nope\"]) is still rejected",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r6_unknown_key_is_type_error"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_pick_accepts_any_symbol",
+   "violates": "R6",
+   "description": "pick array overload accepts any symbol element (readonly (keyof Shape | symbol)[]), so User.pick([Symbol(\"x\")]) compiles instead of being a type error",
+   "reward": 0.945946,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r6_unknown_key_is_type_error",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r7_unknown_key_runtime_error"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_pick_accepts_numbers",
+   "violates": "R6",
+   "description": "pick array overload accepts number elements (readonly (keyof Shape | number)[]), so User.pick([1]) compiles instead of being a type error (control)",
+   "reward": 0.945946,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r6_unknown_key_is_type_error",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r7_unknown_key_runtime_error"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r6_pick_checks_last_element_only",
+   "violates": "R6",
+   "description": "pick array overload also accepts readonly [...PropertyKey[], keyof Shape], so only the last element is type-checked: User.pick([\"nope\", \"id\"]) compiles while pick([\"id\", \"nope\"]) is still rejected",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r6_unknown_key_is_type_error"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_number_elements_ignored",
+   "violates": "R7",
+   "description": "array-to-mask conversion silently skips elements that are neither strings nor symbols, so User.pick([1]) (forced past the types) returns an empty shape instead of throwing Unrecognized key: \"1\"",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r7_unknown_key_runtime_error"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_partial_reports_last_unknown",
+   "violates": "R7",
+   "description": "partial/exactPartial array forms check elements in reverse order, so with several unknown keys (partial([\"x\", \"id\", \"y\"])) the error names the last one (\"y\") instead of the first",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r7_unknown_key_runtime_error"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_pick_json_quoted_message",
+   "violates": "R7",
+   "description": "pick array form checks keys eagerly and builds the message with JSON.stringify(String(key)), so an unknown key containing a quote or backslash (pick([\"a\\\"b\"])) throws Unrecognized key: \"a\\\"b\" with escapes instead of the mask form's unescaped message (plain keys and symbols look identical)",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r7_unknown_key_runtime_error"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r7_unknown_symbol_typeerror",
+   "violates": "R7",
+   "description": "pick array form validates keys eagerly but builds the message with a template literal, so an unknown symbol element throws TypeError (Cannot convert a Symbol value to a string) instead of Error 'Unrecognized key: \"Symbol(x)\"' as the mask form does",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r7_unknown_key_runtime_error"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r8_exactpartial_empty_is_all",
+   "violates": "R8",
+   "description": "exactPartial([]) is treated like exactPartial() with no argument and wraps every key in ZodExactOptional instead of returning the original keys unchanged",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r8_partial_and_required_empty_array"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r9_dedupe_by_string_form",
+   "violates": "R9",
+   "description": "array-to-mask conversion dedupes elements by String(key), so two distinct symbols with the same description (Symbol(\"tag\") twice) collapse: pick([s1, s2]) keeps only s1, omit([s1, s2]) leaves s2, and partial/required wrap only s1",
+   "reward": 0.972973,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbols_with_same_description_are_distinct"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  },
+  {
+   "name": "r9_required_stringifies_symbols",
+   "violates": "R9",
+   "description": "required array form converts elements with String(), so required([sym]) looks up \"Symbol(tag)\" and throws Unrecognized key instead of wrapping the symbol-keyed property",
+   "reward": 0.945946,
+   "applied": true,
+   "timed_out": false,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbol_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbols_with_same_description_are_distinct"
+   ],
+   "p2p_failed_count": 0,
+   "reason": "ok"
+  }
+ ],
+ "invalid": [],
+ "survivors": []
+}

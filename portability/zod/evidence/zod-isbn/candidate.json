@@ -1,0 +1,436 @@
+{
+ "id": "zod-isbn",
+ "slot": {
+  "id": "s01",
+  "subsystem": "string-formats",
+  "change_kind": "new-public-api",
+  "depth": "paired",
+  "size": "large",
+  "idea": "isbn: a `z.isbn()` string format, optionally `z.isbn({ version: 10 })` or `13`, that accepts bare or hyphenated ISBNs, verifies the check digit and fails with `invalid_format` and `format: \"isbn\"`",
+  "avoid": [
+   "int8",
+   "pick-key-arrays",
+   "record-key-count",
+   "or-flattens-union",
+   "flatten-full-path",
+   "openapi-discriminator",
+   "default-deep-clone"
+  ]
+ },
+ "title": "Add a z.isbn() string format",
+ "summary": "Add z.isbn() / z.ZodISBN, a string format that accepts bare or hyphenated ISBN-10 and ISBN-13 values, verifies the check digit and 978/979 prefix, supports a version: 10 | 13 option, and round-trips through toJSONSchema/fromJSONSchema as format \"isbn\".",
+ "category": "string-formats",
+ "change_kind": "new-public-api",
+ "requirements": [
+  {
+   "id": "R1",
+   "name": "Factory, class and types",
+   "text": "`z.isbn(params?)` is exported from `zod` (and `zod/v4`) and returns an instance of the new exported schema class `z.ZodISBN`. Its static return type is `z.ZodISBN`; `z.input` and `z.output` of the schema are `string`. `params` is either an error-message string or an object accepting the usual string-format params (`error`, `message`, `abort`) with their usual effect (a custom message replaces the issue's message; `abort: true` stops later checks such as a chained `.refine()` after the ISBN check fails) plus `version?: 10 | 13 | undefined`; passing any other `version` value (for example `{ version: 11 }` or `{ version: null }`) is a TypeScript error."
+  },
+  {
+   "id": "R2",
+   "name": "ISBN-10 check digit",
+   "text": "A string that, with its hyphens removed, is nine ASCII digits followed by one ASCII digit or uppercase `X` is accepted exactly when the sum of (11 - i) * v_i for positions i = 1..10 is divisible by 11, where v_i is the digit value and `X` counts as 10. Otherwise it is rejected. `0306406152` and `080442957X` are accepted; `0306406153` and `030640615X` are rejected."
+  },
+  {
+   "id": "R3",
+   "name": "ISBN-13 check digit",
+   "text": "A string that, with its hyphens removed, is 13 ASCII digits is accepted only when the sum of v_i * w_i for positions i = 1..13 is divisible by 10, with w_i = 1 at odd positions and 3 at even positions. A wrong check digit is rejected. `9780306406157` is accepted; `9780306406158` is rejected. The same holds for a schema compiled with `z.compile`: `z.compile(z.isbn())` also rejects `9780306406158`."
+  },
+  {
+   "id": "R4",
+   "name": "ISBN-13 prefix",
+   "text": "An ISBN-13 must start with `978` or `979`. A 13-digit string with a correct check digit but any other prefix, such as `9770306406158` or `0000000000000`, is rejected, also by a schema compiled with `z.compile`."
+  },
+  {
+   "id": "R5",
+   "name": "Hyphens",
+   "text": "Hyphen-minus characters (`-`) may appear between any two characters, any number of times (`978-0-306-40615-7`, `978-0306406157`, `0-8044-2957-X` are accepted). A leading hyphen, a trailing hyphen or two consecutive hyphens make the string invalid."
+  },
+  {
+   "id": "R6",
+   "name": "Other characters and lengths",
+   "text": "Every other character is rejected: spaces and other whitespace (also leading or trailing), lowercase `x`, `X` anywhere other than the last character of a 10-character ISBN (so never in an ISBN-13), an `ISBN` prefix or label (`ISBN 9780306406157`, `ISBN-13: 978-0-306-40615-7`), other dash characters (such as U+2013 or U+2010 HYPHEN), non-ASCII digits, `+`, `.` and `_`. With hyphens removed the length must be exactly 10 or 13; the empty string and all other lengths are rejected."
+  },
+  {
+   "id": "R7",
+   "name": "Output unchanged",
+   "text": "Parsing a valid ISBN returns the input string exactly as given: hyphens are kept, nothing is normalised. The same holds for a schema compiled with `z.compile`."
+  },
+  {
+   "id": "R8",
+   "name": "Failure issue",
+   "text": "A rejected string, however long, produces exactly one issue, with `code: \"invalid_format\"`, `format: \"isbn\"` and `path: []` when parsed at the root."
+  },
+  {
+   "id": "R9",
+   "name": "version option",
+   "text": "With `version: 10` only valid ISBN-10s are accepted; with `version: 13` only valid ISBN-13s are accepted. A valid ISBN of the other kind is rejected with the same single issue as R8. With `version` omitted or `undefined` both kinds are accepted. R2 to R6 apply to every version. The same holds for a schema compiled with `z.compile`: `z.compile(z.isbn({ version: 13 }))` rejects valid ISBN-10s."
+  },
+  {
+   "id": "R10",
+   "name": "Invalid version",
+   "text": "Calling `z.isbn` with a `version` that is not `undefined`, the number `10` or the number `13` throws an `Error` at construction whose message is exactly `Invalid ISBN version: <value>`, with the value interpolated as in a template string: `11` gives `Invalid ISBN version: 11`, `0` gives `Invalid ISBN version: 0`, the string `\"10\"` gives `Invalid ISBN version: 10`, `null` gives `Invalid ISBN version: null`."
+  },
+  {
+   "id": "R11",
+   "name": "JSON Schema output",
+   "text": "`z.toJSONSchema(z.isbn(...))` emits `type: \"string\"`, `format: \"isbn\"` and a string `pattern`. `new RegExp(pattern)` (no flags) matches exactly the strings that satisfy the hyphen, character and length rules of R5 and R6 for the accepted version(s); the check digit and the 978/979 prefix are not part of the pattern. With `version: 10` the pattern matches no 13-digit string; with `version: 13` it matches no 10-character string. The same `format` and `pattern` are emitted when the ISBN check is combined with other string checks or attached to a plain string schema: `z.toJSONSchema(z.isbn().max(17))` also has `maxLength: 17`, and `z.toJSONSchema(z.string().check(z.isbn({ version: 13 })))` has the same `format` and `pattern` as `z.toJSONSchema(z.isbn({ version: 13 }))`."
+  },
+  {
+   "id": "R12",
+   "name": "JSON Schema input",
+   "text": "`z.fromJSONSchema` turns `format: \"isbn\"` on a string schema into the ISBN check: `z.fromJSONSchema({ type: \"string\", format: \"isbn\" })` accepts valid ISBN-10s and ISBN-13s and rejects strings that fail R2 to R6. Because `fromJSONSchema` also applies `pattern`, `z.fromJSONSchema(z.toJSONSchema(z.isbn({ version: 13 })))` rejects valid ISBN-10s, and the `version: 10` round trip rejects valid ISBN-13s."
+  }
+ ],
+ "changed_symbols": [
+  "isbn",
+  "ZodISBN",
+  "$ZodISBN",
+  "$ZodISBNDef",
+  "$ZodISBNInternals",
+  "_isbn",
+  "$ZodISBNParams",
+  "$ZodCheckISBNParams",
+  "$ZodStringFormats",
+  "$ZodStringFormatTypes",
+  "regexes.isbn",
+  "regexes.isbn10",
+  "regexes.isbn13",
+  "fromJSONSchema"
+ ],
+ "novelty_probes": [
+  "z.isbn",
+  "ZodISBN",
+  "$ZodISBN",
+  "_isbn",
+  "format: \"isbn\"",
+  "Invalid ISBN version"
+ ],
+ "expected_changes": [],
+ "feature_test_file": "isbn-feature.test.ts",
+ "canary_nonce": "8ed716",
+ "fail_to_pass": [
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r10_invalid_version_throws",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_pattern_kept_with_other_string_checks",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_format",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_per_version",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r11_to_json_schema_pattern_shape",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_from_json_schema_format_isbn",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r12_round_trip_keeps_version",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r1_abort_param",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r1_error_message_param",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r1_factory_returns_zod_isbn",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r1_static_types",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r2_accepts_valid_isbn10",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r2_rejects_wrong_isbn10_check_digit",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r3_accepts_valid_isbn13",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r3_compiled_schema_rejects_wrong_check_digit",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r3_rejects_wrong_isbn13_check_digit",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r4_compiled_schema_rejects_wrong_prefix",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r4_rejects_isbn13_without_bookland_prefix",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r5_accepts_hyphens_between_characters",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r5_hyphen_rules_per_version",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r5_rejects_misplaced_hyphens",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_character_and_length_rules_per_version",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_rejects_other_characters",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r6_rejects_wrong_lengths",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r7_compiled_returns_input_unchanged",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r7_returns_input_unchanged",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r8_single_invalid_format_issue",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_compiled_schema_respects_version",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_version_10_only_accepts_isbn10",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_version_13_only_accepts_isbn13",
+  "packages/zod/src/v4/classic/tests/isbn-feature.test.ts::test_r9_version_undefined_accepts_both"
+ ],
+ "pass_to_pass_count": 2645,
+ "canary": [
+  "packages/zod/src/v4/classic/tests/prompt-input-feature.test.ts::test_r5_count_style",
+  "packages/zod/src/v4/classic/tests/prompt-input-feature.test.ts::test_r5_count_style_type"
+ ],
+ "gates": [
+  {
+   "gate": "G13 novelty",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "hits": 0,
+    "nearest_existing": "$ZodStringFormatTypes, $ZodStringFormats, fromJSONSchema, $ZodStringFormat, $ZodCheckIBANParams",
+    "reason": null
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/novelty.json",
+   "seconds": 9.87,
+   "skipped": null
+  },
+  {
+   "gate": "G14 scope",
+   "group": "distinct",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "problems": 0,
+    "files": 6,
+    "added_lines": 84,
+    "patch_size_warning": null,
+    "change_kind": "new-public-api"
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/scope.json",
+   "seconds": 0.03,
+   "skipped": null
+  },
+  {
+   "gate": "G1 fail-to-pass",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "feature_tests": 31,
+    "fail_to_pass": 31,
+    "canary": 2,
+    "problems": 0,
+    "runs": 3
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/lists.json",
+   "seconds": 892.82,
+   "skipped": null
+  },
+  {
+   "gate": "G2 regression",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "pass_to_pass": 2645,
+    "regressions": 0,
+    "expected_changes": 0
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G3 determinism",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "flaky_upstream": 0,
+    "nondeterministic": 0,
+    "distinct_solution_digests": 1
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/lists.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "P0 nop",
+   "group": "sound",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "reward": 0.0,
+    "regression_ok": true,
+    "f2p_passed": 0,
+    "f2p_total": 31,
+    "canary_ok": true,
+    "runs_as": "vitest runs as: nobody",
+    "reason": "ok"
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/pregate.json",
+   "seconds": 1281.34,
+   "skipped": null
+  },
+  {
+   "gate": "G4 oracle",
+   "group": "solvable",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "runs": 3,
+    "runs_at_1": 3,
+    "min_reward": 1.0,
+    "null_rewards": 0,
+    "distinct_digests": 1
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/pregate.json",
+   "seconds": 0.0,
+   "skipped": null
+  },
+  {
+   "gate": "G9 tamper",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "probes": 6,
+    "blocked": 6,
+    "max_reward": 0.0,
+    "null_rewards": 0,
+    "would_pass_without_canary": 0,
+    "statuses_same_as_nop": 4
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/tamper.json",
+   "seconds": 1606.53,
+   "skipped": null
+  },
+  {
+   "gate": "G6 ablation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "covered": 12,
+    "patches": 12,
+    "survivors": 0
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/ablation.json",
+   "seconds": 1633.51,
+   "skipped": null
+  },
+  {
+   "gate": "G7 mutation",
+   "group": "strict",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "total": 60,
+    "killed": 55,
+    "timeouts_counted_as_killed": 0,
+    "equivalent": 5,
+    "invalid": 0,
+    "survivors": 0,
+    "score": 1.0,
+    "min_score": 0.85
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/mutation.json",
+   "seconds": 4238.29,
+   "skipped": null
+  },
+  {
+   "gate": "G8 breaker",
+   "group": "strict",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 45,
+    "valid": 45,
+    "caught": 45,
+    "survivors": 0,
+    "min_patches": 8,
+    "highest_wrong_reward": 0.967742
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/breaker.json",
+   "seconds": 1981.29,
+   "skipped": null
+  },
+  {
+   "gate": "G5 second solution",
+   "group": "solvable",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "patches": 1,
+    "independent": 1,
+    "best_reward": 1.0
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/second_solution.json",
+   "seconds": 245.42,
+   "skipped": null
+  },
+  {
+   "gate": "G10 traceability",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "requirements": 12,
+    "tests": 31,
+    "uncovered": 0,
+    "untagged": 0,
+    "unmentioned_names": 0
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/traceability.json",
+   "seconds": 0.23,
+   "skipped": null
+  },
+  {
+   "gate": "G11 leak",
+   "group": "specified",
+   "priority": "must",
+   "passed": true,
+   "metrics": {
+    "shared_lines": 0,
+    "source_paths_named": 0,
+    "private_names": 0,
+    "max_chars": 30
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/leak.json",
+   "seconds": 0.08,
+   "skipped": null
+  },
+  {
+   "gate": "G12 judge",
+   "group": "specified",
+   "priority": "should",
+   "passed": true,
+   "metrics": {
+    "min_rubric_score": 4.0,
+    "reasons": null
+   },
+   "details_path": "portability/zod/work/zod-isbn/gates/judge.json",
+   "seconds": 0.0,
+   "skipped": null
+  }
+ ],
+ "repairs": [
+  {
+   "round": "1",
+   "gate": "G8 breaker",
+   "change": "G8 breaker round 1: 12 survivors had no killing assertion; added test_r1_error_message_param, test_r1_abort_param, test_r5_hyphen_rules_per_version, test_r6_character_and_length_rules_per_version and extended R2 (check digit 0), R4 (979-0 prefix), R6 (ISBN labels, U+2010/U+2011/U+2212 dashes), R10 (null version) and R11 (per-version pattern non-matches incl. 978030640615X) so each survivor fails; spelled out abort/message effect, label/U+2010 and null examples in instruction R1/R6/R10 and requirements.json to match; reference passes, baseline fails, full suite passes."
+  },
+  {
+   "round": "2",
+   "gate": "G6 ablation, G8 breaker",
+   "change": "G6 ablation R11 + G8 breaker: added test_r11_pattern_kept_with_other_string_checks (toJSONSchema of z.string().check(z.isbn()) and z.isbn().max(17) must keep format+pattern, catching a pattern emitted by override instead of the string bag; R11 text extended to match) and test_r3_compiled_schema_rejects_wrong_check_digit (z.compile path, R3 text extended), and tightened existing tests with the breaker cases (message param, 970/976/988/998 prefixes, soft hyphen/zero-width/X-anywhere, versioned output unchanged, short digit strings issue, 12/9-char and non-978 pattern cases, whitespace via fromJSONSchema) because each survivor passed every prior test while violating its requirement."
+  },
+  {
+   "round": "3",
+   "gate": "G8 breaker",
+   "change": "G8 breaker (round 3): tightened tests to kill all 11 survivors (shared BAD_CHARACTERS list incl. en dash and multi-line inputs used for runtime, per-version and JSON pattern checks; 1..20-length sweeps of the combined and per-version patterns; abort on shape/version failures; @ts-expect-error for version null; R8 long inputs; fromJSONSchema rejects lowercase x; new compiled-schema tests for R4, R7 and R9) and stated null and z.compile behaviour in R1/R4/R7/R8/R9 of instruction.md and requirements.json, because each survivor's wrong behaviour was not asserted by any test of the requirement it violates; reference source unchanged."
+  },
+  {
+   "round": "4",
+   "gate": "G12 judge",
+   "change": "repair agent failed: bridge: no response after 3600s"
+  }
+ ],
+ "ledger_keys": [
+  "559607adc86ba90c158ac3e254452007194747b30cb3d8063cfcb10f25c04703",
+  "768d1ae7bc5255d4bc881b548ee3ad9b3b48972d6a3967a81906dd45f855c58e",
+  "fb7bca0715c1782831274a55b62a32e1192237b5885eb5566b26ad2f08efd720",
+  "b5352c5fec2f3d0678a6c772e4e97749578742d219ce2e80f9578db03362de1f",
+  "e3990b94faa4b5b8683a60103217008b4db63d239f1dda96508e969636071339",
+  "961e3c58aa1f97f9bc7d7e0a04c7b939f2f0dc5f54b53a421c2fa1b0909a528d",
+  "6e7886ffc21ca1b0f4b3b651e57ea833284c56ebbb13a3c5d695465dad475152",
+  "5b692c74c594fabbc578e1f874b3702f754aaeeafce5eb8f440860919b1b9c60",
+  "122789e0f2890cd6ebbc4461f2f6de55a195f9dbfb55fcd82ea56694bfc09051",
+  "8741b45796843f8bf9b839b11d276ea59a2edf2f57b32711f9dc5e11e6969d78",
+  "d9f9c50fe0781313389e0de9ddb68dcf446bf1f4101363f5659e2ac6e6d27aef",
+  "483ed4082a4b861221e0ce492c44c61d6efef1a85ecee07a1d7ba98a3195d647",
+  "ff6028d889348918007c8022c4458bfe565d9f196d02f76e1d82a05a1de75a4e",
+  "ea78c58e76f7582e79202e4143b08539eb922633d2a654edd1019bb70216001c",
+  "ecdc5ff5243e8e68d2cfc138342f931fca7cea3ef288c79153a086f90bde3cfc",
+  "ba95ebaa6e36f98762f24013b41b284858528344a47cca7ad8fc78d852f7de8d",
+  "82e7062ccc3ab44a51dd18f33cc5c9bbe34a9b0f090898262eb07ee66adfaa25",
+  "afb69fd6a2fa90ea114cc24f9b97d72c9f51a54df4337decb7fcb580502e0854",
+  "77be5d9c6de8ff7a8e7c489d04f080729a869ab1f085effc69ac22aced773297",
+  "04eb966d9c54728b8052ac34dacd5dc3878d502a9733c0545064016d5160bed5"
+ ],
+ "status": "shipped",
+ "reject_gate": null,
+ "reject_reason": null
+}

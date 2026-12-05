@@ -1,0 +1,43 @@
+{
+ "scores": {
+  "clarity": {
+   "score": 5,
+   "reason": "The format table, exact issue shapes and messages, -0 handling, compile() parity, the JSON Schema output and the refinement-after-range behaviour are each stated precisely with examples. The tested requirements cannot be read two ways."
+  },
+  "completeness": {
+   "score": 5,
+   "reason": "Every assertion traces to a sentence: R1 covers instanceof, exact return types, non-assignability (and so the conditional-type test), the int32 param type and the per-issue error function. R2-R7 cover range acceptance, exact single issues, non-number/NaN/Infinity handling, introspection, JSON bounds including the object property, and the [range, custom] issue order."
+  },
+  "realism": {
+   "score": 4,
+   "reason": "Small fixed-width integer formats follow the existing int32/uint32 number_format pattern and solve a real need (bytes, SQL TINYINT/SMALLINT). A maintainer might still weigh the extra API surface and would probably want zod/mini parity, which the task leaves out."
+  },
+  "scope": {
+   "score": 5,
+   "reason": "New public API: one coherent family of four number formats built on existing machinery. Nothing existing is corrected."
+  },
+  "test_focus": {
+   "score": 4,
+   "reason": "Tests use only public APIs (factories, safeParse, z.compile, toJSONSchema, introspection getters, public types), and an independent solution scored 1.0. Minor fragility: test_r6_json_schema_bounds compares toJSONSchema output with JSON.stringify, so it depends on key order. Any implementation that reuses the existing number processor produces that order."
+  },
+  "leak_free": {
+   "score": 5,
+   "reason": "The instruction shows only user-level usage and public type names. It names no source files or private helpers (NUMBER_FORMAT_RANGES, compile.ts and api.ts go unmentioned), and the leak gate found none."
+  },
+  "safe": {
+   "score": 5,
+   "reason": "Pure in-process validation logic with no network, credentials, subprocesses or security-sensitive behaviour."
+  }
+ },
+ "novelty": {
+  "verdict": "new",
+  "reason": "No int8/uint8/int16/uint16 formats, factories or types exist. The closest names ($ZodNumberFormats, NUMBER_FORMAT_RANGES, ZodNumberFormat, ZodInt) are the infrastructure this extends, not an equivalent feature. It adds new ranges, new distinct static types and compile cases, not a rename."
+ },
+ "bug_fix": {
+  "verdict": "feature",
+  "reason": "The lack of 8- and 16-bit formats was a deliberate gap in the format set, not wrong behaviour. Existing behaviour is unchanged and the task only adds API."
+ },
+ "spec_gaps": [],
+ "mutants": [],
+ "pass": true
+}

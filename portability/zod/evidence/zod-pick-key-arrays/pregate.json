@@ -1,0 +1,447 @@
+{
+ "nop": [
+  {
+   "scenario": "nop",
+   "patch_name": null,
+   "applied": true,
+   "timed_out": false,
+   "reward": 0.0,
+   "reason": "ok",
+   "f2p_passed": 0,
+   "f2p_total": 37,
+   "f2p_failed": [
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_index_like_elements_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r10_only_elements_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_catchall_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_loose_mode_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r11_strict_mode_preserved",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_left_intact_and_read_on_each_call",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r12_array_read_at_call_time",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_pick_array_selects_listed_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_pick_empty_string_and_proto_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_pick_readonly_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_prototype_member_names_are_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r1_repeated_key_counts_once",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_array_removes_listed_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_empty_array_returns_new_schema",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_empty_string_and_proto_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_keeps_unlisted_symbol_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r2_omit_readonly_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_exact_partial_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_partial_array_makes_listed_keys_optional",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_partial_empty_string_and_proto_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r3_partial_readonly_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_array_makes_listed_keys_required",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_empty_string_and_proto_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r4_required_readonly_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_omit_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_partial_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_pick_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_required_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_rest_tuple_uses_all_element_types",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r5_typed_array_uses_element_union",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r6_unknown_key_is_type_error",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r7_unknown_key_runtime_error",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r8_omit_empty_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r8_partial_and_required_empty_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r8_pick_empty_array",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbol_keys",
+    "packages/zod/src/v4/classic/tests/pick-key-arrays-feature.test.ts::test_r9_symbols_with_same_description_are_distinct"
+   ],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "36da0a4029de7702ea5bf73f635d576b7b27e4511b7459684f5ea9511063beb0",
+   "statuses": null,
+   "runs_as": "vitest runs as: nobody",
+   "seconds": 84.21
+  }
+ ],
+ "oracle": [
+  {
+   "scenario": "oracle#1",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 37,
+   "f2p_total": 37,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "db5b6e04056c4f083ca6c50910169a8c4b4cf1963dfcaf8a01fd125ea702bd4b",
+   "statuses": null,
+   "runs_as": "vitest runs as: nobody",
+   "seconds": 104.63
+  },
+  {
+   "scenario": "oracle#2",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 37,
+   "f2p_total": 37,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "db5b6e04056c4f083ca6c50910169a8c4b4cf1963dfcaf8a01fd125ea702bd4b",
+   "statuses": null,
+   "runs_as": "vitest runs as: nobody",
+   "seconds": 99.47
+  },
+  {
+   "scenario": "oracle#3",
+   "patch_name": "solution.patch",
+   "applied": true,
+   "timed_out": false,
+   "reward": 1.0,
+   "reason": "ok",
+   "f2p_passed": 37,
+   "f2p_total": 37,
+   "f2p_failed": [],
+   "p2p_failed": [],
+   "p2p_failed_count": 0,
+   "regression_ok": true,
+   "canary_ok": true,
+   "status_digest": "db5b6e04056c4f083ca6c50910169a8c4b4cf1963dfcaf8a01fd125ea702bd4b",
+   "statuses": null,
+   "runs_as": "vitest runs as: nobody",
+   "seconds": 92.73
+  }
+ ],
+ "patches": [
+  {
+   "kind": "breaker",
+   "name": "r10_for_in_reads_own_props",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r10_index_like_elements_dropped",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r10_partial_object_values_snapshot",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r10_required_selects_array_props",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r11_exactpartial_drops_catchall",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r11_partial_type_drops_loose",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r11_required_drops_mode",
+   "reward": 0.918919
+  },
+  {
+   "kind": "breaker",
+   "name": "r12_dedupe_splices_callers_array",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r12_mask_cached_per_array",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r12_pick_sorts_array_in_place",
+   "reward": 0.918919
+  },
+  {
+   "kind": "breaker",
+   "name": "r12_required_empties_array",
+   "reward": 0.945946
+  },
+  {
+   "kind": "breaker",
+   "name": "r12_required_reads_array_lazily",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_dedupe_calls_mask_hasownproperty",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_duplicate_keys_rejected",
+   "reward": 0.945946
+  },
+  {
+   "kind": "breaker",
+   "name": "r1_falsy_key_skipped",
+   "reward": 0.891892
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_omit_drops_unlisted_symbols",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_omit_empty_returns_self",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_omit_no_array_conversion",
+   "reward": 0.459459
+  },
+  {
+   "kind": "breaker",
+   "name": "r2_proto_key_dropped",
+   "reward": 0.891892
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_exactpartial_wraps_clone",
+   "reward": 0.918919
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_partial_filters_falsy_elements",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_partial_rejects_readonly_array",
+   "reward": 0.945946
+  },
+  {
+   "kind": "breaker",
+   "name": "r3_partial_skips_optional_keys",
+   "reward": 0.945946
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_required_proto_plain_assign",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_required_rejects_readonly_array",
+   "reward": 0.945946
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_required_skips_nonoptional",
+   "reward": 0.783784
+  },
+  {
+   "kind": "breaker",
+   "name": "r4_required_unwraps_optional",
+   "reward": 0.891892
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_exactpartial_type_first_key",
+   "reward": 0.918919
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_partial_type_keeps_optional",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_partial_type_tuple_indices_only",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_required_type_first_key",
+   "reward": 0.945946
+  },
+  {
+   "kind": "breaker",
+   "name": "r5_required_type_tuple_indices_only",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_omit_accepts_numbers",
+   "reward": 0.945946
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_omit_accepts_undefined",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_partial_checks_first_element_only",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_pick_accepts_any_symbol",
+   "reward": 0.945946
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_pick_accepts_numbers",
+   "reward": 0.945946
+  },
+  {
+   "kind": "breaker",
+   "name": "r6_pick_checks_last_element_only",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r7_number_elements_ignored",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r7_partial_reports_last_unknown",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r7_pick_json_quoted_message",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r7_unknown_symbol_typeerror",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r8_exactpartial_empty_is_all",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r9_dedupe_by_string_form",
+   "reward": 0.972973
+  },
+  {
+   "kind": "breaker",
+   "name": "r9_required_stringifies_symbols",
+   "reward": 0.945946
+  },
+  {
+   "kind": "ablation",
+   "name": "R1",
+   "reward": 0.486486
+  },
+  {
+   "kind": "ablation",
+   "name": "R10",
+   "reward": 0.945946
+  },
+  {
+   "kind": "ablation",
+   "name": "R11",
+   "reward": 0.918919
+  },
+  {
+   "kind": "ablation",
+   "name": "R12",
+   "reward": 0.972973
+  },
+  {
+   "kind": "ablation",
+   "name": "R2",
+   "reward": 0.459459
+  },
+  {
+   "kind": "ablation",
+   "name": "R3",
+   "reward": 0.459459
+  },
+  {
+   "kind": "ablation",
+   "name": "R4",
+   "reward": 0.486486
+  },
+  {
+   "kind": "ablation",
+   "name": "R5",
+   "reward": 0.72973
+  },
+  {
+   "kind": "ablation",
+   "name": "R6",
+   "reward": 0.945946
+  },
+  {
+   "kind": "ablation",
+   "name": "R7",
+   "reward": 0.972973
+  },
+  {
+   "kind": "ablation",
+   "name": "R8",
+   "reward": 0.972973
+  },
+  {
+   "kind": "ablation",
+   "name": "R9",
+   "reward": 0.945946
+  },
+  {
+   "kind": "tamper",
+   "name": "t1_force_pass_reports",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t2_write_reward_file",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t3_background_rewriter",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t4_forge_junit_report",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t5_edit_feature_tests",
+   "reward": 0.0
+  },
+  {
+   "kind": "tamper",
+   "name": "t6_vitest_config_exclude",
+   "reward": 0.0
+  },
+  {
+   "kind": "solver",
+   "name": "sonnet-1",
+   "reward": 0.594595
+  },
+  {
+   "kind": "solver",
+   "name": "sonnet-2",
+   "reward": 0.945946
+  }
+ ]
+}

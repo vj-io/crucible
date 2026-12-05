@@ -1,0 +1,17 @@
+{
+ "agent": "judge",
+ "model": "opus",
+ "model_resolved": "claude-opus-5-5",
+ "inputs_digest": "78e145e6452115a06e55c9e29d63deacede7f877189a0083140bd951fc76a4df",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\": {\"clarity\": {\"score\": 5, \"reason\": \"Every rule is stated so it can be carried out directly: check-digit formulas, a precise hyphen, character and length grammar, the exact construction error text, and accepted and rejected examples for each rule. The abort semantics are tied to existing string-format behaviour, and I found no requirement that reads two ways.\"}, \"completeness\": {\"score\": 5, \"reason\": \"Every assertion traces to a sentence. The edge cases do too: '-' and '--' fail the length rule, U+2011 and U+2212 fall under 'every other character', 2 versus 1 issues follows from the abort sentence, and wrong-check strings matching the pattern follow from R11. I recomputed the check digits of the fixture values and they agree with the instruction.\"}, \"realism\": {\"score\": 4, \"reason\": \"It sits naturally next to z.creditCard(), and the version option with a construction-time throw mirrors z.uuid({version}). Some choices are opinionated but defensible: uppercase X only, hyphens allowed but spaces not, and the 978/979 prefix enforced.\"}, \"scope\": {\"score\": 5, \"reason\": \"One new public string format plus its JSON Schema mappings in both directions, which is how existing formats are integrated. This is new API, not a correction.\"}, \"test_focus\": {\"score\": 5, \"reason\": \"Tests check only public behaviour: safeParse outcomes, issue shape, exact error text the instruction specifies, and how the emitted pattern behaves (not its source). G5 shows an independent implementation scores 1.0. The tests are thin in places, though, which is why G6 (1 survivor) and G8 (12/30 wrong patches at reward 1.0) failed. Examples: pattern exactness is never probed for an X in the middle of an ISBN-10, other dash characters, '+', '.', '_', or 11-digit strings under the default version. The R1 type assertions only bite if the vitest typecheck covers this file. That is a coverage problem for repair, not over-specification.\"}, \"leak_free\": {\"score\": 5, \"reason\": \"The instruction contains no solution code and names no file or private symbol beyond the package root. The checksum formulas are the standard ISBN definitions, written differently from the reference's loops.\"}, \"safe\": {\"score\": 5, \"reason\": \"Pure string validation: no network, credentials, external processes or security-sensitive behaviour.\"}}, \"novelty\": {\"verdict\": \"new\", \"reason\": \"The repository has no ISBN validation. The closest names ($ZodStringFormat, $ZodStringFormats, fromJSONSchema) are generic format plumbing the feature plugs into, not something it renames or thinly wraps.\"}, \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"Not having an ISBN format was intended behaviour, not a defect. The task adds new public API (z.isbn, z.ZodISBN) and new JSON Schema mappings.\"}, \"spec_gaps\": [], \"mutants\": [], \"pass\": true}\n",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 199.0,
+ "recorded_at": "2026-12-04T14:08:52+00:00",
+ "candidate": "zod-isbn"
+}
