@@ -416,6 +416,17 @@ step). Results on 2026-12-03:
     repaired by hand. The unfinished three are not evidence that the tasks
     cannot pass.
 
+## Final verification
+
+`make verify REPO=zod OUT=portability/zod` passed on 6 December 2026;
+`portability/zod/evidence/verify.json` records each check. All package
+hashes match, both lint modes pass, nop scores 0.0 and each reference
+solution scores 1.0 three times. All tamper probes are blocked and the
+cross-task check reports no violations or errors. Mutation scores are 1.0
+with no timeouts counted as kills. The previously declared G5 failure for
+pick-key-arrays remains declared; verification does not make it an
+independent-solver success. Replay remains in progress.
+
 ## Known limits
 
 - **G13's name probe matches any identifier, local variables included.**

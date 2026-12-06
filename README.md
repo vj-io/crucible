@@ -370,7 +370,8 @@ CMake and ctest), each into its own output root. Results, from each root's
 <!-- crucible:numbers:end -->
 
 Tasks in an output root that fail an optional (Should) gate, from their
-certificates. `make verify` has not been run on these roots:
+certificates. `make verify` passes on both roots, with these failures
+shown as declared:
 
 <!-- crucible:numbers:start declared_portability -->
 | Task | Should gate failed | Recorded result |
@@ -396,8 +397,10 @@ off at 11:26 IST on 5 December to leave time before the deadline (decisions
 19 and 20 in [`docs/adapters/zod.md`](docs/adapters/zod.md)): four tasks
 shipped, one was rejected at G13, and three were unfinished, each waiting on
 an unanswered model call. The four pass Harbor, but as a set they cover two
-change kinds, so G16 variation fails for zod's set. zod's `make replay` and
-`make verify` were still running when this was written. `tasks/` stays
+change kinds, so G16 variation fails for zod's set. zod's `make verify`
+passed on 6 December (`portability/zod/evidence/verify.json`), including
+all nine tamper probes per task and the cross-task check. Its `make replay`
+is still running. `tasks/` stays
 click-only, because the rules ship tasks from one repository.
 
 A new repository needs an adapter class, a config block and, for a test

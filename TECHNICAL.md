@@ -295,6 +295,9 @@ The pipeline code was written by Claude Code, from the starter kit's
 specification: Claude Opus 5.5 orchestrating, with Claude Opus 5.5 and Claude
 Sonnet 5.5 build subagents. The commit log records the stages.
 
+Codex resumed final validation and publication on 6 December after the
+Claude usage limit, using the existing pipeline, GitHub CLI and Brave.
+
 ### Runtime tools
 
 Python 3.12, Docker, Harbor 0.25.0, pytest 9.2.0, git, Jinja2 3.1.6, PyYAML
@@ -486,8 +489,10 @@ What this does and does not show:
   G13 (a name probe matched a local variable; Known limits there), and
   three were unfinished, each blocked on an unanswered model call, so a
   replay stops them at the same point. The four shipped tasks cover two
-  change kinds, so G16 fails for zod's set. Its replay and verify were still
-  running when this was written.
+  change kinds, so G16 fails for zod's set. Verification passed on
+  6 December (`portability/zod/evidence/verify.json`): the declared G5
+  second-solution failure remains visible, and no mutation timeout was
+  counted as a kill. Replay is still running.
 - G10 on jsoncpp counts members of `std::string` (`npos`,
   `find_first_not_of`) as new names. It errs strict: one candidate,
   parse-quoted-string, was rejected for it. The fix is recorded in

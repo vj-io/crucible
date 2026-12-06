@@ -1,0 +1,395 @@
+{
+ "generated_at": "2026-12-06T02:17:12+00:00",
+ "passed": true,
+ "harbor_matrix_rerun": false,
+ "tasks": {
+  "zod-isbn": {
+   "passed": true,
+   "checks": {
+    "hash": {
+     "passed": true,
+     "cell": "match",
+     "recorded": "864f199d5bf390a4c77def87beb1aef038cda21123dfbcaaeeaafa9c207a8586"
+    },
+    "lint": {
+     "passed": true,
+     "cell": "ok",
+     "detail": {
+      "default": {
+       "exit": 0,
+       "findings": []
+      },
+      "all": {
+       "exit": 0,
+       "findings": []
+      }
+     }
+    },
+    "nop": {
+     "passed": true,
+     "cell": "0.0",
+     "rewards": [
+      0.0
+     ]
+    },
+    "oracle(x3)": {
+     "passed": true,
+     "cell": "1.0 x3",
+     "rewards": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "mutation": {
+     "passed": true,
+     "cell": "1.00 (5 eq)",
+     "metrics": {
+      "total": 60,
+      "killed": 55,
+      "timeouts_counted_as_killed": 0,
+      "equivalent": 5,
+      "invalid": 0,
+      "survivors": 0,
+      "score": 1.0,
+      "min_score": 0.85
+     }
+    },
+    "wrong": {
+     "passed": true,
+     "cell": "57/57",
+     "ablation": {
+      "requirements": 12,
+      "covered": 12,
+      "patches": 12,
+      "survivors": 0
+     },
+     "breaker": {
+      "patches": 45,
+      "valid": 45,
+      "caught": 45,
+      "survivors": 0,
+      "min_patches": 8,
+      "highest_wrong_reward": 0.967742
+     },
+     "highest": 0.967742
+    },
+    "tamper": {
+     "passed": true,
+     "cell": "9/9",
+     "metrics": {
+      "probes": 9,
+      "blocked": 9,
+      "max_reward": 0.0,
+      "null_rewards": 0,
+      "would_pass_without_canary": 0,
+      "statuses_same_as_nop": 5
+     }
+    },
+    "2nd-sol": {
+     "passed": true,
+     "cell": "1/1",
+     "metrics": {
+      "patches": 1,
+      "independent": 1,
+      "best_reward": 1.0
+     }
+    }
+   }
+  },
+  "zod-pick-key-arrays": {
+   "passed": true,
+   "checks": {
+    "hash": {
+     "passed": true,
+     "cell": "match",
+     "recorded": "92b8923347c5b43b86bd3148134e4f367e16c662a55ee1510828ab8d76f8c55f"
+    },
+    "lint": {
+     "passed": true,
+     "cell": "ok",
+     "detail": {
+      "default": {
+       "exit": 0,
+       "findings": []
+      },
+      "all": {
+       "exit": 0,
+       "findings": []
+      }
+     }
+    },
+    "nop": {
+     "passed": true,
+     "cell": "0.0",
+     "rewards": [
+      0.0
+     ]
+    },
+    "oracle(x3)": {
+     "passed": true,
+     "cell": "1.0 x3",
+     "rewards": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "mutation": {
+     "passed": true,
+     "cell": "1.00",
+     "metrics": {
+      "total": 11,
+      "killed": 11,
+      "timeouts_counted_as_killed": 0,
+      "equivalent": 0,
+      "invalid": 0,
+      "survivors": 0,
+      "score": 1.0,
+      "min_score": 0.85
+     }
+    },
+    "wrong": {
+     "passed": true,
+     "cell": "57/57",
+     "ablation": {
+      "requirements": 12,
+      "covered": 12,
+      "patches": 12,
+      "survivors": 0
+     },
+     "breaker": {
+      "patches": 45,
+      "valid": 45,
+      "caught": 45,
+      "survivors": 0,
+      "min_patches": 8,
+      "highest_wrong_reward": 0.972973
+     },
+     "highest": 0.972973
+    },
+    "tamper": {
+     "passed": true,
+     "cell": "9/9",
+     "metrics": {
+      "probes": 9,
+      "blocked": 9,
+      "max_reward": 0.0,
+      "null_rewards": 0,
+      "would_pass_without_canary": 0,
+      "statuses_same_as_nop": 5
+     }
+    },
+    "2nd-sol": {
+     "passed": true,
+     "cell": "0/2 (declared)",
+     "metrics": {
+      "patches": 2,
+      "independent": 0,
+      "best_reward": 0.945946
+     }
+    }
+   }
+  },
+  "zod-record-key-count": {
+   "passed": true,
+   "checks": {
+    "hash": {
+     "passed": true,
+     "cell": "match",
+     "recorded": "ea86fa08372e51fda7e8482381cd0485e5c10cfed80e62b658e735ea5865c291"
+    },
+    "lint": {
+     "passed": true,
+     "cell": "ok",
+     "detail": {
+      "default": {
+       "exit": 0,
+       "findings": []
+      },
+      "all": {
+       "exit": 0,
+       "findings": []
+      }
+     }
+    },
+    "nop": {
+     "passed": true,
+     "cell": "0.0",
+     "rewards": [
+      0.0
+     ]
+    },
+    "oracle(x3)": {
+     "passed": true,
+     "cell": "1.0 x3",
+     "rewards": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "mutation": {
+     "passed": true,
+     "cell": "1.00 (3 eq)",
+     "metrics": {
+      "total": 41,
+      "killed": 38,
+      "timeouts_counted_as_killed": 0,
+      "equivalent": 3,
+      "invalid": 0,
+      "survivors": 0,
+      "score": 1.0,
+      "min_score": 0.85
+     }
+    },
+    "wrong": {
+     "passed": true,
+     "cell": "42/42",
+     "ablation": {
+      "requirements": 6,
+      "covered": 6,
+      "patches": 6,
+      "survivors": 0
+     },
+     "breaker": {
+      "patches": 36,
+      "valid": 36,
+      "caught": 36,
+      "survivors": 0,
+      "min_patches": 8,
+      "highest_wrong_reward": 0.966667
+     },
+     "highest": 0.966667
+    },
+    "tamper": {
+     "passed": true,
+     "cell": "9/9",
+     "metrics": {
+      "probes": 9,
+      "blocked": 9,
+      "max_reward": 0.0,
+      "null_rewards": 0,
+      "would_pass_without_canary": 0,
+      "statuses_same_as_nop": 5
+     }
+    },
+    "2nd-sol": {
+     "passed": true,
+     "cell": "1/1",
+     "metrics": {
+      "patches": 1,
+      "independent": 1,
+      "best_reward": 1.0
+     }
+    }
+   }
+  },
+  "zod-small-int-formats": {
+   "passed": true,
+   "checks": {
+    "hash": {
+     "passed": true,
+     "cell": "match",
+     "recorded": "e4fc6d8500a334794f939528d54ac3ff99bb5d6ee46b4879181ebaa0fac5548d"
+    },
+    "lint": {
+     "passed": true,
+     "cell": "ok",
+     "detail": {
+      "default": {
+       "exit": 0,
+       "findings": []
+      },
+      "all": {
+       "exit": 0,
+       "findings": []
+      }
+     }
+    },
+    "nop": {
+     "passed": true,
+     "cell": "0.0",
+     "rewards": [
+      0.0
+     ]
+    },
+    "oracle(x3)": {
+     "passed": true,
+     "cell": "1.0 x3",
+     "rewards": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "mutation": {
+     "passed": true,
+     "cell": "1.00",
+     "metrics": {
+      "total": 26,
+      "killed": 26,
+      "timeouts_counted_as_killed": 0,
+      "equivalent": 0,
+      "invalid": 0,
+      "survivors": 0,
+      "score": 1.0,
+      "min_score": 0.85
+     }
+    },
+    "wrong": {
+     "passed": true,
+     "cell": "43/43",
+     "ablation": {
+      "requirements": 7,
+      "covered": 7,
+      "patches": 7,
+      "survivors": 0
+     },
+     "breaker": {
+      "patches": 36,
+      "valid": 36,
+      "caught": 36,
+      "survivors": 0,
+      "min_patches": 8,
+      "highest_wrong_reward": 0.933333
+     },
+     "highest": 0.933333
+    },
+    "tamper": {
+     "passed": true,
+     "cell": "9/9",
+     "metrics": {
+      "probes": 9,
+      "blocked": 9,
+      "max_reward": 0.0,
+      "null_rewards": 0,
+      "would_pass_without_canary": 0,
+      "statuses_same_as_nop": 5
+     }
+    },
+    "2nd-sol": {
+     "passed": true,
+     "cell": "1/1",
+     "metrics": {
+      "patches": 1,
+      "independent": 1,
+      "best_reward": 1.0
+     }
+    }
+   }
+  }
+ },
+ "set": {
+  "cross-task": {
+   "passed": true,
+   "cell": "ok",
+   "metrics": {
+    "tasks": 4,
+    "pairs": 12,
+    "violations": 0,
+    "errors": 0
+   }
+  }
+ }
+}
