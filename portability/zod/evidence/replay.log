@@ -1,0 +1,280 @@
+CRUCIBLE_MODE=replay .venv/bin/python -m crucible all --repo zod --out dist/replay/zod --no-harbor
+{
+ "repository": "https://github.com/colinhacks/zod",
+ "base_commit": "e8e206fa33ac5fe7ce20a2beb12d57b1cb3df653",
+ "image": "crucible-zod-verifier:e8e206fa33ac",
+ "image_id": "sha256:35bbe5b21ae2fee6a97679ff4d9383a57676a60164f8fa2f75f881d723ca94f5",
+ "dockerfile_sha256": "23879d41cfac59b463a0a5ec4f95cc4b851758c23899e0d956a5b2cee29ee3c5",
+ "runs": [
+  {
+   "scenario": "baseline#1",
+   "passed": 2645,
+   "failed": 0,
+   "skipped": 0,
+   "error": 0,
+   "total": 2645,
+   "status_digest": "171c2f0cd5d9e2b1a734f31aafee309772329815d2a0236c7ff495024a83d822",
+   "runs_as": "vitest runs as: nobody",
+   "seconds": 173.45,
+   "reason": ""
+  },
+  {
+   "scenario": "baseline#2",
+   "passed": 2645,
+   "failed": 0,
+   "skipped": 0,
+   "error": 0,
+   "total": 2645,
+   "status_digest": "171c2f0cd5d9e2b1a734f31aafee309772329815d2a0236c7ff495024a83d822",
+   "runs_as": "vitest runs as: nobody",
+   "seconds": 170.39,
+   "reason": ""
+  },
+  {
+   "scenario": "baseline#3",
+   "passed": 2645,
+   "failed": 0,
+   "skipped": 0,
+   "error": 0,
+   "total": 2645,
+   "status_digest": "171c2f0cd5d9e2b1a734f31aafee309772329815d2a0236c7ff495024a83d822",
+   "runs_as": "vitest runs as: nobody",
+   "seconds": 171.62,
+   "reason": ""
+  }
+ ],
+ "stable_pass_count": 2645,
+ "flaky": [],
+ "expected_passed": 2645,
+ "matches_expected": true,
+ "gate": {
+  "gate": "G0 baseline",
+  "group": "sound",
+  "priority": "must",
+  "passed": true,
+  "metrics": {
+   "runs": 3,
+   "stable_pass": 2645,
+   "flaky": 0,
+   "min_passed": 2645,
+   "expected_passed": 2645,
+   "matches_expected": true
+  },
+  "details_path": "dist/replay/zod/evidence/baseline-zod/summary.json",
+  "seconds": 173.58,
+  "skipped": null
+ }
+}
+s01  string-formats    new-public-api    paired        large  isbn
+s02  number-checks     new-public-api    paired        small  int8
+s03  objects           extension         paired        large  pick-key-arrays
+s04  collections       extension         cross-cutting small  record-key-count
+s05  unions            behaviour-change  paired        small  or-flattens-union
+s06  errors            extension         paired        large  flatten-full-path
+s07  json-schema       behaviour-change  paired        small  openapi-discriminator
+s08  transforms        behaviour-change  paired        large  default-deep-clone
+{
+ "plan_check": {
+  "slots": 8,
+  "change_kinds": {
+   "new-public-api": 2,
+   "extension": 3,
+   "behaviour-change": 3
+  },
+  "interacting_slots": 8,
+  "sizes": {
+   "large": 4,
+   "small": 4
+  },
+  "checks": {
+   "distinct_subsystems": true,
+   "all_change_kinds": true,
+   "behaviour_change_slots>=2": true,
+   "interacting_slots>=3": true,
+   "small_slots>=2": true,
+   "large_slots>=2": true
+  },
+  "passed": true,
+  "ship_subsets": {
+   "size": 5,
+   "total": 56,
+   "satisfying": 48
+  },
+  "symbol_overlap": "checked on the setter's changed_symbols (G16 variation)"
+ }
+}
+[forge] zod-isbn: setter done for slot s01: Add a z.isbn() string format
+[forge] zod-small-int-formats: setter done for slot s02: 8-bit and 16-bit integer number formats
+[forge] zod-pick-key-arrays: setter done for slot s03: Key arrays for object shape helpers
+[forge] zod-record-key-count: setter done for slot s04: Key-count checks for z.record()
+[forge] zod-or-flattens-union: setter done for slot s05: Flat unions from .or()
+[forge] zod-flatten-full-path: setter done for slot s06: Full-path keys for flattenError
+[forge] zod-openapi-discriminator: setter done for slot s07: OpenAPI discriminator for discriminated unions
+[forge] zod-default-deep-clone: setter done for slot s08: Deep-copy default and prefault values
+[forge] zod-pick-key-arrays: round 0
+[forge] zod-record-key-count: round 0
+[forge] zod-small-int-formats: round 0
+[forge] zod-isbn: round 0
+[forge] zod-pick-key-arrays: repair round 1: G8 breaker
+[forge] zod-pick-key-arrays: round 1
+[forge] zod-isbn: repair round 1: G8 breaker
+[forge] zod-isbn: round 1
+[forge] zod-record-key-count: repair round 1: G8 breaker
+[forge] zod-record-key-count: round 1
+[forge] zod-small-int-formats: repair round 1: G8 breaker, G7 mutation
+[forge] zod-small-int-formats: round 1
+[forge] zod-pick-key-arrays: repair round 2: G8 breaker
+[forge] zod-pick-key-arrays: round 2
+[forge] zod-record-key-count: repair round 2: G8 breaker, G12 judge
+[forge] zod-record-key-count: round 2
+[forge] zod-isbn: repair round 2: G6 ablation, G8 breaker
+[forge] zod-isbn: round 2
+[forge] zod-small-int-formats: repair round 2: G8 breaker
+[forge] zod-small-int-formats: round 2
+[forge] zod-isbn: repair round 3: G8 breaker
+[forge] zod-isbn: closing round 3
+[forge] zod-record-key-count: repair round 3: G8 breaker
+[forge] zod-record-key-count: closing round 3
+[forge] zod-small-int-formats: repair round 3: G8 breaker
+[forge] zod-small-int-formats: closing round 3
+[forge] zod-pick-key-arrays: repair round 3: G8 breaker
+[forge] zod-pick-key-arrays: closing round 3
+[forge] zod-record-key-count: shipped
+[forge] zod-or-flattens-union: round 0
+[forge] zod-isbn: judge failed: bridge: no response after 3600s
+[forge] zod-isbn: instruction repair 4
+[forge] zod-isbn: repair round 4: G12 judge
+[forge] zod-isbn: repair failed: bridge: no response after 3600s
+[forge] zod-isbn: shipped
+[forge] zod-flatten-full-path: rejected at G13 novelty: G13 novelty failed: {"probes": 4, "hits": 8, "nearest_existing": "ZodError, flattenError, fullPath, fullpath, $ZodError", "reason": null}
+[forge] zod-openapi-discriminator: round 0
+[forge] zod-small-int-formats: shipped
+[forge] zod-default-deep-clone: round 0
+[forge] zod-pick-key-arrays: shipped
+[forge] zod-openapi-discriminator: repair round 1: G8 breaker
+[forge] zod-openapi-discriminator: round 1
+[forge] zod-or-flattens-union: repair round 1: G6 ablation, G8 breaker, G12 judge
+[forge] zod-or-flattens-union: round 1
+[forge] zod-default-deep-clone: repair round 1: G6 ablation, G8 breaker
+[forge] zod-default-deep-clone: round 1
+[forge] zod-openapi-discriminator: rejected at judge: ledger miss in replay ('ledger miss in replay: judge 134570ec4bcf80aa')
+[forge] zod-default-deep-clone: rejected at breaker: ledger miss in replay ('ledger miss in replay: breaker fadfaab31f01c9ea')
+[forge] zod-or-flattens-union: rejected at judge: ledger miss in replay ('ledger miss in replay: judge 6d0d313ca421a9b4')
+zod-isbn                                 shipped   repairs=4 calls=20
+zod-small-int-formats                    shipped   repairs=3 calls=18
+zod-pick-key-arrays                      shipped   repairs=3 calls=20
+zod-record-key-count                     shipped   repairs=3 calls=18
+zod-or-flattens-union                    rejected  repairs=1 calls=9  judge: ledger miss in replay ('ledger miss in replay: judge 6d0d313ca421a9b4')
+zod-flatten-full-path                    rejected  repairs=0 calls=1  G13 novelty: G13 novelty failed: {"probes": 4, "hits": 8, "nearest_existing": "ZodError, flattenError, fullPath, fullpath, $ZodError", "reason": null}
+zod-openapi-discriminator                rejected  repairs=1 calls=9  judge: ledger miss in replay ('ledger miss in replay: judge 134570ec4bcf80aa')
+zod-default-deep-clone                   rejected  repairs=1 calls=7  breaker: ledger miss in replay ('ledger miss in replay: breaker fadfaab31f01c9ea')
+/Users/mac/Documents/Projects/Innodata/wt/zod/dist/replay/zod/tasks/zod-isbn
+/Users/mac/Documents/Projects/Innodata/wt/zod/dist/replay/zod/tasks/zod-pick-key-arrays
+/Users/mac/Documents/Projects/Innodata/wt/zod/dist/replay/zod/tasks/zod-record-key-count
+/Users/mac/Documents/Projects/Innodata/wt/zod/dist/replay/zod/tasks/zod-small-int-formats
+G15 cross-task: pass {'tasks': 4, 'pairs': 12, 'violations': 0, 'errors': 0}
+G16 variation: FAIL {'tasks': 4, 'subsystems': 4, 'change_kinds': 2, 'depths': 2, 'max_file_jaccard': 0.4, 'max_symbol_jaccard': 0.0, 'max_instruction_jaccard': 0.3186, 'constraint_distinct_subsystems': True, 'constraint_all_change_kinds': False, 'constraint_interacting_tasks': True, 'constraint_no_shared_symbol': True, 'constraint_requirement_counts': True}
+report: 4 certificates, /Users/mac/Documents/Projects/Innodata/wt/zod/dist/replay/zod/report/index.html
+{
+ "tasks_shipped": {
+  "value": 4,
+  "display": "4 of 8 planned",
+  "source": [
+   "evidence/set/funnel.json",
+   "tasks/*/task.toml"
+  ]
+ },
+ "candidates_rejected": {
+  "value": 4,
+  "display": "4",
+  "source": [
+   "evidence/set/funnel.json",
+   "rejected/*/reason.json"
+  ]
+ },
+ "wrong_patches_tried": {
+  "value": 199,
+  "display": "199",
+  "source": [
+   "evidence/<task>/wrong_patches/manifest.json"
+  ]
+ },
+ "highest_wrong_patch_reward": {
+  "value": 0.972973,
+  "display": "0.97",
+  "source": [
+   "evidence/<task>/wrong_patches/manifest.json"
+  ]
+ },
+ "tamper_probes_blocked": {
+  "value": [
+   24,
+   24
+  ],
+  "display": "24 of 24",
+  "source": [
+   "evidence/<task>/tamper_probes/manifest.json"
+  ]
+ },
+ "mutation_score_range": {
+  "value": [
+   1.0,
+   1.0
+  ],
+  "display": "1.00 (8 mutants the judge ruled equivalent left out)",
+  "source": [
+   "evidence/<task>/mutation.json"
+  ]
+ },
+ "second_solutions_at_1_0": {
+  "value": 3,
+  "display": "3 (in 3 of 4 tasks)",
+  "source": [
+   "evidence/<task>/second_solutions/manifest.json"
+  ]
+ },
+ "harbor_as_expected": {
+  "value": null,
+  "display": "not measured",
+  "source": [
+   "evidence/<task>/harbor/summary.json"
+  ]
+ },
+ "agent_solve_rate": {
+  "value": null,
+  "display": "not measured",
+  "source": [
+   "tasks/*/certificate.json"
+  ]
+ },
+ "model_call_seconds_per_shipped_task": {
+  "value": 23402.9875,
+  "display": "23403 s",
+  "source": [
+   "evidence/ledger_index.json"
+  ]
+ },
+ "cost_usd_per_shipped_task": {
+  "value": null,
+  "display": "not measured",
+  "source": [
+   "evidence/ledger_index.json"
+  ]
+ },
+ "model_calls": {
+  "value": 122,
+  "display": "122",
+  "source": [
+   "evidence/ledger_index.json"
+  ]
+ }
+}
+.venv/bin/python -m crucible report --compare portability/zod/tasks dist/replay/zod/tasks
+task                   a             b             status
+zod-isbn               864f199d5bf3  864f199d5bf3  match
+zod-pick-key-arrays    92b8923347c5  92b8923347c5  match
+zod-record-key-count   ea86fa08372e  ea86fa08372e  match
+zod-small-int-formats  e4fc6d8500a3  e4fc6d8500a3  match
+replay: identical
+
+exit: 0

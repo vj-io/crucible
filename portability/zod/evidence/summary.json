@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T07:02:37+00:00",
+ "generated_at": "2026-12-06T09:42:07+00:00",
  "tasks_without_candidate_record": [],
  "headline": {
   "tasks_shipped": {
@@ -105,15 +105,21 @@
    ]
   },
   "tamper_probes_blocked_verify": {
-   "value": null,
-   "display": "not measured",
+   "value": [
+    36,
+    36
+   ],
+   "display": "36 of 36 (9 per task)",
    "source": [
     "evidence/verify.json"
    ]
   },
   "replay_identical": {
-   "value": null,
-   "display": "not measured",
+   "value": [
+    4,
+    4
+   ],
+   "display": "4 of 4 packages",
    "source": [
     "evidence/replay.json"
    ]

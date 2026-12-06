@@ -388,7 +388,7 @@ initialization only under C++11. The tests compile as C++17, where the
 structs stay aggregates, and the one remaining difference, the values of
 default-initialized members, cannot be read without undefined behaviour.
 
-Run status on 5 December. jsoncpp's run is complete: every candidate
+Run status on 6 December. jsoncpp's run is complete: every candidate
 finished, `make replay` rebuilt its six packages byte-identical
 (`portability/jsoncpp/evidence/replay.json`), and `make verify` passed
 (`portability/jsoncpp/evidence/verify.json`), with the one declared G8
@@ -400,7 +400,10 @@ an unanswered model call. The four pass Harbor, but as a set they cover two
 change kinds, so G16 variation fails for zod's set. zod's `make verify`
 passed on 6 December (`portability/zod/evidence/verify.json`), including
 all nine tamper probes per task and the cross-task check. Its `make replay`
-is still running. `tasks/` stays
+rebuilt all four shipped packages byte-identical. The three originally
+unfinished candidates stopped at missing ledger entries; two stopped at
+an earlier judge call, so their complete histories did not replay
+(`portability/zod/evidence/replay-audit.json`). `tasks/` stays
 click-only, because the rules ship tasks from one repository.
 
 A new repository needs an adapter class, a config block and, for a test

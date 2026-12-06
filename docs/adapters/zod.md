@@ -425,7 +425,16 @@ solution scores 1.0 three times. All tamper probes are blocked and the
 cross-task check reports no violations or errors. Mutation scores are 1.0
 with no timeouts counted as kills. The previously declared G5 failure for
 pick-key-arrays remains declared; verification does not make it an
-independent-solver success. Replay remains in progress.
+independent-solver success.
+
+`make replay REPO=zod OUT=portability/zod` completed on 6 December: all
+four shipped packages are byte-identical (`evidence/replay.json` under
+the output root). The replay audit found no gate timeouts or candidate
+crash files. This proves package reproducibility, not identical histories
+for all eight candidates: the three originally unfinished candidates
+stopped at missing ledger entries, two at an earlier judge call. The
+missing keys and full run log are retained in `evidence/replay-audit.json`
+and `evidence/replay.log` under the output root.
 
 ## Known limits
 

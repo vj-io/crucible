@@ -487,12 +487,15 @@ What this does and does not show:
 - zod: the forge was cut off at 11:26 IST on 5 December (decisions 19 and
   20 in `docs/adapters/zod.md`). Four tasks shipped, one was rejected at
   G13 (a name probe matched a local variable; Known limits there), and
-  three were unfinished, each blocked on an unanswered model call, so a
-  replay stops them at the same point. The four shipped tasks cover two
+  three were unfinished, each blocked on an unanswered model call.
+  The four shipped tasks cover two
   change kinds, so G16 fails for zod's set. Verification passed on
   6 December (`portability/zod/evidence/verify.json`): the declared G5
   second-solution failure remains visible, and no mutation timeout was
-  counted as a kill. Replay is still running.
+  counted as a kill. Replay rebuilt all four shipped packages byte-identical.
+  The three unfinished candidates stopped at ledger misses; two stopped
+  at an earlier judge call, so this does not establish identical histories
+  for all candidates (`portability/zod/evidence/replay-audit.json`).
 - G10 on jsoncpp counts members of `std::string` (`npos`,
   `find_first_not_of`) as new names. It errs strict: one candidate,
   parse-quoted-string, was rejected for it. The fix is recorded in

@@ -1,0 +1,27 @@
+{
+ "generated_at": "2026-12-06T09:42:06.138835+00:00",
+ "source_commit": "9ef8a13",
+ "package_comparison": "replay.json",
+ "log": "replay.log",
+ "shipped_packages_identical": 4,
+ "gate_timeouts_found": 0,
+ "candidate_error_files": 0,
+ "unshipped_candidate_ledger_misses": [
+  {
+   "candidate": "zod-or-flattens-union",
+   "gate": "judge",
+   "reason": "ledger miss in replay ('ledger miss in replay: judge 6d0d313ca421a9b4')"
+  },
+  {
+   "candidate": "zod-default-deep-clone",
+   "gate": "breaker",
+   "reason": "ledger miss in replay ('ledger miss in replay: breaker fadfaab31f01c9ea')"
+  },
+  {
+   "candidate": "zod-openapi-discriminator",
+   "gate": "judge",
+   "reason": "ledger miss in replay ('ledger miss in replay: judge 134570ec4bcf80aa')"
+  }
+ ],
+ "scope": "Byte-identical shipped packages; does not reproduce all unfinished candidate histories. Two unfinished candidates stop at an earlier judge ledger miss, and default-deep-clone stops at the originally unanswered breaker call. Recorded failed model calls are replayed as failures; no new model calls were made."
+}

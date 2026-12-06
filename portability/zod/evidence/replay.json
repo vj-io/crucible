@@ -1,0 +1,32 @@
+{
+ "a": "portability/zod/tasks",
+ "b": "dist/replay/zod/tasks",
+ "identical": true,
+ "tasks": [
+  {
+   "task": "zod-isbn",
+   "a": "864f199d5bf390a4c77def87beb1aef038cda21123dfbcaaeeaafa9c207a8586",
+   "b": "864f199d5bf390a4c77def87beb1aef038cda21123dfbcaaeeaafa9c207a8586",
+   "status": "match"
+  },
+  {
+   "task": "zod-pick-key-arrays",
+   "a": "92b8923347c5b43b86bd3148134e4f367e16c662a55ee1510828ab8d76f8c55f",
+   "b": "92b8923347c5b43b86bd3148134e4f367e16c662a55ee1510828ab8d76f8c55f",
+   "status": "match"
+  },
+  {
+   "task": "zod-record-key-count",
+   "a": "ea86fa08372e51fda7e8482381cd0485e5c10cfed80e62b658e735ea5865c291",
+   "b": "ea86fa08372e51fda7e8482381cd0485e5c10cfed80e62b658e735ea5865c291",
+   "status": "match"
+  },
+  {
+   "task": "zod-small-int-formats",
+   "a": "e4fc6d8500a334794f939528d54ac3ff99bb5d6ee46b4879181ebaa0fac5548d",
+   "b": "e4fc6d8500a334794f939528d54ac3ff99bb5d6ee46b4879181ebaa0fac5548d",
+   "status": "match"
+  }
+ ],
+ "rule": "sha256 over sorted relative paths and bytes, certificate.json excluded"
+}
