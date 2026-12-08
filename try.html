@@ -52,6 +52,12 @@
   ul.fails pre { white-space: pre-wrap; font-size: 12px; background: #f0f0ee; padding: 8px; border-radius: 6px; max-height: 220px; overflow: auto; }
   .how { color: var(--muted); font-size: 15px; }
   .how li { margin: 4px 0; }
+  .demo { border: 2px solid var(--ink); border-radius: 14px; padding: 18px 18px 8px; margin: 10px 0 8px; background: #fffdf2; }
+  .demoTable { overflow-x: auto; margin-top: 12px; }
+  .demoTable table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 15px; }
+  .demoTable th, .demoTable td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .demoTable td.r { font-weight: 800; font-size: 22px; }
+  .demoTable .sub { color: var(--muted); font-size: 13px; display: block; }
   footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
   code { font-size: 0.92em; }
 </style>
@@ -64,12 +70,27 @@
     <span style="background:var(--magenta)"></span><span style="background:var(--ink)"></span>
   </div>
   <div class="top"><a href="./">Crucible home</a><a href="explorer.html">Task explorer</a><a href="https://github.com/vj-io/crucible">Repository</a></div>
-  <h1>Try it live: grade a solution in your browser</h1>
-  <p class="lede">Pick one of the six tasks Crucible shipped from pallets/click 8.5.1, pick a solution, and press Run.
-    The task's real hidden tests and click's regression suite run here, in WebAssembly, and the reward is computed with the
-    task's own grading rule. No sign-in, no server: nothing leaves your browser.</p>
+  <h1>Crucible, live: grade a solution in your browser</h1>
+  <p class="lede">Crucible builds coding tasks for AI agents and attacks each one before shipping it, so that only a correct
+    implementation earns reward 1.0. Check that claim yourself: the tasks' real hidden tests run here, in WebAssembly, and the
+    reward follows each task's own grading rule. No sign-in, no server: nothing leaves your browser.</p>
 
-  <h2><span class="n">1</span>Choose a task</h2>
+  <section class="demo" aria-labelledby="demoTitle">
+    <h2 id="demoTitle" style="margin-top:0">One-click demo</h2>
+    <p class="how" style="margin-top:0">Runs a shipped task's hidden tests three times: on an <b>empty patch</b> (an agent that does nothing),
+      on a <b>wrong-but-plausible patch</b> the factory's breaker agent wrote, and on the <b>reference solution</b>.
+      About 20 seconds the first time.</p>
+    <div class="row" style="margin-top:6px"><button class="run" id="demoBtn" disabled>▶ Run the demo</button><span class="how" id="demoState">Loading…</span></div>
+    <div class="demoTable" id="demoOut" hidden>
+      <table>
+        <thead><tr><th>Solution</th><th>Hidden tests passed</th><th>Reward here</th><th>Recorded when shipped</th></tr></thead>
+        <tbody id="demoRows"></tbody>
+      </table>
+      <p class="how" id="demoNote"></p>
+    </div>
+  </section>
+
+  <h2><span class="n">1</span>Or choose a task</h2>
   <div class="tasks" id="tasks" role="group" aria-label="Tasks"><p class="how">Loading tasks…</p></div>
   <details id="instr" hidden><summary>Read the task's instruction (what an agent is given)</summary><div class="md" id="instrBody"></div></details>
 
@@ -265,7 +286,59 @@ function render(res, o) {
   $("out").append(box);
 }
 
-loadIndex().catch((e) => { $("tasks").textContent = "Could not load the task data: " + e; });
+// One-click demo: empty patch, the most plausible wrong patch, then the reference,
+// on the hidden feature tests (the regression suite is in the full run below).
+const DEMO_TASK = "click-table";
+async function runDemo() {
+  const btn = $("demoBtn"); btn.disabled = true; $("run").disabled = true;
+  const t = await fetch(`try/${DEMO_TASK}.json`).then((r) => r.json());
+  const wrong = t.wrong.filter((w) => w.recorded_reward != null && w.recorded_reward < 1)
+    .sort((a, b) => b.recorded_reward - a.recorded_reward)[0];
+  const rows = [
+    ["An empty patch", "the do-nothing agent", "", 0.0],
+    [`Wrong patch: ${wrong.name}`, wrong.description || "", wrong.patch, wrong.recorded_reward],
+    ["The reference solution", "the patch the setter wrote", t.reference, 1.0],
+  ];
+  $("demoOut").hidden = false; const body = $("demoRows"); body.textContent = "";
+  $("demoNote").textContent = `Task: ${t.title} (${t.id}), ${t.fail_to_pass.length} hidden tests. Open it below to read the instruction or try another solution.`;
+  const cells = rows.map(([name, sub]) => {
+    const tr = el("tr"); const a = el("td"); a.append(el("b", {}, name), el("span", { class: "sub" }, sub));
+    const p = el("td", {}, "waiting"), r = el("td", { class: "r" }, "…"), rec = el("td");
+    tr.append(a, p, r, rec); body.append(tr); return { p, r, rec };
+  });
+  const targets = Object.keys(t.test_files).map((n) => "tests/" + n);
+  try {
+    for (let i = 0; i < rows.length; i++) {
+      const [, , patch, recorded] = rows[i];
+      cells[i].p.textContent = "running…";
+      $("demoState").textContent = `Running ${i + 1} of 3…`;
+      const res = await runInWorker({ files: t.test_files, patch, targets });
+      const st = (x) => (res.results[x] ? res.results[x][0] : "missing");
+      const failed = t.fail_to_pass.filter((x) => st(x) !== "passed");
+      const canaryOk = t.canary.every((x) => st(x) === "failed");
+      const reward = canaryOk ? Math.round(((t.fail_to_pass.length - failed.length) / t.fail_to_pass.length) * 1e6) / 1e6 : 0;
+      cells[i].p.textContent = `${t.fail_to_pass.length - failed.length} / ${t.fail_to_pass.length}`;
+      if (failed.length && failed.length <= 3) {
+        failed.forEach((f) => cells[i].p.append(el("span", { class: "sub" }, "failed: " + f.split("::")[1])));
+      }
+      cells[i].r.textContent = fmt(reward);
+      cells[i].r.className = "r " + (reward === 1 ? "ok" : "bad");
+      const same = Math.abs(reward - recorded) < 1e-6;
+      cells[i].rec.textContent = `${fmt(recorded)} ${same ? "✓ same" : "≠"}`;
+    }
+    $("demoState").textContent = "Done: only the correct implementation scores 1.0. Try any other solution below.";
+  } catch (e) {
+    $("demoState").textContent = "The demo could not run: " + (e.message || e);
+  } finally { btn.disabled = false; $("run").disabled = false; }
+}
+$("demoBtn").onclick = runDemo;
+
+loadIndex().then(() => { $("demoBtn").disabled = false; $("demoState").textContent = "Press to start."; })
+  .catch((e) => { $("tasks").textContent = "Could not load the task data: " + e; });
+if (new URLSearchParams(location.search).get("demo") === "1") {
+  const go = () => ($("demoBtn").disabled ? setTimeout(go, 200) : runDemo());
+  go();
+}
 </script>
 </body>
 </html>
