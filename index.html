@@ -26,6 +26,8 @@
           text-decoration: none; font-weight: 600; }
   nav a:hover, nav a:focus-visible { background: var(--ink); color: #fff; outline: none; }
   nav a i { width: 12px; height: 12px; border-radius: 50%; border: 3px solid currentColor; }
+  nav a.primary { background: var(--ink); color: #fff; }
+  nav a.primary:hover, nav a.primary:focus-visible { background: var(--red); border-color: var(--red); }
   footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--rule);
            color: var(--muted); font-size: 15px; }
 </style>
@@ -42,12 +44,20 @@
     Walkthrough of the pipeline running end to end on pallets/click 8.5.1, and the same
     gates on zod (TypeScript) and jsoncpp (C++)
     (Innodata AI Hackathon, Track 1: Coding Task Factory).</p>
+  <p class="lede"><b>Try it now, with no install:</b> <a href="try.html">grade a solution live in your browser</a> &mdash;
+    pick a shipped task, run its real hidden tests against the reference patch, an empty patch, any wrong patch
+    the factory caught, or your own diff. Every task's evidence is in the
+    <a href="explorer.html">task explorer</a>; the full factory (Docker, Harbor, <code>make verify</code>)
+    runs in <a href="https://codespaces.new/vj-io/crucible?quickstart=1">GitHub Codespaces</a>.</p>
   <video controls preload="metadata" poster="crucible-demo.jpg" playsinline>
     <source src="crucible-demo.mp4" type="video/mp4">
     <track src="crucible-demo.vtt" kind="captions" srclang="en" label="English">
     Your browser cannot play this video. <a href="crucible-demo.mp4">Download the MP4</a>.
   </video>
   <nav aria-label="Project links">
+    <a class="primary" href="try.html"><i aria-hidden="true"></i>Try it live: grade a solution</a>
+    <a href="explorer.html"><i aria-hidden="true"></i>Task explorer</a>
+    <a href="https://codespaces.new/vj-io/crucible?quickstart=1"><i aria-hidden="true"></i>Run it in Codespaces</a>
     <a href="https://github.com/vj-io/crucible"><i aria-hidden="true"></i>Repository</a>
     <a href="dashboard.html"><i aria-hidden="true"></i>Dashboard: click</a>
     <a href="dashboard-zod.html"><i aria-hidden="true"></i>Dashboard: zod</a>

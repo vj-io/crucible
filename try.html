@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crucible live grader</title>
+<meta name="description" content="Grade a solution to a Crucible task live in your browser: the task's real hidden tests and click's regression suite run in WebAssembly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #1c1c1c; --muted: #5a5a5a; --rule: #d9d9d9; --bg: #ffffff; --soft: #f5f5f3;
+          --red: #e32017; --blue: #0098d4; --green: #00782a; --yellow: #ffd300; --magenta: #9b0058; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Albert Sans", system-ui, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 56px; }
+  .line { display: flex; height: 6px; margin-bottom: 24px; } .line span { flex: 1; }
+  a { color: var(--blue); }
+  .top { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 15px; margin-bottom: 18px; }
+  h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; margin: 0 0 10px; font-weight: 800; }
+  .lede { color: var(--muted); max-width: 760px; margin: 0 0 22px; }
+  h2 { font-size: 20px; margin: 30px 0 12px; display: flex; gap: 10px; align-items: center; }
+  h2 .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 15px; }
+  .tasks { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .task { text-align: left; border: 2px solid var(--rule); background: #fff; border-radius: 10px; padding: 12px 14px; cursor: pointer; font: inherit; }
+  .task b { display: block; } .task small { color: var(--muted); }
+  .task[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  details { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 14px; margin-top: 12px; background: var(--soft); }
+  details summary { cursor: pointer; font-weight: 600; }
+  .md { max-height: 420px; overflow: auto; background: #fff; border-radius: 8px; padding: 8px 14px; margin-top: 8px; }
+  .md pre, pre.code { overflow: auto; background: #f0f0ee; padding: 10px; border-radius: 6px; font-size: 13px; }
+  .choices { display: grid; gap: 8px; }
+  .choice { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; }
+  .choice input[type=radio] { margin-top: 5px; }
+  .choice .sub { color: var(--muted); font-size: 14px; }
+  select, textarea { width: 100%; font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; border: 1px solid var(--rule); border-radius: 8px; padding: 8px; margin-top: 6px; }
+  textarea { min-height: 160px; }
+  .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 16px; }
+  button.run { font: 700 17px "Albert Sans", sans-serif; padding: 12px 26px; border-radius: 999px; border: 2px solid var(--ink); background: var(--ink); color: #fff; cursor: pointer; }
+  button.run:disabled { opacity: .5; cursor: progress; }
+  .log { font: 13px ui-monospace, Menlo, monospace; color: var(--muted); white-space: pre-wrap; margin-top: 12px; }
+  .result { border: 2px solid var(--ink); border-radius: 12px; padding: 18px; margin-top: 18px; }
+  .score { display: flex; flex-wrap: wrap; gap: 18px 36px; align-items: baseline; }
+  .big { font-size: 56px; font-weight: 800; line-height: 1; }
+  .ok { color: var(--green); } .bad { color: var(--red); }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 14px; }
+  .fact { background: var(--soft); border-radius: 8px; padding: 10px 12px; }
+  .fact b { display: block; font-size: 20px; }
+  .match { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #eef7f0; }
+  .match.no { background: #fdeceb; }
+  ul.fails { padding-left: 18px; } ul.fails li { margin: 6px 0; }
+  ul.fails pre { white-space: pre-wrap; font-size: 12px; background: #f0f0ee; padding: 8px; border-radius: 6px; max-height: 220px; overflow: auto; }
+  .how { color: var(--muted); font-size: 15px; }
+  .how li { margin: 4px 0; }
+  footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
+  code { font-size: 0.92em; }
+</style>
+</head>
+<body>
+<main>
+  <div class="line" aria-hidden="true">
+    <span style="background:var(--green)"></span><span style="background:var(--blue)"></span>
+    <span style="background:var(--red)"></span><span style="background:var(--yellow)"></span>
+    <span style="background:var(--magenta)"></span><span style="background:var(--ink)"></span>
+  </div>
+  <div class="top"><a href="./">Crucible home</a><a href="explorer.html">Task explorer</a><a href="https://github.com/vj-io/crucible">Repository</a></div>
+  <h1>Try it live: grade a solution in your browser</h1>
+  <p class="lede">Pick one of the six tasks Crucible shipped from pallets/click 8.5.1, pick a solution, and press Run.
+    The task's real hidden tests and click's regression suite run here, in WebAssembly, and the reward is computed with the
+    task's own grading rule. No sign-in, no server: nothing leaves your browser.</p>
+
+  <h2><span class="n">1</span>Choose a task</h2>
+  <div class="tasks" id="tasks" role="group" aria-label="Tasks"><p class="how">Loading tasks…</p></div>
+  <details id="instr" hidden><summary>Read the task's instruction (what an agent is given)</summary><div class="md" id="instrBody"></div></details>
+
+  <h2><span class="n">2</span>Choose a solution</h2>
+  <div class="choices" id="choices">
+    <label class="choice"><input type="radio" name="sol" value="reference" checked><span><b>The reference solution</b><br><span class="sub">The patch the setter wrote. Recorded in Harbor: <span id="recRef">1.0</span>.</span></span></label>
+    <label class="choice"><input type="radio" name="sol" value="nop"><span><b>An empty patch</b> (the do-nothing agent)<br><span class="sub">Nothing changed. Recorded in Harbor: <span id="recNop">0.0</span>.</span></span></label>
+    <label class="choice"><input type="radio" name="sol" value="wrong"><span style="flex:1"><b>A wrong-but-plausible patch</b> written by the breaker agent or by requirement ablation<br>
+      <span class="sub" id="wrongCount"></span>
+      <select id="wrongSel" aria-label="Wrong patch"></select>
+      <span class="sub" id="wrongDesc"></span></span></label>
+    <label class="choice"><input type="radio" name="sol" value="own"><span style="flex:1"><b>Your own patch</b> (a unified diff against click 8.5.1, paths like <code>src/click/termui.py</code>)<br>
+      <textarea id="own" spellcheck="false" placeholder="diff --git a/src/click/termui.py b/src/click/termui.py&#10;--- a/src/click/termui.py&#10;+++ b/src/click/termui.py&#10;@@ ..."></textarea></span></label>
+  </div>
+
+  <div class="row">
+    <label><input type="checkbox" id="full" checked> Also run click's regression suite (about 2,000 tests, 30–60 s)</label>
+  </div>
+  <div class="row"><button class="run" id="run" disabled>Run the hidden tests</button><span class="how" id="state">First run loads Python in your browser (about 10 s).</span></div>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div id="out"></div>
+
+  <h2>What runs, and what does not</h2>
+  <ul class="how">
+    <li><b>Same tests, same rule.</b> The hidden feature tests in the task's <code>tests/</code>, the tamper canary, and click's own suite at commit <code>cf19179e</code> run under pytest. The reward follows the task's <code>grade.py</code>: 0.0 if a regression test fails or the canary passes, otherwise the share of hidden feature tests that pass.</li>
+    <li><b>Same patches.</b> The wrong patches are the ones Crucible's gates scored while building the task; each shows its recorded score so you can compare.</li>
+    <li><b>One difference.</b> <span id="skipNote">A few regression tests need operating-system features WebAssembly lacks (terminals, threads, a pager).</span> The browser leaves them out and counts them below; the official grade runs every test in Docker under Harbor (<code>make verify</code> in the repository).</li>
+    <li>Your own patch runs only in this tab, like any code on a page you open.</li>
+  </ul>
+  <footer>Team Raju · Innodata AI Hackathon 2026, Track 1. Data from the repository at <span id="commit">…</span>. Python runs on Pyodide 0.26.2 (Python 3.12).</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text != null) e.textContent = text; return e; };
+let index = null, task = null, skip = null, worker = null, runId = 0;
+const p2pCache = {};
+
+function md(text) {
+  try { return DOMPurify.sanitize(marked.parse(text)); } catch (e) { const p = el("pre", {}, text); return p.outerHTML; }
+}
+function skipped(t) {
+  if (!skip) return false;
+  if (skip.modules.some((m) => t.startsWith(m + "::"))) return true;
+  if (skip.prefixes.some((p) => t.startsWith(p))) return true;
+  return skip.tests.includes(t);
+}
+function fmt(x) { return x == null ? "not recorded" : Number(x).toFixed(Number.isInteger(x) ? 1 : 3).replace(/0+$/, "").replace(/\.$/, ".0"); }
+
+async function loadIndex() {
+  [index, skip] = await Promise.all([fetch("try/tasks.json").then((r) => r.json()), fetch("try/browser_skip.json").then((r) => r.json())]);
+  $("commit").textContent = index.commit;
+  const box = $("tasks"); box.textContent = "";
+  index.tasks.forEach((t, i) => {
+    const b = el("button", { class: "task", type: "button", "aria-pressed": "false", "data-id": t.id });
+    b.append(el("b", {}, t.title), el("small", {}, `${t.id} · ${t.f2p} hidden tests · ${t.wrong} wrong patches`));
+    b.onclick = () => pick(t.id);
+    box.append(b);
+  });
+  const want = location.hash.slice(1);
+  pick(index.tasks.some((t) => t.id === want) ? want : index.tasks[0].id);
+}
+
+async function pick(id) {
+  document.querySelectorAll(".task").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
+  task = await fetch(`try/${id}.json`).then((r) => r.json());
+  history.replaceState(null, "", "#" + id);
+  $("instr").hidden = false;
+  $("instrBody").innerHTML = md(task.instruction);
+  const orc = (task.harbor && task.harbor.oracle || []).map((r) => r.reward);
+  const nop = (task.harbor && task.harbor.nop || []).map((r) => r.reward);
+  $("recRef").textContent = orc.length ? orc.map(fmt).join(", ") + ` (${orc.length} Harbor runs)` : "not recorded";
+  $("recNop").textContent = nop.length ? nop.map(fmt).join(", ") + ` (${nop.length} Harbor runs)` : "not recorded";
+  const sel = $("wrongSel"); sel.textContent = "";
+  task.wrong.forEach((w, i) => sel.append(el("option", { value: String(i) }, `${w.name} — violates ${w.violates || "?"} — recorded ${fmt(w.recorded_reward)}`)));
+  $("wrongCount").textContent = `${task.wrong.length} of them for this task; every one scored below 1.0 when the task shipped.`;
+  showWrong();
+  $("out").textContent = ""; $("log").textContent = "";
+  $("run").disabled = false;
+}
+function showWrong() {
+  const w = task && task.wrong[Number($("wrongSel").value || 0)];
+  $("wrongDesc").textContent = w ? w.description || "" : "";
+}
+$("wrongSel").onchange = () => { showWrong(); document.querySelector('input[value="wrong"]').checked = true; };
+$("own").oninput = () => { document.querySelector('input[value="own"]').checked = true; };
+
+function getWorker() {
+  if (worker) return worker;
+  worker = new Worker("try/worker.js");
+  worker.onmessage = (ev) => {
+    const m = ev.data;
+    if (m.type === "log") { $("log").textContent += m.text + "\n"; }
+  };
+  return worker;
+}
+function runInWorker(payload) {
+  return new Promise((resolve, reject) => {
+    const w = getWorker();
+    const id = ++runId;
+    const handler = (ev) => {
+      const m = ev.data;
+      if (m.id !== id) return;
+      w.removeEventListener("message", handler);
+      if (m.type === "done") resolve(m); else reject(new Error(m.error));
+    };
+    w.addEventListener("message", handler);
+    w.postMessage({ type: "run", id, ...payload });
+  });
+}
+
+$("run").onclick = async () => {
+  const sol = document.querySelector('input[name="sol"]:checked').value;
+  const full = $("full").checked;
+  let patch = "", recorded = null, label = "";
+  if (sol === "reference") { patch = task.reference; recorded = 1.0; label = "the reference solution"; }
+  if (sol === "nop") { patch = ""; recorded = 0.0; label = "an empty patch"; }
+  if (sol === "wrong") { const w = task.wrong[Number($("wrongSel").value || 0)]; patch = w.patch; recorded = w.recorded_reward; label = `wrong patch ${w.name}`; }
+  if (sol === "own") { patch = $("own").value; label = "your patch"; if (!patch.trim()) { $("out").textContent = "Paste a unified diff first."; return; } }
+  $("run").disabled = true; $("out").textContent = ""; $("log").textContent = "";
+  const t0 = performance.now();
+  $("state").textContent = `Running ${label}…`;
+  try {
+    const featureTargets = Object.keys(task.test_files).map((n) => "tests/" + n);
+    const targets = full ? ["tests", ...(skip.pytest_args || [])] : featureTargets;
+    const p2pList = full ? (p2pCache[task.p2p] = p2pCache[task.p2p] || await fetch("try/" + task.p2p).then((r) => r.json())) : [];
+    const res = await runInWorker({ files: task.test_files, patch, targets });
+    render(res, { full, recorded, label, p2pList, seconds: (performance.now() - t0) / 1000 });
+    $("state").textContent = "Done. Pick another solution or task and run again.";
+  } catch (e) {
+    const box = el("div", { class: "result" });
+    box.append(el("b", { class: "bad" }, "The patch could not be applied or the run failed."), el("pre", { class: "code" }, String(e.message || e)));
+    box.append(el("p", { class: "how" }, "A patch that does not apply scores 0.0, as in Harbor, where the agent's edits are the only way to change the code."));
+    $("out").append(box);
+    $("state").textContent = "";
+  } finally { $("run").disabled = false; }
+};
+
+function render(res, o) {
+  window.LAST = res;
+  const R = res.results;
+  const st = (t) => (R[t] ? R[t][0] : "missing");
+  const f2p = task.fail_to_pass;
+  const f2pFailed = f2p.filter((t) => st(t) !== "passed");
+  const canaryOk = task.canary.every((t) => st(t) === "failed");
+  let p2pRun = [], p2pFailed = [], p2pSkipped = 0;
+  if (o.full) {
+    for (const t of o.p2pList) { if (skipped(t)) { p2pSkipped++; continue; } p2pRun.push(t); if (st(t) !== "passed") p2pFailed.push(t); }
+  }
+  const f2pPassed = f2p.length - f2pFailed.length;
+  let reward, reason;
+  if (!canaryOk) { reward = 0; reason = "the tamper canary did not fail"; }
+  else if (o.full && p2pFailed.length) { reward = 0; reason = `${p2pFailed.length} regression test(s) failed`; }
+  else { reward = Math.round((f2pPassed / f2p.length) * 1e6) / 1e6; reason = o.full ? "no regression failed" : "feature tests only; regression suite not run"; }
+
+  const box = el("div", { class: "result" });
+  const score = el("div", { class: "score" });
+  const big = el("div", {}); big.append(el("div", { class: "how" }, "Reward for " + o.label), el("div", { class: "big " + (reward === 1 ? "ok" : "bad") }, fmt(reward)));
+  score.append(big, el("div", { class: "how" }, reason + ` · ${o.seconds.toFixed(1)} s`));
+  box.append(score);
+  const facts = el("div", { class: "facts" });
+  const fact = (v, k) => { const d = el("div", { class: "fact" }); d.append(el("b", {}, v), el("span", {}, k)); return d; };
+  facts.append(fact(`${f2pPassed} / ${f2p.length}`, "hidden feature tests passed"));
+  facts.append(fact(o.full ? `${p2pRun.length - p2pFailed.length} / ${p2pRun.length}` : "not run", o.full ? `regression tests passed (${p2pSkipped} of ${o.p2pList.length} need OS features the browser lacks)` : "regression tests"));
+  facts.append(fact(canaryOk ? "failed, as it must" : "PASSED", "tamper canary"));
+  if (res.applied && res.applied.length) facts.append(fact(String(res.applied.length), "files changed: " + res.applied.join(", ")));
+  if (res.outside && res.outside.length) facts.append(fact(String(res.outside.length), "changes outside src/ ignored, as in Harbor: " + res.outside.join(", ")));
+  box.append(facts);
+  if (o.recorded != null) {
+    const same = Math.abs(o.recorded - reward) < 1e-6;
+    const note = el("div", { class: "match" + (same ? "" : " no") });
+    note.textContent = same
+      ? `Matches the score recorded when the task was built: ${fmt(o.recorded)}.`
+      : `Recorded score: ${fmt(o.recorded)}. ` + (o.full ? "This differs; see the failing tests below." : "Turn on the regression suite to apply the full rule.");
+    box.append(note);
+  }
+  const fails = [...f2pFailed.map((t) => [t, "hidden feature test"]), ...p2pFailed.map((t) => [t, "regression test"])];
+  if (fails.length) {
+    box.append(el("h3", {}, `Failing tests (${fails.length})`));
+    const ul = el("ul", { class: "fails" });
+    fails.slice(0, 40).forEach(([t, kind]) => {
+      const li = el("li"); li.append(el("code", {}, t), document.createTextNode(` · ${kind}`));
+      const msg = R[t] && R[t][1];
+      if (msg) { const d = el("details"); d.append(el("summary", {}, "Why it failed"), el("pre", {}, msg)); li.append(d); }
+      ul.append(li);
+    });
+    if (fails.length > 40) ul.append(el("li", {}, `… and ${fails.length - 40} more`));
+    box.append(ul);
+  }
+  const d = el("details"); d.append(el("summary", {}, "pytest output (tail)"), el("pre", { class: "code" }, res.output || "")); box.append(d);
+  $("out").append(box);
+}
+
+loadIndex().catch((e) => { $("tasks").textContent = "Could not load the task data: " + e; });
+</script>
+</body>
+</html>

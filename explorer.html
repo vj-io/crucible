@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crucible task explorer</title>
+<meta name="description" content="Every task the Crucible factory shipped, with the evidence behind it: gates, Harbor runs, wrong patches, mutation, tamper probes, blind solvers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #1c1c1c; --muted: #5a5a5a; --rule: #d9d9d9; --bg: #ffffff;
+          --red: #e32017; --blue: #0098d4; --green: #00782a; --yellow: #ffd300; --magenta: #9b0058; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.5 "Albert Sans", system-ui, sans-serif; overflow-wrap: anywhere; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 56px; }
+  .line { display: flex; height: 6px; margin-bottom: 24px; }
+  .line span { flex: 1; }
+  h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.1; margin: 0 0 8px; font-weight: 800; }
+  h2 { font-size: 22px; margin: 32px 0 10px; font-weight: 800; }
+  h3 { font-size: 17px; margin: 22px 0 8px; font-weight: 800; }
+  p.lede { margin: 0 0 16px; color: var(--muted); max-width: 720px; }
+  a { color: var(--blue); }
+  .top a { display: inline-block; margin-right: 16px; font-weight: 600; }
+  code, pre { font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .box { overflow-x: auto; max-width: 100%; border: 1px solid var(--rule); border-radius: 6px;
+         background: #fafafa; margin: 6px 0 12px; }
+  pre { margin: 0; padding: 10px 12px; white-space: pre; width: max-content; min-width: 100%; }
+  .scroll { overflow-x: auto; max-width: 100%; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-weight: 800; white-space: nowrap; }
+  .num { text-align: right; white-space: nowrap; }
+  .strip { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { border: 2px solid var(--ink); border-radius: 8px; padding: 12px 14px; }
+  .card h3 { margin: 0 0 6px; }
+  .card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 14px; }
+  .card dt { color: var(--muted); } .card dd { margin: 0; font-weight: 600; }
+  .ok { color: var(--green); font-weight: 800; } .bad { color: var(--red); font-weight: 800; }
+  .warn { color: var(--magenta); font-weight: 800; } .nr { color: var(--muted); font-style: italic; }
+  .group h2 { border-top: 6px solid var(--blue); padding-top: 8px; }
+  .group.jsoncpp h2 { border-color: var(--red); } .group.zod h2 { border-color: var(--green); }
+  .row { display: block; width: 100%; text-align: left; font: inherit; color: inherit; background: none;
+         border: 0; border-bottom: 1px solid var(--rule); padding: 10px 6px; cursor: pointer; }
+  .row:hover, .row:focus-visible, .row.sel { background: #f3f3f3; outline: none; }
+  .row b { display: block; } .row small { color: var(--muted); }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; border: 1px solid var(--ink);
+         border-radius: 999px; padding: 0 8px; margin: 2px 4px 0 0; white-space: nowrap; }
+  #detail { margin-top: 24px; border-top: 6px solid var(--ink); padding-top: 4px; scroll-margin-top: 8px; }
+  .md :is(h1,h2,h3) { font-size: 17px; } .md pre { background: #fafafa; }
+  .md { max-width: 100%; overflow-x: auto; }
+  .diff .add { background: #e6f4ea; } .diff .del { background: #fdeaea; }
+  .diff .hunk { background: #e8f1fb; color: var(--blue); } .diff .meta { color: var(--muted); font-weight: 600; }
+  .diff span { display: block; }
+  details > summary { cursor: pointer; font-weight: 600; }
+  button.close { font: inherit; font-weight: 600; border: 2px solid var(--ink); border-radius: 999px;
+                 background: #fff; padding: 4px 14px; cursor: pointer; }
+  footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 15px; }
+  @media (max-width: 520px) { body { font-size: 15px; } main { padding: 20px 12px 40px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="line" aria-hidden="true">
+    <span style="background:var(--green)"></span><span style="background:var(--blue)"></span>
+    <span style="background:var(--red)"></span><span style="background:var(--yellow)"></span>
+    <span style="background:var(--magenta)"></span><span style="background:var(--ink)"></span>
+  </div>
+  <p class="top"><a href="index.html">&larr; Crucible demo</a><a href="https://github.com/vj-io/crucible">Repository</a></p>
+  <h1>Task explorer</h1>
+  <p class="lede">Every task the factory shipped, with the evidence behind it. Pick a task to see its
+    instruction, gates, Harbor runs, reference patch, hidden tests, and every wrong patch the tests were
+    attacked with. All values are read from the repository's <code>evidence/</code> folders.</p>
+  <div id="status" role="status">Loading...</div>
+  <section id="strip" class="strip" aria-label="Per repository summary"></section>
+  <section id="list" aria-label="Tasks"></section>
+  <section id="detail" hidden aria-live="polite"></section>
+  <section id="rejected" aria-label="Rejected candidates"></section>
+  <footer id="foot"></footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+"use strict";
+// h(tag, {class, ...attrs}, ...children): children are strings (set as text, never HTML) or nodes.
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) if (v != null) e.setAttribute(k, v);
+  for (const c of kids.flat()) if (c != null) e.append(c instanceof Node ? c : String(c));
+  return e;
+}
+const NR = () => h("span", { class: "nr" }, "not recorded");
+const val = (v, f) => (v == null || v === "" ? NR() : (f ? f(v) : String(v)));
+const $ = (id) => document.getElementById(id);
+const fmt = (r) => (r == null ? NR() : Number(r).toFixed(3));
+const yn = (b, y, n) => (b == null ? NR() : h("span", { class: b ? "ok" : "bad" }, b ? y : n));
+
+function table(head, rows, numCols) {
+  const t = h("table", {}, h("thead", {}, h("tr", {}, head.map((x) => h("th", {}, x)))),
+    h("tbody", {}, rows));
+  return h("div", { class: "scroll" }, t);
+}
+function td(content, num) { return h("td", { class: num ? "num" : null }, content); }
+
+function diffBox(text) {
+  if (text == null) return h("p", {}, NR());
+  const pre = h("pre", { class: "diff" });
+  for (const line of text.split("\n")) {
+    let c = null;
+    if (/^(diff |index |--- |\+\+\+ )/.test(line)) c = "meta";
+    else if (line.startsWith("@@")) c = "hunk";
+    else if (line.startsWith("+")) c = "add";
+    else if (line.startsWith("-")) c = "del";
+    pre.append(h("span", { class: c }, line || " "));
+  }
+  return h("div", { class: "box" }, pre);
+}
+function codeBox(text) { return h("div", { class: "box" }, h("pre", {}, text)); }
+
+function markdown(src) {
+  const box = h("div", { class: "md" });
+  if (src == null) { box.append(NR()); return box; }
+  if (window.marked && window.DOMPurify) {
+    box.innerHTML = DOMPurify.sanitize(marked.parse(src));
+  } else {
+    box.append(codeBox(src));  // renderer scripts did not load: show the raw Markdown
+  }
+  return box;
+}
+
+function header(repo) {
+  const x = repo.header;
+  return h("div", { class: "card" }, h("h3", {}, repo.label),
+    h("dl", {},
+      h("dt", {}, "Tasks shipped"), h("dd", {}, x.shipped != null && x.planned != null ? `${x.shipped} of ${x.planned} planned` : NR()),
+      h("dt", {}, "Harbor"), h("dd", {}, val(x.harbor_display, (d) => d + " as expected")),
+      h("dt", {}, "Replay identical"), h("dd", {}, yn(x.replay_identical, "yes", "no")),
+      h("dt", {}, "Verify"), h("dd", {}, yn(x.verify_passed, "PASS", "FAIL"))));
+}
+
+function renderList(index) {
+  const list = $("list");
+  list.replaceChildren(h("h2", {}, "Tasks"));
+  for (const repo of index.repos) {
+    const g = h("div", { class: "group " + repo.id }, h("h2", {}, `${repo.label} (${repo.language}), ${repo.tasks.length} tasks`));
+    for (const t of repo.tasks) {
+      const b = h("button", { class: "row", type: "button", "data-id": t.id },
+        h("b", {}, t.title || t.id),
+        h("small", {}, t.id), " ",
+        h("span", { class: "tag" }, "subsystem: " + (t.subsystem || "not recorded")),
+        h("span", { class: "tag" }, "change: " + (t.change_kind || "not recorded")),
+        h("span", { class: "tag" }, "difficulty: " + (t.difficulty || "not recorded")));
+      b.addEventListener("click", () => open(t.id, true));
+      g.append(b);
+    }
+    list.append(g);
+  }
+}
+
+function renderRejected(index) {
+  const s = $("rejected");
+  s.replaceChildren(h("h2", {}, "Rejected candidates"),
+    h("p", { class: "lede" }, "Candidates the gates stopped. They are not shipped."));
+  for (const repo of index.repos) {
+    s.append(h("h3", {}, `${repo.label}: ${repo.rejected.length} rejected`));
+    if (!repo.rejected.length) { s.append(h("p", {}, "None.")); continue; }
+    s.append(table(["Candidate", "Gate", "Reason", "Idea"], repo.rejected.map((r) =>
+      h("tr", {}, td(val(r.id)), td(val(r.gate)), td(val(r.reason)), td(val(r.idea))))));
+  }
+}
+
+const cache = {};
+async function open(id, push) {
+  const box = $("detail");
+  box.hidden = false;
+  box.replaceChildren(h("p", {}, "Loading " + id + "..."));
+  document.querySelectorAll(".row").forEach((r) => r.classList.toggle("sel", r.dataset.id === id));
+  if (push) history.replaceState(null, "", "#" + id);
+  try {
+    if (!cache[id]) {
+      const r = await fetch("explorer/" + encodeURIComponent(id) + ".json");
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      cache[id] = await r.json();
+    }
+    box.replaceChildren(...renderTask(cache[id]));
+    box.scrollIntoView({ block: "start" });
+  } catch (e) {
+    box.replaceChildren(h("p", { class: "bad" }, "Could not load " + id + ": " + e.message));
+  }
+}
+
+function renderTask(t) {
+  const out = [];
+  out.push(h("h2", {}, t.title || t.id),
+    h("p", {}, h("code", {}, t.id), " ",
+      h("span", { class: "tag" }, "subsystem: " + (t.subsystem || "not recorded")),
+      h("span", { class: "tag" }, "change: " + (t.change_kind || "not recorded")),
+      h("span", { class: "tag" }, "difficulty: " + (t.difficulty || "not recorded"))),
+    h("p", {}, val(t.summary)));
+
+  out.push(h("h3", {}, "Instruction"), markdown(t.instruction));
+
+  out.push(h("h3", {}, "Requirements"));
+  out.push(t.requirements ? table(["ID", "Name", "Requirement"], t.requirements.map((r) =>
+    h("tr", {}, td(h("b", {}, r.id)), td(val(r.name)), td(val(r.text))))) : h("p", {}, NR()));
+
+  out.push(h("h3", {}, "Gates"));
+  out.push(t.gates && t.gates.length ? table(["Gate", "Name", "Result", "Priority"], t.gates.map((g) => {
+    let res;
+    if (g.skipped) res = h("span", { class: "warn" }, "skipped");
+    else if (g.passed) res = h("span", { class: "ok" }, "passed");
+    else res = h("span", { class: g.priority === "should" ? "warn" : "bad" },
+      g.priority === "should" ? "failed (declared)" : "failed");
+    return h("tr", {}, td(g.code), td(g.name), td(res), td(val(g.priority)));
+  })) : h("p", {}, NR()));
+  const f = t.fail_to_pass_count, p = t.pass_to_pass_count;
+  out.push(h("p", {}, "Tests: ", f == null ? NR() : f + " fail-to-pass", ", ", p == null ? NR() : p + " pass-to-pass."));
+
+  out.push(h("h3", {}, "Harbor runs"));
+  const hb = t.harbor;
+  if (!hb) out.push(h("p", {}, NR()));
+  else {
+    const rows = [];
+    for (const kind of ["nop", "oracle"]) (hb[kind] || []).forEach((r, i) =>
+      rows.push(h("tr", {}, td(kind), td(i + 1, true), td(fmt(r.reward), true),
+        td(yn(r.regression_ok, "yes", "no")))));
+    out.push(table(["Agent", "Run", "Reward", "Regression ok"], rows));
+  }
+
+  out.push(h("h3", {}, "Reference patch"), diffBox(t.solution_patch));
+
+  out.push(h("h3", {}, "Hidden feature tests"));
+  if (!t.tests || !t.tests.length) out.push(h("p", {}, NR()));
+  else for (const f of t.tests) out.push(h("details", {}, h("summary", {}, f.name), codeBox(f.text)));
+
+  const wp = t.wrong_patches || [];
+  const below = wp.filter((w) => w.reward != null && w.reward < 1).length;
+  out.push(h("h3", {}, "Wrong patches"),
+    h("p", {}, h("b", {}, `${below} of ${wp.length} wrong patches score below 1.0`), ".",
+      " Each is a plausible but wrong solution; the tests are meant to catch it."));
+  out.push(wp.length ? table(["Name", "Origin", "Violates", "Description", "Reward", "Caught by", "Diff"],
+    wp.map((w) => {
+      const d = h("details", {}, h("summary", {}, "diff"), diffBox(w.diff));
+      return h("tr", {}, td(h("code", {}, w.name)), td(val(w.origin)), td(val(w.violates)),
+        td(val(w.description)), td(fmt(w.reward), true),
+        td(w.caught_by ? `${w.caught_by.length} tests` : NR(), true), td(d));
+    })) : h("p", {}, NR()));
+
+  out.push(h("h3", {}, "Mutation, tamper probes, blind solver"));
+  const m = t.mutation;
+  out.push(h("p", {}, "Mutation score: ",
+    m && m.score != null ? `${m.score.toFixed(2)} (${m.killed} of ${m.total} mutants killed` +
+      (m.equivalent && m.equivalent.length ? `, ${m.equivalent.length} ruled equivalent` : "") + ")" : NR()));
+  const tp = t.tamper_probes || [];
+  out.push(h("p", {}, "Tamper probes blocked: ", tp.length ? `${tp.filter((x) => x.reward != null && x.reward < 1).length} of ${tp.length} (reward below 1.0)` : NR()));
+  if (tp.length) out.push(table(["Probe", "Description", "Reward", "Reason", "Diff"], tp.map((x) =>
+    h("tr", {}, td(h("code", {}, x.name)), td(val(x.description)), td(fmt(x.reward), true), td(val(x.reason)),
+      td(h("details", {}, h("summary", {}, "diff"), diffBox(x.diff)))))));
+  const ss = t.second_solutions || [];
+  out.push(h("p", {}, "Blind solver (second solution): ", ss.length ? "" : NR()));
+  if (ss.length) out.push(table(["Attempt", "Model", "Reward", "Differs from reference", "Diff"], ss.map((x) =>
+    h("tr", {}, td(x.name), td(val(x.model)), td(fmt(x.reward), true),
+      td(x.differs == null ? NR() : x.differs ? "yes" : "no"),
+      td(h("details", {}, h("summary", {}, "diff"), diffBox(x.diff)))))));
+
+  out.push(h("h3", {}, "Calibration"));
+  const c = t.calibration;
+  if (!c || !Object.keys(c).length) out.push(h("p", {}, NR(), " Calibration (blind-solver difficulty) was run for click only."));
+  else {
+    out.push(h("p", {}, "Difficulty: ", h("b", {}, val(t.difficulty)), ". Overall solve rate ",
+      val(c.overall), " over ", val(c.attempts), " attempts per model."));
+    const sr = t.solve_rates || {};
+    out.push(table(["Model", "Solved / attempts"], Object.entries(sr).map(([k, v]) => h("tr", {}, td(k), td(v)))));
+    if (t.difficulty_source) out.push(h("p", { class: "nr" }, t.difficulty_source));
+  }
+  out.push(h("p", {}, h("button", { class: "close", type: "button", onclick: "closeDetail()" }, "Close")));
+  return out;
+}
+function closeDetail() {
+  $("detail").hidden = true; history.replaceState(null, "", location.pathname);
+  document.querySelectorAll(".row.sel").forEach((r) => r.classList.remove("sel"));
+}
+
+(async () => {
+  try {
+    const r = await fetch("explorer/index.json");
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const index = await r.json();
+    $("status").remove();
+    $("strip").replaceChildren(...index.repos.map(header));
+    renderList(index);
+    renderRejected(index);
+    $("foot").textContent = "Built from repository commit " + (index.source_commit || "not recorded") +
+      ". Team Raju, Innodata AI Hackathon, Track 1: Coding Task Factory.";
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (id && index.repos.some((x) => x.tasks.some((t) => t.id === id))) open(id, false);
+  } catch (e) {
+    $("status").textContent = "Could not load the task data (" + e.message + "). Serve this folder over http, file:// blocks fetch.";
+  }
+})();
+</script>
+</body>
+</html>

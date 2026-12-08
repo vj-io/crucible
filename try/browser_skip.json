@@ -1,0 +1,32 @@
+{
+ "note": "Regression tests the browser does not grade: measured on unmodified click 8.5.1 (cf19179e) under Pyodide 0.26.2 and pytest 8.1.1 on 2026-12-08. The official grade in Docker runs every one of them.",
+ "modules": [
+  "tests.test_deprecations",
+  "tests.test_termui",
+  "tests.test_utils.test_echo"
+ ],
+ "module_reason": "they import termios or start a pager process, which WebAssembly does not provide",
+ "prefixes": [
+  "tests.test_utils.test_echo_via_pager::test_echo_via_pager["
+ ],
+ "prefix_reason": "they start a pager process",
+ "tests": [
+  "tests.test_chain::test_group_chaining",
+  "tests.test_imports::test_light_imports",
+  "tests.test_stream_lifecycle::test_invoke_with_thread_pool",
+  "tests.test_stream_lifecycle::test_invoke_with_threads_writing_to_streams",
+  "tests.test_stream_lifecycle::test_sequential_threaded_invokes",
+  "tests.test_testing::test_with_echo_via_pager",
+  "tests.test_testing::test_tempdir_isolation_is_thread_safe",
+  "tests.test_testing::test_capture_fd_windows_error",
+  "tests.test_types.test_Path::test_path_dash_no_byteswarning",
+  "tests.test_utils.test_echo_via_pager::test_echo_via_pager_yields_before_exception",
+  "tests.test_options::test_bad_defaults_for_multiple[True-2-default10-ValueError-message10]",
+  "tests.test_options::test_bad_defaults_for_multiple[True-2-default11-ValueError-message11]",
+  "tests.test_options::test_bad_defaults_for_multiple[True-2-default12-ValueError-message12]",
+  "tests.test_options::test_bad_defaults_for_multiple[True-2-default15-ValueError-message15]"
+ ],
+ "deselect_reason": "file-descriptor capture (capfd) does not work in a WebAssembly worker, and a failed capfd test breaks capture for every later test",
+ "pytest_args": [],
+ "renamed_reason": "pytest 8.1.1 (the newest that installs in Pyodide 0.26.2) names these four parametrized cases differently from the verifier's pytest 9.2.0"
+}

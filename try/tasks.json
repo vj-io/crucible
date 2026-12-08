@@ -1,0 +1,48 @@
+{
+ "commit": "83125e7",
+ "pin": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "tasks": [
+  {
+   "id": "click-check-exit",
+   "title": "Add Result.check_exit() to the test runner",
+   "wrong": 56,
+   "f2p": 46,
+   "p2p_total": 2434
+  },
+  {
+   "id": "click-default-from",
+   "title": "default_from for parameters",
+   "wrong": 62,
+   "f2p": 65,
+   "p2p_total": 2434
+  },
+  {
+   "id": "click-keyvalue",
+   "title": "KeyValue parameter type",
+   "wrong": 56,
+   "f2p": 32,
+   "p2p_total": 2434
+  },
+  {
+   "id": "click-registration-order",
+   "title": "List group subcommands in registration order",
+   "wrong": 73,
+   "f2p": 66,
+   "p2p_total": 2432
+  },
+  {
+   "id": "click-table",
+   "title": "Add click.echo_table for aligned table output",
+   "wrong": 58,
+   "f2p": 72,
+   "p2p_total": 2434
+  },
+  {
+   "id": "click-unique",
+   "title": "unique=True for multiple options",
+   "wrong": 45,
+   "f2p": 43,
+   "p2p_total": 2434
+  }
+ ]
+}
