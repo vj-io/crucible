@@ -3,68 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crucible demo</title>
-<meta name="description" content="Crucible: a coding-task factory that attacks its own Harbor tasks before shipping them. Walkthrough video.">
+<title>Crucible: a coding-task factory</title>
+<meta name="description" content="Crucible builds Harbor coding tasks from a real repository and attacks each one before shipping it. Try it live in your browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root { --ink: #1c1c1c; --muted: #5a5a5a; --rule: #d9d9d9; --bg: #ffffff;
+  :root { --ink: #1c1c1c; --muted: #5a5a5a; --rule: #d9d9d9; --bg: #ffffff; --soft: #f5f5f3;
           --red: #e32017; --blue: #0098d4; --green: #00782a; --yellow: #ffd300; --magenta: #9b0058; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-         font: 17px/1.55 "Albert Sans", system-ui, sans-serif; }
-  main { max-width: 1040px; margin: 0 auto; padding: 40px 16px 56px; }
-  .line { display: flex; height: 6px; margin-bottom: 28px; }
-  .line span { flex: 1; }
-  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; margin: 0 0 10px; font-weight: 800; }
-  p.lede { margin: 0 0 24px; color: var(--muted); max-width: 720px; }
-  video { width: 100%; height: auto; display: block; background: #000; border-radius: 6px; }
-  nav { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 0; }
-  nav a { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px;
-          border: 2px solid var(--ink); border-radius: 999px; color: var(--ink);
-          text-decoration: none; font-weight: 600; }
-  nav a:hover, nav a:focus-visible { background: var(--ink); color: #fff; outline: none; }
-  nav a i { width: 12px; height: 12px; border-radius: 50%; border: 3px solid currentColor; }
-  nav a.primary { background: var(--ink); color: #fff; }
-  nav a.primary:hover, nav a.primary:focus-visible { background: var(--red); border-color: var(--red); }
-  footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--rule);
-           color: var(--muted); font-size: 15px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 "Albert Sans", system-ui, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 28px 16px 56px; }
+  a { color: var(--blue); }
+  h1 { font-size: clamp(32px, 5.4vw, 52px); line-height: 1.05; margin: 8px 0 12px; font-weight: 800; }
+  h2 { font-size: clamp(22px, 3vw, 28px); margin: 44px 0 14px; }
+  .lede { color: var(--muted); max-width: 760px; margin: 0 0 20px; font-size: 19px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 8px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border: 2px solid var(--ink);
+         border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 700; }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn:hover, .btn:focus-visible { background: var(--red); border-color: var(--red); color: #fff; outline: none; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .card { border: 2px solid var(--rule); border-radius: 14px; padding: 18px; text-decoration: none; color: var(--ink); display: block; }
+  .card:hover, .card:focus-visible { border-color: var(--ink); outline: none; }
+  .card b { display: block; font-size: 19px; margin-bottom: 4px; }
+  .card span { color: var(--muted); font-size: 15px; }
+  .card .dash { display: block; margin-top: 8px; font-size: 17px; font-weight: 700; color: var(--ink); }
+  .card i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 4px solid currentColor; margin-right: 6px; vertical-align: -1px; }
+  ol.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; counter-reset: s; }
+  ol.steps li { background: var(--soft); border-radius: 12px; padding: 14px; counter-increment: s; }
+  ol.steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; font-size: 14px; margin-bottom: 6px; }
+  ol.steps b { display: block; }
+  ol.steps span { color: var(--muted); font-size: 15px; }
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 15px; }
+  th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-size: 13px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+  td.ok { color: var(--green); font-weight: 700; }
+  .note { color: var(--muted); font-size: 15px; }
+  video { width: 100%; height: auto; display: block; background: #000; border-radius: 10px; }
+  pre { background: #f0f0ee; border-radius: 8px; padding: 12px; overflow-x: auto; font-size: 14px; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 15px; }
 </style>
-</head>
-<body>
+<style id="cnav-style">
+.cnav{position:sticky;top:0;z-index:50;background:#1c1c1c;color:#fff;font:600 15px/1.3 "Albert Sans",system-ui,sans-serif}
+.cnav-in{max-width:1040px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.cnav a{color:#fff;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.cnav a:hover,.cnav a:focus-visible{border-bottom-color:#ffd300;outline:none}
+.cnav a[aria-current=page]{border-bottom-color:#e32017}
+.cnav .cnav-brand{font-weight:800;margin-right:8px}
+.cnav .cnav-cta{background:#e32017;border-radius:999px;padding:4px 12px;border:0}
+.cnav .cnav-cta:hover,.cnav .cnav-cta:focus-visible{background:#ffd300;color:#1c1c1c}
+.cnav .cnav-ext{opacity:.85;font-weight:400}
+@media (max-width:560px){.cnav-in{gap:6px 12px;font-size:14px}}
+</style></head>
+<body><nav class="cnav" aria-label="Site"><div class="cnav-in"><a href="index.html" class="cnav-brand" aria-current="page">Crucible</a><a href="try.html" class="cnav-cta">▶ Interactive demo</a><a href="explorer.html">Task explorer</a><a href="dashboard.html">Dashboard: click</a><a href="dashboard-zod.html">zod</a><a href="dashboard-jsoncpp.html">jsoncpp</a><a href="index.html#film">Film</a><a class="cnav-ext" href="https://github.com/vj-io/crucible">GitHub ↗</a></div></nav>
 <main>
-  <div class="line" aria-hidden="true">
-    <span style="background:var(--green)"></span><span style="background:var(--blue)"></span>
-    <span style="background:var(--red)"></span><span style="background:var(--yellow)"></span>
-    <span style="background:var(--magenta)"></span><span style="background:var(--ink)"></span>
-  </div>
   <h1>Crucible</h1>
-  <p class="lede">A coding-task factory that attacks its own tasks before it ships them.
-    Walkthrough of the pipeline running end to end on pallets/click 8.5.1, and the same
-    gates on zod (TypeScript) and jsoncpp (C++)
-    (Innodata AI Hackathon, Track 1: Coding Task Factory).</p>
-  <p class="lede"><b>Try it now, with no install:</b> <a href="try.html">grade a solution live in your browser</a> &mdash;
-    pick a shipped task, run its real hidden tests against the reference patch, an empty patch, any wrong patch
-    the factory caught, or your own diff. Every task's evidence is in the
-    <a href="explorer.html">task explorer</a>; the full factory (Docker, Harbor, <code>make verify</code>)
-    runs in <a href="https://codespaces.new/vj-io/crucible?quickstart=1">GitHub Codespaces</a>.</p>
+  <p class="lede">A coding-task factory for AI agents that <b>attacks its own tasks before it ships them</b>. From a real
+    repository it plans features, has an agent write each one as a Harbor task (instruction, reference patch, hidden tests),
+    then tries to break the tests with wrong-but-plausible code until only a correct implementation earns reward 1.0.
+    Built for the Innodata AI Hackathon 2026, Track 1: Coding Task Factory.</p>
+  <div class="cta">
+    <a class="btn primary" href="try.html">▶ Try the interactive demo</a>
+    <a class="btn" href="#film">Watch the 2:49 film</a>
+    <a class="btn" href="https://github.com/vj-io/crucible">Read the code</a>
+  </div>
+
+  <h2>Start here</h2>
+  <div class="cards">
+    <a class="card" href="try.html"><b><i style="color:var(--red)"></i>Interactive demo</b>
+      <span>One click runs a shipped task's real hidden tests in your browser on an empty patch, a wrong patch and the reference. Then grade any wrong patch, or your own diff.</span></a>
+    <a class="card" href="explorer.html"><b><i style="color:var(--blue)"></i>Task explorer</b>
+      <span>Every shipped task: its instruction, hidden tests, reference patch, each wrong patch with its score and the test that caught it, and every gate result.</span></a>
+    <div class="card"><b><i style="color:var(--green)"></i>Dashboards</b>
+      <span>The factory's own run reports: funnel, gates, Harbor runs and certificates.</span>
+      <span class="dash"><a href="dashboard.html">click</a> · <a href="dashboard-zod.html">zod</a> · <a href="dashboard-jsoncpp.html">jsoncpp</a></span></div>
+  </div>
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Plan</b><span>A variation planner picks features across the repository's subsystems and change kinds.</span></li>
+    <li><b>Write</b><span>A setter agent writes the instruction, a reference patch and hidden tests tagged to requirements.</span></li>
+    <li><b>Attack</b><span>Requirement ablation, mutation testing, a breaker agent's wrong patches and tamper probes try to fool the tests.</span></li>
+    <li><b>Repair</b><span>Any survivor sends the task back to a repair agent; after two rounds and a closing round it ships or is rejected.</span></li>
+    <li><b>Certify</b><span>A blind solver works from the instruction alone; Harbor runs nop and oracle three times each.</span></li>
+    <li><b>Replay</b><span>Every model call is recorded, so <code>make replay</code> rebuilds every task byte for byte with no model.</span></li>
+  </ol>
+
+  <h2>Results</h2>
+  <div class="tablewrap"><table><thead><tr><th>Repository</th><th>Tasks shipped</th><th>Wrong patches scoring 1.0</th><th>Harbor: nop 0.0 and oracle 1.0, 3 runs</th><th>Rebuilt byte-identical from the ledger</th><th>make verify</th></tr></thead><tbody><tr><td><a href="dashboard.html">click</a> <span class="note">Python</span></td><td>6 of 8 planned</td><td>0 of 350</td><td>6 of 6 tasks</td><td>6 of 6 packages</td><td class="ok">PASS</td></tr><tr><td><a href="dashboard-zod.html">zod</a> <span class="note">TypeScript</span></td><td>4 of 8 planned</td><td>0 of 199</td><td>4 of 4 tasks</td><td>4 of 4 packages</td><td class="ok">PASS</td></tr><tr><td><a href="dashboard-jsoncpp.html">jsoncpp</a> <span class="note">C++</span></td><td>6 of 8 planned</td><td>1 of 290</td><td>6 of 6 tasks</td><td>6 of 6 packages</td><td class="ok">PASS</td></tr></tbody></table></div>
+  <p class="note">Generated from each repository's <code>evidence/summary.json</code>, <code>replay.json</code> and
+    <code>verify.json</code> at commit <code>f551665</code>. The submission ships the click tasks (the rules ask for one repository);
+    zod and jsoncpp show the same gates on TypeScript and C++. Known limits are listed in the
+    <a href="https://github.com/vj-io/crucible#what-the-numbers-do-not-show">README</a>.</p>
+
+  <h2 id="film">The film (2:49)</h2>
   <video controls preload="metadata" poster="crucible-demo.jpg" playsinline>
     <source src="crucible-demo.mp4" type="video/mp4">
     <track src="crucible-demo.vtt" kind="captions" srclang="en" label="English">
     Your browser cannot play this video. <a href="crucible-demo.mp4">Download the MP4</a>.
   </video>
-  <nav aria-label="Project links">
-    <a class="primary" href="try.html"><i aria-hidden="true"></i>Interactive demo: grade a solution live</a>
-    <a href="explorer.html"><i aria-hidden="true"></i>Task explorer</a>
-    <a href="https://codespaces.new/vj-io/crucible?quickstart=1"><i aria-hidden="true"></i>Run it in Codespaces</a>
-    <a href="https://github.com/vj-io/crucible"><i aria-hidden="true"></i>Repository</a>
-    <a href="dashboard.html"><i aria-hidden="true"></i>Dashboard: click</a>
-    <a href="dashboard-zod.html"><i aria-hidden="true"></i>Dashboard: zod</a>
-    <a href="dashboard-jsoncpp.html"><i aria-hidden="true"></i>Dashboard: jsoncpp</a>
-    <a href="crucible-demo.mp4"><i aria-hidden="true"></i>Download the video</a>
-  </nav>
-  <footer>Team Raju. Every number in the video and the dashboards is read from the repository's
+  <p class="note">Also on YouTube: <a href="https://youtu.be/vlEofkAmQ5w">youtu.be/vlEofkAmQ5w</a>.</p>
+
+  <h2>Run the whole factory</h2>
+  <p>No install: <a href="https://codespaces.new/vj-io/crucible?quickstart=1">open it in GitHub Codespaces</a> (Docker and Harbor included;
+    setup runs <code>make setup</code>). On your own machine, with Docker and Python 3.12:</p>
+<pre>git clone https://github.com/vj-io/crucible &amp;&amp; cd crucible
+make setup     # pinned tools and a full clone of click
+make verify    # re-run every executable gate on the shipped tasks, Docker only, no API key
+make replay    # rebuild every task from the recorded model calls and compare hashes</pre>
+  <p class="note">More: <a href="https://github.com/vj-io/crucible/blob/master/README.md">README</a> (results and how each criterion is met) ·
+    <a href="https://github.com/vj-io/crucible/blob/master/TECHNICAL.md">TECHNICAL.md</a> (models, tools, limits) ·
+    <a href="https://github.com/vj-io/crucible/blob/master/docs/DECISIONS.md">DECISIONS.md</a>.</p>
+
+  <footer>Team Raju · Innodata AI Hackathon 2026 · Every number on this site is read from the repository's
     <code>evidence/</code> folders (<code>portability/&lt;repo&gt;/evidence/</code> for zod and jsoncpp).</footer>
 </main>
 </body>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crucible run report</title>
+<title>Crucible dashboard: click</title>
 <style>/* Transit Map. Text is only ever ink or grey on white: the line colours
    (blue and yellow especially) fail 4.5:1 as text, so they are used for
    strokes, borders and bars. */
@@ -143,8 +143,19 @@ details > summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
 }
 @media print { .skip { display: none; } .card { break-inside: avoid; } }
 </style>
-</head>
-<body>
+<style id="cnav-style">
+.cnav{position:sticky;top:0;z-index:50;background:#1c1c1c;color:#fff;font:600 15px/1.3 "Albert Sans",system-ui,sans-serif}
+.cnav-in{max-width:1040px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.cnav a{color:#fff;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.cnav a:hover,.cnav a:focus-visible{border-bottom-color:#ffd300;outline:none}
+.cnav a[aria-current=page]{border-bottom-color:#e32017}
+.cnav .cnav-brand{font-weight:800;margin-right:8px}
+.cnav .cnav-cta{background:#e32017;border-radius:999px;padding:4px 12px;border:0}
+.cnav .cnav-cta:hover,.cnav .cnav-cta:focus-visible{background:#ffd300;color:#1c1c1c}
+.cnav .cnav-ext{opacity:.85;font-weight:400}
+@media (max-width:560px){.cnav-in{gap:6px 12px;font-size:14px}}
+</style></head>
+<body><nav class="cnav" aria-label="Site"><div class="cnav-in"><a href="index.html" class="cnav-brand">Crucible</a><a href="try.html" class="cnav-cta">▶ Interactive demo</a><a href="explorer.html">Task explorer</a><a href="dashboard.html" aria-current="page">Dashboard: click</a><a href="dashboard-zod.html">zod</a><a href="dashboard-jsoncpp.html">jsoncpp</a><a href="index.html#film">Film</a><a class="cnav-ext" href="https://github.com/vj-io/crucible">GitHub ↗</a></div></nav>
 <a class="skip" href="#funnel">Skip to the pipeline line</a>
 <header class="masthead" id="top">
   <div class="wrap">
