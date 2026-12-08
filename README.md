@@ -143,6 +143,21 @@ declares the failure, and `make verify` checks that the declaration matches:
 
 ## Run it
 
+Two ways to try it without installing anything:
+
+- **In the browser:** https://vj-io.github.io/crucible/try.html grades a
+  solution to any of the six click tasks live, with the task's hidden tests
+  and click's regression suite running in WebAssembly.
+- **In a cloud machine:** [Open in GitHub Codespaces](https://codespaces.new/vj-io/crucible?quickstart=1)
+  builds this repository with Docker and Harbor (`.devcontainer/`); setup runs
+  `make setup`. Then, for example, the official Harbor runs on one task (a few
+  minutes each):
+
+  ```bash
+  .venv/bin/harbor run -p tasks/click-table -a oracle -k 1 -o jobs/try --no-delete -y
+  .venv/bin/harbor run -p tasks/click-table -a nop    -k 1 -o jobs/try --no-delete -y
+  ```
+
 Prerequisites: Docker, Python 3.12, git, about 10 GB of disk. `make verify`
 and `make replay` need no API key and no network beyond image builds and the
 clone.
