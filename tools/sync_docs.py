@@ -499,6 +499,71 @@ def models(root: Path) -> str:
     )
 
 
+def low_cost(root: Path) -> str:
+    """The whole loop on OpenAI models (experiments/low_cost)."""
+    m = _json(root / "evidence" / "low_cost.json")
+    if not isinstance(m, dict):
+        return f"Low-cost run: {NM}.\n"
+    names = {"sol": "GPT-6.1 Sol line", "luna": "GPT-6 Luna line"}
+    o, lines = m["opus_line"], m["lines"]
+
+    def share(v: dict) -> str:
+        return f"{v['caught']} of {v['of']} ({v['caught'] / v['of']:.0%})"
+
+    def row(name: str, first, pick) -> list:
+        return [name, first, *(pick(v) for v in lines.values())]
+
+    right = o["correct_accepted"]
+    out = _table(
+        ["", "Opus line (what ships)", *(names[k] for k in lines)],
+        [
+            row(
+                "The same six drafts: tasks that pass every Must gate",
+                f"{o['common_tasks_shipped']} of {o['common_tasks_shipped']}",
+                lambda v: f"{v['common_tasks_shipped']} of {v['of']}",
+            ),
+            row(
+                "Attacks no repair ever saw, caught",
+                share(o["unseen_attacks"]),
+                lambda v: share(v["unseen_attacks"]),
+            ),
+            row(
+                "Correct solutions still accepted",
+                f"{right['accepted']} of {right['of']}",
+                lambda v: (
+                    f"{v['correct_accepted']['accepted']} of {v['correct_accepted']['of']}"
+                ),
+            ),
+            row(
+                "Attack and repair loop, all eight drafts",
+                f"${o['loop_usd']:.2f}",
+                lambda v: f"${v['loop_usd']:.2f}",
+            ),
+            row(
+                "**Per shipped task, Opus drafts included**",
+                f"${o['usd_per_shipped_task']:.2f}",
+                lambda v: (
+                    f"${v['usd_per_shipped_task']:.2f}"
+                    if v["usd_per_shipped_task"]
+                    else "none shipped"
+                ),
+            ),
+        ],
+    )
+    pick = m["recommended"]
+    verdict = (
+        f"By the rule committed before the run, the {names[pick]} does the same job."
+        if pick in names
+        else "By the rule committed before the run, neither cheaper line does the same "
+        "job, so the Opus line stays."
+    )
+    return (
+        out
+        + f"\nList price, from the tokens of every recorded call, failed calls included. {verdict} "
+        f"Prices: {m['prices']['source']}, read {m['prices']['read_on']}.\n"
+    )
+
+
 def _declared_rows(tasks_dir: Path) -> list[list]:
     """Should gates a shipped task failed, as its certificate records them."""
     rows = []
@@ -681,6 +746,7 @@ BLOCKS = {
     "cost": cost,
     "drafts": drafts,
     "models": models,
+    "low_cost": low_cost,
 }
 
 

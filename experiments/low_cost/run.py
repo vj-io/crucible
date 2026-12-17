@@ -295,6 +295,7 @@ def summary() -> None:
         "opus_line": {
             "common_tasks_shipped": len(swap.TASKS),
             "unseen_attacks": ref,
+            "correct_accepted": base["rounds"]["v3"]["correct_accepted"],
             "loop_usd": round(cost["forge_usd"] - opus_drafts, 2),
             "usd_per_shipped_task": cost["usd_per_shipped_task"],
         },
