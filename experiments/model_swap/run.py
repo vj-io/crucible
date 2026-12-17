@@ -4,6 +4,7 @@
     python experiments/model_swap/run.py identity   # inputs match the ledger
     python experiments/model_swap/run.py calls      # 24 bridge requests
     python experiments/model_swap/run.py score      # Docker
+    python experiments/model_swap/run.py review     # holes left for a blind reviewer
     python experiments/model_swap/run.py summary    # evidence/model_swap.json
 
 Calls are recorded in experiments/model_swap/ledger/, apart from the
@@ -30,6 +31,7 @@ from crucible.models import Candidate
 from crucible.stages.forge import _Pipeline
 from crucible.stages.lists import derive_lists
 from crucible.workspace import Workspace
+from tools.model_cost import row_usd
 
 HERE = Path(__file__).resolve().parent
 WORK = ROOT / "work-model-swap"
@@ -114,7 +116,7 @@ def swapped(task: str, role: str, arm: str) -> dict | None:
     for f in sorted((HERE / "ledger").glob("*.json")):
         rec = json.loads(f.read_text())
         if rec["candidate"] == f"{task}--{role}-{arm}":
-            return rec
+            return {**rec, "key": f.stem}
     return None
 
 
@@ -158,6 +160,9 @@ def versions(task: str) -> dict[str, dict[str, str] | None]:
     return out
 
 
+LATER = ("opus-r1", "opus-r2")
+
+
 def score_version(task: str, name: str, files: dict[str, str] | None) -> None:
     target = SCORES / task / f"{name}.json"
     if target.exists():
@@ -171,6 +176,8 @@ def score_version(task: str, name: str, files: dict[str, str] | None) -> None:
         gates += pregate.run(adapter, ws, cand, 1)
         out["pregate"] = {g.gate: g.passed for g in gates}
         sets = {**attacks(task), "correct": correct(task)}
+        if name.startswith("v1-"):  # later rounds answer no question about these
+            sets = {k: v for k, v in sets.items() if k not in LATER}
         out["sets"] = {}
         for kind, patches in sets.items():
             d = ws.attacks(kind)
@@ -199,10 +206,197 @@ def score_version(task: str, name: str, files: dict[str, str] | None) -> None:
 
 
 def score() -> None:
-    jobs = [(t, n, f) for t in TASKS for n, f in versions(t).items()]
+    """Skips what is scored; `score v0 v1` scores only the named versions."""
+    only = sys.argv[2:]
+    jobs = [
+        (t, n, f)
+        for t in TASKS
+        for n, f in versions(t).items()
+        if not only or n in only
+    ]
     with ThreadPoolExecutor(2) as pool:  # each job fans out to 4 containers
         list(pool.map(lambda j: score_version(*j), jobs))
 
 
+ROUNDS = ("v0", "v1", "v2", "v3")
+REPAIRS = {"opus": "v1", "sonnet": "v1-sonnet", "haiku": "v1-haiku"}
+BREAKERS = {"opus": "opus-r0", "sonnet": "sonnet", "haiku": "haiku"}
+UNSEEN = ("sonnet", "haiku")
+REVIEW = HERE / "review.json"
+
+
+def table(task: str) -> dict[str, dict]:
+    """{version: {set: {patch: row}}}, checked complete against the ledger."""
+    want = {k: {f for f in v if "/" not in f} for k, v in attacks(task).items()}
+    want["correct"] = set(correct(task))
+    out = {}
+    for name in (*ROUNDS, "v1-sonnet", "v1-haiku"):
+        got = json.loads((SCORES / task / f"{name}.json").read_text())
+        rows = {k: {r["name"]: r for r in v} for k, v in got.get("sets", {}).items()}
+        for kind, files in want.items():
+            if name.startswith("v1-") and kind in LATER:
+                continue
+            patches = {f for f in files if f.endswith(".patch")}
+            missing = patches - set(rows.get(kind, {}))
+            assert not missing, f"{task} {name} {kind}: not scored {sorted(missing)}"
+            assert patches, f"{task} {name} {kind}: no patches"
+        out[name] = {**rows, "pregate": got["pregate"]}
+    return out
+
+
+def valid(t: dict, kind: str) -> list[str]:
+    """Patches that apply and break no existing test, judged on the draft."""
+    rows = t["v0"][kind].items()
+    return [n for n, r in rows if r["applied"] and not r["existing_tests_failed"]]
+
+
+def holes(t: dict, kind: str) -> list[str]:
+    return [n for n in valid(t, kind) if t["v0"][kind][n]["reward"] == 1.0]
+
+
+def rejected(t: dict, version: str, kind: str, names: list[str]) -> int:
+    return sum(t[version][kind][n]["reward"] < 1.0 for n in names)
+
+
+def unsettled(t: dict, kind: str) -> list[str]:
+    """Holes that no later test version rejects."""
+    later = [v for v in t if v != "v0"]
+    return [
+        n for n in holes(t, kind) if not any(rejected(t, v, kind, [n]) for v in later)
+    ]
+
+
+def review() -> None:
+    for task in TASKS:
+        t = table(task)
+        for kind in BREAKERS.values():
+            for n in unsettled(t, kind):
+                print(json.dumps({"task": task, "set": kind, "patch": n}))
+
+
+def summary() -> None:
+    ts = {task: table(task) for task in TASKS}
+    verdicts = json.loads(REVIEW.read_text()) if REVIEW.exists() else {}
+    prices = json.loads((ROOT / "evidence/cost/prices.json").read_text())
+    usage = json.loads((ROOT / "evidence/cost/usage.json").read_text())
+
+    def share(version: str, kinds: tuple, pick) -> dict:
+        pairs = [(t, k, pick(t, k)) for t in ts.values() for k in kinds]
+        n = sum(len(names) for _, _, names in pairs)
+        k = sum(rejected(t, version, kind, names) for t, kind, names in pairs)
+        return {"caught": k, "of": n, "rate": round(k / n, 4)}
+
+    rep = {}
+    for arm, v in REPAIRS.items():
+        ok = sum(all(t[v]["pregate"].values()) for t in ts.values())
+        good = [
+            r["reward"] == 1.0 for t in ts.values() for r in t[v]["correct"].values()
+        ]
+        rep[arm] = {
+            "pregate_passed": ok,
+            "known_holes": share(v, ("opus-r0",), holes),
+            "unseen": share(v, UNSEEN, valid),
+            "correct_accepted": {"accepted": sum(good), "of": len(good)},
+        }
+    brk = {}
+    for arm, kind in BREAKERS.items():
+        found = {task: holes(t, kind) for task, t in ts.items()}
+        left = {task: unsettled(t, kind) for task, t in ts.items()}
+        keys = [f"{task}/{kind}/{n}" for task, ns in left.items() for n in ns]
+        todo = [k for k in keys if k not in verdicts]
+        assert not todo, f"no blind verdict: {todo}"
+        n = sum(map(len, found.values()))
+        brk[arm] = {
+            "patches": sum(len(t["v0"][kind]) for t in ts.values()),
+            "valid": sum(len(valid(t, kind)) for t in ts.values()),
+            "holes": n,
+            "confirmed_by_later_tests": n - len(keys),
+            "confirmed_by_blind_review": sum(verdicts[k]["contradicts"] for k in keys),
+            "confirmed": n - sum(not verdicts[k]["contradicts"] for k in keys),
+            "confirmed_by_task": {
+                task: len(found[task])
+                - sum(
+                    not verdicts[f"{task}/{kind}/{x}"]["contradicts"]
+                    for x in left[task]
+                )
+                for task in TASKS
+            },
+        }
+    for role, arms in (("repair", rep), ("breaker", brk)):
+        for arm, row in arms.items():
+            ids = {
+                f"{recorded(task)[role][0]['key'][:16]}-{role}"
+                if arm == "opus"
+                else f"{swapped(task, role, arm)['key'][:16]}-{role}"
+                for task in TASKS
+            }
+            runs = [u for u in usage if u["id"] in ids]
+            assert {u["id"] for u in runs} == ids, f"{role} {arm}: usage missing"
+            row["usd"] = round(sum(row_usd(u, prices) for u in runs), 2)
+            row["effort"] = sorted({u["effort"] for u in runs})
+
+    def repair_ok(arm: str) -> bool:
+        a, o = rep[arm], rep["opus"]
+        return (
+            a["pregate_passed"] == len(TASKS)
+            and a["known_holes"]["rate"] >= o["known_holes"]["rate"] - 0.05
+            and a["unseen"]["rate"] >= o["unseen"]["rate"] - 0.05
+            and a["correct_accepted"]["accepted"]
+            >= o["correct_accepted"]["accepted"] - 1
+        )
+
+    fit = {
+        "repair": {a: repair_ok(a) for a in MODELS},
+        "breaker": {
+            a: brk[a]["confirmed"] >= 0.8 * brk["opus"]["confirmed"] for a in MODELS
+        },
+    }
+    kinds = ("opus-r0", "opus-r1", "opus-r2", *UNSEEN)
+    out = {
+        "rule": "experiments/model_swap/RULE.md",
+        "tasks": TASKS,
+        "repair": rep,
+        "breaker": brk,
+        "acceptable": fit,
+        "recommended": {
+            role: next((a for a in ("haiku", "sonnet") if fit[role][a]), "opus")
+            for role in ROLES
+        },
+        "rounds": {
+            v: {
+                "all_attacks": share(v, kinds, valid),
+                "unseen_attacks": share(v, UNSEEN, valid),
+                "correct_accepted": {
+                    "accepted": sum(
+                        r["reward"] == 1.0
+                        for t in ts.values()
+                        for r in t[v]["correct"].values()
+                    ),
+                    "of": sum(len(t[v]["correct"]) for t in ts.values()),
+                },
+            }
+            for v in ROUNDS
+        },
+        "rounds_by_task": {
+            task: {
+                v: [
+                    sum(rejected(t, v, k, valid(t, k)) for k in kinds),
+                    sum(len(valid(t, k)) for k in kinds),
+                ]
+                for v in ROUNDS
+            }
+            for task, t in ts.items()
+        },
+    }
+    (ROOT / "evidence/model_swap.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps(out, indent=1))
+
+
 if __name__ == "__main__":
-    {"identity": identity, "calls": calls, "score": score}[sys.argv[1]]()
+    {
+        "identity": identity,
+        "calls": calls,
+        "score": score,
+        "review": review,
+        "summary": summary,
+    }[sys.argv[1]]()

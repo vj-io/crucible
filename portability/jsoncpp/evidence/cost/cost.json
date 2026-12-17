@@ -1,0 +1,128 @@
+{
+ "what": "List-price equivalent of the recorded model calls. Nothing was billed per token: the calls ran inside Claude Code, whose own system prompt and tool overhead is included. Retried runs are included. Docker time is not.",
+ "prices": {
+  "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "read_on": "2026-12-17",
+  "unit": "USD per million tokens, Claude API list price, 5-minute cache writes"
+ },
+ "lines": {
+  "jsoncpp": {
+   "tasks_shipped": 6,
+   "calls": 153,
+   "agent_runs": 154,
+   "forge_usd": 210.04,
+   "usd_per_shipped_task": 35.01,
+   "usd_on_shipped_tasks_own_calls": 146.22,
+   "calibration_usd": 0,
+   "by_agent": {
+    "ablator": {
+     "agent_runs": 30,
+     "usd": 15.8
+    },
+    "breaker": {
+     "agent_runs": 26,
+     "usd": 90.31
+    },
+    "judge": {
+     "agent_runs": 40,
+     "usd": 29.04
+    },
+    "repair": {
+     "agent_runs": 27,
+     "usd": 43.14
+    },
+    "setter": {
+     "agent_runs": 8,
+     "usd": 24.7
+    },
+    "solver": {
+     "agent_runs": 23,
+     "usd": 7.05
+    }
+   },
+   "by_model": {
+    "claude-opus-5-5": {
+     "agent_runs": 101,
+     "usd": 187.19
+    },
+    "claude-sonnet-5-5": {
+     "agent_runs": 53,
+     "usd": 22.85
+    }
+   },
+   "by_token_kind": {
+    "input": 0.02,
+    "cache_write": 73.56,
+    "cache_read": 66.42,
+    "output": 70.04
+   },
+   "by_candidate": {
+    "jsoncpp-clear-comments": {
+     "agent_runs": 17,
+     "usd": 20.13
+    },
+    "jsoncpp-error-positions": {
+     "agent_runs": 18,
+     "usd": 30.03
+    },
+    "jsoncpp-hex-numbers": {
+     "agent_runs": 31,
+     "usd": 39.79
+    },
+    "jsoncpp-jsonpointer": {
+     "agent_runs": 18,
+     "usd": 16.5
+    },
+    "jsoncpp-maxinlinewidth": {
+     "agent_runs": 14,
+     "usd": 20.98
+    },
+    "jsoncpp-numeric-equality": {
+     "agent_runs": 18,
+     "usd": 18.79
+    },
+    "jsoncpp-parse-quoted-string": {
+     "agent_runs": 12,
+     "usd": 16.39
+    },
+    "jsoncpp-s01": {
+     "agent_runs": 1,
+     "usd": 3.62
+    },
+    "jsoncpp-s02": {
+     "agent_runs": 1,
+     "usd": 2.47
+    },
+    "jsoncpp-s03": {
+     "agent_runs": 1,
+     "usd": 3.08
+    },
+    "jsoncpp-s04": {
+     "agent_runs": 1,
+     "usd": 3.39
+    },
+    "jsoncpp-s05": {
+     "agent_runs": 1,
+     "usd": 3.5
+    },
+    "jsoncpp-s06": {
+     "agent_runs": 1,
+     "usd": 4.21
+    },
+    "jsoncpp-s07": {
+     "agent_runs": 1,
+     "usd": 2.28
+    },
+    "jsoncpp-s08": {
+     "agent_runs": 1,
+     "usd": 2.17
+    },
+    "jsoncpp-shortest-doubles": {
+     "agent_runs": 18,
+     "usd": 22.73
+    }
+   },
+   "calibration_by_model": {}
+  }
+ }
+}

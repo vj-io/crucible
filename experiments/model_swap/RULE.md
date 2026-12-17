@@ -62,3 +62,10 @@ and reported.
   `evidence/cost/usage.json`. The arms compare the set-ups, not bare models.
 - No full pipeline run on the cheaper models is part of this experiment. A
   cost for such a run is an estimate.
+
+## Change after registration (17 December 2026, before any score existed)
+
+The Sonnet and Haiku repairs of v1 are not scored on the Opus breaker's
+round-1 and round-2 patches. No measure or rule above uses those scores. They
+are still scored on the round-0 Opus patches, the Sonnet and Haiku patches and
+the correct solutions. v0 to v3 are scored on every patch, as written above.

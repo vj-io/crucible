@@ -375,5 +375,38 @@
    "calibration_by_model": {}
   }
  },
- "model_swap_usd": {}
+ "model_swap_usd": {
+  "breaker claude-sonnet-5-5": {
+   "click-check-exit--breaker-sonnet": 0.6444,
+   "click-registration-order--breaker-sonnet": 0.688,
+   "click-default-from--breaker-sonnet": 0.5969,
+   "click-unique--breaker-sonnet": 0.5984,
+   "click-table--breaker-sonnet": 0.6788,
+   "click-keyvalue--breaker-sonnet": 0.6302
+  },
+  "repair claude-haiku-5-5": {
+   "click-check-exit--repair-haiku": 0.102,
+   "click-keyvalue--repair-haiku": 0.1105,
+   "click-registration-order--repair-haiku": 0.0894,
+   "click-default-from--repair-haiku": 0.0717,
+   "click-unique--repair-haiku": 0.0543,
+   "click-table--repair-haiku": 0.1339
+  },
+  "repair claude-sonnet-5-5": {
+   "click-check-exit--repair-sonnet": 0.361,
+   "click-default-from--repair-sonnet": 0.3306,
+   "click-registration-order--repair-sonnet": 0.3154,
+   "click-keyvalue--repair-sonnet": 0.3276,
+   "click-unique--repair-sonnet": 0.2851,
+   "click-table--repair-sonnet": 0.3831
+  },
+  "breaker claude-haiku-5-5": {
+   "click-check-exit--breaker-haiku": 0.1315,
+   "click-unique--breaker-haiku": 0.2231,
+   "click-keyvalue--breaker-haiku": 0.3095,
+   "click-registration-order--breaker-haiku": 0.2371,
+   "click-table--breaker-haiku": 0.2463,
+   "click-default-from--breaker-haiku": 0.0603
+  }
+ }
 }

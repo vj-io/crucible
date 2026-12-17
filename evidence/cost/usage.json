@@ -7272,6 +7272,540 @@
   }
  },
  {
+  "line": "model_swap",
+  "agent": "breaker",
+  "candidate": "click-check-exit--breaker-sonnet",
+  "id": "0787f4a4c695d9eb-breaker",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "requests": 34,
+  "tokens": {
+   "standard": {
+    "input": 70,
+    "cache_write": 96474,
+    "cache_read": 2868754,
+    "output": 11620
+   }
+  }
+ },
+ {
+  "line": "model_swap",
+  "agent": "repair",
+  "candidate": "click-check-exit--repair-haiku",
+  "id": "0f32c08658e227f3-repair",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "requests": 7,
+  "tokens": {
+   "long": {
+    "input": 10,
+    "cache_write": 35011,
+    "cache_read": 568783,
+    "output": 16836
+   },
+   "standard": {
+    "input": 4,
+    "cache_write": 64071,
+    "cache_read": 90296,
+    "output": 1270
+   }
+  }
+ },
+ {
+  "line": "model_swap",
+  "agent": "repair",
+  "candidate": "click-keyvalue--repair-haiku",
+  "id": "26216562e90e0dea-repair",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "requests": 11,
+  "tokens": {
+   "long": {
+    "input": 14,
+    "cache_write": 32853,
+    "cache_read": 792934,
+    "output": 15464
+   },
+   "standard": {
+    "input": 8,
+    "cache_write": 65143,
+    "cache_read": 254118,
+    "output": 1941
+   }
+  }
+ },
+ {
+  "line": "model_swap",
+  "agent": "repair",
+  "candidate": "click-registration-order--repair-haiku",
+  "id": "2821a74f5d499be2-repair",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "requests": 9,
+  "tokens": {
+   "long": {
+    "input": 12,
+    "cache_write": 27266,
+    "cache_read": 670660,
+    "output": 11323
+   },
+   "standard": {
+    "input": 6,
+    "cache_write": 66656,
+    "cache_read": 162557,
+    "output": 1113
+   }
+  }
+ },
+ {
+  "line": "model_swap",
+  "agent": "repair",
+  "candidate": "click-check-exit--repair-sonnet",
+  "id": "282c9c6ca9786e8e-repair",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "requests": 10,
+  "tokens": {
+   "long": {
+    "input": 14,
+    "cache_write": 15842,
+    "cache_read": 742015,
+    "output": 5369
+   },
+   "standard": {
+    "input": 6,
+    "cache_write": 68148,
+    "cache_read": 182620,
+    "output": 480
+   }
+  }
+ },
+ {
+  "line": "model_swap",
+  "agent": "breaker",
+  "candidate": "click-check-exit--breaker-haiku",
+  "id": "2c9949edccfa99e9-breaker",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "requests": 32,
+  "tokens": {
+   "long": {
+    "input": 28,
+    "cache_write": 11570,
+    "cache_read": 1452314,
+    "output": 6846
+   },
+   "standard": {
+    "input": 36,
+    "cache_write": 98993,
+    "cache_read": 1497582,
+    "output": 14295
+   }
+  }
+ },
+ {
+  "line": "model_swap",
+  "agent": "repair",
+  "candidate": "click-default-from--repair-sonnet",
+  "id": "44ea52ab1036d042-repair",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "requests": 8,
+  "tokens": {
+   "long": {
+    "input": 8,
+    "cache_write": 18152,
+    "cache_read": 413246,
+    "output": 5124
+   },
+   "standard": {
+    "input": 10,
+    "cache_write": 65176,
+    "cache_read": 252195,
+    "output": 449
+   }
+  }
+ },
+ {
+  "line": "model_swap",
+  "agent": "repair",
+  "candidate": "click-registration-order--repair-sonnet",
+  "id": "4715dc42f1912efa-repair",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "requests": 8,
+  "tokens": {
+   "long": {
+    "input": 8,
+    "cache_write": 14787,
+    "cache_read": 412169,
+    "output": 3696
+   },
+   "standard": {
+    "input": 10,
+    "cache_write": 67617,
+    "cache_read": 254989,
+    "output": 565
+   }
+  }
+ },
+ {
+  "line": "model_swap",
+  "agent": "breaker",
+  "candidate": "click-unique--breaker-haiku",
+  "id": "4814b842319603c4-breaker",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "requests": 36,
+  "tokens": {
+   "long": {
+    "input": 52,
+    "cache_write": 26628,
+    "cache_read": 2967605,
+    "output": 12225
+   },
+   "standard": {
+    "input": 20,
+    "cache_write": 99346,
+    "cache_read": 762461,
+    "output": 14872
+   }
+  }
+ },
+ {
+  "line": "model_swap",
+  "agent": "repair",
+  "candidate": "click-keyvalue--repair-sonnet",
+  "id": "4f5a129bf6e5e045-repair",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "requests": 9,
+  "tokens": {
+   "long": {
+    "input": 8,
+    "cache_write": 12208,
+    "cache_read": 421619,
+    "output": 3157
+   },
+   "standard": {
+    "input": 12,
+    "cache_write": 70820,
+    "cache_read": 347533,
+    "output": 1151
+   }
+  }
+ },
+ {
+  "line": "model_swap",
+  "agent": "repair",
+  "candidate": "click-default-from--repair-haiku",
+  "id": "5f352ada21aca7b3-repair",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "requests": 14,
+  "tokens": {
+   "long": {
+    "input": 12,
+    "cache_write": 15730,
+    "cache_read": 617434,
+    "output": 5277
+   },
+   "standard": {
+    "input": 16,
+    "cache_write": 66485,
+    "cache_read": 574182,
+    "output": 7521
+   }
+  }
+ },
+ {
+  "line": "model_swap",
+  "agent": "repair",
+  "candidate": "click-unique--repair-sonnet",
+  "id": "668a7b794eca9ad2-repair",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "requests": 8,
+  "tokens": {
+   "long": {
+    "input": 4,
+    "cache_write": 883,
+    "cache_read": 200129,
+    "output": 699
+   },
+   "standard": {
+    "input": 14,
+    "cache_write": 71273,
+    "cache_read": 431652,
+    "output": 3450
+   }
+  }
+ },
+ {
+  "line": "model_swap",
+  "agent": "breaker",
+  "candidate": "click-registration-order--breaker-sonnet",
+  "id": "754c1b1850d138b8-breaker",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "requests": 32,
+  "tokens": {
+   "long": {
+    "input": 18,
+    "cache_write": 6785,
+    "cache_read": 919156,
+    "output": 5291
+   },
+   "standard": {
+    "input": 48,
+    "cache_write": 99163,
+    "cache_read": 1972419,
+    "output": 8091
+   }
+  }
+ },
+ {
+  "line": "model_swap",
+  "agent": "breaker",
+  "candidate": "click-keyvalue--breaker-haiku",
+  "id": "7bc4850e5a71e114-breaker",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "requests": 47,
+  "tokens": {
+   "long": {
+    "input": 80,
+    "cache_write": 29647,
+    "cache_read": 4512642,
+    "output": 16973
+   },
+   "standard": {
+    "input": 14,
+    "cache_write": 99557,
+    "cache_read": 469922,
+    "output": 11426
+   }
+  }
+ },
+ {
+  "line": "model_swap",
+  "agent": "breaker",
+  "candidate": "click-default-from--breaker-sonnet",
+  "id": "b0c96c941e84ae38-breaker",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "requests": 27,
+  "tokens": {
+   "long": {
+    "input": 22,
+    "cache_write": 11546,
+    "cache_read": 1155358,
+    "output": 5789
+   },
+   "standard": {
+    "input": 34,
+    "cache_write": 70927,
+    "cache_read": 1339196,
+    "output": 8330
+   }
+  }
+ },
+ {
+  "line": "model_swap",
+  "agent": "breaker",
+  "candidate": "click-unique--breaker-sonnet",
+  "id": "b11c7305ad708c03-breaker",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "requests": 26,
+  "tokens": {
+   "long": {
+    "input": 8,
+    "cache_write": 5923,
+    "cache_read": 408626,
+    "output": 2092
+   },
+   "standard": {
+    "input": 46,
+    "cache_write": 98479,
+    "cache_read": 1813065,
+    "output": 9422
+   }
+  }
+ },
+ {
+  "line": "model_swap",
+  "agent": "breaker",
+  "candidate": "click-registration-order--breaker-haiku",
+  "id": "b9e119604d052924-breaker",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "requests": 34,
+  "tokens": {
+   "long": {
+    "input": 54,
+    "cache_write": 37696,
+    "cache_read": 3155216,
+    "output": 12702
+   },
+   "standard": {
+    "input": 14,
+    "cache_write": 97553,
+    "cache_read": 478470,
+    "output": 14113
+   }
+  }
+ },
+ {
+  "line": "model_swap",
+  "agent": "repair",
+  "candidate": "click-unique--repair-haiku",
+  "id": "d3387881a93c5397-repair",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "requests": 11,
+  "tokens": {
+   "long": {
+    "input": 10,
+    "cache_write": 11345,
+    "cache_read": 523590,
+    "output": 1559
+   },
+   "standard": {
+    "input": 12,
+    "cache_write": 69476,
+    "cache_read": 438852,
+    "output": 8087
+   }
+  }
+ },
+ {
+  "line": "model_swap",
+  "agent": "repair",
+  "candidate": "click-table--repair-sonnet",
+  "id": "d949ba9c1ce3ef86-repair",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "requests": 10,
+  "tokens": {
+   "long": {
+    "input": 18,
+    "cache_write": 49128,
+    "cache_read": 836486,
+    "output": 6156
+   },
+   "standard": {
+    "input": 4,
+    "cache_write": 41646,
+    "cache_read": 90256,
+    "output": 189
+   }
+  }
+ },
+ {
+  "line": "model_swap",
+  "agent": "repair",
+  "candidate": "click-table--repair-haiku",
+  "id": "e12bd615e155a960-repair",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "requests": 11,
+  "tokens": {
+   "long": {
+    "input": 18,
+    "cache_write": 60698,
+    "cache_read": 1027008,
+    "output": 15194
+   },
+   "standard": {
+    "input": 4,
+    "cache_write": 43017,
+    "cache_read": 90291,
+    "output": 755
+   }
+  }
+ },
+ {
+  "line": "model_swap",
+  "agent": "breaker",
+  "candidate": "click-table--breaker-sonnet",
+  "id": "efcca8adbdac477f-breaker",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "requests": 37,
+  "tokens": {
+   "standard": {
+    "input": 76,
+    "cache_write": 96525,
+    "cache_read": 3091924,
+    "output": 12813
+   }
+  }
+ },
+ {
+  "line": "model_swap",
+  "agent": "breaker",
+  "candidate": "click-keyvalue--breaker-sonnet",
+  "id": "f303f7ab4be41c87-breaker",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "requests": 32,
+  "tokens": {
+   "standard": {
+    "input": 66,
+    "cache_write": 97667,
+    "cache_read": 2712790,
+    "output": 11458
+   }
+  }
+ },
+ {
+  "line": "model_swap",
+  "agent": "breaker",
+  "candidate": "click-table--breaker-haiku",
+  "id": "f4dd225594bc502d-breaker",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "requests": 35,
+  "tokens": {
+   "long": {
+    "input": 58,
+    "cache_write": 30250,
+    "cache_read": 3272923,
+    "output": 15203
+   },
+   "standard": {
+    "input": 12,
+    "cache_write": 98158,
+    "cache_read": 382122,
+    "output": 19222
+   }
+  }
+ },
+ {
+  "line": "model_swap",
+  "agent": "breaker",
+  "candidate": "click-default-from--breaker-haiku",
+  "id": "f79bb8cf2df9eda0-breaker",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "requests": 27,
+  "tokens": {
+   "long": {
+    "input": 6,
+    "cache_write": 2236,
+    "cache_read": 301768,
+    "output": 1429
+   },
+   "standard": {
+    "input": 48,
+    "cache_write": 99684,
+    "cache_read": 2082319,
+    "output": 13897
+   }
+  }
+ },
+ {
   "line": "zod",
   "agent": "ablator",
   "candidate": "zod-record-key-count",

@@ -11,7 +11,8 @@ text, no paths. `price` multiplies the counts by evidence/cost/prices.json.
     python tools/model_cost.py price --check               # exit 1 if stale
 
 evidence/cost/usage.json   token counts per request (written by extract)
-evidence/cost/cost.json    the priced result (written by price)
+evidence/cost/cost.json    the priced result (written by price); each repository
+                           under portability/ gets its own line in its own root
 
 Standard library only.
 """
@@ -140,13 +141,17 @@ def shipped(line: str) -> list[str]:
     return sorted(d.name for d in tasks.iterdir() if (d / "task.toml").exists())
 
 
+def row_usd(row: dict, prices: dict) -> float:
+    rates = prices["models"][row["model"]]
+    return sum(
+        usd(tokens, rates.get("long", rates) if t == "long" else rates)
+        for t, tokens in row["tokens"].items()
+    )
+
+
 def price(usage: list[dict], prices: dict) -> dict:
     def cost(row: dict) -> float:
-        rates = prices["models"][row["model"]]
-        return sum(
-            usd(tokens, rates.get("long", rates) if t == "long" else rates)
-            for t, tokens in row["tokens"].items()
-        )
+        return row_usd(row, prices)
 
     def by_kind(rows: list[dict]) -> dict:
         out: Counter = Counter()
@@ -234,12 +239,22 @@ def main(argv: list[str] | None = None) -> int:
         json.loads((COST / "usage.json").read_text()),
         json.loads((COST / "prices.json").read_text()),
     )
-    target = COST / "cost.json"
+    files = {COST / "cost.json": out}
+    for line in ("jsoncpp", "zod"):
+        files[ROOT / "portability" / line / "evidence/cost/cost.json"] = {
+            **{k: out[k] for k in ("what", "prices")},
+            "lines": {line: out["lines"][line]},
+        }
     if args.check:
-        stale = not target.exists() or json.loads(target.read_text()) != out
-        print("stale" if stale else "ok")
-        return int(stale)
-    _dump(target, out)
+        stale = [
+            f
+            for f, v in files.items()
+            if not f.exists() or json.loads(f.read_text()) != v
+        ]
+        print("stale: " + ", ".join(map(str, stale)) if stale else "ok")
+        return int(bool(stale))
+    for f, v in files.items():
+        _dump(f, v)
     for line, v in out["lines"].items():
         print(line, v["forge_usd"], v["usd_per_shipped_task"], v["calibration_usd"])
     return 0
