@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T09:42:07+00:00",
+ "generated_at": "2026-12-17T10:23:27+00:00",
  "tasks_without_candidate_record": [],
  "headline": {
   "tasks_shipped": {
@@ -88,6 +88,13 @@
    "display": "not measured",
    "source": [
     "evidence/ledger_index.json"
+   ]
+  },
+  "list_cost_usd_per_shipped_task": {
+   "value": 51.84,
+   "display": "$51.84",
+   "source": [
+    "evidence/cost/cost.json"
    ]
   },
   "model_calls": {

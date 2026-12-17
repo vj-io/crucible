@@ -265,28 +265,30 @@ What this means, stated plainly:
   working copy on the host (`crucible/agents/workdir.py`). Scoring never
   does: every gate runs in the Docker sandbox. Running `./crucible-test` in
   the verifier image with the network off would close this.
-- The ledger records each call: agent, model, seconds and the tokens the host
-  reported where it reported them. `make replay` reproduces the packages from
-  the ledger with no model.
+- The ledger records each call: agent, model and seconds. `make replay`
+  reproduces the packages from the ledger with no model.
+- The bridge returns no cost. `tools/model_cost.py` rebuilds it afterwards from
+  the token counts in the host's own transcripts, which are copied without
+  their text into `evidence/cost/usage.json`.
 
 Ledger totals (from `evidence/ledger_index.json`):
 
 <!-- crucible:numbers:start ledger -->
-| Agent | Calls | Input tokens | Output tokens | Seconds |
-| --- | --- | --- | --- | --- |
-| ablator | 29 | not measured yet | not measured yet | 6226 |
-| breaker | 24 | not measured yet | not measured yet | 16396 |
-| calibration | 36 | not measured yet | not measured yet | 4889 |
-| judge | 34 | not measured yet | not measured yet | 4170 |
-| repair | 29 | not measured yet | not measured yet | 8892 |
-| setter | 8 | not measured yet | not measured yet | 2917 |
-| solver | 22 | not measured yet | not measured yet | 2334 |
+| Agent | Calls | Seconds |
+| --- | --- | --- |
+| ablator | 29 | 6226 |
+| breaker | 24 | 16396 |
+| calibration | 36 | 4889 |
+| judge | 34 | 4170 |
+| repair | 29 | 8892 |
+| setter | 8 | 2917 |
+| solver | 22 | 2334 |
 
-| Model | Calls | Input tokens | Output tokens | Seconds |
-| --- | --- | --- | --- | --- |
-| claude-haiku-5-5 | 18 | not measured yet | not measured yet | 2731 |
-| claude-opus-5-5 | 95 | not measured yet | not measured yet | 32374 |
-| claude-sonnet-5-5 | 69 | not measured yet | not measured yet | 10717 |
+| Model | Calls | Seconds |
+| --- | --- | --- |
+| claude-haiku-5-5 | 18 | 2731 |
+| claude-opus-5-5 | 95 | 32374 |
+| claude-sonnet-5-5 | 69 | 10717 |
 <!-- crucible:numbers:end -->
 
 ### Build tools
@@ -444,6 +446,7 @@ Tasks (from `portability/<repo>/evidence/summary.json`):
 | Highest wrong-patch reward | 1.00 | 0.97 |
 | Tamper probes blocked, G9 | 36 of 36 | 24 of 24 |
 | Second solutions at 1.0 | 6 (in 6 of 6 tasks) | 3 (in 3 of 4 tasks) |
+| Model cost per shipped task, list price | $35.01 | $51.84 |
 | Dashboard | [jsoncpp dashboard](portability/jsoncpp/report/index.html) | [zod dashboard](portability/zod/report/index.html) |
 | Output root | `portability/jsoncpp/` | `portability/zod/` |
 <!-- crucible:numbers:end -->
@@ -537,5 +540,5 @@ What this does and does not show:
 Headline measures with no value in `evidence/summary.json`, generated:
 
 <!-- crucible:numbers:start unmeasured -->
-Not measured in this run: Model cost per shipped task.
+Every headline measure has a value.
 <!-- crucible:numbers:end -->

@@ -19,6 +19,10 @@ unmeasured, it never raises.
   CLI reports one), ``usage`` (``input_tokens``, ``output_tokens``,
   ``cost_usd``/``total_cost_usd``) and ``seconds`` or ``duration_ms``, at the
   top level or under ``output``.
+* ``evidence/cost/cost.json``: the list-price cost ``tools/model_cost.py``
+  rebuilt from the host's token counts; ``lines.<repo>`` is this root's.
+* ``evidence/model_swap.json``: the same attacks scored on every draft of the
+  tests (``experiments/model_swap``); only click has one.
 """
 
 from __future__ import annotations
@@ -668,8 +672,20 @@ def certificate(dirs: Dirs, rec: dict, cfg, models_by_agent: dict) -> Certificat
 # ------------------------------------------------------------------- headline
 
 
+def list_cost(dirs: Dirs, repo: str) -> dict | None:
+    """This repository's line of the list-price cost, with its price source."""
+    c = _json(dirs.evidence / "cost" / "cost.json") or {}
+    line = (c.get("lines") or {}).get(repo)
+    return {**line, "what": c.get("what"), "prices": c.get("prices")} if line else None
+
+
 def build_summary(
-    dirs: Dirs, recs: list[dict], funnel: dict, ledger: dict, calibrated: dict
+    dirs: Dirs,
+    recs: list[dict],
+    funnel: dict,
+    ledger: dict,
+    calibrated: dict,
+    cost: dict | None = None,
 ) -> dict:
     shipped = len(recs)
     wrong = [e for r in recs for e in r["wrong"]]
@@ -772,6 +788,12 @@ def build_summary(
             allin["cost_usd"],
             f"${allin['cost_usd']:.2f}" if allin["cost_usd"] is not None else nm,
             "evidence/ledger_index.json",
+        ),
+        # Never billed: list prices times the host's token counts.
+        "list_cost_usd_per_shipped_task": item(
+            cost and cost["usd_per_shipped_task"],
+            f"${cost['usd_per_shipped_task']:.2f}" if cost else nm,
+            "evidence/cost/cost.json",
         ),
         "model_calls": item(
             total["calls"],
@@ -893,6 +915,8 @@ def dashboard_data(dirs: Dirs, cfg, recs, summary, funnel, ledger) -> dict:
         "cross_task": _json(dirs.evidence / "set" / "cross_task.json"),
         "variation": _json(dirs.evidence / "set" / "variation.json"),
         "ledger": {k: v for k, v in ledger.items() if k != "calls"},
+        "cost": list_cost(dirs, cfg.repo),
+        "drafts": _json(dirs.evidence / "model_swap.json"),
         "replay": replay,
         "groups": {g: g for _, _, g in STATIONS},
     }
@@ -944,7 +968,9 @@ def report(dirs: Dirs, cfg=None, ledger_dir: Path | None = None) -> dict:
         models[agent] = sorted({r["model"] for r in rows if r["agent"] == agent})
     certs = [certificate(dirs, r, cfg, models) for r in recs]
     calibrated = calibrate.total([c.solve_rates for c in certs])
-    summary = build_summary(dirs, recs, funnel, index, calibrated)
+    summary = build_summary(
+        dirs, recs, funnel, index, calibrated, list_cost(dirs, cfg.repo)
+    )
     ev = dirs.evidence
     if (dirs.work / "plan.json").is_file():
         (ev / "set").mkdir(parents=True, exist_ok=True)

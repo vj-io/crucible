@@ -89,7 +89,7 @@
     tile("Rejected candidates", S.candidates_rejected, "#ffd300");
     tile("Agent solve rate", S.agent_solve_rate, "#9b0058");
     tile("Model-call seconds per task", S.model_call_seconds_per_shipped_task, "#00782a");
-    tile("Cost per shipped task", S.cost_usd_per_shipped_task, "#00782a");
+    tile("List-price cost per task", S.list_cost_usd_per_shipped_task, "#00782a");
   })();
 
   /* ------------------------------------------------------------ line */
@@ -348,19 +348,67 @@
     : h("p", {}, "No candidate was rejected in this tree."));
   if (F.unfinished) $("rej").appendChild(h("p", { text: F.unfinished + " planned candidate" + (F.unfinished === 1 ? "" : "s") + " neither shipped nor rejected (not finished)." }));
 
+  /* ------------------------------------------------------- the drafts */
+  (function drafts() {
+    var R = D.drafts && D.drafts.rounds, box = $("draftbox");
+    if (!R) { $("drafts").remove(); return; }
+    var names = { v0: "First draft", v1: "After repair 1", v2: "After repair 2", v3: "Shipped" };
+    var keys = Object.keys(names);
+    var lines = [["all_attacks", "All attacks", "#0098d4"], ["unseen_attacks", "Attacks no repair saw", "#e32017"]];
+    box.appendChild(h("p", { "class": "lead", text: "Every attack on these tasks, scored again on each draft of the hidden tests. The red line counts only the " +
+      R.v0.unseen_attacks.of + " wrong patches that other models wrote for this check; no repair ever saw them." }));
+    var W = 720, H = 300, L = 48, T = 16, B = 36, RR = 190;
+    var x = function (i) { return L + i * (W - L - RR) / 3; }, y = function (r) { return T + (1 - r) * (H - T - B); };
+    var g = svg("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Share of wrong patches rejected, per draft; the table below holds the numbers", style: "max-width:760px;width:100%;height:auto;display:block" });
+    function label(tx, ty, s, a, w) { var t = svg("text", { x: tx, y: ty, "text-anchor": a || "start", "font-size": 13, fill: "#1c1c1c", "font-weight": w || 400 }); t.textContent = s; g.appendChild(t); }
+    [0, 0.5, 1].forEach(function (r) { g.appendChild(svg("line", { x1: L, x2: W - RR, y1: y(r), y2: y(r), stroke: "#d9d9d9" })); label(L - 8, y(r) + 4, r * 100 + "%", "end"); });
+    keys.forEach(function (k, i) { label(x(i), H - 12, names[k], "middle"); });
+    var pct = function (v) { return Math.round(v.rate * 100) + "%"; };
+    var ends = lines.map(function (l) { return y(R.v3[l[0]].rate); });
+    if (Math.abs(ends[0] - ends[1]) < 18) ends[1] = ends[0] + 18;
+    lines.forEach(function (l, n) {
+      g.appendChild(svg("polyline", { points: keys.map(function (k, i) { return x(i) + "," + y(R[k][l[0]].rate); }).join(" "), fill: "none", stroke: l[2], "stroke-width": 3 }));
+      keys.forEach(function (k, i) {
+        var v = R[k][l[0]], c = svg("circle", { cx: x(i), cy: y(v.rate), r: 6, fill: "#fff", stroke: l[2], "stroke-width": 4 }), t = svg("title");
+        t.textContent = names[k] + ", " + l[1].toLowerCase() + ": " + v.caught + " of " + v.of + " rejected";
+        c.appendChild(t); g.appendChild(c);
+      });
+      label(x(3) + 14, ends[n] + 4, l[1] + " " + pct(R.v3[l[0]]), "start", 700);
+    });
+    box.appendChild(g);
+    var ok = function (v) { return v.caught + " of " + v.of + " (" + pct(v) + ")"; };
+    var tasks = D.drafts.rounds_by_task;
+    box.appendChild(table(["Wrong patches rejected"].concat(keys.map(function (k) { return names[k]; })),
+      lines.map(function (l) { return [l[1]].concat(keys.map(function (k) { return ok(R[k][l[0]]); })); })
+        .concat(Object.keys(tasks).map(function (t) { return [h("code", { text: t })].concat(keys.map(function (k) { return tasks[t][k][0] + " of " + tasks[t][k][1]; })); })),
+      { caption: "Wrong patches rejected by each draft of the tests", num: [1, 2, 3, 4], rowHeader: true }));
+    box.appendChild(h("p", { text: "The first draft's rate is low by construction: each attacker could read and run it. Compare the later drafts with each other." }));
+  })();
+
   /* ------------------------------------------------------------- cost */
   (function cost() {
-    var L = D.ledger, box = $("costs");
-    function row(name, t) { return [name, fmt(t.calls, 0), fmt(t.input_tokens, 0), fmt(t.output_tokens, 0), t.cost_usd === null ? NM : "$" + t.cost_usd.toFixed(2), t.seconds === null ? NM : Math.round(t.seconds) + " s"]; }
-    var head = ["", "Calls", "Input tokens", "Output tokens", "Cost", "Time"];
-    var o = { num: [1, 2, 3, 4, 5], rowHeader: true };
+    var L = D.ledger, C = D.cost, box = $("costs");
     if (!L || !L.totals.calls) { box.appendChild(h("p", {}, nm("No ledger records found"))); return; }
-    function sect(title, obj) { box.appendChild(h("h3", { text: title })); box.appendChild(table([title === "By agent" ? "Agent" : title === "By model" ? "Model" : "Task"].concat(head.slice(1)), Object.keys(obj).map(function (k) { return row(k, obj[k]); }), Object.assign({ caption: title }, o))); }
-    sect("By agent", L.per_agent); sect("By model", L.per_model); sect("Per shipped task", L.per_shipped_task);
-    box.appendChild(h("h3", { text: "What a shipped task costs" }));
-    box.appendChild(table(["", "Calls", "Input tokens", "Output tokens", "Cost", "Time"], [
-      row("Rejected candidates", L.rejected_candidates), row("All calls", L.totals),
-      row("All calls per shipped task", L.all_in_per_shipped_task)], Object.assign({ caption: "Price of a shipped task, rejected candidates included" }, o)));
+    if (C) {
+      var usd = function (v) { return "$" + v.toFixed(2); };
+      box.appendChild(h("p", { "class": "lead", text: C.what + " Prices: " + C.prices.source + ", read " + C.prices.read_on + "." }));
+      var roles = Object.keys(C.by_agent).sort(function (a, b) { return C.by_agent[b].usd - C.by_agent[a].usd; });
+      box.appendChild(h("h3", { text: "List price by role" }));
+      box.appendChild(table(["Role", "Share", "Agent runs", "List price"], roles.map(function (k) {
+        var v = C.by_agent[k], s = Math.round(100 * v.usd / C.forge_usd) + "%";
+        return [k, h("span", {}, h("span", { "class": "bar" }, h("i", { style: "width:" + s })), s), String(v.agent_runs), usd(v.usd)];
+      }).concat([["All roles", "", String(C.agent_runs), usd(C.forge_usd)],
+        ["Per shipped task, rejected candidates included", "", "", usd(C.usd_per_shipped_task)]]
+        .concat(C.calibration_usd ? [["Difficulty calibration (optional, not in the totals)", "", "", usd(C.calibration_usd)]] : [])),
+        { caption: "List price by role", num: [2, 3], rowHeader: true }));
+    }
+    function sect(title, obj) {
+      box.appendChild(h("h3", { text: "Calls and time " + title }));
+      box.appendChild(table(["", "Calls", "Time"], Object.keys(obj).map(function (k) { return [k, fmt(obj[k].calls, 1), obj[k].seconds === null ? NM : Math.round(obj[k].seconds / 60) + " min"]; }),
+        { caption: "Calls and time " + title, num: [1, 2], rowHeader: true }));
+    }
+    sect("by role", L.per_agent); sect("by model", L.per_model);
+    sect("per shipped task", Object.assign({}, L.per_shipped_task, { "Rejected candidates": L.rejected_candidates, "All calls": L.totals, "All calls per shipped task": L.all_in_per_shipped_task }));
   })();
 
   /* -------------------------------------------------------- reproduce */

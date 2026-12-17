@@ -62,7 +62,10 @@ HEADLINE_LABELS = [
         "model_call_hours_per_shipped_task",
         "Model-call time per shipped task, summed over parallel calls",
     ),
-    ("cost_usd_per_shipped_task", "Model cost per shipped task"),
+    (
+        "list_cost_usd_per_shipped_task",
+        "Model cost per shipped task at list price, rejected candidates included",
+    ),
 ]
 
 
@@ -291,6 +294,7 @@ PORTABILITY_ROWS = [
     ("highest_wrong_patch_reward", "Highest wrong-patch reward"),
     ("tamper_probes_blocked", "Tamper probes blocked, G9"),
     ("second_solutions_at_1_0", "Second solutions at 1.0"),
+    ("list_cost_usd_per_shipped_task", "Model cost per shipped task, list price"),
 ]
 
 
@@ -342,25 +346,125 @@ def ledger(root: Path) -> str:
     if not isinstance(idx, dict):
         return f"Model calls: {NM}.\n"
 
-    def row(k, v):
-        return [
-            k,
-            v.get("calls"),
-            v.get("input_tokens"),
-            v.get("output_tokens"),
-            None if v.get("seconds") is None else f"{v['seconds']:.0f}",
-        ]
-
+    cols = [("Calls", "calls"), ("Input tokens", "input_tokens")]
+    cols += [("Output tokens", "output_tokens"), ("Seconds", "seconds")]
     out = ""
     for title, key in (("Agent", "per_agent"), ("Model", "per_model")):
-        out += (
-            _table(
-                [title, "Calls", "Input tokens", "Output tokens", "Seconds"],
-                [row(k, v) for k, v in (idx.get(key) or {}).items()],
-            )
-            + "\n"
-        )
+        got = idx.get(key) or {}
+        # A column the host never reported is left out: evidence/cost has it.
+        use = [c for c in cols if any(v.get(c[1]) is not None for v in got.values())]
+        rows = [
+            [k, *(None if v.get(f) is None else f"{v[f]:.0f}" for _, f in use)]
+            for k, v in got.items()
+        ]
+        out += _table([title, *(name for name, _ in use)], rows) + "\n"
     return out.rstrip("\n") + "\n"
+
+
+def cost(root: Path) -> str:
+    """List price by role and by token kind, one column per repository."""
+    c = _json(root / "evidence" / "cost" / "cost.json")
+    if not isinstance(c, dict):
+        return f"List-price cost: {NM}.\n"
+    lines = c["lines"]
+
+    def usd(v):
+        return f"${v:.2f}"
+
+    def part(name, get):
+        return [name, *(usd(get(v)) for v in lines.values())]
+
+    roles = sorted(
+        lines["click"]["by_agent"], key=lambda a: -lines["click"]["by_agent"][a]["usd"]
+    )
+    rows = [
+        part(a, lambda v, a=a: v["by_agent"].get(a, {"usd": 0})["usd"]) for a in roles
+    ]
+    rows += [
+        part("**All model calls**", lambda v: v["forge_usd"]),
+        ["Tasks shipped", *(v["tasks_shipped"] for v in lines.values())],
+        part("**Per shipped task**", lambda v: v["usd_per_shipped_task"]),
+        [
+            "Difficulty calibration (optional, not included above)",
+            *(
+                usd(v["calibration_usd"]) if v["calibration_usd"] else "not run"
+                for v in lines.values()
+            ),
+        ],
+    ]
+    every = c["all_lines"]
+    return (
+        _table(["Role", *lines], rows)
+        + f"\nAll three: {usd(every['forge_usd'])} for {every['tasks_shipped']} tasks, "
+        f"{usd(every['usd_per_shipped_task'])} each. {c['what']} Prices: "
+        f"{c['prices']['source']}, read {c['prices']['read_on']}.\n"
+    )
+
+
+ARMS = {"opus": "Opus 5.5", "sonnet": "Sonnet 5.5", "haiku": "Haiku 5.5"}
+DRAFTS = {
+    "v0": "First draft",
+    "v1": "After repair 1",
+    "v2": "After repair 2",
+    "v3": "Shipped",
+}
+
+
+def _of(v: dict) -> str:
+    return f"{v['caught']} of {v['of']} ({v['rate']:.0%})"
+
+
+def drafts(root: Path) -> str:
+    """The same attacks scored on every draft of the hidden tests."""
+    m = _json(root / "evidence" / "model_swap.json")
+    if not isinstance(m, dict):
+        return f"Wrong patches rejected per draft: {NM}.\n"
+    r = m["rounds"]
+    return _table(
+        ["Draft of the hidden tests", "All attacks", "Attacks no repair ever saw"],
+        [
+            [name, _of(r[v]["all_attacks"]), _of(r[v]["unseen_attacks"])]
+            for v, name in DRAFTS.items()
+        ],
+    )
+
+
+def models(root: Path) -> str:
+    """The same two jobs on three models (experiments/model_swap)."""
+    m = _json(root / "evidence" / "model_swap.json")
+    if not isinstance(m, dict):
+        return f"Model comparison: {NM}.\n"
+    n = len(m["tasks"])
+    b, r = m["breaker"], m["repair"]
+    return (
+        _table(
+            [f"Attack job, {n} tasks", *(ARMS[a] for a in b)],
+            [
+                ["Wrong patches written", *(v["patches"] for v in b.values())],
+                ["Confirmed holes found", *(v["confirmed"] for v in b.values())],
+                ["List price", *(f"${v['usd']:.2f}" for v in b.values())],
+            ],
+        )
+        + "\n"
+        + _table(
+            [f"Repair job, {n} tasks", *(ARMS[a] for a in r)],
+            [
+                ["Known holes closed", *(_of(v["known_holes"]) for v in r.values())],
+                ["Unseen attacks caught", *(_of(v["unseen"]) for v in r.values())],
+                [
+                    "Correct solutions still accepted",
+                    *(
+                        f"{v['correct_accepted']['accepted']} of {v['correct_accepted']['of']}"
+                        for v in r.values()
+                    ),
+                ],
+                ["List price", *(f"${v['usd']:.2f}" for v in r.values())],
+            ],
+        )
+        + "\nBy the rule committed before the calls ran, the cheapest acceptable model is "
+        + " and ".join(f"{ARMS[a]} for {role}" for role, a in m["recommended"].items())
+        + ".\n"
+    )
 
 
 def _declared_rows(tasks_dir: Path) -> list[list]:
@@ -542,6 +646,9 @@ BLOCKS = {
     "baselines": baselines,
     "portability": portability,
     "ledger": ledger,
+    "cost": cost,
+    "drafts": drafts,
+    "models": models,
 }
 
 

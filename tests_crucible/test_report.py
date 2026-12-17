@@ -262,6 +262,27 @@ def test_ledger_index_prices_rejected_candidates_into_the_shipped_tasks(tmp_path
     assert idx["per_agent"]["setter"]["calls"] == 3
 
 
+def test_list_price_comes_from_the_cost_file_of_this_repository(tmp_path):
+    dirs = build_tree(tmp_path)
+    line = {
+        "usd_per_shipped_task": 12.345,
+        "forge_usd": 24.69,
+        "calibration_usd": 0,
+        "agent_runs": 2,
+        "by_agent": {"setter": {"agent_runs": 2, "usd": 24.69}},
+    }
+    f = dirs.evidence / "cost" / "cost.json"
+    f.parent.mkdir(parents=True)
+    data = {"what": "w", "prices": {"source": "s", "read_on": "d"}}
+    f.write_text(json.dumps({**data, "lines": {"other": line}}))
+    s = report(dirs, _cfg(), tmp_path / "ledger")
+    assert s["list_cost_usd_per_shipped_task"]["display"] == "not measured"
+    f.write_text(json.dumps({**data, "lines": {_cfg().repo: line}}))
+    s = report(dirs, _cfg(), tmp_path / "ledger")
+    assert s["list_cost_usd_per_shipped_task"]["display"] == "$12.35"
+    assert s["cost_usd_per_shipped_task"]["value"] == 1.0  # the ledger's own
+
+
 def test_missing_inputs_are_not_measured_not_guessed(tmp_path):
     dirs = build_tree(tmp_path)
     shutil.rmtree(tmp_path / "ledger")

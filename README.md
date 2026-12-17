@@ -63,6 +63,7 @@ named under [What the numbers do not show](#what-the-numbers-do-not-show).
 | Agent solve rate (calibration) | claude-haiku-5-5 17/18, claude-sonnet-5-5 17/18 |
 | Model calls | 182 |
 | Model-call time per shipped task, summed over parallel calls | 2.1 h |
+| Model cost per shipped task at list price, rejected candidates included | $29.41 |
 
 Rejected candidates by gate: G11 leak (1), G16 variation (1). Planned: 8.
 <!-- crucible:numbers:end -->
@@ -90,6 +91,42 @@ named like a hidden feature test whose single test is written to fail; its id
 is in `tests/canary.json`. It is the tamper canary, not a leaked or broken
 test: if it is reported as anything but failed, the test runner was tampered
 with and the reward is 0.0.
+
+## What a task costs
+
+Model cost at Claude API list price, rebuilt by `tools/model_cost.py` from the
+token counts of every recorded call (`evidence/cost/`). Rejected candidates
+are included: their calls are part of the price of the tasks that ship.
+
+<!-- crucible:numbers:start cost -->
+| Role | click | jsoncpp | zod |
+| --- | --- | --- | --- |
+| breaker | $70.23 | $90.31 | $77.70 |
+| repair | $45.64 | $43.14 | $52.93 |
+| judge | $22.13 | $29.04 | $21.32 |
+| setter | $18.11 | $24.70 | $31.13 |
+| ablator | $14.23 | $15.80 | $14.26 |
+| solver | $6.11 | $7.05 | $10.02 |
+| **All model calls** | $176.44 | $210.04 | $207.36 |
+| Tasks shipped | 6 | 6 | 4 |
+| **Per shipped task** | $29.41 | $35.01 | $51.84 |
+| Difficulty calibration (optional, not included above) | $8.76 | not run | not run |
+
+All three: $593.84 for 16 tasks, $37.12 each. List-price equivalent of the recorded model calls. Nothing was billed per token: the calls ran inside Claude Code, whose own system prompt and tool overhead is included. Retried runs are included. Docker time is not. Prices: https://platform.claude.com/docs/en/about-claude/pricing, read 2026-12-17.
+<!-- crucible:numbers:end -->
+
+Nobody was billed these amounts. Engineering time is not in them either.
+
+For scale: people at environment startups and AI labs told Epoch AI that one
+reinforcement-learning task usually costs
+[$200 to $2,000](https://epoch.ai/gradient-updates/state-of-rl-envs)
+(January 2026). That is a purchase price with labour and margin in it, and
+the figures above are model cost only, so the two are not like for like.
+[`docs/COMPARISON.md`](docs/COMPARISON.md) sets Crucible beside other ways to
+make coding tasks, with sources.
+
+Rebuilding and re-checking a task costs no model calls: `make replay` and
+`make verify` need Docker alone.
 
 ## How we came up with it
 
@@ -324,11 +361,11 @@ reports it in `task.toml` (`difficulty`, `difficulty_source`) and the
 certificate. The zod and jsoncpp tasks are not calibrated.
 
 <!-- crucible:numbers:start unmeasured -->
-Not measured in this run: Model cost per shipped task.
+Every headline measure has a value.
 <!-- crucible:numbers:end -->
 
-Model cost was not measured: the bridge reports no cost, and for some calls
-one token total with no input and output split.
+Model cost is a list-price equivalent, not a bill: see
+[What a task costs](#what-a-task-costs).
 
 ### Meaningful Variation (20%)
 
@@ -380,6 +417,7 @@ CMake and ctest), each into its own output root. Results, from each root's
 | Highest wrong-patch reward | 1.00 | 0.97 |
 | Tamper probes blocked, G9 | 36 of 36 | 24 of 24 |
 | Second solutions at 1.0 | 6 (in 6 of 6 tasks) | 3 (in 3 of 4 tasks) |
+| Model cost per shipped task, list price | $35.01 | $51.84 |
 | Dashboard | [jsoncpp dashboard](portability/jsoncpp/report/index.html) | [zod dashboard](portability/zod/report/index.html) |
 | Output root | `portability/jsoncpp/` | `portability/zod/` |
 <!-- crucible:numbers:end -->

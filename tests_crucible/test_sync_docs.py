@@ -122,9 +122,34 @@ def test_fixture_summary_fills_blocks(tree: Path):
     assert "| Pinned commit | `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` |" in tech
     # a value the fixture lacks is not invented: it leaves the headline table
     # and is named in the limits text instead
-    assert "| Model cost per shipped task" not in readme
+    assert "| Model cost per shipped task at list price" not in readme
     (line,) = [ln for ln in readme.splitlines() if ln.startswith("Not measured")]
     assert "Model cost per shipped task" in line and "Tasks shipped" not in line
+
+
+def test_model_comparison_blocks(tree: Path):
+    of = lambda k, n: {"caught": k, "of": n, "rate": k / n}  # noqa: E731
+    assert "not measured" in sync.models(tree) + sync.drafts(tree) + sync.cost(tree)
+    arm = {"known_holes": of(8, 10), "unseen": of(30, 40), "usd": 2.0}
+    arm["correct_accepted"] = {"accepted": 5, "of": 6}
+    _w(
+        tree / "evidence" / "model_swap.json",
+        {
+            "tasks": ["a", "b"],
+            "breaker": {"opus": {"patches": 9, "confirmed": 7, "usd": 1.5}},
+            "repair": {"opus": arm, "haiku": arm},
+            "recommended": {"repair": "haiku", "breaker": "opus"},
+            "rounds": {
+                v: {"all_attacks": of(i, 4), "unseen_attacks": of(1, 4)}
+                for i, v in enumerate(("v0", "v1", "v2", "v3"))
+            },
+        },
+    )
+    assert "| Shipped | 3 of 4 (75%) | 1 of 4 (25%) |" in sync.drafts(tree)
+    text = sync.models(tree)
+    assert "| Confirmed holes found | 7 |" in text
+    assert "| Unseen attacks caught | 30 of 40 (75%) | 30 of 40 (75%) |" in text
+    assert "Haiku 5.5 for repair and Opus 5.5 for breaker" in text
 
 
 def test_portability_rows_come_from_each_output_root(tree: Path):
