@@ -36,56 +36,62 @@ A breaker agent writes wrong but plausible code, and each must fail a test.
 00:01:00.210 --> 00:01:03.440
 Tamper probes try to fake a pass, and must score zero.
 
-00:01:03.520 --> 00:01:10.800
+00:01:03.520 --> 00:01:10.950
 And a blind solver, Claude Sonnet, sees only the repository and the instruction; its code must score 1.0.
 
-00:01:10.880 --> 00:01:16.480
-That gate is optional: click-unique came in just under 1.0, and shipped with the failure declared.
-
-00:01:16.560 --> 00:01:22.150
+00:01:11.030 --> 00:01:16.620
 When a gate fails, a repair agent tightens the tests or the instruction, and the gates run again.
 
-00:01:22.230 --> 00:01:29.660
+00:01:16.700 --> 00:01:24.130
 Every first draft let a wrong patch through. The repairs saw them, and the final tests score each one below 1.0.
 
-00:01:29.740 --> 00:01:38.440
+00:01:24.210 --> 00:01:26.710
+Does a repair help against attacks it never saw?
+
+00:01:26.790 --> 00:01:34.630
+On a separate set of wrong patches, the tests reject 79% after one repair, and 90% when the task ships.
+
+00:01:34.710 --> 00:01:43.410
 A reviewer found a hole: a patch that made every failing test report a pass, except tests named canary, scored 1.0 under Harbor.
 
-00:01:38.520 --> 00:01:43.840
+00:01:43.490 --> 00:01:48.810
 The fix names the canary like a feature test, and closes the hidden lists to the test process.
 
-00:01:43.920 --> 00:01:48.750
-Against the verifier from before the fix, probes t7 to t9 score 1.0.
+00:01:48.890 --> 00:01:52.670
+On the old verifier, probes t7 to t9 score 1.0.
 
-00:01:48.830 --> 00:01:51.830
-Against the verifier now, all nine score zero.
+00:01:52.750 --> 00:01:55.000
+On the new one, all nine score zero.
 
-00:01:51.910 --> 00:01:57.230
+00:01:55.080 --> 00:02:00.400
 Harbor's own commands agree: on one click task, the empty agent, nop, scores zero.
 
-00:01:57.310 --> 00:02:01.850
+00:02:00.480 --> 00:02:05.020
 And with the reference solution, oracle, the same task scores one point zero.
 
-00:02:01.930 --> 00:02:10.470
+00:02:05.100 --> 00:02:13.640
 The same pipeline now runs on three repositories: click in Python, zod in TypeScript, and jsoncpp in C++.
 
-00:02:10.550 --> 00:02:18.150
-Same gates, and a reason for every task turned away. The submission stays click only: the rules ask for one repository.
+00:02:13.720 --> 00:02:16.940
+Same gates, and a reason for every task turned away.
 
-00:02:18.230 --> 00:02:22.770
-Harbor's own commands agree there too: the empty agent, nop, scores zero,
+00:02:17.020 --> 00:02:23.840
+At list price, the model calls cost about $29 per shipped click task, rejected candidates included.
 
-00:02:22.850 --> 00:02:27.880
-And with the reference solution, oracle, a certified task scores 1.0.
+00:02:23.920 --> 00:02:26.270
+Two thirds of that buys attack and repair.
 
-00:02:27.960 --> 00:02:32.890
+00:02:26.350 --> 00:02:34.800
+On the same jobs, a rule we fixed first keeps Opus to attack and moves repair to Sonnet: about $23 a task, by estimate.
+
+00:02:34.880 --> 00:02:39.810
 Anyone can re-check the submission. Make verify needs only Docker, and no keys.
 
-00:02:32.970 --> 00:02:40.390
-It checks every package hash and re-runs the executable gates; the rest, such as the judge, keep their recorded results.
+00:02:39.890 --> 00:02:46.810
+It checks every hash and re-runs the executable gates; the rest, such as the judge, keep their recorded results.
 
-00:02:40.470 --> 00:02:43.430
+00:02:46.890 --> 00:02:49.850
 Every row passes, and so does the cross-task check.
 
-00:02:43.630 --> 00:02:46.360
+00:02:50.050 --> 00:02:52.780
 It's not about the task. It's about the factory.

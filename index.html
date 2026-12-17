@@ -37,6 +37,8 @@
   ol.steps span { color: var(--muted); font-size: 15px; }
   .tablewrap { overflow-x: auto; }
   table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 15px; }
+  .fit table { min-width: 0; }
+  @media (max-width: 600px) { .fit table { font-size: 13px; } .fit th, .fit td { padding: 8px 5px; } .fit th { font-size: 11px; } }
   th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
   th { font-size: 13px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
   td.ok { color: var(--green); font-weight: 700; }
@@ -66,7 +68,7 @@
     Built for the Innodata AI Hackathon 2026, Track 1: Coding Task Factory.</p>
   <div class="cta">
     <a class="btn primary" href="try.html">▶ Try the interactive demo</a>
-    <a class="btn" href="#film">Watch the 2:49 film</a>
+    <a class="btn" href="#film">Watch the 2:55 film</a>
     <a class="btn" href="https://github.com/vj-io/crucible">Read the code</a>
   </div>
 
@@ -94,17 +96,29 @@
   <h2>Results</h2>
   <div class="tablewrap"><table><thead><tr><th>Repository</th><th>Tasks shipped</th><th>Wrong patches scoring 1.0</th><th>Harbor: nop 0.0 and oracle 1.0, 3 runs</th><th>Rebuilt byte-identical from the ledger</th><th>make verify</th></tr></thead><tbody><tr><td><a href="dashboard.html">click</a> <span class="note">Python</span></td><td>6 of 8 planned</td><td>0 of 350</td><td>6 of 6 tasks</td><td>6 of 6 packages</td><td class="ok">PASS</td></tr><tr><td><a href="dashboard-zod.html">zod</a> <span class="note">TypeScript</span></td><td>4 of 8 planned</td><td>0 of 199</td><td>4 of 4 tasks</td><td>4 of 4 packages</td><td class="ok">PASS</td></tr><tr><td><a href="dashboard-jsoncpp.html">jsoncpp</a> <span class="note">C++</span></td><td>6 of 8 planned</td><td>1 of 290</td><td>6 of 6 tasks</td><td>6 of 6 packages</td><td class="ok">PASS</td></tr></tbody></table></div>
   <p class="note">Generated from each repository's <code>evidence/summary.json</code>, <code>replay.json</code> and
-    <code>verify.json</code> at commit <code>f551665</code>. The submission ships the click tasks (the rules ask for one repository);
+    <code>verify.json</code> at commit <code>a291c7b</code>. The submission ships the click tasks (the rules ask for one repository);
     zod and jsoncpp show the same gates on TypeScript and C++. Known limits are listed in the
     <a href="https://github.com/vj-io/crucible#what-the-numbers-do-not-show">README</a>.</p>
 
-  <h2 id="film">The film (2:49)</h2>
+  <h2 id="improve">Repairs help against attacks they never saw</h2>
+  <p>Two other models wrote a separate set of wrong patches, and no repair agent was ever shown them.
+    We scored them on every draft of the hidden tests. <a href="dashboard.html#drafts">See it as a chart</a>.</p>
+  <div class="tablewrap fit"><table><thead><tr><th>Draft of the hidden tests</th><th>Attacks no repair ever saw</th><th>Attacks the repairs were shown</th></tr></thead><tbody><tr><td>First draft</td><td>aimed at this draft</td><td>54 of 290 (19%)</td></tr><tr><td>After repair 1</td><td>116 of 146 (79%)</td><td>132 of 290 (46%)</td></tr><tr><td>After repair 2</td><td>125 of 146 (86%)</td><td>213 of 290 (73%)</td></tr><tr><td>Shipped</td><td>132 of 146 (90%)</td><td>290 of 290 (100%)</td></tr></tbody></table></div><p class="note">Wrong patches rejected. An attacker can read and run the draft it attacks, so that draft&#x27;s own share is low by construction. The last column ends at 100% by construction too: a task ships only when every patch shown to its repairs is rejected.</p><p class="note"><b>92 of the unseen patches fooled the first draft. 14 still fool the shipped tests.</b> Claude Sonnet 5.5, shown only the instruction and the patch, judged all 14 of those wrong, so they are gaps that remain in the shipped tests.</p>
+
+  <h2 id="cost">What a task costs</h2>
+  <p>Model cost at Claude's public API price, from the tokens of every recorded call. Rejected candidates are included.
+    <a href="https://github.com/vj-io/crucible/blob/master/docs/COMPARISON.md">How this compares with other ways to get tasks</a>.</p>
+  <div class="tablewrap fit"><table><thead><tr><th>Role</th><th>click</th><th>jsoncpp</th><th>zod</th></tr></thead><tbody><tr><td>breaker</td><td>$70.23</td><td>$90.31</td><td>$77.70</td></tr><tr><td>repair</td><td>$45.64</td><td>$43.14</td><td>$52.93</td></tr><tr><td>judge</td><td>$22.13</td><td>$29.04</td><td>$21.32</td></tr><tr><td>setter</td><td>$18.11</td><td>$24.70</td><td>$31.13</td></tr><tr><td>ablator</td><td>$14.23</td><td>$15.80</td><td>$14.26</td></tr><tr><td>solver</td><td>$6.11</td><td>$7.05</td><td>$10.02</td></tr><tr><td><b>All model calls</b></td><td>$176.44</td><td>$210.04</td><td>$207.36</td></tr><tr><td>Tasks shipped</td><td>6</td><td>6</td><td>4</td></tr><tr><td><b>Per shipped task</b></td><td>$29.41</td><td>$35.01</td><td>$51.84</td></tr><tr><td>Difficulty calibration (optional, not included above)</td><td>$8.76</td><td>not run</td><td>not run</td></tr></tbody></table></div><p class="note">All three: $593.84 for 16 tasks, $37.12 each. List-price equivalent of the recorded model calls. Nothing was billed per token: the calls ran inside Claude Code, whose own system prompt and tool overhead is included. Retried runs are included. Docker time is not. Prices: <a href="https://platform.claude.com/docs/en/about-claude/pricing">https://platform.claude.com/docs/en/about-claude/pricing</a>, read 2026-12-17.</p>
+  <h3>The same jobs on cheaper models</h3>
+  <div class="tablewrap fit"><table><thead><tr><th>Attack job, 6 tasks</th><th>Opus 5.5</th><th>Sonnet 5.5</th><th>Haiku 5.5</th></tr></thead><tbody><tr><td>Wrong patches written</td><td>125</td><td>78</td><td>68</td></tr><tr><td>Confirmed holes found</td><td>78</td><td>62</td><td>30</td></tr><tr><td>Effort setting</td><td>xhigh</td><td>medium</td><td>medium</td></tr><tr><td>List price</td><td>$21.37</td><td>$3.84</td><td>$1.21</td></tr></tbody></table></div><div class="tablewrap fit"><table><thead><tr><th>Repair job, 6 tasks</th><th>Opus 5.5</th><th>Sonnet 5.5</th><th>Haiku 5.5</th></tr></thead><tbody><tr><td>Tasks whose repaired tests pass the basic checks</td><td>6 of 6</td><td>6 of 6</td><td>5 of 6</td></tr><tr><td>Known holes closed</td><td>78 of 78 (100%)</td><td>78 of 78 (100%)</td><td>62 of 78 (79%)</td></tr><tr><td>Unseen attacks caught</td><td>116 of 146 (79%)</td><td>110 of 146 (75%)</td><td>93 of 146 (64%)</td></tr><tr><td>Effort setting</td><td>xhigh</td><td>medium</td><td>medium</td></tr><tr><td>Correct solutions still accepted</td><td>39 of 39</td><td>39 of 39</td><td>32 of 39</td></tr><tr><td>List price</td><td>$9.44</td><td>$2.00</td><td>$0.56</td></tr></tbody></table></div><p class="note">A repaired test set that fails the basic checks (the correct solution must score 1.0) is credited with nothing. By the rule committed before the calls ran, the cheapest acceptable model is Opus 5.5 for breaker and Sonnet 5.5 for repair.</p><p class="note"><b>Estimated model cost with that set-up: $23.41 per shipped click task.</b> This is not a run: it scales each swapped role&#x27;s recorded spend by the price ratio above.</p>
+
+  <h2 id="film">The film (2:55)</h2>
   <video controls preload="metadata" poster="crucible-demo.jpg" playsinline>
     <source src="crucible-demo.mp4" type="video/mp4">
     <track src="crucible-demo.vtt" kind="captions" srclang="en" label="English">
     Your browser cannot play this video. <a href="crucible-demo.mp4">Download the MP4</a>.
   </video>
-  <p class="note">Also on YouTube: <a href="https://youtu.be/vlEofkAmQ5w">youtu.be/vlEofkAmQ5w</a>.</p>
+  <p class="note">An earlier cut, without the cost and improvement scenes, is on YouTube: <a href="https://youtu.be/vlEofkAmQ5w">youtu.be/vlEofkAmQ5w</a>.</p>
 
   <h2>Run the whole factory</h2>
   <p>No install: <a href="https://codespaces.new/vj-io/crucible?quickstart=1">open it in GitHub Codespaces</a> (Docker and Harbor included;
