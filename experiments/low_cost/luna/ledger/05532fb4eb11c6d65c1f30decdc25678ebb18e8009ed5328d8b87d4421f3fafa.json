@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The requirements define layout, validation, narrowing, truncation, and output behavior with concrete examples.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"The hidden test assertions are covered by the stated requirements.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"Aligned, width-limited table output is a plausible addition to Click's terminal helpers.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent feature: a new public table-printing helper.\"\n    },\n    \"test_focus\": {\n      \"score\": 5,\n      \"reason\": \"The tests check rendered output, validation, and destination behavior through the public API.\"\n    },\n    \"leak_free\": {\n      \"score\": 3,\n      \"reason\": \"The context names the source directory `/app/src/click`, which points at repository files under the rubric's leak-free definition.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature only formats and writes terminal output using the standard library and existing Click behavior.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The listed existing names do not provide aligned, width-limited table output.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"This adds a new public API rather than correcting behavior of an existing one.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": false\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 15950,
+  "cached_input_tokens": 7040,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1918,
+  "reasoning_output_tokens": 1552
+ },
+ "cost_usd": null,
+ "seconds": 53.24,
+ "recorded_at": "2026-12-17T17:14:06+00:00",
+ "candidate": "click-table"
+}

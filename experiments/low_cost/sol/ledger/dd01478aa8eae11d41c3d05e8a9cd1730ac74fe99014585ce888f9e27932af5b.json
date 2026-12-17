@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6.1-sol",
+ "model_resolved": "gpt-6.1-sol",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The instruction specifies accepted inputs, conversion rules, exact errors, defaults, and CLI behavior with concrete examples.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Every supplied test assertion follows from an explicit requirement or example.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"A reusable parameter type for repeated settings fits Click's existing type and option APIs.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent public API addition, including the integration behavior needed to use it.\"\n    },\n    \"test_focus\": {\n      \"score\": 4,\n      \"reason\": \"The tests check public conversion and CLI behavior without prescribing implementation structure. G8 reports surviving incorrect patches, but their details are absent, preventing a specific coverage assessment.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction supplies API usage examples without exposing implementation code, private names, or solution file locations.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature performs local parsing and conversion without network access, credentials, subprocess execution, or security-sensitive operations.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The closest existing names concern general value handling; none provides configurable KEY=VALUE parsing and value conversion.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"The task adds a previously unavailable parameter type rather than correcting existing behavior.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 18396,
+  "cached_input_tokens": 7808,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2019,
+  "reasoning_output_tokens": 1630
+ },
+ "cost_usd": null,
+ "seconds": 64.55,
+ "recorded_at": "2026-12-17T18:07:29+00:00",
+ "candidate": "click-keyvalue"
+}

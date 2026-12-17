@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The instruction specifies the layout, width calculation, truncation, errors, and output destinations precisely.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Each assertion in the listed tests follows from an explicit requirement or example.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"Aligned table output is a plausible utility for a command-line library.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent addition to the public API.\"\n    },\n    \"test_focus\": {\n      \"score\": 5,\n      \"reason\": \"The tests check rendered output, errors, and stream behavior through the public function.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction gives the public API and behavior, but no implementation code, private names, or source paths.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature formats text and writes it to a caller-selected output stream.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The listed existing names do not provide aligned table rendering with width fitting and truncation.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"This adds a new table-printing capability rather than correcting plainly incorrect existing behavior.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 16153,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1984,
+  "reasoning_output_tokens": 1627
+ },
+ "cost_usd": null,
+ "seconds": 48.93,
+ "recorded_at": "2026-12-17T18:27:01+00:00",
+ "candidate": "click-table"
+}

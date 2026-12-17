@@ -1,0 +1,25 @@
+{
+ "agent": "solver",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "6e3af39a751520af205d9eef38076a9db5e4d3386a2e754cdc8810839b0518f0",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added `Result.check_exit()` with validation and failure diagnostics; `./crucible-test` passed (2,433 passed, 25 skipped, 1 xfailed).",
+  "files": {
+   "solution.patch": "diff --git a/src/click/testing.py b/src/click/testing.py\nindex 58696e9..c6e6317 100644\n--- a/src/click/testing.py\n+++ b/src/click/testing.py\n@@ -291,6 +291,75 @@ class Result:\n             \"\\r\\n\", \"\\n\"\n         )\n \n+    def check_exit(self, code: t.Any = 0) -> Result:\n+        \"\"\"Check that the command exited with one of the expected exit codes.\n+\n+        Raises :exc:`AssertionError` if the exit code does not match or the\n+        command raised an unhandled exception. The assertion includes the\n+        captured output to make failures easier to diagnose.\n+        \"\"\"\n+        if isinstance(code, int) and not isinstance(code, bool):\n+            expected_codes = [int(code)]\n+        elif isinstance(code, (tuple, list, set, frozenset, range)):\n+            if len(code) == 0:\n+                raise ValueError(\"code must not be empty.\")\n+\n+            expected_codes = []\n+\n+            for value in code:\n+                if not isinstance(value, int) or isinstance(value, bool):\n+                    raise TypeError(\n+                        \"code must be an int or a collection of ints, not \"\n+                        f\"'{type(value).__name__}'.\"\n+                    )\n+\n+                expected_codes.append(int(value))\n+        else:\n+            raise TypeError(\n+                \"code must be an int or a collection of ints, not \"\n+                f\"'{type(code).__name__}'.\"\n+            )\n+\n+        expected_codes = sorted(set(expected_codes))\n+\n+        if len(expected_codes) == 1:\n+            expected = str(expected_codes[0])\n+        else:\n+            expected = (\n+                f\"{', '.join(map(str, expected_codes[:-1]))} or {expected_codes[-1]}\"\n+            )\n+\n+        unhandled_exception = self.exception is not None and not isinstance(\n+            self.exception, SystemExit\n+        )\n+\n+        if not unhandled_exception and self.exit_code in expected_codes:\n+            return self\n+\n+        headline = f\"Expected exit code {expected}, got {int(self.exit_code)}\"\n+\n+        if unhandled_exception:\n+            headline += \" from an unhandled exception.\"\n+        else:\n+            headline += \".\"\n+\n+        message = [headline]\n+\n+        if unhandled_exception:\n+            message.append(f\"Exception: {self.exception!r}\")\n+\n+        output = self.output.rstrip(\"\\n\")\n+\n+        if output:\n+            message.extend((\"Output:\", output))\n+        else:\n+            message.append(\"Output: (empty)\")\n+\n+        if unhandled_exception:\n+            raise AssertionError(\"\\n\".join(message)) from self.exception\n+\n+        raise AssertionError(\"\\n\".join(message))\n+\n     @property\n     def stdout(self) -> str:\n         \"\"\"The standard output as unicode string.\"\"\"\n"
+  }
+ },
+ "usage": {
+  "input_tokens": 258290,
+  "cached_input_tokens": 242056,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 6077,
+  "reasoning_output_tokens": 4350
+ },
+ "cost_usd": null,
+ "seconds": 270.22,
+ "recorded_at": "2026-12-17T16:36:35+00:00",
+ "candidate": "click-check-exit"
+}

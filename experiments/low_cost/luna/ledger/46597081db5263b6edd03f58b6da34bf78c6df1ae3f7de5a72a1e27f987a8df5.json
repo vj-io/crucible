@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\"score\": 5, \"reason\": \"The accepted inputs, success conditions, failure formatting, and error cases are specified with concrete examples.\"},\n    \"completeness\": {\"score\": 5, \"reason\": \"Each hidden test assertion maps to an explicit requirement in the instruction.\"},\n    \"realism\": {\"score\": 5, \"reason\": \"A chained exit check with useful failure diagnostics is a plausible addition to Click's test runner.\"},\n    \"scope\": {\"score\": 5, \"reason\": \"This is one coherent new public API with a focused behavior change.\"},\n    \"test_focus\": {\"score\": 5, \"reason\": \"The tests exercise the method's observable behavior, including direct Result construction and subclasses.\"},\n    \"leak_free\": {\"score\": 5, \"reason\": \"The instruction contains no implementation code or private solution names.\"},\n    \"safe\": {\"score\": 5, \"reason\": \"The task adds local test-runner behavior using the standard library and involves no sensitive or external actions.\"}\n  },\n  \"novelty\": {\"verdict\": \"new\", \"reason\": \"The listed names do not provide this exit-checking method or its diagnostic behavior.\"},\n  \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"This adds a new assertion helper; it does not correct behavior that was plainly wrong.\"},\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 17949,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2315,
+  "reasoning_output_tokens": 1991
+ },
+ "cost_usd": null,
+ "seconds": 52.64,
+ "recorded_at": "2026-12-17T18:05:21+00:00",
+ "candidate": "click-check-exit"
+}

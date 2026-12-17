@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6.1-sol",
+ "model_resolved": "gpt-6.1-sol",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The instruction precisely defines validation timing, equality, duplicate selection, error formatting, and source precedence.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Every supplied test assertion follows from R1–R6, including unhashable converted values, callable defaults, repeatable flags, and subcommand defaults.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"Opt-in duplicate rejection is a plausible extension to Click's repeatable options and removes common callback boilerplate.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent feature that adds optional validation while preserving existing behavior by default.\"\n    },\n    \"test_focus\": {\n      \"score\": 4,\n      \"reason\": \"Tests exercise public behavior without requiring the reference implementation's structure. The breaker gate reports surviving incorrect implementations, but their details are absent, preventing assessment of specific coverage gaps.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction supplies public API examples and behavioral requirements without exposing solution code or private implementation names.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature performs local value validation and introduces no network access, credentials, external processes, or security-sensitive behavior.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The listed existing names provide option infrastructure, not duplicate rejection after conversion across value sources.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"Keeping repeated values is existing intended behavior; this adds an explicitly enabled alternative.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 17379,
+  "cached_input_tokens": 7808,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1178,
+  "reasoning_output_tokens": 769
+ },
+ "cost_usd": null,
+ "seconds": 45.59,
+ "recorded_at": "2026-12-17T17:47:18+00:00",
+ "candidate": "click-unique"
+}

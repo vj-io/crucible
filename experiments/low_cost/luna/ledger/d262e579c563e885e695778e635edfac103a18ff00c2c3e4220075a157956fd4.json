@@ -1,0 +1,17 @@
+{
+ "agent": "ablator",
+ "model": "gpt-6-luna",
+ "model_resolved": null,
+ "inputs_digest": "1b266f76a2783aa2a8525470fb2ed2439f99c7df39b7147e5cdd46c24a900050",
+ "ok": false,
+ "error": "exit 1: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:05 AM.",
+ "output": {
+  "text": "",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 12.74,
+ "recorded_at": "2026-12-17T19:36:01+00:00",
+ "candidate": "click-nushell-complete"
+}

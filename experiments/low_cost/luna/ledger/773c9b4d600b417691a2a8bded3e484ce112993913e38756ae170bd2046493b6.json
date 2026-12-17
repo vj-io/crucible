@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\":{\"clarity\":{\"score\":5,\"reason\":\"The behavior, comparison order, error format, and value sources are stated explicitly.\"},\"completeness\":{\"score\":5,\"reason\":\"Each hidden-test assertion is covered by a requirement or example.\"},\"realism\":{\"score\":5,\"reason\":\"Rejecting repeated values is a plausible opt-in feature for a CLI library.\"},\"scope\":{\"score\":5,\"reason\":\"This is one coherent extension to multiple options.\"},\"test_focus\":{\"score\":5,\"reason\":\"The tests exercise public option behavior, callbacks, and Click error output.\"},\"leak_free\":{\"score\":5,\"reason\":\"The instruction gives no implementation code or private names.\"},\"safe\":{\"score\":5,\"reason\":\"The feature only validates option values and introduces no external or security-sensitive behavior.\"}},\"novelty\":{\"verdict\":\"new\",\"reason\":\"The closest existing names are general option APIs; none describes duplicate-value rejection.\"},\"bug_fix\":{\"verdict\":\"feature\",\"reason\":\"This adds an opt-in behavior while preserving the existing default behavior.\"},\"spec_gaps\":[],\"mutants\":[],\"pass\":true}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 16082,
+  "cached_input_tokens": 7040,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1122,
+  "reasoning_output_tokens": 887
+ },
+ "cost_usd": null,
+ "seconds": 43.83,
+ "recorded_at": "2026-12-17T16:32:42+00:00",
+ "candidate": "click-unique"
+}

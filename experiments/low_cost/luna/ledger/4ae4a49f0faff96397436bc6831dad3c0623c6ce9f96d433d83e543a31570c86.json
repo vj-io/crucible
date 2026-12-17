@@ -1,0 +1,25 @@
+{
+ "agent": "solver",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "ab55b4ae94227d3102cde3ee21b17934cd1f0829dcd07c7854b35b559461b663",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Implemented and exported `click.echo_table`; `./crucible-test` passes.",
+  "files": {
+   "solution.patch": "diff --git a/src/click/__init__.py b/src/click/__init__.py\nindex a34ab02..cf6a14c 100644\n--- a/src/click/__init__.py\n+++ b/src/click/__init__.py\n@@ -68,6 +68,7 @@ from .types import Tuple as Tuple\n from .types import UNPROCESSED as UNPROCESSED\n from .types import UUID as UUID\n from .utils import echo as echo\n+from .utils import echo_table as echo_table\n from .utils import format_filename as format_filename\n from .utils import get_app_dir as get_app_dir\n from .utils import open_file as open_file\ndiff --git a/src/click/utils.py b/src/click/utils.py\nindex 617ff5e..a87e785 100644\n--- a/src/click/utils.py\n+++ b/src/click/utils.py\n@@ -334,6 +334,104 @@ def echo(\n     file.flush()\n \n \n+def echo_table(\n+    rows: cabc.Iterable[cabc.Iterable[t.Any]],\n+    headers: cabc.Iterable[t.Any] | None = None,\n+    max_width: int | None = None,\n+    file: t.IO[t.Any] | None = None,\n+    err: bool = False,\n+    color: bool | None = None,\n+) -> None:\n+    \"\"\"Write rows as an aligned table.\n+\n+    Cells are left-aligned, with two spaces between columns. If ``headers``\n+    is given, a header and a rule are written before the rows. When\n+    ``max_width`` is given, columns are narrowed to fit when possible and\n+    cells that no longer fit are truncated.\n+    \"\"\"\n+    header_cells: list[str] | None = None\n+\n+    if headers is not None:\n+        header_cells = [\"\" if cell is None else str(cell) for cell in headers]\n+        expected = len(header_cells)\n+    else:\n+        expected = None\n+\n+    table_rows: list[list[str]] = []\n+\n+    for index, row in enumerate(rows):\n+        cells = list(row)\n+\n+        if expected is None:\n+            expected = len(cells)\n+        elif len(cells) != expected:\n+            raise ValueError(\n+                f\"Row {index} has the wrong number of cells: \"\n+                f\"expected {expected}, got {len(cells)}.\"\n+            )\n+\n+        table_rows.append([\"\" if cell is None else str(cell) for cell in cells])\n+\n+    if expected is None:\n+        # There were no headers and no rows.\n+        return\n+\n+    widths = [0] * expected\n+    column_cells: list[list[str]] = []\n+\n+    if header_cells is not None:\n+        column_cells.append(header_cells)\n+\n+    column_cells.extend(table_rows)\n+\n+    for cells in column_cells:\n+        for index, cell in enumerate(cells):\n+            widths[index] = max(widths[index], len(strip_ansi(cell)))\n+\n+    if isinstance(max_width, int):\n+        gap_width = 2 * max(0, expected - 1)\n+        table_width = sum(widths) + gap_width\n+\n+        while table_width > max_width:\n+            widest = max(widths, default=0)\n+\n+            if widest <= 3:\n+                break\n+\n+            # Pick the rightmost column when several have the same width.\n+            narrow_index = max(\n+                index for index, width in enumerate(widths) if width == widest\n+            )\n+            widths[narrow_index] -= 1\n+            table_width -= 1\n+\n+    def format_row(cells: list[str]) -> str:\n+        formatted: list[str] = []\n+\n+        for cell, width in zip(cells, widths):\n+            visible_cell = strip_ansi(cell)\n+            visible_width = len(visible_cell)\n+\n+            if visible_width > width:\n+                cell = visible_cell[: width - 3] + \"...\"\n+                visible_width = width\n+\n+            formatted.append(cell + \" \" * (width - visible_width))\n+\n+        return \"  \".join(formatted).rstrip(\" \")\n+\n+    output: list[str] = []\n+\n+    if header_cells is not None:\n+        output.append(format_row(header_cells))\n+        output.append(\"  \".join(\"-\" * width for width in widths).rstrip(\" \"))\n+\n+    output.extend(format_row(cells) for cells in table_rows)\n+\n+    for line in output:\n+        echo(line, file=file, err=err, color=color)\n+\n+\n def _get_binary_stream(name: t.Literal[\"stdin\", \"stdout\", \"stderr\"]) -> t.BinaryIO:\n     \"\"\"Returns a system stream for byte processing.\n \n"
+  }
+ },
+ "usage": {
+  "input_tokens": 410297,
+  "cached_input_tokens": 380416,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 7091,
+  "reasoning_output_tokens": 4984
+ },
+ "cost_usd": null,
+ "seconds": 242.09,
+ "recorded_at": "2026-12-17T18:23:22+00:00",
+ "candidate": "click-table"
+}

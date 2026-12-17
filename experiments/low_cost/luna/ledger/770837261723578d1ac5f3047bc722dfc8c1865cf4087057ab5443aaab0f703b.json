@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The instruction specifies when defaults appear, how they are formatted, and how context settings affect them.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"The requirements cover the behavior asserted by every hidden test, including default maps, falsy values, and rendering rules.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"Showing argument defaults alongside argument help is a plausible extension of Click's existing help behavior.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent opt-in behavior change for argument help rows.\"\n    },\n    \"test_focus\": {\n      \"score\": 5,\n      \"reason\": \"The tests check public help output and the documented get_help_record result.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction describes behavior without revealing implementation details or private names.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The change concerns local help formatting and introduces no network, credential, or security-sensitive behavior.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The listed repository names are general Click concepts; argument defaults in positional help rows are a distinct behavior.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"This adds opt-in behavior for argument help rows, an area newly exposed by argument help text, rather than correcting plainly erroneous established behavior.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [\n    {\n      \"id\": \"m016\",\n      \"verdict\": \"equivalent\",\n      \"reason\": \"The removed condition only selects the shared formatter for functions, sequences, and enum members; the fallback now uses that same formatter and produces the same output.\"\n    },\n    {\n      \"id\": \"m018\",\n      \"verdict\": \"equivalent\",\n      \"reason\": \"The conjunction cannot be true for the listed types, so those values reach the fallback, which uses the same formatter and produces the same output.\"\n    }\n  ],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 16940,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1526,
+  "reasoning_output_tokens": 1034
+ },
+ "cost_usd": null,
+ "seconds": 43.79,
+ "recorded_at": "2026-12-17T17:37:56+00:00",
+ "candidate": "click-argument-show-default"
+}

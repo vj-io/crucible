@@ -1,0 +1,25 @@
+{
+ "agent": "solver",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "41ae0bf332ecbc9addb425f95475f06bf382cd726592c6199afb1edbfbf050ad",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added and exported `click.KeyValue`; all 2,433 selected tests passed.",
+  "files": {
+   "solution.patch": "diff --git a/src/click/__init__.py b/src/click/__init__.py\nindex a34ab02..702da98 100644\n--- a/src/click/__init__.py\n+++ b/src/click/__init__.py\n@@ -61,6 +61,7 @@ from .types import FLOAT as FLOAT\n from .types import FloatRange as FloatRange\n from .types import INT as INT\n from .types import IntRange as IntRange\n+from .types import KeyValue as KeyValue\n from .types import ParamType as ParamType\n from .types import Path as Path\n from .types import STRING as STRING\ndiff --git a/src/click/types.py b/src/click/types.py\nindex b6e98a9..709c8b4 100644\n--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -1308,6 +1308,77 @@ class Tuple(CompositeParamType[tuple[t.Any, ...]]):\n         )\n \n \n+class KeyValue(ParamType[tuple[str, t.Any]]):\n+    \"\"\"A parameter type that parses a key and value separated by a string.\n+\n+    The key is stripped of leading and trailing spaces and tabs. The value is\n+    converted by the given parameter type, or left as a string by default.\n+\n+    :param value_type: The type to use to convert the value.\n+    :param separator: The string separating the key and value.\n+    \"\"\"\n+\n+    def __init__(\n+        self,\n+        value_type: type[t.Any] | ParamType[t.Any] | None = None,\n+        separator: str = \"=\",\n+    ) -> None:\n+        if not separator:\n+            raise ValueError(\"'separator' must not be empty.\")\n+\n+        self.value_type = convert_type(value_type)\n+        self.separator = separator\n+\n+    @property\n+    def name(self) -> str:  # type: ignore[override]\n+        return f\"key{self.separator}value\"\n+\n+    def convert(\n+        self, value: t.Any, param: Parameter | None, ctx: Context | None\n+    ) -> tuple[str, t.Any]:\n+        original_value = value\n+\n+        if isinstance(value, str):\n+            if self.separator not in value:\n+                self.fail(\n+                    f\"{value!r} is not in {self.name.upper()} format.\",\n+                    param=param,\n+                    ctx=ctx,\n+                )\n+\n+            key, value = value.split(self.separator, 1)\n+        elif (\n+            isinstance(value, (tuple, list))\n+            and len(value) == 2\n+            and isinstance(value[0], str)\n+        ):\n+            key, value = value\n+        else:\n+            self.fail(\n+                f\"{value!r} is not in {self.name.upper()} format.\",\n+                param=param,\n+                ctx=ctx,\n+            )\n+\n+        key = key.strip(\" \\t\")\n+\n+        if not key:\n+            self.fail(\n+                f\"{original_value!r} has an empty key.\", param=param, ctx=ctx\n+            )\n+\n+        try:\n+            converted_value = self.value_type(value, param, ctx)\n+        except BadParameter as error:\n+            self.fail(\n+                f\"Invalid value for key {key!r}: {error.message}\",\n+                param=param,\n+                ctx=ctx,\n+            )\n+\n+        return key, converted_value\n+\n+\n def _guess_type(\n     ty: type[t.Any] | ParamType[t.Any] | None,\n     default: t.Any | None,\n"
+  }
+ },
+ "usage": {
+  "input_tokens": 365104,
+  "cached_input_tokens": 345804,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 3706,
+  "reasoning_output_tokens": 1981
+ },
+ "cost_usd": null,
+ "seconds": 153.98,
+ "recorded_at": "2026-12-17T18:29:24+00:00",
+ "candidate": "click-keyvalue"
+}

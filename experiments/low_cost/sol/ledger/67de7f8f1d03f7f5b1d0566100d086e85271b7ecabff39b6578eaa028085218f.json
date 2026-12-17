@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6.1-sol",
+ "model_resolved": "gpt-6.1-sol",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The requirements precisely define layout, validation, narrowing order, truncation, and output behavior, including boundary cases.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Every hidden-test assertion follows from R1–R6, including empty headers, zero-width columns, exact-width cells, and color precedence.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"An ANSI-aware table printer fits Click's terminal-output utilities and addresses a plausible user need.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This introduces one coherent public feature: rendering aligned tables with optional width fitting.\"\n    },\n    \"test_focus\": {\n      \"score\": 5,\n      \"reason\": \"Tests exercise public output, exceptions, streams, and color behavior without requiring the reference's internal structure. The breaker failure signals coverage risk, but no concrete surviving implementation is supplied for assessment.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction provides the public signature and usage examples without exposing solution code, implementation files, or private identifiers.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature performs local formatting and standard stream output without network access, credentials, subprocess execution, or security-sensitive behavior.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The listed existing names do not provide this public table-rendering API with headers, validation, ANSI-aware alignment, and deterministic width fitting.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"The task adds a previously unavailable convenience API rather than correcting an existing API's behavior.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 17275,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1946,
+  "reasoning_output_tokens": 1521
+ },
+ "cost_usd": null,
+ "seconds": 64.42,
+ "recorded_at": "2026-12-17T17:46:07+00:00",
+ "candidate": "click-table"
+}

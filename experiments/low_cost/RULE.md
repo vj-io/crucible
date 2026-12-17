@@ -84,3 +84,24 @@ valid ones, and the draft shipped unchanged for $0.02. Sol's 12 patches all
 fooled the same tests, for $0.15. So the attacker decides how much a task
 improves. Both lines were then set to `xhigh`, the Opus line's setting, and the
 trial was stopped after Sol's first repair.
+
+## Interruption, 18 December 2026
+
+Written before any quality score of either line was computed. What had been
+seen: calls, costs, and which drafts shipped or not.
+
+The login's usage limit ran out about three hours into the first attempt. From
+then on every call of both lines was refused, 96 in all, and the pipeline
+treated each refusal as a failed agent. Those outcomes say nothing about the
+models, so every status of that attempt is void, the good ones too.
+
+- The run starts again from the drafts with the same command. The 86 calls that
+  had finished are read from the ledger, not asked again. No finished call
+  followed a refusal in the same task.
+- A refused call is now repeated every ten minutes until the limit resets. It
+  is counted as refused, not as a failed call of the model.
+- Four refused calls had worked for 23 to 631 seconds before the refusal. Codex
+  reports no tokens for them, so they are missing from the cost. Their full
+  repeats are in it.
+- To save quota, the six common tasks of the `sol` line run before its other
+  two drafts. Nothing else in the rule changes.

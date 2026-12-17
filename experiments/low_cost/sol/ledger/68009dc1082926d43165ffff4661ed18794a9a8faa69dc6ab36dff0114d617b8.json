@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6.1-sol",
+ "model_resolved": "gpt-6.1-sol",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The accepted inputs, validation precedence, exception handling, return identity, and diagnostic formatting are specified precisely.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Every supplied hidden-test assertion is supported by an explicit instruction requirement.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"A chainable assertion helper with captured diagnostics is a plausible addition to Click's testing API.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This introduces one coherent public convenience method without changing existing invocation behavior.\"\n    },\n    \"test_focus\": {\n      \"score\": 3,\n      \"reason\": \"The tests exercise public behavior, but rejecting all expected codes above 255 would pass despite violating R3's explicit requirement. G8 additionally reports 20 valid breakers receiving full reward, indicating inadequate enforcement of the behavior contract.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction identifies the public API and source directory without exposing implementation code or private symbols.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature only validates in-memory result attributes and constructs assertion diagnostics; it requires no network, credentials, or external processes.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"None of the listed existing names provides the combined exit-code assertion, crash detection, diagnostic formatting, and exception chaining.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"Existing Result objects intentionally expose attributes for inspection; adding an assertion convenience method does not correct plainly erroneous existing behavior.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": false\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 17752,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2657,
+  "reasoning_output_tokens": 2246
+ },
+ "cost_usd": null,
+ "seconds": 79.95,
+ "recorded_at": "2026-12-17T16:38:33+00:00",
+ "candidate": "click-check-exit"
+}

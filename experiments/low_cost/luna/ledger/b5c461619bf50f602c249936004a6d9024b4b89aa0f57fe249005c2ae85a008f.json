@@ -1,0 +1,25 @@
+{
+ "agent": "solver",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "304935c6ed7a492305e1472908b5c4b00479c12bd2ebaaeae77560fd8cb8acfd",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Updated argument help rows to show formatted defaults when enabled; `./crucible-test` passed.",
+  "files": {
+   "solution.patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..bc5299e 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -3790,7 +3790,28 @@ class Argument(Parameter):\n             Always returns a tuple. It used to return ``None`` when ``help`` was\n             not set.\n         \"\"\"\n-        return self.make_metavar(ctx), self.help or \"\"\n+        help = self.help or \"\"\n+\n+        if ctx.show_default is True:\n+            default_value = self.get_default(ctx, call=False)\n+\n+            if default_value is not None and default_value is not UNSET:\n+                if isinstance(default_value, (list, tuple)):\n+                    default_string = \", \".join(str(d) for d in default_value)\n+                elif isinstance(default_value, enum.Enum):\n+                    default_string = default_value.name\n+                elif inspect.isfunction(default_value):\n+                    default_string = _(\"(dynamic)\")\n+                elif isinstance(default_value, str) and default_value == \"\":\n+                    default_string = '\"\"'\n+                else:\n+                    default_string = str(default_value)\n+\n+                if default_string:\n+                    default_help = f\"[default: {default_string}]\"\n+                    help = f\"{help}  {default_help}\" if help else default_help\n+\n+        return self.make_metavar(ctx), help\n \n     def get_error_hint(self, ctx: Context | None) -> str:\n         if ctx is not None:\n"
+  }
+ },
+ "usage": {
+  "input_tokens": 324242,
+  "cached_input_tokens": 298175,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 3994,
+  "reasoning_output_tokens": 2800
+ },
+ "cost_usd": null,
+ "seconds": 205.86,
+ "recorded_at": "2026-12-17T17:34:40+00:00",
+ "candidate": "click-argument-show-default"
+}

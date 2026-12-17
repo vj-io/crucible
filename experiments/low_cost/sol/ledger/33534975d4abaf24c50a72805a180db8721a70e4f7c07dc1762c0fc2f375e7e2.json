@@ -1,0 +1,17 @@
+{
+ "agent": "breaker",
+ "model": "gpt-6.1-sol",
+ "model_resolved": null,
+ "inputs_digest": "604f6ba454454063159089c536409ad6712b74ddca43b4af5fa8100f793b1efd",
+ "ok": false,
+ "error": "exit 1: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:05 AM.",
+ "output": {
+  "text": "",
+  "files": {}
+ },
+ "usage": {},
+ "cost_usd": null,
+ "seconds": 8.28,
+ "recorded_at": "2026-12-17T18:43:54+00:00",
+ "candidate": "click-keyvalue"
+}

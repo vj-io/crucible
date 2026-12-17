@@ -20,6 +20,7 @@ import os
 import re
 import sys
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -66,6 +67,9 @@ def drafts() -> dict[str, dict]:
     return out
 
 
+LIMIT = "usage limit"
+
+
 def meter(line: str) -> None:
     """Log every codex run, failed ones too: the ledger keeps only the last
     try of a call, and the cost of all of them counts."""
@@ -76,7 +80,11 @@ def meter(line: str) -> None:
 
     def metered_invoke(agent, *args, **kw):
         now.call = {"candidate": kw["candidate"], "agent": agent}
-        return invoke(agent, *args, **kw)
+        rec = invoke(agent, *args, **kw)
+        while LIMIT in (rec["error"] or ""):  # the login's quota, not the model
+            time.sleep(600)
+            rec = invoke(agent, *args, **kw)  # the ledger repeats failed calls
+        return rec
 
     def metered_run(prompt_file, cwd, model, *, log_dir, **kw):
         res = run_codex(prompt_file, cwd, model, log_dir=log_dir, **kw)
@@ -269,7 +277,8 @@ def summary() -> None:
                 "of": base["repair"]["opus"]["correct_accepted"]["of"],
             },
             "calls": len(calls),
-            "failed_calls": sum(not c["ok"] for c in calls),
+            "failed_calls": sum(not c["ok"] and LIMIT not in c["error"] for c in calls),
+            "refused_by_usage_limit": sum(LIMIT in (c["error"] or "") for c in calls),
             "model_minutes": round(sum(c["seconds"] for c in calls) / 60),
             "loop_usd": round(loop, 2),
             "loop_usd_by_agent": {k: round(v, 2) for k, v in sorted(by_agent.items())},

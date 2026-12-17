@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The accepted code types, success conditions, and exact failure formatting are specified with examples.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"The requirements cover the behaviors asserted by the hidden tests, including constructed results, invalid values, output formatting, and exception handling.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"A chainable exit check with diagnostic output is a plausible improvement to Click's test runner.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent public API addition with a focused set of behaviors.\"\n    },\n    \"test_focus\": {\n      \"score\": 5,\n      \"reason\": \"The tests exercise observable behavior through Result and CliRunner, including direct Result construction.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction contains no solution code or private names and gives no specific source file to edit.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature is local test-runner behavior and requires no network, credentials, or external processes.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The listed existing names do not provide a chainable assertion that validates exit codes and reports captured output and unhandled exceptions.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"This adds a diagnostic assertion helper; the existing exit-code behavior is not described as incorrect.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 17061,
+  "cached_input_tokens": 7040,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2956,
+  "reasoning_output_tokens": 2570
+ },
+ "cost_usd": null,
+ "seconds": 77.42,
+ "recorded_at": "2026-12-17T16:31:30+00:00",
+ "candidate": "click-check-exit"
+}

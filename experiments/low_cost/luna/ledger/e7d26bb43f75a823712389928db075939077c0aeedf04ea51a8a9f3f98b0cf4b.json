@@ -1,0 +1,25 @@
+{
+ "agent": "solver",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "98398f24de5f78f24f18b25189f93cb81d49531e84d221db6c2b03b175bec3a0",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Implemented and exported `click.echo_table`; `./crucible-test` passed (2,433 passed, 25 skipped, 1 xfailed).",
+  "files": {
+   "solution.patch": "diff --git a/src/click/__init__.py b/src/click/__init__.py\nindex a34ab02..16bb66c 100644\n--- a/src/click/__init__.py\n+++ b/src/click/__init__.py\n@@ -42,6 +42,7 @@ from .formatting import wrap_text as wrap_text\n from .globals import get_current_context as get_current_context\n from .termui import clear as clear\n from .termui import confirm as confirm\n+from .termui import echo_table as echo_table\n from .termui import echo_via_pager as echo_via_pager\n from .termui import edit as edit\n from .termui import get_pager_file as get_pager_file\ndiff --git a/src/click/termui.py b/src/click/termui.py\nindex 8fe0085..79f1800 100644\n--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -777,6 +777,88 @@ def unstyle(text: str) -> str:\n     return strip_ansi(text)\n \n \n+def echo_table(\n+    rows: t.Iterable[t.Sequence[t.Any]],\n+    headers: t.Sequence[t.Any] | None = None,\n+    max_width: int | None = None,\n+    file: t.IO[t.Any] | None = None,\n+    err: bool = False,\n+    color: bool | None = None,\n+) -> None:\n+    \"\"\"Print rows of cells as an aligned table.\n+\n+    ANSI style codes are ignored when calculating column widths. If\n+    ``max_width`` is an integer, columns are narrowed as needed and cells that\n+    no longer fit are truncated.\n+    \"\"\"\n+    header_cells = None\n+\n+    if headers is not None:\n+        header_cells = [\"\" if cell is None else str(cell) for cell in headers]\n+\n+    prepared_rows: list[list[str]] = []\n+    expected = len(header_cells) if header_cells is not None else None\n+\n+    for index, row in enumerate(rows):\n+        cells = list(row)\n+\n+        if expected is None:\n+            expected = len(cells)\n+        elif len(cells) != expected:\n+            raise ValueError(\n+                f\"Row {index} has the wrong number of cells: \"\n+                f\"expected {expected}, got {len(cells)}.\"\n+            )\n+\n+        prepared_rows.append([\"\" if cell is None else str(cell) for cell in cells])\n+\n+    if expected is None:\n+        return\n+\n+    widths = [0] * expected\n+\n+    for cells in ([header_cells] if header_cells is not None else []) + prepared_rows:\n+        for index, cell in enumerate(cells):\n+            widths[index] = max(widths[index], len(strip_ansi(cell)))\n+\n+    def table_width() -> int:\n+        return sum(widths) + 2 * max(0, len(widths) - 1)\n+\n+    if isinstance(max_width, int):\n+        while widths and table_width() > max_width and max(widths) > 3:\n+            widest = max(widths)\n+            for index in range(len(widths) - 1, -1, -1):\n+                if widths[index] == widest:\n+                    widths[index] -= 1\n+                    break\n+\n+    def format_row(cells: list[str]) -> str:\n+        formatted = []\n+\n+        for cell, width in zip(cells, widths):\n+            visible_width = len(strip_ansi(cell))\n+\n+            if visible_width > width:\n+                cell = strip_ansi(cell)[: width - 3] + \"...\"\n+                visible_width = width\n+\n+            formatted.append(cell + \" \" * (width - visible_width))\n+\n+        return \"  \".join(formatted).rstrip()\n+\n+    if header_cells is not None:\n+        echo(format_row(header_cells), file=file, err=err, color=color)\n+        echo(\n+            \"  \".join(\"-\" * width for width in widths).rstrip(),\n+            file=file,\n+            err=err,\n+            color=color,\n+        )\n+\n+    for cells in prepared_rows:\n+        echo(format_row(cells), file=file, err=err, color=color)\n+\n+\n def secho(\n     message: t.Any | None = None,\n     file: t.IO[t.AnyStr] | None = None,\n"
+  }
+ },
+ "usage": {
+  "input_tokens": 411801,
+  "cached_input_tokens": 385992,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 6126,
+  "reasoning_output_tokens": 3705
+ },
+ "cost_usd": null,
+ "seconds": 205.5,
+ "recorded_at": "2026-12-17T16:22:28+00:00",
+ "candidate": "click-table"
+}

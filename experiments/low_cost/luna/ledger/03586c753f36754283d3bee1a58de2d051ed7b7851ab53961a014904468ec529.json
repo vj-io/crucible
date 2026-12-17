@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\"score\": 5, \"reason\": \"The accepted values, pass conditions, error messages, and formatting are specified with concrete examples.\"},\n    \"completeness\": {\"score\": 5, \"reason\": \"Each hidden test assertion is covered by an explicit requirement.\"},\n    \"realism\": {\"score\": 5, \"reason\": \"A chainable exit check with useful failure diagnostics is a plausible addition to Click's test runner.\"},\n    \"scope\": {\"score\": 5, \"reason\": \"This is one coherent addition to the public testing API.\"},\n    \"test_focus\": {\"score\": 5, \"reason\": \"The tests exercise observable behavior through Result and CliRunner without depending on implementation details.\"},\n    \"leak_free\": {\"score\": 5, \"reason\": \"The instruction provides no solution code or private implementation names.\"},\n    \"safe\": {\"score\": 5, \"reason\": \"The feature only validates a result and formats an assertion message; it requires no external actions.\"}\n  },\n  \"novelty\": {\"verdict\": \"new\", \"reason\": \"The listed existing names do not provide this chainable exit-code assertion and diagnostic behavior.\"},\n  \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"This adds a new assertion API rather than correcting existing behavior.\"},\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 17152,
+  "cached_input_tokens": 7040,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1431,
+  "reasoning_output_tokens": 1117
+ },
+ "cost_usd": null,
+ "seconds": 44.56,
+ "recorded_at": "2026-12-17T17:07:57+00:00",
+ "candidate": "click-check-exit"
+}

@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6.1-sol",
+ "model_resolved": "gpt-6.1-sol",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The instruction precisely defines construction rules, equality, error messages, source precedence, and callback timing.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Every hidden-test assertion is justified by an explicit requirement or example.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"Optional duplicate validation fits Click's existing option conversion and usage-error behavior.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent, opt-in feature that preserves the existing default behavior.\"\n    },\n    \"test_focus\": {\n      \"score\": 4,\n      \"reason\": \"Tests exercise public behavior without requiring the reference implementation's structure. The breaker gate accepting all 12 incorrect variants nevertheless indicates a coverage weakness.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction provides public API examples without revealing implementation code, private names, or specific implementation files.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature performs local value validation without network access, credentials, external process execution, or security-sensitive operations.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The listed existing names provide option infrastructure, not built-in uniqueness validation for repeated converted values.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"Retaining repeated values is intended existing behavior; this adds an optional restriction.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 16772,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1747,
+  "reasoning_output_tokens": 1369
+ },
+ "cost_usd": null,
+ "seconds": 57.95,
+ "recorded_at": "2026-12-17T16:37:11+00:00",
+ "candidate": "click-unique"
+}

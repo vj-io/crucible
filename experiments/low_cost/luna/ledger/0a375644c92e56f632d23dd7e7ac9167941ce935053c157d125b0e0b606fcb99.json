@@ -1,0 +1,25 @@
+{
+ "agent": "solver",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "ee7b462460dc51a10f0fe4a72a8ad151ffdc7e377b2c056cf9300b5435a84307",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added public `click.echo_table` with ANSI-aware column sizing, truncation, and row validation; the suite passed (2433 passed, 25 skipped, 1 xfailed).",
+  "files": {
+   "solution.patch": "diff --git a/src/click/__init__.py b/src/click/__init__.py\nindex a34ab02..cf6a14c 100644\n--- a/src/click/__init__.py\n+++ b/src/click/__init__.py\n@@ -68,6 +68,7 @@ from .types import Tuple as Tuple\n from .types import UNPROCESSED as UNPROCESSED\n from .types import UUID as UUID\n from .utils import echo as echo\n+from .utils import echo_table as echo_table\n from .utils import format_filename as format_filename\n from .utils import get_app_dir as get_app_dir\n from .utils import open_file as open_file\ndiff --git a/src/click/utils.py b/src/click/utils.py\nindex 617ff5e..5be9358 100644\n--- a/src/click/utils.py\n+++ b/src/click/utils.py\n@@ -334,6 +334,86 @@ def echo(\n     file.flush()\n \n \n+def echo_table(\n+    rows: cabc.Iterable[cabc.Sequence[t.Any]],\n+    headers: cabc.Sequence[t.Any] | None = None,\n+    max_width: int | None = None,\n+    file: t.IO[t.Any] | None = None,\n+    err: bool = False,\n+    color: bool | None = None,\n+) -> None:\n+    \"\"\"Write rows as a table with aligned columns.\"\"\"\n+\n+    def convert_cell(value: t.Any) -> str:\n+        if value is None:\n+            return \"\"\n+\n+        return str(value)\n+\n+    header_cells = None if headers is None else [convert_cell(cell) for cell in headers]\n+    table_rows: list[list[str]] = []\n+    expected_count = None if header_cells is None else len(header_cells)\n+\n+    for index, row in enumerate(rows):\n+        cells = [convert_cell(cell) for cell in row]\n+\n+        if expected_count is None:\n+            expected_count = len(cells)\n+        elif len(cells) != expected_count:\n+            raise ValueError(\n+                f\"Row {index} has the wrong number of cells: \"\n+                f\"expected {expected_count}, got {len(cells)}.\"\n+            )\n+\n+        table_rows.append(cells)\n+\n+    column_count = expected_count or 0\n+    all_rows = ([] if header_cells is None else [header_cells]) + table_rows\n+    widths = [0] * column_count\n+\n+    for row in all_rows:\n+        for index, cell in enumerate(row):\n+            widths[index] = max(widths[index], len(strip_ansi(cell)))\n+\n+    if isinstance(max_width, int):\n+        while sum(widths) + 2 * max(0, column_count - 1) > max_width:\n+            widest = max(widths, default=0)\n+\n+            if widest <= 3:\n+                break\n+\n+            for index in range(column_count - 1, -1, -1):\n+                if widths[index] == widest:\n+                    widths[index] -= 1\n+                    break\n+\n+    def format_row(row: list[str]) -> str:\n+        formatted_cells = []\n+\n+        for cell, width in zip(row, widths):\n+            visible = strip_ansi(cell)\n+            visible_width = len(visible)\n+\n+            if visible_width > width:\n+                cell = visible[: width - 3] + \"...\"\n+                visible_width = width\n+\n+            formatted_cells.append(cell + \" \" * (width - visible_width))\n+\n+        return \"  \".join(formatted_cells).rstrip(\" \")\n+\n+    output_lines: list[str] = []\n+\n+    if header_cells is not None:\n+        output_lines.append(format_row(header_cells))\n+        output_lines.append(\"  \".join(\"-\" * width for width in widths).rstrip(\" \"))\n+\n+    output_lines.extend(format_row(row) for row in table_rows)\n+\n+    if output_lines:\n+        echo(\"\\n\".join(output_lines), file=file, err=err, color=color)\n+\n+\n def _get_binary_stream(name: t.Literal[\"stdin\", \"stdout\", \"stderr\"]) -> t.BinaryIO:\n     \"\"\"Returns a system stream for byte processing.\n \n"
+  }
+ },
+ "usage": {
+  "input_tokens": 355189,
+  "cached_input_tokens": 328557,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 6168,
+  "reasoning_output_tokens": 4350
+ },
+ "cost_usd": null,
+ "seconds": 257.45,
+ "recorded_at": "2026-12-17T17:10:46+00:00",
+ "candidate": "click-table"
+}

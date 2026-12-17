@@ -1,0 +1,25 @@
+{
+ "agent": "solver",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "98398f24de5f78f24f18b25189f93cb81d49531e84d221db6c2b03b175bec3a0",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added `click.echo_table` with aligned, ANSI-aware output and width fitting; `./crucible-test` passed (2,433 passed, 25 skipped, 1 xfailed).",
+  "files": {
+   "solution.patch": "diff --git a/src/click/__init__.py b/src/click/__init__.py\nindex a34ab02..cf6a14c 100644\n--- a/src/click/__init__.py\n+++ b/src/click/__init__.py\n@@ -68,6 +68,7 @@ from .types import Tuple as Tuple\n from .types import UNPROCESSED as UNPROCESSED\n from .types import UUID as UUID\n from .utils import echo as echo\n+from .utils import echo_table as echo_table\n from .utils import format_filename as format_filename\n from .utils import get_app_dir as get_app_dir\n from .utils import open_file as open_file\ndiff --git a/src/click/utils.py b/src/click/utils.py\nindex 617ff5e..aecbe4c 100644\n--- a/src/click/utils.py\n+++ b/src/click/utils.py\n@@ -334,6 +334,89 @@ def echo(\n     file.flush()\n \n \n+def echo_table(\n+    rows: cabc.Iterable[cabc.Sequence[t.Any]],\n+    headers: cabc.Sequence[t.Any] | None = None,\n+    max_width: int | None = None,\n+    file: t.IO[t.Any] | None = None,\n+    err: bool = False,\n+    color: bool | None = None,\n+) -> None:\n+    \"\"\"Print rows of cells as an aligned table.\n+\n+    ANSI style codes are ignored when calculating column widths. If\n+    ``max_width`` is an integer, columns are narrowed as needed and cells\n+    that no longer fit are truncated with ``...``.\n+    \"\"\"\n+\n+    def convert_cell(cell: t.Any) -> str:\n+        if cell is None:\n+            return \"\"\n+\n+        return str(cell)\n+\n+    header_cells = None if headers is None else [convert_cell(cell) for cell in headers]\n+    table_rows: list[list[str]] = []\n+    expected = None if header_cells is None else len(header_cells)\n+\n+    for index, row in enumerate(rows):\n+        cells = [convert_cell(cell) for cell in row]\n+\n+        if expected is None:\n+            expected = len(cells)\n+        elif len(cells) != expected:\n+            raise ValueError(\n+                f\"Row {index} has the wrong number of cells: expected {expected}, got {len(cells)}.\"\n+            )\n+\n+        table_rows.append(cells)\n+\n+    if expected is None:\n+        # No headers and no rows means there is no table to print.\n+        return\n+\n+    all_rows = table_rows if header_cells is None else [header_cells, *table_rows]\n+    widths = [\n+        max((len(strip_ansi(row[column])) for row in all_rows), default=0)\n+        for column in range(expected)\n+    ]\n+\n+    if isinstance(max_width, int):\n+        table_width = sum(widths) + 2 * max(0, len(widths) - 1)\n+\n+        while table_width > max_width and widths and max(widths) > 3:\n+            widest = max(widths)\n+            # Selecting the maximum index chooses the rightmost tied column.\n+            column = max(\n+                (index for index, width in enumerate(widths) if width == widest),\n+                default=-1,\n+            )\n+            widths[column] -= 1\n+            table_width -= 1\n+\n+    def format_row(cells: list[str]) -> str:\n+        formatted: list[str] = []\n+\n+        for cell, width in zip(cells, widths):\n+            visible_width = len(strip_ansi(cell))\n+\n+            if visible_width > width:\n+                cell = strip_ansi(cell)[: max(0, width - 3)] + \"...\"\n+                visible_width = width\n+\n+            formatted.append(cell + \" \" * (width - visible_width))\n+\n+        return \"  \".join(formatted).rstrip(\" \")\n+\n+    if header_cells is not None:\n+        echo(format_row(header_cells), file=file, err=err, color=color)\n+        rule = \"  \".join(\"-\" * width for width in widths).rstrip(\" \")\n+        echo(rule, file=file, err=err, color=color)\n+\n+    for row in table_rows:\n+        echo(format_row(row), file=file, err=err, color=color)\n+\n+\n def _get_binary_stream(name: t.Literal[\"stdin\", \"stdout\", \"stderr\"]) -> t.BinaryIO:\n     \"\"\"Returns a system stream for byte processing.\n \n"
+  }
+ },
+ "usage": {
+  "input_tokens": 372222,
+  "cached_input_tokens": 354869,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 6899,
+  "reasoning_output_tokens": 4651
+ },
+ "cost_usd": null,
+ "seconds": 276.3,
+ "recorded_at": "2026-12-17T16:27:24+00:00",
+ "candidate": "click-table"
+}

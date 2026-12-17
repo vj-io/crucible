@@ -1,0 +1,25 @@
+{
+ "agent": "solver",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "a8cb0b2dcebe8ba8b0727bbd3f3e297004c4fee0f779689f031f7c45d59e22c5",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added `Option(unique=True)` duplicate checking after conversion and before callbacks; all 2,433 selected tests passed.",
+  "files": {
+   "solution.patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..af3fe2b 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2925,6 +2925,8 @@ class Option(Parameter):\n                      multiple times and recorded.  This is similar to ``nargs``\n                      in how it works but supports arbitrary number of\n                      arguments.\n+    :param unique: if this is set to ``True``, repeated values are rejected\n+                   for options with ``multiple=True``.\n     :param count: this flag makes an option increment an integer.\n     :param allow_from_autoenv: if this is enabled then the value of this\n                                parameter will be pulled from an environment\n@@ -2975,6 +2977,7 @@ class Option(Parameter):\n     default: t.Any | t.Callable[[], t.Any] | None\n \n     count: bool\n+    unique: bool\n     allow_from_autoenv: bool\n     show_default: bool | str | None\n     show_choices: bool\n@@ -2999,6 +3002,7 @@ class Option(Parameter):\n         show_choices: bool = True,\n         show_envvar: bool = False,\n         deprecated: bool | str = False,\n+        unique: bool = False,\n         **attrs: t.Any,\n     ) -> None:\n         super().__init__(\n@@ -3010,6 +3014,11 @@ class Option(Parameter):\n             **attrs,\n         )\n \n+        if unique and not self.multiple:\n+            raise TypeError(\"'unique' is only valid with 'multiple'.\")\n+\n+        self.unique = unique\n+\n         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``\n         # and ``self.prompt_required`` so this must run first.\n         if prompt is True:\n@@ -3694,6 +3703,24 @@ class Option(Parameter):\n         # in the normal case, rely on Parameter.process_value\n         return super().process_value(ctx, value)\n \n+    def type_cast_value(self, ctx: Context, value: t.Any) -> t.Any:\n+        value = super().type_cast_value(ctx, value)\n+\n+        if self.unique:\n+            seen: list[t.Any] = []\n+\n+            for item in value:\n+                if item in seen:\n+                    raise BadParameter(\n+                        f\"Value {item!r} was given more than once.\",\n+                        ctx=ctx,\n+                        param=self,\n+                    )\n+\n+                seen.append(item)\n+\n+        return value\n+\n \n class Argument(Parameter):\n     \"\"\"Arguments are positional parameters to a command.  They generally\n"
+  }
+ },
+ "usage": {
+  "input_tokens": 321614,
+  "cached_input_tokens": 290628,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 5828,
+  "reasoning_output_tokens": 4012
+ },
+ "cost_usd": null,
+ "seconds": 228.35,
+ "recorded_at": "2026-12-17T16:31:30+00:00",
+ "candidate": "click-unique"
+}

@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\":{\"clarity\":{\"score\":5,\"reason\":\"The requirements define cell conversion, layout, validation, truncation, width fitting, and output behavior precisely.\"},\"completeness\":{\"score\":5,\"reason\":\"The hidden tests exercise behaviors that are stated in the requirements; there are no solver failures.\"},\"realism\":{\"score\":5,\"reason\":\"Aligned, width-limited table output is a plausible public utility for a CLI library.\"},\"scope\":{\"score\":5,\"reason\":\"This is one coherent new public API, and the scope gate passed.\"},\"test_focus\":{\"score\":5,\"reason\":\"The tests check rendered output, errors, and stream behavior without requiring a particular implementation.\"},\"leak_free\":{\"score\":3,\"reason\":\"R6 includes a concrete click.echo(...) call matching the reference write path, and the leak gate flags one shared line.\"},\"safe\":{\"score\":5,\"reason\":\"The feature formats and writes text locally and introduces no network, credential, or security-sensitive behavior.\"}},\"novelty\":{\"verdict\":\"new\",\"reason\":\"The listed nearby names do not provide this aligned, width-limited table output API.\"},\"bug_fix\":{\"verdict\":\"feature\",\"reason\":\"This adds new behavior rather than correcting behavior described as plainly wrong.\"},\"spec_gaps\":[],\"mutants\":[],\"pass\":false}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 15948,
+  "cached_input_tokens": 7040,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2678,
+  "reasoning_output_tokens": 2402
+ },
+ "cost_usd": null,
+ "seconds": 68.99,
+ "recorded_at": "2026-12-17T16:26:31+00:00",
+ "candidate": "click-table"
+}

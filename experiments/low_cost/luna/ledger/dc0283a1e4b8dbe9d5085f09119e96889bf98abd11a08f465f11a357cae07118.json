@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The requirements define the API, conversion behavior, errors, defaults, repeated options, and help output with concrete examples.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Every assertion in the hidden tests is supported by an explicit requirement or the introductory description.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"A reusable key/value parameter type is a plausible addition to Click and replaces a common application-level callback.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent public API feature with a bounded set of related behaviors.\"\n    },\n    \"test_focus\": {\n      \"score\": 5,\n      \"reason\": \"The tests exercise public conversion, option, default, and help behavior without depending on the implementation structure.\"\n    },\n    \"leak_free\": {\n      \"score\": 3,\n      \"reason\": \"The instruction repeats the reference documentation's `def cli(settings):` line verbatim, triggering the reported shared-line leak.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature only parses command-line values and introduces no external actions or security-sensitive behavior.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The listed existing names are general parameter or value handling APIs; none provides this key/value parsing type.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"The task adds a new public type for behavior Click does not currently provide.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": false\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 17331,
+  "cached_input_tokens": 7040,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 3443,
+  "reasoning_output_tokens": 3055
+ },
+ "cost_usd": null,
+ "seconds": 115.51,
+ "recorded_at": "2026-12-17T16:29:38+00:00",
+ "candidate": "click-keyvalue"
+}

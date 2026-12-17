@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6.1-sol",
+ "model_resolved": "gpt-6.1-sol",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"Accepted inputs, exception handling, validation errors, return identity, and message formatting are explicitly defined.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Every supplied test assertion follows from the instruction, including integer subclasses, falsey exceptions, constructed results, and preserved output whitespace.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"A chainable assertion helper with useful failure diagnostics fits Click's testing utilities.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This adds one coherent public API without changing existing runner behavior.\"\n    },\n    \"test_focus\": {\n      \"score\": 5,\n      \"reason\": \"Tests exercise documented public behavior and observable errors. They do not require the reference implementation's internal structure.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction names public APIs and package locations without exposing solution code, private names, or implementation files.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature operates on captured local results and requires no network, credentials, external process execution, or security-sensitive behavior.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The listed existing names do not provide this result assertion API combining exit-code validation, crash detection, and diagnostic formatting.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"Existing exit-code assertions behave as intended; this introduces an optional convenience method with additional diagnostics.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 18536,
+  "cached_input_tokens": 7808,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1373,
+  "reasoning_output_tokens": 981
+ },
+ "cost_usd": null,
+ "seconds": 52.67,
+ "recorded_at": "2026-12-17T17:46:32+00:00",
+ "candidate": "click-check-exit"
+}

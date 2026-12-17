@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6.1-sol",
+ "model_resolved": "gpt-6.1-sol",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"Layout, validation, width reduction, tie-breaking, truncation, and output behavior are specified precisely with consistent examples.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Every hidden-test assertion follows directly from R1–R6, including exact error messages and writing nothing on validation failure.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"A small table-printing helper fits Click's terminal-output utilities and addresses a plausible formatting need.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent new public API, combining table layout and width fitting without changing existing behavior.\"\n    },\n    \"test_focus\": {\n      \"score\": 4,\n      \"reason\": \"Tests exercise public output, errors, return values, and stream routing without requiring the reference's implementation. G8 indicates incomplete coverage, although no surviving breaker details are supplied.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction provides a public signature, usage examples, and required diagnostic text, without implementation code or private names. G11's textual-overlap flag alone does not establish a solution leak.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature formats values and writes through Click's existing output mechanism, without network access, credentials, subprocesses, or security-sensitive operations.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The specified public table-rendering API adds alignment, headers, width fitting, and truncation beyond the listed existing utilities.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"The task adds previously unavailable behavior rather than correcting an existing API's intended behavior.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 16638,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2510,
+  "reasoning_output_tokens": 2070
+ },
+ "cost_usd": null,
+ "seconds": 81.32,
+ "recorded_at": "2026-12-17T16:30:57+00:00",
+ "candidate": "click-table"
+}
