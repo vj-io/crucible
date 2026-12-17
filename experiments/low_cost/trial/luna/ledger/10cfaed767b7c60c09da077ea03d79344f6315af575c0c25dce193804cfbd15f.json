@@ -1,0 +1,25 @@
+{
+ "agent": "solver",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "24138083c805ab2ccb10db5cf7d19474e5149cc62b1c67e54a3e0b1c3c7227d5",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added and registered `NushellComplete` with JSON argument parsing and completion output; all existing tests pass.",
+  "files": {
+   "solution.patch": "diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py\nindex 9cf2314..7af40d8 100644\n--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -267,6 +267,16 @@ Register-ArgumentCompleter -Native -CommandName %(prog_name)s -ScriptBlock {\n }\n \"\"\"\n \n+_SOURCE_NUSHELL = \"\"\"\\\n+$env.config = ($env.config | upsert completions.external.enable true)\n+$env.config = ($env.config | upsert completions.external.completer {|spans|\n+    let words = ($spans | to json -r)\n+    with-env { %(complete_var)s: \"nu_complete\", COMP_WORDS: $words } {\n+        %(prog_name)s | from json\n+    }\n+})\n+\"\"\"\n+\n \n class _SourceVarsDict(t.TypedDict):\n     complete_func: str\n@@ -547,10 +557,41 @@ class PowerShellComplete(ShellComplete):\n         return f\"{item.type}\\n{item.value}\\n{help_}\"\n \n \n+class NushellComplete(ShellComplete):\n+    \"\"\"Shell completion for Nushell.\"\"\"\n+\n+    name: t.ClassVar[str] = \"nu\"\n+    source_template: t.ClassVar[str] = _SOURCE_NUSHELL\n+\n+    def get_completion_args(self) -> tuple[list[str], str]:\n+        import json\n+\n+        words = json.loads(os.environ[\"COMP_WORDS\"])\n+        if len(words) < 2:\n+            return [], \"\"\n+        return words[1:-1], words[-1]\n+\n+    def format_completion(self, item: CompletionItem[t.Any]) -> str:\n+        import json\n+\n+        result = {\"value\": str(item.value), \"type\": item.type}\n+        if isinstance(item.help, str) and item.help:\n+            result[\"description\"] = item.help\n+        return json.dumps(result, ensure_ascii=True)\n+\n+    def complete(self) -> str:\n+        import json\n+\n+        args, incomplete = self.get_completion_args()\n+        completions = self.get_completions(args, incomplete)\n+        return \"[\" + \", \".join(self.format_completion(item) for item in completions) + \"]\"\n+\n+\n _available_shells: t.Final[dict[str, type[ShellComplete]]] = {\n     \"bash\": BashComplete,\n     \"fish\": FishComplete,\n     \"powershell\": PowerShellComplete,\n+    \"nu\": NushellComplete,\n     \"zsh\": ZshComplete,\n }\n \n"
+  }
+ },
+ "usage": {
+  "input_tokens": 96660,
+  "cached_input_tokens": 78510,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 940,
+  "reasoning_output_tokens": 133
+ },
+ "cost_usd": null,
+ "seconds": 59.19,
+ "recorded_at": "2026-12-17T15:51:38+00:00",
+ "candidate": "click-nushell-complete"
+}

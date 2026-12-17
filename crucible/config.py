@@ -103,6 +103,7 @@ class AgentModels(BaseModel):
 
 class AgentsConfig(BaseModel):
     runner: str = "claude-cli"
+    effort: str = "medium"  # codex-cli only; the other backends use the host's
     models: AgentModels = Field(default_factory=AgentModels)
     solver_attempts: int = 2
     timeout_sec: int = 1800

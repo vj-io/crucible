@@ -1,10 +1,12 @@
 """The only module that starts a model.
 
-Two backends, chosen by config `agents.runner` (env `CRUCIBLE_RUNNER` wins):
+Three backends, chosen by config `agents.runner` (env `CRUCIBLE_RUNNER` wins):
 
 - `claude-cli`: `claude -p` in headless mode, in `--safe-mode` so no user
   CLAUDE.md, hooks, plugins, skills or MCP servers reach the agent, with an
   environment stripped of the variables a desktop-app session adds.
+- `codex-cli`: `codex exec` for OpenAI models, in its workspace-write sandbox
+  (no network), without the user's config, plugins or skills.
 - `bridge`: a file queue under .cache/bridge/ that a host session services
   (tools/bridge.py). The host sees only the prompt file and the workdir, so
   every prompt is self-contained.
@@ -310,6 +312,118 @@ def run_claude(
     )
 
 
+# Codex has one shell tool and a patch tool, where the prompts speak of file
+# tools; the prompt itself stays the same for every backend (ledger key).
+CODEX_NOTE = """You are one agent run of an automated pipeline. The text after the line is
+your whole task. One note on your tools: you have no separate file tools, so
+where the task says to use them, read and search with `cat`, `sed -n`, `rg`
+and `ls`, and edit with apply_patch, only inside the working directory.
+Everything else in the task's rules holds. Do not ask questions.
+
+---
+
+"""
+# Every request stays under the length where OpenAI's long-prompt price starts.
+CODEX_COMPACT_AT = 250_000
+
+
+def parse_codex_output(
+    raw: str, text: str, returncode: int, stderr: str, seconds: float, model: str
+) -> RunResult:
+    """Read `codex exec --json` stdout (one event per line)."""
+    usage: dict = {}
+    failed = ""
+    for line in raw.splitlines():
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if event.get("type") == "turn.completed":
+            usage = dict(event.get("usage") or {})
+        elif event.get("type") == "turn.failed":
+            failed = str((event.get("error") or {}).get("message") or "turn failed")
+    ok = returncode == 0 and bool(usage) and not failed
+    error = None if ok else f"exit {returncode}: {(failed or stderr)[-300:]}"
+    return RunResult(
+        ok,
+        text=text,
+        error=error,
+        usage=usage,
+        model_resolved=model if ok else None,
+        seconds=seconds,
+    )
+
+
+def run_codex(
+    prompt_file: Path,
+    cwd: Path,
+    model: str,
+    *,
+    log_dir: Path,
+    timeout: int,
+    effort: str,
+    env_extra: dict[str, str] | None = None,
+) -> RunResult:
+    """One `codex exec` run on the machine's own Codex login."""
+    env = agent_env(env_extra)
+    exe = shutil.which("codex", path=env.get("PATH"))
+    if not exe:
+        return RunResult(False, error="codex CLI not found on PATH")
+    last = log_dir / "last_message.txt"
+    cmd = [exe, "exec", "--model", model, "--json", "--ephemeral"]
+    cmd += ["--ignore-user-config", "--ignore-rules", "--sandbox", "workspace-write"]
+    # The sandbox keeps .git read-only unless it is named; ./crucible-save and
+    # ./crucible-reset need it.
+    cmd += ["--cd", str(cwd), "--add-dir", str(cwd / ".git")]
+    for feature in ("apps", "multi_agent", "image_generation", "hooks", "goals"):
+        cmd += ["--disable", feature]
+    for setting in (
+        f'model_reasoning_effort="{effort}"',
+        'web_search="disabled"',
+        "project_doc_max_bytes=0",
+        "skills.include_instructions=false",
+        "skills.bundled.enabled=false",
+        f"model_auto_compact_token_limit={CODEX_COMPACT_AT}",
+    ):
+        cmd += ["--config", setting]
+    cmd += ["--output-last-message", str(last), "-"]
+    full_prompt = log_dir / "codex_prompt.md"
+    full_prompt.write_text(CODEX_NOTE + prompt_file.read_text())
+    out_path, err_path = log_dir / "stdout.json", log_dir / "stderr.txt"
+    start = time.monotonic()
+    with (
+        open(full_prompt, "rb") as fin,
+        open(out_path, "wb") as fout,
+        open(err_path, "wb") as ferr,
+    ):
+        proc = subprocess.Popen(
+            cmd,
+            cwd=cwd,
+            env=env,
+            stdin=fin,
+            stdout=fout,
+            stderr=ferr,
+            start_new_session=True,  # so a timeout kills the agent's children too
+        )
+        try:
+            rc = proc.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            _kill(proc)
+            return RunResult(
+                False,
+                error=f"timed out after {timeout}s",
+                seconds=round(time.monotonic() - start, 2),
+            )
+    return parse_codex_output(
+        out_path.read_text(errors="replace"),
+        last.read_text(errors="replace").strip() if last.exists() else "",
+        rc,
+        err_path.read_text(errors="replace"),
+        round(time.monotonic() - start, 2),
+        model,
+    )
+
+
 def _atomic_json(path: Path, data: dict) -> None:
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(json.dumps(data, indent=1) + "\n")
@@ -449,6 +563,16 @@ def invoke(
                 tools=tools + allowed,
                 may_read=[cwd],
                 timeout=timeout,
+            )
+        elif backend(cfg) == "codex-cli":
+            res = run_codex(
+                prompt_file,
+                cwd,
+                model,
+                log_dir=base,
+                timeout=timeout,
+                effort=cfg.agents.effort,
+                env_extra=env_extra(cwd) if env_extra else None,
             )
         else:
             res = run_claude(

@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\"scores\":{\"clarity\":{\"score\":5,\"reason\":\"The instruction specifies the class, registration, input format, output format, and shell behavior in concrete terms.\"},\"completeness\":{\"score\":5,\"reason\":\"All hidden test assertions are covered by R1–R6, including edge cases and JSON handling.\"},\"realism\":{\"score\":5,\"reason\":\"Adding Nushell support is a plausible extension of Click’s existing shell completion support.\"},\"scope\":{\"score\":5,\"reason\":\"This is one coherent new public feature with a focused implementation.\"},\"test_focus\":{\"score\":5,\"reason\":\"Tests exercise public APIs and observable CLI output, allowing different correct implementations.\"},\"leak_free\":{\"score\":5,\"reason\":\"The instruction names the intended API and behavior but does not reveal implementation details or private names.\"},\"safe\":{\"score\":5,\"reason\":\"The feature formats completion data and emits a shell script; it introduces no network, credential, or security-sensitive behavior.\"}},\"novelty\":{\"verdict\":\"new\",\"reason\":\"Nushell completion is not among the listed existing shell completion classes or APIs.\"},\"bug_fix\":{\"verdict\":\"feature\",\"reason\":\"Nushell completion is a new supported shell, rather than a correction to existing behavior.\"},\"spec_gaps\":[],\"mutants\":[],\"pass\":true}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 15290,
+  "cached_input_tokens": 7040,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 272,
+  "reasoning_output_tokens": 0
+ },
+ "cost_usd": null,
+ "seconds": 13.43,
+ "recorded_at": "2026-12-17T15:52:01+00:00",
+ "candidate": "click-nushell-complete"
+}

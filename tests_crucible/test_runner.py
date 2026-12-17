@@ -493,3 +493,64 @@ def test_test_helper_runs_against_checkout_and_baseline(tmp_path, adapter):
     assert on_base.returncode == 1 and " failed" in on_base.stdout, on_base.stdout[
         -500:
     ]
+
+
+FAKE_CODEX = r"""#!{python}
+import json, os, sys
+from pathlib import Path
+argv = sys.argv[1:]
+Path(os.environ["FAKE_LOG"]).write_text(
+    json.dumps({"argv": argv, "cwd": os.getcwd(), "stdin": sys.stdin.read()}))
+print("a log line that is not JSON")
+print(json.dumps({"type": "thread.started", "thread_id": "x"}))
+if os.environ.get("FAKE_MODE") == "refused":
+    print(json.dumps({"type": "turn.failed", "error": {"message": "usage limit"}}))
+    sys.exit(1)
+Path(argv[argv.index("--output-last-message") + 1]).write_text("done\n")
+print(json.dumps({"type": "turn.completed", "usage": {
+    "input_tokens": 100, "cached_input_tokens": 60, "output_tokens": 7}}))
+"""
+
+
+@pytest.fixture
+def fake_codex(tmp_path, monkeypatch):
+    bindir = tmp_path / "bin"
+    bindir.mkdir()
+    exe = bindir / "codex"
+    exe.write_text(FAKE_CODEX.replace("{python}", sys.executable))
+    exe.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{bindir}{os.pathsep}{os.environ['PATH']}")
+    log = tmp_path / "fake_log.json"
+    monkeypatch.setenv("FAKE_LOG", str(log))
+    prompt = tmp_path / "prompt.md"
+    prompt.write_text("THE TASK")
+    (tmp_path / "work").mkdir()
+
+    def run():
+        kw = {"log_dir": tmp_path, "timeout": 30, "effort": "medium"}
+        return runner.run_codex(prompt, tmp_path / "work", "gpt-x", **kw)
+
+    return run, log
+
+
+def test_codex_flags_prompt_and_usage(fake_codex, tmp_path):
+    run, log = fake_codex
+    res = run()
+    assert res.ok and res.text == "done" and res.model_resolved == "gpt-x"
+    assert res.usage["cached_input_tokens"] == 60
+    seen = json.loads(log.read_text())
+    assert seen["stdin"].endswith("THE TASK")
+    assert Path(seen["cwd"]).samefile(tmp_path / "work")
+    argv = seen["argv"]
+    assert argv[argv.index("--sandbox") + 1] == "workspace-write"
+    assert argv[argv.index("--add-dir") + 1].endswith("work/.git")
+    assert "--ignore-user-config" in argv
+    assert 'model_reasoning_effort="medium"' in argv
+    assert 'web_search="disabled"' in argv
+
+
+def test_codex_refusal_is_a_result_not_a_crash(fake_codex, monkeypatch):
+    run, _ = fake_codex
+    monkeypatch.setenv("FAKE_MODE", "refused")
+    res = run()
+    assert not res.ok and "usage limit" in res.error and res.model_resolved is None

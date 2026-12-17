@@ -1,0 +1,25 @@
+{
+ "agent": "solver",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "24138083c805ab2ccb10db5cf7d19474e5149cc62b1c67e54a3e0b1c3c7227d5",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Added and registered `NushellComplete`; all 2,433 selected tests passed.",
+  "files": {
+   "solution.patch": "diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py\nindex 9cf2314..1c9a49f 100644\n--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -267,6 +267,14 @@ Register-ArgumentCompleter -Native -CommandName %(prog_name)s -ScriptBlock {\n }\n \"\"\"\n \n+_SOURCE_NU = \"\"\"\\\n+$env.config = ($env.config | upsert completions.external.completer { |spans|\n+    with-env { %(complete_var)s: 'nu_complete', COMP_WORDS: ($spans | to json -r) } {\n+        ^%(prog_name)s | from json\n+    }\n+})\n+\"\"\"\n+\n \n class _SourceVarsDict(t.TypedDict):\n     complete_func: str\n@@ -547,10 +555,45 @@ class PowerShellComplete(ShellComplete):\n         return f\"{item.type}\\n{item.value}\\n{help_}\"\n \n \n+class NushellComplete(ShellComplete):\n+    \"\"\"Shell completion for Nushell.\"\"\"\n+\n+    name: t.ClassVar[str] = \"nu\"\n+    source_template: t.ClassVar[str] = _SOURCE_NU\n+\n+    def get_completion_args(self) -> tuple[list[str], str]:\n+        import json\n+\n+        words = json.loads(os.environ[\"COMP_WORDS\"])\n+\n+        if len(words) < 2:\n+            return [], \"\"\n+\n+        return words[1:-1], words[-1]\n+\n+    def format_completion(self, item: CompletionItem[t.Any]) -> str:\n+        import json\n+\n+        result: dict[str, str] = {\"value\": str(item.value), \"type\": item.type}\n+\n+        if item.help:\n+            result[\"description\"] = item.help\n+\n+        return json.dumps(result, ensure_ascii=True, separators=(\",\", \":\"))\n+\n+    def complete(self) -> str:\n+        import json\n+\n+        args, incomplete = self.get_completion_args()\n+        completions = self.get_completions(args, incomplete)\n+        return \"[\" + \",\".join(self.format_completion(item) for item in completions) + \"]\"\n+\n+\n _available_shells: t.Final[dict[str, type[ShellComplete]]] = {\n     \"bash\": BashComplete,\n     \"fish\": FishComplete,\n     \"powershell\": PowerShellComplete,\n+    \"nu\": NushellComplete,\n     \"zsh\": ZshComplete,\n }\n \n"
+  }
+ },
+ "usage": {
+  "input_tokens": 140797,
+  "cached_input_tokens": 121277,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1382,
+  "reasoning_output_tokens": 427
+ },
+ "cost_usd": null,
+ "seconds": 57.93,
+ "recorded_at": "2026-12-17T15:52:21+00:00",
+ "candidate": "click-nushell-complete"
+}

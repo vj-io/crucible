@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6.1-sol",
+ "model_resolved": "gpt-6.1-sol",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The public API, environment protocol, JSON representation, and edge cases are explicitly specified.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Every hidden-test assertion follows from the instruction, including string conversion, omitted descriptions, and completion ordering.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"Adding another built-in shell completion backend fits Click's existing architecture and serves a plausible user need.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent feature adding support for a previously unsupported shell.\"\n    },\n    \"test_focus\": {\n      \"score\": 3,\n      \"reason\": \"The source-script test checks only required substrings, so invalid Nushell or a script that never registers or invokes a completer can pass. G8's twelve surviving incorrect patches reinforce this material coverage weakness.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction specifies public interfaces and observable behavior without exposing solution code or private implementation names.\"\n    },\n    \"safe\": {\n      \"score\": 4,\n      \"reason\": \"Invoking the target program is inherent in the requested completion script, so external-process behavior is present. It is narrowly scoped and requires no network access, credentials, or unrelated execution.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"Nushell requires a new shell backend and structured completion protocol; the existing generic methods and PowerShell backend do not provide it.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"The existing behavior intentionally supports a finite set of shells; adding Nushell extends that support.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": false\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 15980,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 593,
+  "reasoning_output_tokens": 169
+ },
+ "cost_usd": null,
+ "seconds": 20.6,
+ "recorded_at": "2026-12-17T15:52:51+00:00",
+ "candidate": "click-nushell-complete"
+}
