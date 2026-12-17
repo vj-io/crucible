@@ -466,6 +466,10 @@ def models(root: Path) -> str:
         + _table(
             [f"Repair job, {n} tasks", *(ARMS[a] for a in r)],
             [
+                [
+                    "Tasks whose repaired tests pass the basic checks",
+                    *(f"{v['pregate_passed']} of {n}" for v in r.values()),
+                ],
                 ["Known holes closed", *(_of(v["known_holes"]) for v in r.values())],
                 ["Unseen attacks caught", *(_of(v["unseen"]) for v in r.values())],
                 ["Effort setting", *("/".join(v["effort"]) for v in r.values())],
@@ -479,7 +483,8 @@ def models(root: Path) -> str:
                 ["List price", *(f"${v['usd']:.2f}" for v in r.values())],
             ],
         )
-        + "\nBy the rule committed before the calls ran, the cheapest acceptable model is "
+        + "\nA repaired test set that fails the basic checks (the correct solution must "
+        "score 1.0) is credited with nothing. By the rule committed before the calls ran, the cheapest acceptable model is "
         + " and ".join(f"{ARMS[a]} for {role}" for role, a in m["recommended"].items())
         + ".\n"
     )

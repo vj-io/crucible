@@ -133,6 +133,7 @@ def test_model_comparison_blocks(tree: Path):
     arm = {
         "known_holes": of(8, 10),
         "unseen": of(30, 40),
+        "pregate_passed": 1,
         "usd": 2.0,
         "effort": ["medium"],
     }
@@ -161,6 +162,9 @@ def test_model_comparison_blocks(tree: Path):
     assert "still accept 3 of the unseen" in sync.drafts(tree)
     text = sync.models(tree)
     assert "| Confirmed holes found | 7 |\n| Effort setting | xhigh |" in text
+    assert (
+        "| Tasks whose repaired tests pass the basic checks | 1 of 2 | 1 of 2 |" in text
+    )
     assert "| Unseen attacks caught | 30 of 40 (75%) | 30 of 40 (75%) |" in text
     assert "Haiku 5.5 for repair and Opus 5.5 for breaker" in text
 

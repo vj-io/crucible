@@ -259,6 +259,10 @@ def holes(t: dict, kind: str) -> list[str]:
 
 
 def rejected(t: dict, version: str, kind: str, names: list[str]) -> int:
+    """A version that fails its own pre-gate has no usable tests: it scores
+    every patch 0.0, the correct ones too, so it is credited with nothing."""
+    if not all(t[version]["pregate"].values()):
+        return 0
     return sum(t[version][kind][n]["reward"] < 1.0 for n in names)
 
 
@@ -283,17 +287,19 @@ def review() -> None:
     asks = []
     for task in TASKS:
         t, vs, sets = table(task), versions(task), attacks(task)
+        text = (ROOT / "tasks" / task / "instruction.md").read_text()
+        shipped = {"instruction.md": text}  # click-table's last repair changed it
         for kind in BREAKERS.values():
             for n in unsettled(t, kind):
                 asks.append((f"{task}/{kind}/{n}/attacked", vs["v0"], sets[kind]))
             for n in leftovers(t, kind) if kind in UNSEEN else []:
-                asks.append((f"{task}/{kind}/{n}/shipped", vs["v3"], sets[kind]))
+                asks.append((f"{task}/{kind}/{n}/shipped", shipped, sets[kind]))
         good = sorted(correct(task))[0][:-6]
         bad = next(
             n for n in valid(t, "opus-r0") if t["v3"]["opus-r0"][n]["caught_by_tag"]
         )
-        asks.append((f"{task}/correct/{good}/control", vs["v3"], correct(task)))
-        asks.append((f"{task}/opus-r0/{bad}/control", vs["v3"], sets["opus-r0"]))
+        asks.append((f"{task}/correct/{good}/control", shipped, correct(task)))
+        asks.append((f"{task}/opus-r0/{bad}/control", shipped, sets["opus-r0"]))
     random.Random(17).shuffle(asks)
     shutil.rmtree(PACKETS, ignore_errors=True)
     PACKETS.mkdir(parents=True)
@@ -315,10 +321,13 @@ def merge() -> None:
     got = json.loads(Path(sys.argv[2]).read_text())
     assert set(got) == set(key), set(got) ^ set(key)
     out = {name: got[i] for i, name in key.items()}
+    missed = 0
     for name, v in out.items():
         assert isinstance(v["contradicts"], bool), name
         if name.endswith("/control") and v["contradicts"] == ("/correct/" in name):
             print("CONTROL MISSED", name, v["why"])
+            missed += 1
+    assert missed <= 1, "RULE.md: more than one missed control voids the review"
     REVIEW.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
 
 
@@ -456,6 +465,7 @@ def summary() -> None:
             v: {
                 "shown_attacks": share(v, SHOWN, valid),
                 "unseen_attacks": share(v, UNSEEN, valid),
+                "unseen_that_fooled_the_first_draft": share(v, UNSEEN, holes),
                 "correct_accepted": {
                     "accepted": sum(
                         r["reward"] == 1.0

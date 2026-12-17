@@ -84,3 +84,17 @@ No decision rule changes here.
   construction. Only the Sonnet and Haiku patches, from v1 on, are held out.
 - `summary` refuses to run unless v3 equals the shipped tests and rejects every
   patch the certificates say it rejects.
+
+## Correction (17 December 2026, after the cheaper repairs were scored, before any blind verdict or summary)
+
+Haiku's repair of `click-registration-order` fails the pre-gate: three tests it
+added already pass on the unchanged code, so no test list is written. This is
+the model's own result, so it was not re-run. Such a version scores every patch
+0.0, the correct ones too. Read as "rejected", that would have shown Haiku
+catching every attack on the task, and would have confirmed every breaker's
+holes there. Both errors favour the cheaper models. So a version that fails its
+pre-gate now counts as catching nothing and confirms nothing.
+
+- The blind review counts only if at least 11 of its 12 controls are right.
+- Also reported, outside the rule: of the unseen patches that scored 1.0 on
+  the first draft, how many each later version rejects.
