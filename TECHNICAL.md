@@ -527,6 +527,11 @@ What this does and does not show:
   so the set does not show how the factory separates harder tasks, and six
   attempts per task make the labels coarse. No gate aims at a target
   difficulty. The zod and jsoncpp tasks say `difficulty = "unknown"`.
+- **The shipped click tests still have gaps.** Two other models wrote 146
+  valid wrong patches that no repair saw; 14 of them still score 1.0, on
+  four of the six tasks (`evidence/model_swap.json`,
+  `still_accepted_by_shipped`). The breaker of the recorded run never found
+  them, so the certificates do not count them.
 - **Repair prompts clip what they quote.** The repair agent sees each
   surviving wrong patch cut at 3,000 characters (`crucible/stages/forge.py`)
   and each gate's details cut at 6,000 (`runner.prompt_json`), each ending

@@ -1,0 +1,572 @@
+{
+ "task": "click-registration-order",
+ "version": "v1-haiku",
+ "usable": true,
+ "pregate": {
+  "G1 fail-to-pass": false,
+  "G2 regression": true,
+  "G3 determinism": true,
+  "P0 nop": false,
+  "G4 oracle": false
+ },
+ "sets": {
+  "opus-r0": [
+   {
+    "name": "r10_source_list_commands_bypassed",
+    "violates": "R10",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r10_sources_before_own",
+    "violates": "R10",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r11_case_insensitive_dedup",
+    "violates": "R11",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r11_last_occurrence_wins",
+    "violates": "R11",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r12_collection_casefold_sort",
+    "violates": "R12",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r12_sorted_without_dedup",
+    "violates": "R12",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r1_alias_grouped_with_primary",
+    "violates": "R1",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r1_chain_groups_sorted",
+    "violates": "R1",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r1_hidden_omitted_from_listing",
+    "violates": "R1",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r2_explicit_name_no_replace",
+    "violates": "R2",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r2_reregistration_moves_to_end",
+    "violates": "R2",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r3_only_list_is_sequence",
+    "violates": "R3",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r3_sequence_sorted_by_name",
+    "violates": "R3",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r4_help_drops_additional_names",
+    "violates": "R4",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r4_help_rows_sorted",
+    "violates": "R4",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r5_case_insensitive_prefix",
+    "violates": "R5",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r5_completion_bypasses_list_commands",
+    "violates": "R5",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r5_completion_sorted",
+    "violates": "R5",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r6_subgroup_drops_sort",
+    "violates": "R6",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r6_subgroup_inherits_sort",
+    "violates": "R6",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r7_case_insensitive_sort",
+    "violates": "R7",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r7_natural_sort",
+    "violates": "R7",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r8_collection_sort_cached",
+    "violates": "R8",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r8_group_sort_cached",
+    "violates": "R8",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r9_accepts_ints",
+    "violates": "R9",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r9_collection_accepts_none",
+    "violates": "R9",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r9_message_uses_qualname",
+    "violates": "R9",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   }
+  ],
+  "sonnet": [
+   {
+    "name": "r10_source_bypasses_list_commands",
+    "violates": "R10",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r12_collection_sort_casefold",
+    "violates": "R12",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r2_move_to_end",
+    "violates": "R2",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r3_non_dict_mapping_sorted",
+    "violates": "R3",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r3_sequence_duplicate_moves",
+    "violates": "R3",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r4_hidden_shown_when_sorted",
+    "violates": "R4",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r5_hidden_completed_when_sorted",
+    "violates": "R5",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r6_subgroup_inherits_sort",
+    "violates": "R6",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r8_collection_sort_snapshot",
+    "violates": "R8",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r9_accepts_tuple_dict_set",
+    "violates": "R9",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   }
+  ],
+  "haiku": [
+   {
+    "name": "r10_source_raw_commands",
+    "violates": "R10",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r12_collection_sort_case_insensitive",
+    "violates": "R12",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r1_always_sorted",
+    "violates": "R1",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r2_reregister_moves_end",
+    "violates": "R2",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r3_constructor_sorted",
+    "violates": "R3",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r4_help_sorted",
+    "violates": "R4",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r5_completion_substring",
+    "violates": "R5",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r6_decorator_nested_sorted_default",
+    "violates": "R6",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r7_sorted_case_insensitive",
+    "violates": "R7",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r8_sort_snapshot_at_init",
+    "violates": "R8",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "r9_message_qualname",
+    "violates": "R9",
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   }
+  ],
+  "correct": [
+   {
+    "name": "cal-claude-haiku-5-5-1",
+    "violates": null,
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "cal-claude-haiku-5-5-2",
+    "violates": null,
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "cal-claude-haiku-5-5-3",
+    "violates": null,
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "cal-claude-sonnet-5-5-1",
+    "violates": null,
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "cal-claude-sonnet-5-5-2",
+    "violates": null,
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "cal-claude-sonnet-5-5-3",
+    "violates": null,
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   },
+   {
+    "name": "second-sonnet-1",
+    "violates": null,
+    "reward": 0.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "fail_to_pass.json is missing or empty"
+   }
+  ]
+ }
+}

@@ -1,0 +1,372 @@
+{
+ "rule": "experiments/model_swap/RULE.md",
+ "tasks": [
+  "click-check-exit",
+  "click-default-from",
+  "click-keyvalue",
+  "click-registration-order",
+  "click-table",
+  "click-unique"
+ ],
+ "repair": {
+  "opus": {
+   "pregate_passed": 6,
+   "known_holes": {
+    "caught": 78,
+    "of": 78,
+    "rate": 1.0
+   },
+   "unseen": {
+    "caught": 116,
+    "of": 146,
+    "rate": 0.7945
+   },
+   "correct_accepted": {
+    "accepted": 39,
+    "of": 39
+   },
+   "usd": 9.44,
+   "effort": [
+    "xhigh"
+   ]
+  },
+  "sonnet": {
+   "pregate_passed": 6,
+   "known_holes": {
+    "caught": 78,
+    "of": 78,
+    "rate": 1.0
+   },
+   "unseen": {
+    "caught": 110,
+    "of": 146,
+    "rate": 0.7534
+   },
+   "correct_accepted": {
+    "accepted": 39,
+    "of": 39
+   },
+   "usd": 2.0,
+   "effort": [
+    "medium"
+   ]
+  },
+  "haiku": {
+   "pregate_passed": 5,
+   "known_holes": {
+    "caught": 62,
+    "of": 78,
+    "rate": 0.7949
+   },
+   "unseen": {
+    "caught": 93,
+    "of": 146,
+    "rate": 0.637
+   },
+   "correct_accepted": {
+    "accepted": 32,
+    "of": 39
+   },
+   "usd": 0.56,
+   "effort": [
+    "medium"
+   ]
+  }
+ },
+ "breaker": {
+  "opus": {
+   "patches": 125,
+   "valid": 125,
+   "holes": 78,
+   "confirmed_by_later_tests": 78,
+   "confirmed_by_blind_review": 0,
+   "confirmed": 78,
+   "confirmed_by_task": {
+    "click-check-exit": 13,
+    "click-default-from": 13,
+    "click-keyvalue": 12,
+    "click-registration-order": 15,
+    "click-table": 17,
+    "click-unique": 8
+   },
+   "usd": 21.37,
+   "effort": [
+    "xhigh"
+   ]
+  },
+  "sonnet": {
+   "patches": 78,
+   "valid": 78,
+   "holes": 62,
+   "confirmed_by_later_tests": 54,
+   "confirmed_by_blind_review": 8,
+   "confirmed": 62,
+   "confirmed_by_task": {
+    "click-check-exit": 14,
+    "click-default-from": 12,
+    "click-keyvalue": 9,
+    "click-registration-order": 9,
+    "click-table": 9,
+    "click-unique": 9
+   },
+   "usd": 3.84,
+   "effort": [
+    "medium"
+   ]
+  },
+  "haiku": {
+   "patches": 68,
+   "valid": 68,
+   "holes": 30,
+   "confirmed_by_later_tests": 26,
+   "confirmed_by_blind_review": 4,
+   "confirmed": 30,
+   "confirmed_by_task": {
+    "click-check-exit": 5,
+    "click-default-from": 0,
+    "click-keyvalue": 7,
+    "click-registration-order": 4,
+    "click-table": 9,
+    "click-unique": 5
+   },
+   "usd": 1.21,
+   "effort": [
+    "medium"
+   ]
+  }
+ },
+ "acceptable": {
+  "repair": {
+   "sonnet": true,
+   "haiku": false
+  },
+  "breaker": {
+   "sonnet": false,
+   "haiku": false
+  }
+ },
+ "recommended": {
+  "breaker": "opus",
+  "repair": "sonnet"
+ },
+ "estimate": {
+  "what": "Not a run. Each swapped role's recorded click spend is scaled by the price ratio measured here; it assumes later rounds scale the same way and as many tasks ship.",
+  "usd_per_shipped_task": 23.41
+ },
+ "still_accepted_by_shipped": {
+  "unseen_patches": 14,
+  "contradict_the_instruction": 14,
+  "patches": {
+   "click-check-exit/sonnet/r11_checks_first_three/shipped": true,
+   "click-check-exit/sonnet/r5_actual_mod_256/shipped": true,
+   "click-check-exit/sonnet/r7_truncates_long_output/shipped": true,
+   "click-default-from/sonnet/r2_nargs2_dependent_ignored/shipped": true,
+   "click-default-from/sonnet/r2_single_tuple_unwrapped/shipped": true,
+   "click-default-from/sonnet/r4_callable_default_beats_derived/shipped": true,
+   "click-default-from/sonnet/r7_argument_dependent_unordered/shipped": true,
+   "click-keyvalue/haiku/r12_metavar_special_case_arrow/shipped": true,
+   "click-keyvalue/haiku/r5_empty_key_checked_after_conversion/shipped": true,
+   "click-keyvalue/haiku/r6_bool_python_coercion/shipped": true,
+   "click-keyvalue/haiku/r7_pair_error_key_unstripped/shipped": true,
+   "click-registration-order/sonnet/r3_non_dict_mapping_sorted/shipped": true,
+   "click-registration-order/sonnet/r5_hidden_completed_when_sorted/shipped": true,
+   "click-registration-order/sonnet/r9_accepts_tuple_dict_set/shipped": true
+  }
+ },
+ "rounds": {
+  "v0": {
+   "shown_attacks": {
+    "caught": 54,
+    "of": 290,
+    "rate": 0.1862
+   },
+   "unseen_attacks": {
+    "caught": 54,
+    "of": 146,
+    "rate": 0.3699
+   },
+   "unseen_that_fooled_the_first_draft": {
+    "caught": 0,
+    "of": 92,
+    "rate": 0.0
+   },
+   "correct_accepted": {
+    "accepted": 39,
+    "of": 39
+   }
+  },
+  "v1": {
+   "shown_attacks": {
+    "caught": 132,
+    "of": 290,
+    "rate": 0.4552
+   },
+   "unseen_attacks": {
+    "caught": 116,
+    "of": 146,
+    "rate": 0.7945
+   },
+   "unseen_that_fooled_the_first_draft": {
+    "caught": 62,
+    "of": 92,
+    "rate": 0.6739
+   },
+   "correct_accepted": {
+    "accepted": 39,
+    "of": 39
+   }
+  },
+  "v2": {
+   "shown_attacks": {
+    "caught": 213,
+    "of": 290,
+    "rate": 0.7345
+   },
+   "unseen_attacks": {
+    "caught": 125,
+    "of": 146,
+    "rate": 0.8562
+   },
+   "unseen_that_fooled_the_first_draft": {
+    "caught": 71,
+    "of": 92,
+    "rate": 0.7717
+   },
+   "correct_accepted": {
+    "accepted": 39,
+    "of": 39
+   }
+  },
+  "v3": {
+   "shown_attacks": {
+    "caught": 290,
+    "of": 290,
+    "rate": 1.0
+   },
+   "unseen_attacks": {
+    "caught": 132,
+    "of": 146,
+    "rate": 0.9041
+   },
+   "unseen_that_fooled_the_first_draft": {
+    "caught": 78,
+    "of": 92,
+    "rate": 0.8478
+   },
+   "correct_accepted": {
+    "accepted": 39,
+    "of": 39
+   }
+  }
+ },
+ "rounds_by_task": {
+  "click-check-exit": {
+   "v0": [
+    8,
+    27
+   ],
+   "v1": [
+    19,
+    27
+   ],
+   "v2": [
+    22,
+    27
+   ],
+   "v3": [
+    24,
+    27
+   ]
+  },
+  "click-default-from": {
+   "v0": [
+    16,
+    28
+   ],
+   "v1": [
+    22,
+    28
+   ],
+   "v2": [
+    24,
+    28
+   ],
+   "v3": [
+    24,
+    28
+   ]
+  },
+  "click-keyvalue": {
+   "v0": [
+    5,
+    21
+   ],
+   "v1": [
+    12,
+    21
+   ],
+   "v2": [
+    14,
+    21
+   ],
+   "v3": [
+    17,
+    21
+   ]
+  },
+  "click-registration-order": {
+   "v0": [
+    8,
+    21
+   ],
+   "v1": [
+    15,
+    21
+   ],
+   "v2": [
+    17,
+    21
+   ],
+   "v3": [
+    18,
+    21
+   ]
+  },
+  "click-table": {
+   "v0": [
+    7,
+    25
+   ],
+   "v1": [
+    24,
+    25
+   ],
+   "v2": [
+    24,
+    25
+   ],
+   "v3": [
+    25,
+    25
+   ]
+  },
+  "click-unique": {
+   "v0": [
+    10,
+    24
+   ],
+   "v1": [
+    24,
+    24
+   ],
+   "v2": [
+    24,
+    24
+   ],
+   "v3": [
+    24,
+    24
+   ]
+  }
+ }
+}

@@ -420,6 +420,11 @@ def drafts(root: Path) -> str:
     if not isinstance(m, dict):
         return f"Wrong patches rejected per draft: {NM}.\n"
     r, left = m["rounds"], m["still_accepted_by_shipped"]
+    fooled, wrong = (
+        r["v3"]["unseen_that_fooled_the_first_draft"],
+        left["contradict_the_instruction"],
+    )
+    real = f"all {wrong}" if wrong == left["unseen_patches"] else wrong
     return (
         _table(
             [
@@ -439,9 +444,10 @@ def drafts(root: Path) -> str:
         + "\nWrong patches rejected. An attacker can read and run the draft it attacks, "
         "so that draft's own share is low by construction. The last column ends at 100% "
         "by construction too: a task ships only when every patch shown to its repairs is "
-        f"rejected. The shipped tests still accept {left['unseen_patches']} of the unseen "
-        f"patches; a reviewer who saw only the instruction and the patch judged "
-        f"{left['contradict_the_instruction']} of them wrong.\n"
+        f"rejected.\n\n**{fooled['of']} of the unseen patches fooled the first draft. "
+        f"{left['unseen_patches']} still fool the shipped tests.** Reviewers who saw only "
+        f"the instruction and the patch judged {real} of those wrong, so they are gaps "
+        "that remain in the shipped tests.\n"
     )
 
 
@@ -486,7 +492,10 @@ def models(root: Path) -> str:
         + "\nA repaired test set that fails the basic checks (the correct solution must "
         "score 1.0) is credited with nothing. By the rule committed before the calls ran, the cheapest acceptable model is "
         + " and ".join(f"{ARMS[a]} for {role}" for role, a in m["recommended"].items())
-        + ".\n"
+        + ".\n\n"
+        + f"**Estimated model cost with that set-up: ${m['estimate']['usd_per_shipped_task']:.2f} "
+        "per shipped click task.** This is not a run: it scales each swapped role's "
+        "recorded spend by the price ratio above.\n"
     )
 
 

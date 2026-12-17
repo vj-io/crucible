@@ -136,10 +136,21 @@ Haiku 5.5 wrote a separate set of wrong patches for the six click tasks. No
 repair agent was ever shown them. We scored them on each draft.
 
 <!-- crucible:numbers:start drafts -->
-Wrong patches rejected per draft: not measured yet.
+| Draft of the hidden tests | Attacks no repair ever saw | Attacks the repairs were shown |
+| --- | --- | --- |
+| First draft | aimed at this draft | 54 of 290 (19%) |
+| After repair 1 | 116 of 146 (79%) | 132 of 290 (46%) |
+| After repair 2 | 125 of 146 (86%) | 213 of 290 (73%) |
+| Shipped | 132 of 146 (90%) | 290 of 290 (100%) |
+
+Wrong patches rejected. An attacker can read and run the draft it attacks, so that draft's own share is low by construction. The last column ends at 100% by construction too: a task ships only when every patch shown to its repairs is rejected.
+
+**92 of the unseen patches fooled the first draft. 14 still fool the shipped tests.** Reviewers who saw only the instruction and the patch judged all 14 of those wrong, so they are gaps that remain in the shipped tests.
 <!-- crucible:numbers:end -->
 
-<!--DRAFTS-->
+The pipeline's own certificates do not count those gaps, because its breaker
+never found them. They are the reason a second attacker from another model is
+next on the list: the Sonnet and Haiku attacks cost $5.05 for all six tasks.
 
 This loop runs inside one task: attack, repair, attack again. It trains no
 model, and nothing carries over from one task to the next.
@@ -152,10 +163,37 @@ cheaper models. The rule that picks a model was committed before any call ran
 ([`experiments/model_swap/RULE.md`](experiments/model_swap/RULE.md)).
 
 <!-- crucible:numbers:start models -->
-Model comparison: not measured yet.
+| Attack job, 6 tasks | Opus 5.5 | Sonnet 5.5 | Haiku 5.5 |
+| --- | --- | --- | --- |
+| Wrong patches written | 125 | 78 | 68 |
+| Confirmed holes found | 78 | 62 | 30 |
+| Effort setting | xhigh | medium | medium |
+| List price | $21.37 | $3.84 | $1.21 |
+
+| Repair job, 6 tasks | Opus 5.5 | Sonnet 5.5 | Haiku 5.5 |
+| --- | --- | --- | --- |
+| Tasks whose repaired tests pass the basic checks | 6 of 6 | 6 of 6 | 5 of 6 |
+| Known holes closed | 78 of 78 (100%) | 78 of 78 (100%) | 62 of 78 (79%) |
+| Unseen attacks caught | 116 of 146 (79%) | 110 of 146 (75%) | 93 of 146 (64%) |
+| Effort setting | xhigh | medium | medium |
+| Correct solutions still accepted | 39 of 39 | 39 of 39 | 32 of 39 |
+| List price | $9.44 | $2.00 | $0.56 |
+
+A repaired test set that fails the basic checks (the correct solution must score 1.0) is credited with nothing. By the rule committed before the calls ran, the cheapest acceptable model is Opus 5.5 for breaker and Sonnet 5.5 for repair.
+
+**Estimated model cost with that set-up: $23.41 per shipped click task.** This is not a run: it scales each swapped role's recorded spend by the price ratio above.
 <!-- crucible:numbers:end -->
 
-<!--MODELS-->
+Both results are close to their line. Sonnet's attack found 62 holes against
+Opus's 78, which is 79.5% where the rule asks for 80%, so Opus keeps that job.
+Sonnet's repairs catch 75% of unseen attacks against Opus's 79%, inside the
+5 points the rule allows. Haiku's repair broke one task's test set. The models
+ran at their own effort settings, so this compares set-ups, on six tasks, with
+one call per cell.
+
+Sonnet and Haiku together found 92 holes for $5.05, against 78 for $21.37.
+The rule did not cover a pair, so it is a lead to test and not a result we
+build on.
 
 ## How attacks stay varied
 

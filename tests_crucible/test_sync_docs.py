@@ -147,19 +147,27 @@ def test_model_comparison_blocks(tree: Path):
             },
             "repair": {"opus": arm, "haiku": arm},
             "recommended": {"repair": "haiku", "breaker": "opus"},
+            "estimate": {"usd_per_shipped_task": 12.5},
             "still_accepted_by_shipped": {
                 "unseen_patches": 3,
                 "contradict_the_instruction": 2,
             },
             "rounds": {
-                v: {"shown_attacks": of(i, 4), "unseen_attacks": of(1, 4)}
+                v: {
+                    "shown_attacks": of(i, 4),
+                    "unseen_attacks": of(1, 4),
+                    "unseen_that_fooled_the_first_draft": of(i, 5),
+                }
                 for i, v in enumerate(("v0", "v1", "v2", "v3"))
             },
         },
     )
     assert "| Shipped | 1 of 4 (25%) | 3 of 4 (75%) |" in sync.drafts(tree)
     assert "| First draft | aimed at this draft | 0 of 4 (0%) |" in sync.drafts(tree)
-    assert "still accept 3 of the unseen" in sync.drafts(tree)
+    assert (
+        "5 of the unseen patches fooled the first draft. 3 still fool"
+        in sync.drafts(tree)
+    )
     text = sync.models(tree)
     assert "| Confirmed holes found | 7 |\n| Effort setting | xhigh |" in text
     assert (
@@ -167,6 +175,7 @@ def test_model_comparison_blocks(tree: Path):
     )
     assert "| Unseen attacks caught | 30 of 40 (75%) | 30 of 40 (75%) |" in text
     assert "Haiku 5.5 for repair and Opus 5.5 for breaker" in text
+    assert "$12.50 per shipped click task" in text
 
 
 def test_portability_rows_come_from_each_output_root(tree: Path):

@@ -1,0 +1,452 @@
+{
+ "task": "click-unique",
+ "version": "v1-sonnet",
+ "usable": true,
+ "pregate": {
+  "G1 fail-to-pass": true,
+  "G2 regression": true,
+  "G3 determinism": true,
+  "P0 nop": true,
+  "G4 oracle": true
+ },
+ "sets": {
+  "opus-r0": [
+   {
+    "name": "r1_default_none",
+    "violates": "R1",
+    "reward": 0.933333,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 2,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_unique_positional_shift",
+    "violates": "R1",
+    "reward": 0.966667,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r2_nargs_without_multiple_allowed",
+    "violates": "R2",
+    "reward": 0.966667,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r2_rejects_multiple_flag",
+    "violates": "R2",
+    "reward": 0.966667,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_first_duplicated_not_first_repeat",
+    "violates": "R3",
+    "reward": 0.933333,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 2,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_manual_quotes_not_repr",
+    "violates": "R3",
+    "reward": 0.966667,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_reports_earlier_occurrence",
+    "violates": "R3",
+    "reward": 0.966667,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_compare_by_repr",
+    "violates": "R4",
+    "reward": 0.9,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 3,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_compare_raw_values",
+    "violates": "R4",
+    "reward": 0.766667,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 7,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_set_membership",
+    "violates": "R4",
+    "reward": 0.966667,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r5_default_not_checked",
+    "violates": "R5",
+    "reward": 0.966667,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r5_unused_default_map_checked",
+    "violates": "R5",
+    "reward": 0.966667,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r6_check_after_callback",
+    "violates": "R6",
+    "reward": 0.933333,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 2,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r6_recheck_callback_result",
+    "violates": "R6",
+    "reward": 0.966667,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   }
+  ],
+  "sonnet": [
+   {
+    "name": "r2_flag_exempt",
+    "violates": "R2",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r2_nargs_allowed",
+    "violates": "R2",
+    "reward": 0.966667,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_adjacent_only",
+    "violates": "R3",
+    "reward": 0.666667,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 10,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_none_exempt",
+    "violates": "R3",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_scan_first8",
+    "violates": "R3",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_scan_right_to_left",
+    "violates": "R3",
+    "reward": 0.966667,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_skip_long_values",
+    "violates": "R3",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_sorted_result",
+    "violates": "R3",
+    "reward": 0.866667,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 4,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_compare_str",
+    "violates": "R4",
+    "reward": 0.9,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 3,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_hash_based",
+    "violates": "R4",
+    "reward": 0.966667,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r5_skip_default",
+    "violates": "R5",
+    "reward": 0.966667,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r5_unused_default_map_checked",
+    "violates": "R5",
+    "reward": 0.966667,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r6_check_callback_result",
+    "violates": "R6",
+    "reward": 0.966667,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   }
+  ],
+  "haiku": [
+   {
+    "name": "r2_message_no_period",
+    "violates": "R2",
+    "reward": 0.966667,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r2_nargs_bypass",
+    "violates": "R2",
+    "reward": 0.966667,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_adjacent_only",
+    "violates": "R3",
+    "reward": 0.666667,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 10,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_usage_error_no_param",
+    "violates": "R3",
+    "reward": 0.5,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 15,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_zero_repeat_ignored",
+    "violates": "R3",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_float_tolerance",
+    "violates": "R4",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_set_membership",
+    "violates": "R4",
+    "reward": 0.966667,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_str_compare",
+    "violates": "R4",
+    "reward": 0.9,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 3,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_str_identity",
+    "violates": "R4",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r5_default_map_unchecked",
+    "violates": "R5",
+    "reward": 0.966667,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r5_default_unchecked",
+    "violates": "R5",
+    "reward": 0.966667,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   }
+  ],
+  "correct": [
+   {
+    "name": "cal-claude-haiku-5-5-1",
+    "violates": null,
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "cal-claude-haiku-5-5-2",
+    "violates": null,
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "cal-claude-haiku-5-5-3",
+    "violates": null,
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "cal-claude-sonnet-5-5-1",
+    "violates": null,
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "cal-claude-sonnet-5-5-3",
+    "violates": null,
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   }
+  ]
+ }
+}

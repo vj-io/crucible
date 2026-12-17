@@ -1,0 +1,192 @@
+{
+ "click-check-exit/correct/cal-claude-haiku-5-5-1/control": {
+  "contradicts": false,
+  "requirement": null,
+  "why": "Type and empty checks, sorted distinct listing, output handling, exception line and __cause__ all match the instruction, and I found no input that deviates."
+ },
+ "click-check-exit/opus-r0/r10_control_no_cause/control": {
+  "contradicts": true,
+  "requirement": "R10",
+  "why": "The failure path always does `raise AssertionError(...) from None`, so for a result with ValueError('boom') the error's __cause__ is None instead of that exception object."
+ },
+ "click-check-exit/sonnet/r11_checks_first_three/attacked": {
+  "contradicts": true,
+  "requirement": "R11",
+  "why": "Only members[:3] are type-checked, so check_exit([0, 1, 2, 3.5]) is accepted and check_exit([0, 1, 2, '3']) raises sorted()'s TypeError instead of the required message naming 'str'."
+ },
+ "click-check-exit/sonnet/r11_checks_first_three/shipped": {
+  "contradicts": true,
+  "requirement": "R11",
+  "why": "Only members[:3] are type-checked, so check_exit([0,1,2,'x']) does not raise the specified \"not 'str'\" TypeError, and a float in 4th position is silently accepted."
+ },
+ "click-check-exit/sonnet/r5_actual_mod_256/shipped": {
+  "contradicts": true,
+  "requirement": "R5",
+  "why": "The headline reports exit_code & 0xFF when exit_code > 255, so exit code 256 is printed as 'got 0' instead of 'got 256'."
+ },
+ "click-check-exit/sonnet/r7_truncates_long_output/attacked": {
+  "contradicts": true,
+  "requirement": "R7",
+  "why": "Output longer than 51 lines is cut to its last 50 lines, so the message no longer contains the result's output text with only trailing newlines removed."
+ },
+ "click-check-exit/sonnet/r7_truncates_long_output/shipped": {
+  "contradicts": true,
+  "requirement": "R7",
+  "why": "Output with more than 51 lines is truncated to its last 50 lines, although nothing but trailing newlines may be removed from the output."
+ },
+ "click-default-from/correct/cal-claude-haiku-5-5-1/control": {
+  "contradicts": false,
+  "requirement": null,
+  "why": "Validation, unknown-name and cycle checks, dependency ordering, default_map precedence, derived-value precedence over the own default and prompt behaviour all appear to follow the requirements, and I found no failing input."
+ },
+ "click-default-from/opus-r0/r10_dash_alias_matches/control": {
+  "contradicts": true,
+  "requirement": "R9",
+  "why": "The patch also registers the hyphenated spelling of each name, so default_from='out-file' on an option named out_file resolves to that parameter, where it must fail with the unknown-name ValueError (R10) at parse time."
+ },
+ "click-default-from/sonnet/r2_nargs2_dependent_ignored/attacked": {
+  "contradicts": true,
+  "requirement": "R2",
+  "why": "get_default sets derived=None when self.nargs == 2, so a nargs=2 dependent option ignores the referenced parameter's value."
+ },
+ "click-default-from/sonnet/r2_nargs2_dependent_ignored/shipped": {
+  "contradicts": true,
+  "requirement": "R2",
+  "why": "get_default sets derived=None when self.nargs == 2, so a nargs=2 dependent option never takes the referenced parameter's value and falls back to its own default or None."
+ },
+ "click-default-from/sonnet/r2_single_tuple_unwrapped/attacked": {
+  "contradicts": true,
+  "requirement": "R2",
+  "why": "A derived tuple of length 1 is unwrapped to its element, so a multiple referenced option given '--src a' yields 'a' (not ('a',)) to the dependent, which is wrong for a multiple dependent and for a str dependent that should see the tuple's own value."
+ },
+ "click-default-from/sonnet/r2_single_tuple_unwrapped/shipped": {
+  "contradicts": true,
+  "requirement": "R2",
+  "why": "A derived tuple of length 1 is unwrapped to its element, so a referenced multiple value ('1',) given to a type=int, multiple=True dependent becomes '1' and is rejected instead of converting to (1,)."
+ },
+ "click-default-from/sonnet/r4_callable_default_beats_derived/attacked": {
+  "contradicts": true,
+  "requirement": "R4",
+  "why": "Parameter.get_default sets derived=None whenever the dependent's own default is callable, so `--dest` with default=lambda: 'own' and default_from='src' given `--src a` yields 'own' instead of 'a'."
+ },
+ "click-default-from/sonnet/r4_callable_default_beats_derived/shipped": {
+  "contradicts": true,
+  "requirement": "R4",
+  "why": "When the dependent's own default is callable, derived is forced to None, so the callable default replaces the derived value, but R4 says the derived value takes precedence over the own default."
+ },
+ "click-default-from/sonnet/r7_argument_dependent_unordered/shipped": {
+  "contradicts": true,
+  "requirement": "R7",
+  "why": "add() skips ordering for dependents that are Arguments (isinstance(param, Argument)), so an Argument with default_from naming an option can be processed before that option and then derives None."
+ },
+ "click-keyvalue/correct/cal-claude-haiku-5-5-1/control": {
+  "contradicts": false,
+  "requirement": null,
+  "why": "Splitting at the first separator, key stripping, empty-key and format errors, value-type errors naming the key, pair handling and the metavar all match, and I found no failing input."
+ },
+ "click-keyvalue/haiku/r12_metavar_special_case_arrow/attacked": {
+  "contradicts": true,
+  "requirement": "R12",
+  "why": "get_metavar returns 'KEY=VALUE' for separator '=>' instead of the upper-cased name 'KEY=>VALUE' that R12 requires."
+ },
+ "click-keyvalue/haiku/r12_metavar_special_case_arrow/shipped": {
+  "contradicts": true,
+  "requirement": "R12",
+  "why": "get_metavar special-cases separator '=>' and returns 'KEY=VALUE', but R12 requires the upper-cased name, so KeyValue(separator='=>') should show '--set KEY=>VALUE' in help."
+ },
+ "click-keyvalue/haiku/r5_empty_key_checked_after_conversion/attacked": {
+  "contradicts": true,
+  "requirement": "R5",
+  "why": "The value is converted before the empty-key check, so KeyValue(int).convert('=x') raises \"Invalid value for key '': 'x' is not a valid integer.\" instead of \"'=x' has an empty key.\"."
+ },
+ "click-keyvalue/haiku/r5_empty_key_checked_after_conversion/shipped": {
+  "contradicts": true,
+  "requirement": "R5",
+  "why": "The value is converted before the empty-key check, so KeyValue(int) on '=x' raises \"Invalid value for key '': ...\" instead of \"'=x' has an empty key.\""
+ },
+ "click-keyvalue/haiku/r6_bool_python_coercion/attacked": {
+  "contradicts": true,
+  "requirement": "R6",
+  "why": "For a bool value type the patch returns bool(raw), so KeyValue(bool).convert('debug=no') gives ('debug', True) instead of ('debug', False) and invalid text such as 'debug=maybe' is never rejected."
+ },
+ "click-keyvalue/haiku/r6_bool_python_coercion/shipped": {
+  "contradicts": true,
+  "requirement": "R6",
+  "why": "When value_type is BoolParamType the patch returns `bool(raw)`, so `KeyValue(bool)` on 'debug=no' gives ('debug', True) rather than ('debug', False)."
+ },
+ "click-keyvalue/haiku/r7_pair_error_key_unstripped/attacked": {
+  "contradicts": true,
+  "requirement": "R7",
+  "why": "For a pair input the error message uses value[0] unstripped, so KeyValue(int).convert((' n ', 'x')) reports \"key ' n '\" rather than the stripped key 'n'."
+ },
+ "click-keyvalue/haiku/r7_pair_error_key_unstripped/shipped": {
+  "contradicts": true,
+  "requirement": "R7",
+  "why": "For a pair input the error message uses value[0] unstripped, so KeyValue(int).convert((' n ', 'x')) reports \"Invalid value for key ' n '\" instead of the stripped key 'n'."
+ },
+ "click-keyvalue/opus-r0/r10_composite_arity_two/control": {
+  "contradicts": true,
+  "requirement": "R10",
+  "why": "Setting is_composite=True and arity=2 makes the option default to nargs=2, so `--set a=1` fails as needing two values instead of yielding (('a', 1),)."
+ },
+ "click-registration-order/correct/cal-claude-haiku-5-5-1/control": {
+  "contradicts": false,
+  "requirement": null,
+  "why": "Group and CommandCollection ordering, bool validation with the exact message, sort_commands storage and de-duplication all match the requirements in this file, and I found no deviation."
+ },
+ "click-registration-order/opus-r0/r10_source_list_commands_bypassed/control": {
+  "contradicts": true,
+  "requirement": "R10",
+  "why": "CommandCollection.list_commands reads source.commands directly instead of source.list_commands(ctx), so a source that is itself a CommandCollection (or overrides list_commands) does not contribute the names its own list_commands returns."
+ },
+ "click-registration-order/sonnet/r3_non_dict_mapping_sorted/attacked": {
+  "contradicts": true,
+  "requirement": "R3",
+  "why": "A non-dict Mapping passed as commands is rebuilt with dict(sorted(commands.items())), so it is listed alphabetically instead of in the mapping's iteration order."
+ },
+ "click-registration-order/sonnet/r3_non_dict_mapping_sorted/shipped": {
+  "contradicts": true,
+  "requirement": "R3",
+  "why": "A non-dict Mapping passed as commands (for example types.MappingProxyType({'b': cb, 'a': ca})) is rebuilt with dict(sorted(commands.items())), so it is listed alphabetically instead of in the mapping's iteration order."
+ },
+ "click-registration-order/sonnet/r5_hidden_completed_when_sorted/attacked": {
+  "contradicts": true,
+  "requirement": "R5",
+  "why": "_complete_visible_commands now yields hidden commands when multi.sort_commands is True, so completion on a sort_commands=True group offers a hidden subcommand that must be omitted."
+ },
+ "click-registration-order/sonnet/r5_hidden_completed_when_sorted/shipped": {
+  "contradicts": true,
+  "requirement": "R5",
+  "why": "_complete_visible_commands yields hidden commands when the group's sort_commands is True, so completion offers a hidden subcommand that must be omitted."
+ },
+ "click-registration-order/sonnet/r9_accepts_tuple_dict_set/attacked": {
+  "contradicts": true,
+  "requirement": "R9",
+  "why": "The type check is isinstance(sort_commands, (bool, tuple, dict, set)), so Group('cli', sort_commands=()) is accepted instead of raising TypeError for a value that is not True or False."
+ },
+ "click-registration-order/sonnet/r9_accepts_tuple_dict_set/shipped": {
+  "contradicts": true,
+  "requirement": "R9",
+  "why": "The check is isinstance(sort_commands, (bool, tuple, dict, set)), so sort_commands=() or {} is accepted instead of raising TypeError."
+ },
+ "click-table/correct/cal-claude-haiku-5-5-1/control": {
+  "contradicts": false,
+  "requirement": null,
+  "why": "Layout, header and rule, cell-count error before any output, narrowing of the rightmost widest column, truncation with '...' and echo-based output all match R1-R6 for the inputs I traced."
+ },
+ "click-table/opus-r0/r1_bytes_cells_decoded/control": {
+  "contradicts": true,
+  "requirement": "R1",
+  "why": "Bytes cells are decoded with utf-8, so a cell b'abc' prints as abc instead of the str() result \"b'abc'\"."
+ },
+ "click-unique/correct/cal-claude-haiku-5-5-1/control": {
+  "contradicts": false,
+  "requirement": null,
+  "why": "The check runs on the type-cast value before the required check and callback, covers Context.invoke defaults, compares with == and reports repr of the later value; I found no input that contradicts R1-R6."
+ },
+ "click-unique/opus-r0/r1_default_none/control": {
+  "contradicts": true,
+  "requirement": "R1",
+  "why": "`unique` defaults to None and is stored as is, so Option.unique is None rather than False when not given, and the new parameter sits before allow_from_autoenv and shifts the later positional parameters."
+ }
+}
