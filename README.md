@@ -128,6 +128,44 @@ make coding tasks, with sources.
 Rebuilding and re-checking a task costs no model calls: `make replay` and
 `make verify` need Docker alone.
 
+## What each repair round buys
+
+Does a repair help against attacks it never saw? Crucible keeps every draft of
+the hidden tests in its ledger, so we could check. Claude Sonnet 5.5 and Claude
+Haiku 5.5 wrote a separate set of wrong patches for the six click tasks. No
+repair agent was ever shown them. We scored them on each draft.
+
+<!-- crucible:numbers:start drafts -->
+Wrong patches rejected per draft: not measured yet.
+<!-- crucible:numbers:end -->
+
+<!--DRAFTS-->
+
+This loop runs inside one task: attack, repair, attack again. It trains no
+model, and nothing carries over from one task to the next.
+
+## The same jobs on cheaper models
+
+Attack and repair take two thirds of the model cost. So we gave the recorded
+first-round job of both roles, with the same prompt and the same files, to two
+cheaper models. The rule that picks a model was committed before any call ran
+([`experiments/model_swap/RULE.md`](experiments/model_swap/RULE.md)).
+
+<!-- crucible:numbers:start models -->
+Model comparison: not measured yet.
+<!-- crucible:numbers:end -->
+
+<!--MODELS-->
+
+## How attacks stay varied
+
+Each shipped click task meets five kinds of attack: wrong patches from the
+breaker agent, one ablation per requirement, code mutants, tamper probes that
+try to fake a pass, and a blind solver. Every wrong patch names the
+requirement it breaks. All 60 requirements of the six tasks are attacked by at
+least two wrong patches (`evidence/<task>/wrong_patches/manifest.json`), and
+each later breaker round is told which patches were already tried.
+
 ## How we came up with it
 
 The brief asked for a factory of Harbor feature tasks, judged on whether it
@@ -349,12 +387,13 @@ Evidence: `evidence/<task>/mutation.json`, `wrong_patches/manifest.json`,
 
 #### What the numbers do not show
 
-The wrong patches are not a held-out set: the repair loop saw the breaker's
-patches and hardened the tests against them (two repair rounds and a closing
-round, `docs/DECISIONS.md`), so "no wrong patch scores 1.0" says the final
-tests reject the attacks they were repaired against. The blind solver's
-results (G5) and the calibration attempts are the closest thing to held-out
-evidence. Every shipped click task measured easy: both models solved 17 of
+The wrong patches in the certificates are not a held-out set: the repair loop
+saw the breaker's patches and hardened the tests against them (two repair
+rounds and a closing round, `docs/DECISIONS.md`), so "no wrong patch scores
+1.0" says the final tests reject the attacks they were repaired against. The
+held-out evidence is separate: the attacks in
+[What each repair round buys](#what-each-repair-round-buys) that no repair saw,
+the blind solver's results (G5) and the calibration attempts. Every shipped click task measured easy: both models solved 17 of
 their 18 attempts from the instruction and the baseline checkout alone.
 No gate aims at a target difficulty; the factory measures difficulty and
 reports it in `task.toml` (`difficulty`, `difficulty_source`) and the

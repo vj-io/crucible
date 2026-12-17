@@ -354,9 +354,9 @@
     if (!R) { $("drafts").remove(); return; }
     var names = { v0: "First draft", v1: "After repair 1", v2: "After repair 2", v3: "Shipped" };
     var keys = Object.keys(names);
-    var lines = [["all_attacks", "All attacks", "#0098d4"], ["unseen_attacks", "Attacks no repair saw", "#e32017"]];
-    box.appendChild(h("p", { "class": "lead", text: "Every attack on these tasks, scored again on each draft of the hidden tests. The red line counts only the " +
-      R.v0.unseen_attacks.of + " wrong patches that other models wrote for this check; no repair ever saw them." }));
+    var lines = [["shown_attacks", "Attacks repairs saw", "#0098d4"], ["unseen_attacks", "Attacks no repair saw", "#e32017"]];
+    box.appendChild(h("p", { "class": "lead", text: "The same wrong patches, scored on each draft of the hidden tests. The red line is the test that matters: " +
+      R.v0.unseen_attacks.of + " wrong patches from two other models, which no repair ever saw. The blue line ends at 100% by construction: a task ships only when every attack shown to its repairs is rejected." }));
     var W = 720, H = 300, L = 48, T = 16, B = 36, RR = 190;
     var x = function (i) { return L + i * (W - L - RR) / 3; }, y = function (r) { return T + (1 - r) * (H - T - B); };
     var g = svg("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Share of wrong patches rejected, per draft; the table below holds the numbers", style: "max-width:760px;width:100%;height:auto;display:block" });
@@ -367,8 +367,9 @@
     var ends = lines.map(function (l) { return y(R.v3[l[0]].rate); });
     if (Math.abs(ends[0] - ends[1]) < 18) ends[1] = ends[0] + 18;
     lines.forEach(function (l, n) {
-      g.appendChild(svg("polyline", { points: keys.map(function (k, i) { return x(i) + "," + y(R[k][l[0]].rate); }).join(" "), fill: "none", stroke: l[2], "stroke-width": 3 }));
+      g.appendChild(svg("polyline", { points: keys.map(function (k, i) { return x(i) + "," + y(R[k][l[0]].rate); }).slice(n).join(" "), fill: "none", stroke: l[2], "stroke-width": 3 }));
       keys.forEach(function (k, i) {
+        if (i < n) return; // the unseen attacks were aimed at the first draft
         var v = R[k][l[0]], c = svg("circle", { cx: x(i), cy: y(v.rate), r: 6, fill: "#fff", stroke: l[2], "stroke-width": 4 }), t = svg("title");
         t.textContent = names[k] + ", " + l[1].toLowerCase() + ": " + v.caught + " of " + v.of + " rejected";
         c.appendChild(t); g.appendChild(c);
@@ -379,10 +380,11 @@
     var ok = function (v) { return v.caught + " of " + v.of + " (" + pct(v) + ")"; };
     var tasks = D.drafts.rounds_by_task;
     box.appendChild(table(["Wrong patches rejected"].concat(keys.map(function (k) { return names[k]; })),
-      lines.map(function (l) { return [l[1]].concat(keys.map(function (k) { return ok(R[k][l[0]]); })); })
-        .concat(Object.keys(tasks).map(function (t) { return [h("code", { text: t })].concat(keys.map(function (k) { return tasks[t][k][0] + " of " + tasks[t][k][1]; })); })),
+      lines.map(function (l, n) { return [l[1]].concat(keys.map(function (k, i) { return i < n ? "aimed at this draft" : ok(R[k][l[0]]); })); })
+        .concat(Object.keys(tasks).map(function (t) { return [h("code", { text: t })].concat(keys.map(function (k, i) { return i ? tasks[t][k][0] + " of " + tasks[t][k][1] : "–"; })); })),
       { caption: "Wrong patches rejected by each draft of the tests", num: [1, 2, 3, 4], rowHeader: true }));
-    box.appendChild(h("p", { text: "The first draft's rate is low by construction: each attacker could read and run it. Compare the later drafts with each other." }));
+    box.appendChild(h("p", { text: "An attacker can read and run the draft it attacks, so that draft's own rate is low by construction. The red line starts after repair 1 for that reason. Rows per task count the unseen attacks. The shipped tests still accept " +
+      D.drafts.still_accepted_by_shipped.unseen_patches + " of them; a blind reviewer judged " + D.drafts.still_accepted_by_shipped.contradict_the_instruction + " of those wrong." }));
   })();
 
   /* ------------------------------------------------------------- cost */

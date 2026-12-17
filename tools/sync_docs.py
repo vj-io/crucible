@@ -419,13 +419,29 @@ def drafts(root: Path) -> str:
     m = _json(root / "evidence" / "model_swap.json")
     if not isinstance(m, dict):
         return f"Wrong patches rejected per draft: {NM}.\n"
-    r = m["rounds"]
-    return _table(
-        ["Draft of the hidden tests", "All attacks", "Attacks no repair ever saw"],
-        [
-            [name, _of(r[v]["all_attacks"]), _of(r[v]["unseen_attacks"])]
-            for v, name in DRAFTS.items()
-        ],
+    r, left = m["rounds"], m["still_accepted_by_shipped"]
+    return (
+        _table(
+            [
+                "Draft of the hidden tests",
+                "Attacks no repair ever saw",
+                "Attacks the repairs were shown",
+            ],
+            [
+                [
+                    name,
+                    _of(r[v]["unseen_attacks"]) if v != "v0" else "aimed at this draft",
+                    _of(r[v]["shown_attacks"]),
+                ]
+                for v, name in DRAFTS.items()
+            ],
+        )
+        + "\nWrong patches rejected. An attacker can read and run the draft it attacks, "
+        "so that draft's own share is low by construction. The last column ends at 100% "
+        "by construction too: a task ships only when every patch shown to its repairs is "
+        f"rejected. The shipped tests still accept {left['unseen_patches']} of the unseen "
+        f"patches; a reviewer who saw only the instruction and the patch judged "
+        f"{left['contradict_the_instruction']} of them wrong.\n"
     )
 
 
@@ -442,6 +458,7 @@ def models(root: Path) -> str:
             [
                 ["Wrong patches written", *(v["patches"] for v in b.values())],
                 ["Confirmed holes found", *(v["confirmed"] for v in b.values())],
+                ["Effort setting", *("/".join(v["effort"]) for v in b.values())],
                 ["List price", *(f"${v['usd']:.2f}" for v in b.values())],
             ],
         )
@@ -451,6 +468,7 @@ def models(root: Path) -> str:
             [
                 ["Known holes closed", *(_of(v["known_holes"]) for v in r.values())],
                 ["Unseen attacks caught", *(_of(v["unseen"]) for v in r.values())],
+                ["Effort setting", *("/".join(v["effort"]) for v in r.values())],
                 [
                     "Correct solutions still accepted",
                     *(

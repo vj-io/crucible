@@ -69,3 +69,18 @@ The Sonnet and Haiku repairs of v1 are not scored on the Opus breaker's
 round-1 and round-2 patches. No measure or rule above uses those scores. They
 are still scored on the round-0 Opus patches, the Sonnet and Haiku patches and
 the correct solutions. v0 to v3 are scored on every patch, as written above.
+
+## Reporting added (17 December 2026, while scoring ran, before any blind verdict)
+
+No decision rule changes here.
+
+- The blind reviewer judges a v0 hole by the v0 instruction, which is the one
+  the attacker had. It also judges every unseen patch that the shipped tests
+  still accept, by the shipped instruction, because such a patch may be
+  correct. Each task adds two controls that the reviewer is not told about: a
+  correct patch and a wrong one. "Cannot tell" counts as no contradiction.
+- The share of rejected patches per version is reported for two groups. Each
+  Opus patch was shown to the repair after it, so that share reaches 100% by
+  construction. Only the Sonnet and Haiku patches, from v1 on, are held out.
+- `summary` refuses to run unless v3 equals the shipped tests and rejects every
+  patch the certificates say it rejects.

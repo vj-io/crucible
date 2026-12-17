@@ -4,7 +4,8 @@
     python experiments/model_swap/run.py identity   # inputs match the ledger
     python experiments/model_swap/run.py calls      # 24 bridge requests
     python experiments/model_swap/run.py score      # Docker
-    python experiments/model_swap/run.py review     # holes left for a blind reviewer
+    python experiments/model_swap/run.py review     # packets for a blind reviewer
+    python experiments/model_swap/run.py merge F    # its answers into review.json
     python experiments/model_swap/run.py summary    # evidence/model_swap.json
 
 Calls are recorded in experiments/model_swap/ledger/, apart from the
@@ -15,6 +16,7 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import shutil
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -221,8 +223,10 @@ def score() -> None:
 ROUNDS = ("v0", "v1", "v2", "v3")
 REPAIRS = {"opus": "v1", "sonnet": "v1-sonnet", "haiku": "v1-haiku"}
 BREAKERS = {"opus": "opus-r0", "sonnet": "sonnet", "haiku": "haiku"}
-UNSEEN = ("sonnet", "haiku")
+UNSEEN = ("sonnet", "haiku")  # no repair agent was shown these
+SHOWN = ("opus-r0", "opus-r1", "opus-r2")  # each was shown to the repair after it
 REVIEW = HERE / "review.json"
+PACKETS = WORK / "review"
 
 
 def table(task: str) -> dict[str, dict]:
@@ -266,16 +270,75 @@ def unsettled(t: dict, kind: str) -> list[str]:
     ]
 
 
+def leftovers(t: dict, kind: str) -> list[str]:
+    """Valid unseen patches that the shipped tests still score 1.0."""
+    return [n for n in valid(t, kind) if t["v3"][kind][n]["reward"] == 1.0]
+
+
 def review() -> None:
+    """Packets for a blind reviewer: an instruction and a patch under an opaque
+    id. `attacked` asks about the instruction the attacker had, `shipped` about
+    the final one. Two controls a task, one correct and one wrong patch, show
+    whether the reviewer can tell. `merge` turns the answers into review.json."""
+    asks = []
     for task in TASKS:
-        t = table(task)
+        t, vs, sets = table(task), versions(task), attacks(task)
         for kind in BREAKERS.values():
             for n in unsettled(t, kind):
-                print(json.dumps({"task": task, "set": kind, "patch": n}))
+                asks.append((f"{task}/{kind}/{n}/attacked", vs["v0"], sets[kind]))
+            for n in leftovers(t, kind) if kind in UNSEEN else []:
+                asks.append((f"{task}/{kind}/{n}/shipped", vs["v3"], sets[kind]))
+        good = sorted(correct(task))[0][:-6]
+        bad = next(
+            n for n in valid(t, "opus-r0") if t["v3"]["opus-r0"][n]["caught_by_tag"]
+        )
+        asks.append((f"{task}/correct/{good}/control", vs["v3"], correct(task)))
+        asks.append((f"{task}/opus-r0/{bad}/control", vs["v3"], sets["opus-r0"]))
+    random.Random(17).shuffle(asks)
+    shutil.rmtree(PACKETS, ignore_errors=True)
+    PACKETS.mkdir(parents=True)
+    key = {}
+    for i, (name, files, patches) in enumerate(asks, 1):
+        key[f"p{i:03}"] = name
+        patch = patches[name.split("/")[2] + ".patch"]
+        (PACKETS / f"p{i:03}.md").write_text(
+            f"# Instruction\n\n{files['instruction.md']}\n\n"
+            f"# Patch\n\n```diff\n{patch}\n```\n"
+        )
+    (HERE / "review_key.json").write_text(json.dumps(key, indent=1) + "\n")
+    print(len(key), "packets in", PACKETS)
+
+
+def merge() -> None:
+    """merge answers.json: {id: {"contradicts": bool, "why": str}}."""
+    key = json.loads((HERE / "review_key.json").read_text())
+    got = json.loads(Path(sys.argv[2]).read_text())
+    assert set(got) == set(key), set(got) ^ set(key)
+    out = {name: got[i] for i, name in key.items()}
+    for name, v in out.items():
+        assert isinstance(v["contradicts"], bool), name
+        if name.endswith("/control") and v["contradicts"] == ("/correct/" in name):
+            print("CONTROL MISSED", name, v["why"])
+    REVIEW.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+
+
+def check_shipped(task: str, t: dict) -> None:
+    """v3 must be what shipped, and reject what its certificate says it does."""
+    files = versions(task)["v3"]
+    tests = {k: v for k, v in files.items() if k.startswith("feature/")}
+    assert tests, task
+    for rel, text in tests.items():
+        found = list((ROOT / "tasks" / task / "tests").rglob(Path(rel).name))
+        assert found and all(p.read_text() == text for p in found), f"{task} {rel}"
+    for kind in SHOWN:
+        bad = [n for n, r in t["v3"][kind].items() if not r["reward"] < 1.0]
+        assert not bad, f"{task} {kind}: the certificate says rejected: {bad}"
 
 
 def summary() -> None:
     ts = {task: table(task) for task in TASKS}
+    for task, t in ts.items():
+        check_shipped(task, t)
     verdicts = json.loads(REVIEW.read_text()) if REVIEW.exists() else {}
     prices = json.loads((ROOT / "evidence/cost/prices.json").read_text())
     usage = json.loads((ROOT / "evidence/cost/usage.json").read_text())
@@ -302,7 +365,7 @@ def summary() -> None:
     for arm, kind in BREAKERS.items():
         found = {task: holes(t, kind) for task, t in ts.items()}
         left = {task: unsettled(t, kind) for task, t in ts.items()}
-        keys = [f"{task}/{kind}/{n}" for task, ns in left.items() for n in ns]
+        keys = [f"{task}/{kind}/{n}/attacked" for task, ns in left.items() for n in ns]
         todo = [k for k in keys if k not in verdicts]
         assert not todo, f"no blind verdict: {todo}"
         n = sum(map(len, found.values()))
@@ -316,7 +379,7 @@ def summary() -> None:
             "confirmed_by_task": {
                 task: len(found[task])
                 - sum(
-                    not verdicts[f"{task}/{kind}/{x}"]["contradicts"]
+                    not verdicts[f"{task}/{kind}/{x}/attacked"]["contradicts"]
                     for x in left[task]
                 )
                 for task in TASKS
@@ -361,7 +424,14 @@ def summary() -> None:
         * (1 - arms[pick[role]]["usd"] / arms["opus"]["usd"])
         for role, arms in (("repair", rep), ("breaker", brk))
     )
-    kinds = ("opus-r0", "opus-r1", "opus-r2", *UNSEEN)
+    rest = [
+        f"{task}/{kind}/{n}/shipped"
+        for task, t in ts.items()
+        for kind in UNSEEN
+        for n in leftovers(t, kind)
+    ]
+    todo = [k for k in rest if k not in verdicts]
+    assert not todo, f"no blind verdict: {todo}"
     out = {
         "rule": "experiments/model_swap/RULE.md",
         "tasks": TASKS,
@@ -377,9 +447,14 @@ def summary() -> None:
                 (line["forge_usd"] - saved) / line["tasks_shipped"], 2
             ),
         },
+        "still_accepted_by_shipped": {
+            "unseen_patches": len(rest),
+            "contradict_the_instruction": sum(verdicts[k]["contradicts"] for k in rest),
+            "patches": {k: verdicts[k]["contradicts"] for k in rest},
+        },
         "rounds": {
             v: {
-                "all_attacks": share(v, kinds, valid),
+                "shown_attacks": share(v, SHOWN, valid),
                 "unseen_attacks": share(v, UNSEEN, valid),
                 "correct_accepted": {
                     "accepted": sum(
@@ -395,8 +470,8 @@ def summary() -> None:
         "rounds_by_task": {
             task: {
                 v: [
-                    sum(rejected(t, v, k, valid(t, k)) for k in kinds),
-                    sum(len(valid(t, k)) for k in kinds),
+                    sum(rejected(t, v, k, valid(t, k)) for k in UNSEEN),
+                    sum(len(valid(t, k)) for k in UNSEEN),
                 ]
                 for v in ROUNDS
             }
@@ -413,5 +488,6 @@ if __name__ == "__main__":
         "calls": calls,
         "score": score,
         "review": review,
+        "merge": merge,
         "summary": summary,
     }[sys.argv[1]]()

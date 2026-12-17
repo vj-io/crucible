@@ -218,6 +218,16 @@ task's tests. Output: `evidence/set/variation.json` and
 The ablator and solver use a different tier from the setter, as the kit
 requires. Models are set in `config/crucible.yaml` under `agents.models`.
 
+Why Claude: it was the agent access this team had, and one vendor keeps the
+comparison between roles clean. Nothing in the pipeline depends on it. A role
+is one line of configuration, every call goes through `invoke` in
+`crucible/agents/runner.py`, and the bridge accepts an answer from any agent
+that can edit files in a folder. No other vendor's model has been run here.
+
+The breaker and repair jobs were also given to Claude Sonnet 5.5 and Claude
+Haiku 5.5, with the recorded inputs:
+[README, "The same jobs on cheaper models"](README.md#the-same-jobs-on-cheaper-models).
+
 ### How the calls were executed in this run
 
 The `bridge` runner backend ran every call (`crucible/agents/runner.py`,
