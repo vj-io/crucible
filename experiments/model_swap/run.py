@@ -236,7 +236,7 @@ def table(task: str) -> dict[str, dict]:
         for kind, files in want.items():
             if name.startswith("v1-") and kind in LATER:
                 continue
-            patches = {f for f in files if f.endswith(".patch")}
+            patches = {f[:-6] for f in files if f.endswith(".patch")}
             missing = patches - set(rows.get(kind, {}))
             assert not missing, f"{task} {name} {kind}: not scored {sorted(missing)}"
             assert patches, f"{task} {name} {kind}: no patches"
@@ -351,6 +351,16 @@ def summary() -> None:
             a: brk[a]["confirmed"] >= 0.8 * brk["opus"]["confirmed"] for a in MODELS
         },
     }
+    pick = {
+        role: next((a for a in ("haiku", "sonnet") if fit[role][a]), "opus")
+        for role in ROLES
+    }
+    line = json.loads((ROOT / "evidence/cost/cost.json").read_text())["lines"]["click"]
+    saved = sum(
+        line["by_agent"][role]["usd"]
+        * (1 - arms[pick[role]]["usd"] / arms["opus"]["usd"])
+        for role, arms in (("repair", rep), ("breaker", brk))
+    )
     kinds = ("opus-r0", "opus-r1", "opus-r2", *UNSEEN)
     out = {
         "rule": "experiments/model_swap/RULE.md",
@@ -358,9 +368,14 @@ def summary() -> None:
         "repair": rep,
         "breaker": brk,
         "acceptable": fit,
-        "recommended": {
-            role: next((a for a in ("haiku", "sonnet") if fit[role][a]), "opus")
-            for role in ROLES
+        "recommended": pick,
+        "estimate": {
+            "what": "Not a run. Each swapped role's recorded click spend is scaled by "
+            "the price ratio measured here; it assumes later rounds scale the same "
+            "way and as many tasks ship.",
+            "usd_per_shipped_task": round(
+                (line["forge_usd"] - saved) / line["tasks_shipped"], 2
+            ),
         },
         "rounds": {
             v: {
