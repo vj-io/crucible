@@ -227,6 +227,12 @@ that can edit files in a folder. No other vendor's model has been run here.
 The breaker and repair jobs were also given to Claude Sonnet 5.5 and Claude
 Haiku 5.5, with the recorded inputs:
 [README, "The same jobs on cheaper models"](README.md#the-same-jobs-on-cheaper-models).
+That experiment made 24 calls, at `medium` effort, through the same kind of
+Claude Code subagent; they are in `experiments/model_swap/ledger/`. Two more
+Claude Sonnet 5.5 subagents reviewed 38 patches blind
+(`experiments/model_swap/review.json`). None of these calls made or changed a
+shipped task. The shipped configuration still uses Opus for repair: switching
+it changes the ledger keys, so it needs a new run.
 
 ### How the calls were executed in this run
 
