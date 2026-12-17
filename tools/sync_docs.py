@@ -445,8 +445,8 @@ def drafts(root: Path) -> str:
         "so that draft's own share is low by construction. The last column ends at 100% "
         "by construction too: a task ships only when every patch shown to its repairs is "
         f"rejected.\n\n**{fooled['of']} of the unseen patches fooled the first draft. "
-        f"{left['unseen_patches']} still fool the shipped tests.** Reviewers who saw only "
-        f"the instruction and the patch judged {real} of those wrong, so they are gaps "
+        f"{left['unseen_patches']} still fool the shipped tests.** Claude Sonnet 5.5, shown only "
+        f"the instruction and the patch, judged {real} of those wrong, so they are gaps "
         "that remain in the shipped tests.\n"
     )
 

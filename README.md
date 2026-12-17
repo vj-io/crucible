@@ -145,7 +145,7 @@ repair agent was ever shown them. We scored them on each draft.
 
 Wrong patches rejected. An attacker can read and run the draft it attacks, so that draft's own share is low by construction. The last column ends at 100% by construction too: a task ships only when every patch shown to its repairs is rejected.
 
-**92 of the unseen patches fooled the first draft. 14 still fool the shipped tests.** Reviewers who saw only the instruction and the patch judged all 14 of those wrong, so they are gaps that remain in the shipped tests.
+**92 of the unseen patches fooled the first draft. 14 still fool the shipped tests.** Claude Sonnet 5.5, shown only the instruction and the patch, judged all 14 of those wrong, so they are gaps that remain in the shipped tests.
 <!-- crucible:numbers:end -->
 
 The pipeline's own certificates do not count those gaps, because its breaker
@@ -189,7 +189,7 @@ Opus's 78, which is 79.5% where the rule asks for 80%, so Opus keeps that job.
 Sonnet's repairs catch 75% of unseen attacks against Opus's 79%, inside the
 5 points the rule allows. Haiku's repair broke one task's test set. The models
 ran at their own effort settings, so this compares set-ups, on six tasks, with
-one call per cell.
+one call per cell. No model from another vendor was run.
 
 Sonnet and Haiku together found 92 holes for $5.05, against 78 for $21.37.
 The rule did not cover a pair, so it is a lead to test and not a result we
@@ -203,6 +203,9 @@ try to fake a pass, and a blind solver. Every wrong patch names the
 requirement it breaks. All 60 requirements of the six tasks are attacked by at
 least two wrong patches (`evidence/<task>/wrong_patches/manifest.json`), and
 each later breaker round is told which patches were already tried.
+
+One breaker model still has blind spots: attacks from two other models found 14
+gaps that it missed (see "What each repair round buys").
 
 ## How we came up with it
 

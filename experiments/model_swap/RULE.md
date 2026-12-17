@@ -98,3 +98,10 @@ pre-gate now counts as catching nothing and confirms nothing.
 - The blind review counts only if at least 11 of its 12 controls are right.
 - Also reported, outside the rule: of the unseen patches that scored 1.0 on
   the first draft, how many each later version rejects.
+
+**Who reviewed (added 2026-12-17, after the review).** The blind review was done
+by two Claude Sonnet 5.5 agents, not by people. Each patch was judged by one of
+them, from a packet with the instruction and the patch only. All 12 controls
+came back right. Sonnet also wrote 10 of the 14 patches that the shipped tests
+still accept. The pick does not depend on the review: Sonnet's attack misses
+the 80% line even with all 8 of its reviewed holes confirmed.

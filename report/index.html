@@ -559,7 +559,7 @@ details > summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
         .concat(Object.keys(tasks).map(function (t) { return [h("code", { text: t })].concat(keys.map(function (k, i) { return i ? tasks[t][k][0] + " of " + tasks[t][k][1] : "–"; })); })),
       { caption: "Wrong patches rejected by each draft of the tests", num: [1, 2, 3, 4], rowHeader: true }));
     box.appendChild(h("p", { text: "An attacker can read and run the draft it attacks, so that draft's own rate is low by construction. The red line starts after repair 1 for that reason. Rows per task count the unseen attacks. The shipped tests still accept " +
-      D.drafts.still_accepted_by_shipped.unseen_patches + " of them; a blind reviewer judged " + D.drafts.still_accepted_by_shipped.contradict_the_instruction + " of those wrong." }));
+      D.drafts.still_accepted_by_shipped.unseen_patches + " of them; Claude Sonnet 5.5, shown only the instruction and the patch, judged " + D.drafts.still_accepted_by_shipped.contradict_the_instruction + " of those wrong." }));
   })();
 
   /* ------------------------------------------------------------- cost */
