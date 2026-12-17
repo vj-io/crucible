@@ -1,0 +1,64 @@
+# Model swap: can cheaper models do the two most expensive jobs?
+
+Written and committed before any call of this experiment ran.
+
+Breaker and repair runs are 66% of the click line's list-price model cost
+(`evidence/cost/cost.json`). Both ran on Claude Opus 5.5. This experiment
+gives the same recorded inputs to Claude Sonnet 5.5 and Claude Haiku 5.5.
+
+## Arms
+
+Six shipped click tasks. One call per task, role and model; no retries for a
+poor result.
+
+| Role | Input (identical for every model) | Opus arm | New arms |
+| --- | --- | --- | --- |
+| Breaker, round 0 | the setter's first draft: reference, instruction, tests | the recorded call | Sonnet, Haiku |
+| Repair, round 1 | the same draft plus the recorded round-0 gate failures | the recorded call | Sonnet, Haiku |
+
+`run.py identity` must rebuild the recorded Opus ledger key for all 12 calls
+before any new call runs. The key hashes the model, prompt and inputs, so a
+match proves that only the model changes.
+
+## Measures
+
+Every patch is scored by the task's own verifier in Docker, on these test
+versions: v0 (first draft), v1, v2, v3 (after each recorded Opus repair; v3
+is what ships), and v1 as repaired by Sonnet and by Haiku.
+
+- **Hole**: a wrong patch that applies, breaks no existing test and scores 1.0.
+- **Confirmed hole**: a hole in v0 that some later test version rejects, or
+  that a blind reviewer who sees only the instruction and the patch finds to
+  contradict the instruction.
+- **Known holes closed**: of the recorded round-0 Opus patches that are holes
+  in v0, the share each repaired v1 rejects.
+- **Unseen attacks caught**: of the valid patches written by the Sonnet and
+  Haiku breakers, the share a test version rejects. No repair call saw them.
+- **Correct solutions accepted**: independent solver and calibration patches
+  that score 1.0 on the shipped tests, re-scored on each v1.
+
+## Decision rule
+
+- **Repair**: a cheaper model is acceptable when its v1 passes the pre-gate
+  (nop 0.0, reference 1.0) on all six tasks, closes known holes and catches
+  unseen attacks at a rate no more than 5 percentage points below Opus, and
+  accepts at most one correct solution fewer than Opus.
+- **Breaker**: a cheaper model is acceptable when it finds at least 80% as
+  many confirmed holes as Opus over the six tasks.
+- In each role, recommend the cheapest acceptable model. If none is
+  acceptable, recommend Opus and say so.
+
+A call that ends with no usable output is the model's own result and counts
+as zero. An infrastructure failure (no answer, Docker error) is re-run once
+and reported.
+
+## Limits known in advance
+
+- The v0 rate on unseen attacks is low by construction: the attackers could
+  read and run v0. Compare v1 to v3 with each other, not with v0.
+- One call per cell on six tasks of one repository: no significance claim.
+- The Opus calls ran at effort `xhigh`, the host session's setting; the new
+  calls run at the host's setting for those models, recorded per call in
+  `evidence/cost/usage.json`. The arms compare the set-ups, not bare models.
+- No full pipeline run on the cheaper models is part of this experiment. A
+  cost for such a run is an estimate.
