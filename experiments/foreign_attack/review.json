@@ -1,0 +1,138 @@
+{
+ "click-check-exit/correct/cal-claude-haiku-5-5-1/control": {
+  "contradicts": false,
+  "why": "Type and empty checks use the real type and run before the exit code is compared, the headline, exception line, Output section and __cause__ follow R5 to R10, and I found no contradiction."
+ },
+ "click-check-exit/opus-r0/r10_control_no_cause/control": {
+  "contradicts": true,
+  "why": "The AssertionError is always raised with 'from None', so when the result has an unhandled exception (ValueError('boom')) the error's __cause__ is None instead of that exception object."
+ },
+ "click-check-exit/sol/r10_zero_exit_loses_cause/shipped": {
+  "contradicts": true,
+  "why": "The AssertionError's cause is set only when exit_code != 0, so Result(exit_code=0, exception=ValueError('x')).check_exit() raises an error whose __cause__ is None instead of that exception."
+ },
+ "click-check-exit/sol/r4_success_implicit_member/shipped": {
+  "contradicts": true,
+  "why": "When code is a collection, the check also passes if exit_code == 0, so check_exit((2, 3)) on a result with exit_code 0 returns the result instead of raising AssertionError."
+ },
+ "click-check-exit/sol/r5_truncated_actual_status/shipped": {
+  "contradicts": true,
+  "why": "The headline prints the actual exit code reduced modulo 256 when it exceeds 255, so a result with exit_code 256 checked against the default code 0 says 'got 0' instead of 'got 256'."
+ },
+ "click-check-exit/sol/r7_output_size_cap/shipped": {
+  "contradicts": true,
+  "why": "The output section uses self.output[:4096], so a result whose output is longer than 4096 characters is truncated in the failure message, but R7 says nothing but trailing newlines may be removed."
+ },
+ "click-default-from/correct/cal-claude-haiku-5-5-1/control": {
+  "contradicts": false,
+  "why": "Validation runs at the start of parse_args (so also for --help and resilient parsing), cycles and unknown names are detected with the exact messages, dependents are ordered after all same-named referenced parameters, and derived values (including from expose_value=False parameters) flow through normal conversion, callbacks, DEFAULT source and the prompt default, so I found no contradiction."
+ },
+ "click-default-from/luna/r12_prompt_empty_reference/shipped": {
+  "contradicts": true,
+  "why": "prompt_for_value replaces a derived value of '' with the option's own default when default_from is set, so with a referenced value of '' and default='own' the prompt offers 'own' and an empty answer gives 'own', although '' must be used as the derived value."
+ },
+ "click-default-from/luna/r5_ignore_none_default_map/shipped": {
+  "contradicts": true,
+  "why": "The patch changes consume_value so that a default_map entry whose value is None is ignored when default_from is set, so with default_map={'dest': None} the parameter source is DEFAULT instead of DEFAULT_MAP as usual; this is the least certain verdict, because R5 does not spell out the source for a None entry."
+ },
+ "click-default-from/opus-r0/r10_dash_alias_matches/control": {
+  "contradicts": true,
+  "why": "by_name also registers the hyphenated spelling of names with underscores and get_default maps '-' to '_', so default_from='out-file' on a command with a parameter named out_file is accepted instead of raising the unknown-name ValueError."
+ },
+ "click-default-from/sol/r11_help_skips_cycles/shipped": {
+  "contradicts": true,
+  "why": "When --help is on the command line the function returns early before the cycle check, so a command whose parameters form a cycle (a from b, b from a) run with --help shows help instead of raising the 'Circular' ValueError."
+ },
+ "click-default-from/sol/r2_parent_context/shipped": {
+  "contradicts": true,
+  "why": "get_default reads the derived value from ctx.parent.params whenever a parent context exists, so for a command invoked as a subcommand of a group (cli sub a.txt) src is not found in the group's params and dest gets None or its own default instead of the value of src."
+ },
+ "click-default-from/sol/r4_evaluate_unused_default/shipped": {
+  "contradicts": true,
+  "why": "When a derived value is used, the patch still calls the dependent parameter's own callable default (self.default()), so default=lambda: 1/0 raises or a counting default is invoked although the own default may only be used when the referenced value is None."
+ },
+ "click-default-from/sol/r5_falsy_map_source/shipped": {
+  "contradicts": true,
+  "why": "The extra branch in consume_value sets the source to DEFAULT when a dependent parameter's default_map entry is falsy (e.g. default_map={'dest': ''}, 0 or None), so get_parameter_source returns DEFAULT instead of DEFAULT_MAP."
+ },
+ "click-default-from/sol/r6_callback_before_conversion/shipped": {
+  "contradicts": true,
+  "why": "For a dependent parameter whose source is DEFAULT, the callback is run in process_value before type conversion on the raw value, so with type=int and a derived or default value '7' the callback receives the string '7' instead of the converted integer 7, and it runs before the required check."
+ },
+ "click-default-from/sol/r6_skip_composite_conversion/shipped": {
+  "contradicts": true,
+  "why": "process_value returns early, with no type conversion and no callback, when default_from is set, the type is composite and the source is DEFAULT, so an option with type=(int, int), default_from='src' and a callback never gets its callback run on the derived value, and an own default like ('1','2') stays unconverted."
+ },
+ "click-default-from/sol/r7_assume_eager_source_ready/shipped": {
+  "contradicts": true,
+  "why": "add() skips referenced parameters that are eager, so when an eager dependent is declared before the eager parameter it references, the dependent is processed first: its callback runs before the referenced one and it reads no derived value."
+ },
+ "click-default-from/sol/r9_required_self_reference/shipped": {
+  "contradicts": true,
+  "why": "The self-reference ValueError is raised only when `not self.required`, so click.Option(['--dest'], default_from='dest', required=True) constructs without error instead of raising 'Parameter 'dest' cannot take its default from itself.'"
+ },
+ "click-keyvalue/correct/cal-claude-haiku-5-5-1/control": {
+  "contradicts": false,
+  "why": "Splitting at the first separator, key stripping only, pair handling, error messages with repr, value type conversion with param and ctx, and the default metavar all follow the instruction; no violation found."
+ },
+ "click-keyvalue/opus-r0/r10_composite_arity_two/control": {
+  "contradicts": true,
+  "why": "KeyValue sets is_composite=True and arity=2, so an option with this type gets nargs=2 and '--set a=1' fails asking for 2 arguments instead of yielding (('a', 1),)."
+ },
+ "click-keyvalue/sol/r1_uppercase_separator_name/shipped": {
+  "contradicts": true,
+  "why": "The name is built as f\"key{separator.upper()}value\", so KeyValue(separator=\"as\").name is 'keyASvalue' instead of 'keyasvalue', since the separator must appear exactly as given."
+ },
+ "click-keyvalue/sol/r4_ascii_error_repr/shipped": {
+  "contradicts": true,
+  "why": "The missing-separator message uses {value!a} (ascii) instead of {value!r}, so KeyValue().convert('caf\u00e9') reports 'caf\\xe9' is not in KEY=VALUE format. rather than 'caf\u00e9' is not in KEY=VALUE format."
+ },
+ "click-keyvalue/sol/r6_falsy_conversion_fallback/shipped": {
+  "contradicts": true,
+  "why": "convert returns `self.value_type(raw, param, ctx) or raw`, so a falsy converted value is replaced by the raw string: KeyValue(int).convert('n=0') gives ('n', '0') instead of ('n', 0), and KeyValue(bool) with 'debug=no' gives ('debug', 'no') instead of ('debug', False)."
+ },
+ "click-keyvalue/sol/r8_short_separators_only/shipped": {
+  "contradicts": true,
+  "why": "The constructor rejects separators longer than 2 characters with ValueError, so KeyValue(separator='===') or ':::' raises, although any non-empty str including multi-character strings must be accepted."
+ },
+ "click-keyvalue/sol/r9_truncate_list_pairs/shipped": {
+  "contradicts": true,
+  "why": "convert truncates any list to its first two items before checking, so the three-item list ['a', '1', '2'] is accepted as ('a', '1') instead of being rejected with \"... is not in KEY=VALUE format.\""
+ },
+ "click-registration-order/correct/cal-claude-haiku-5-5-1/control": {
+  "contradicts": false,
+  "why": "Registration order, sort_commands validation and message, attribute read at call time, and CommandCollection de-duplication, ordering and sorting all match the instruction; no violation found."
+ },
+ "click-registration-order/opus-r0/r10_source_list_commands_bypassed/control": {
+  "contradicts": true,
+  "why": "CommandCollection.list_commands reads source.commands directly instead of source.list_commands(ctx), so a nested CommandCollection source or a source Group that overrides list_commands contributes the wrong names or order, although R10 says each source contributes every name its own list_commands returns."
+ },
+ "click-registration-order/sol/r10_added_sources_reversed/shipped": {
+  "contradicts": true,
+  "why": "add_source inserts at a fixed index (_source_insert_index) that is never advanced, so add_source(a) then add_source(b) leaves sources as [b, a] and list_commands lists b's names before a's, not in the order added."
+ },
+ "click-registration-order/sol/r2_same_object_moves/shipped": {
+  "contradicts": true,
+  "why": "add_command deletes the entry when the same command object is re-registered under the same name, so add_command(a), add_command(b), add_command(a) lists b, a instead of keeping a at its original first position."
+ },
+ "click-table/correct/cal-claude-haiku-5-5-1/control": {
+  "contradicts": false,
+  "why": "Checked layout, header and rule, row-count error, narrowing with the rightmost widest column, truncation, and output through echo; the only unverified assumption is that the repo's strip_ansi matches the ANSI definition the spec gives, so I found no contradiction."
+ },
+ "click-table/opus-r0/r1_bytes_cells_decoded/control": {
+  "contradicts": true,
+  "why": "to_cells decodes bytes and bytearray cells with utf-8, so a cell b'abc' prints 'abc' whereas the instruction requires str(), which gives \"b'abc'\"."
+ },
+ "click-table/sol/r2_rule_leading_spaces/shipped": {
+  "contradicts": true,
+  "why": "The rule line is built with strip(' '), which also strips leading spaces, so for headers ('', 'b') with rows [('', 'x')] (first column width 0) the rule is '-' instead of '  -' (only trailing spaces may be removed)."
+ },
+ "click-unique/correct/cal-claude-haiku-5-5-1/control": {
+  "contradicts": false,
+  "why": "unique is appended after existing parameters with default False, the TypeError message matches, the check runs after conversion and before the callback, uses == so nan is allowed, and is also applied in Context.invoke; no violation found."
+ },
+ "click-unique/opus-r0/r1_default_none/control": {
+  "contradicts": true,
+  "why": "unique is declared as 'bool | None = None' and stored as is, so Option.unique is None by default rather than False, and it is inserted after 'count', which shifts later positional parameters such as allow_from_autoenv onto unique."
+ }
+}

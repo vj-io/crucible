@@ -252,6 +252,33 @@ stopped the first attempt; the run resumed from its recorded calls, as the
 rule file says. The Sol set-up did not run its two other drafts after it had
 failed the rule, so cost is compared on the six common tasks.
 
+## Attackers from another company
+
+Until this test, every attacker that no repair saw was a Claude model. The
+low-cost run also recorded first-round attacks by GPT-6.1 Sol and GPT-6 Luna,
+written against the same Opus drafts. No Opus repair saw them, so they are a
+held-out test of the tests that ship. We scored them in Docker with the model
+swap's scorer, and a blind reviewer judged each patch that still scores 1.0
+against the shipped instruction, with two hidden controls per task. The rule
+was committed before any of them was scored
+([`experiments/foreign_attack/RULE.md`](experiments/foreign_attack/RULE.md)).
+
+<!-- crucible:numbers:start foreign_attack -->
+| Attacker, first round, no repair saw it | Valid patches | Caught by the shipped tests | Still 1.0 and judged wrong by blind review |
+| --- | --- | --- | --- |
+| Claude Sonnet 5.5 and Haiku 5.5 (model swap) | 146 | 132 of 146 (90%) | 14 of 14 |
+| GPT-6.1 Sol | 92 of 92 | 72 of 92 (78%) | 20 of 20 |
+| GPT-6 Luna | 65 of 66 | 63 of 65 (97%) | 2 of 2 |
+
+Both OpenAI models: 135 of 157 (86%) caught. Review controls missed: 0 of 12.
+
+GPT-6.1 Sol got more wrong patches past the shipped tests than the Claude attackers did: an attacker from another vendor can find gaps that a Claude-only loop leaves.
+<!-- crucible:numbers:end -->
+
+Limits: one first-round call per task and model, six tasks of one repository,
+and a Claude model as the blind reviewer. Each patch, and how the shipped tests
+score it in your browser, is on the [try page](https://vj-io.github.io/crucible/try.html).
+
 ## Which cheaper model could take each job
 
 The two experiments above measured the attacker and the repair. For the other

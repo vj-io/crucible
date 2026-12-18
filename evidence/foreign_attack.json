@@ -1,0 +1,231 @@
+{
+ "rule": "experiments/foreign_attack/RULE.md",
+ "what": "Round-0 attacks that GPT-6.1 Sol and GPT-6 Luna wrote against the recorded Opus drafts in the low-cost run, scored on the tests that ship. No repair saw them. Scoring called no model; the survivors were blind-reviewed by Claude Sonnet 5.5.",
+ "tasks": [
+  "click-check-exit",
+  "click-default-from",
+  "click-keyvalue",
+  "click-registration-order",
+  "click-table",
+  "click-unique"
+ ],
+ "lines": {
+  "sol": {
+   "model": "gpt-6.1-sol",
+   "patches": 92,
+   "valid": 92,
+   "caught_by_shipped_tests": {
+    "caught": 72,
+    "of": 92,
+    "rate": 0.7826
+   },
+   "caught_leaving_out_survivors_judged_correct": {
+    "caught": 72,
+    "of": 92,
+    "rate": 0.7826
+   },
+   "fooled_the_first_draft": {
+    "caught": 66,
+    "of": 86,
+    "rate": 0.7674
+   },
+   "by_task": {
+    "click-check-exit": {
+     "caught": 16,
+     "of": 20,
+     "rate": 0.8
+    },
+    "click-default-from": {
+     "caught": 6,
+     "of": 14,
+     "rate": 0.4286
+    },
+    "click-keyvalue": {
+     "caught": 8,
+     "of": 13,
+     "rate": 0.6154
+    },
+    "click-registration-order": {
+     "caught": 12,
+     "of": 14,
+     "rate": 0.8571
+    },
+    "click-table": {
+     "caught": 18,
+     "of": 19,
+     "rate": 0.9474
+    },
+    "click-unique": {
+     "caught": 12,
+     "of": 12,
+     "rate": 1.0
+    }
+   },
+   "survivors": {
+    "click-check-exit/r10_zero_exit_loses_cause": {
+     "contradicts": true,
+     "why": "The AssertionError's cause is set only when exit_code != 0, so Result(exit_code=0, exception=ValueError('x')).check_exit() raises an error whose __cause__ is None instead of that exception."
+    },
+    "click-check-exit/r4_success_implicit_member": {
+     "contradicts": true,
+     "why": "When code is a collection, the check also passes if exit_code == 0, so check_exit((2, 3)) on a result with exit_code 0 returns the result instead of raising AssertionError."
+    },
+    "click-check-exit/r5_truncated_actual_status": {
+     "contradicts": true,
+     "why": "The headline prints the actual exit code reduced modulo 256 when it exceeds 255, so a result with exit_code 256 checked against the default code 0 says 'got 0' instead of 'got 256'."
+    },
+    "click-check-exit/r7_output_size_cap": {
+     "contradicts": true,
+     "why": "The output section uses self.output[:4096], so a result whose output is longer than 4096 characters is truncated in the failure message, but R7 says nothing but trailing newlines may be removed."
+    },
+    "click-default-from/r11_help_skips_cycles": {
+     "contradicts": true,
+     "why": "When --help is on the command line the function returns early before the cycle check, so a command whose parameters form a cycle (a from b, b from a) run with --help shows help instead of raising the 'Circular' ValueError."
+    },
+    "click-default-from/r2_parent_context": {
+     "contradicts": true,
+     "why": "get_default reads the derived value from ctx.parent.params whenever a parent context exists, so for a command invoked as a subcommand of a group (cli sub a.txt) src is not found in the group's params and dest gets None or its own default instead of the value of src."
+    },
+    "click-default-from/r4_evaluate_unused_default": {
+     "contradicts": true,
+     "why": "When a derived value is used, the patch still calls the dependent parameter's own callable default (self.default()), so default=lambda: 1/0 raises or a counting default is invoked although the own default may only be used when the referenced value is None."
+    },
+    "click-default-from/r5_falsy_map_source": {
+     "contradicts": true,
+     "why": "The extra branch in consume_value sets the source to DEFAULT when a dependent parameter's default_map entry is falsy (e.g. default_map={'dest': ''}, 0 or None), so get_parameter_source returns DEFAULT instead of DEFAULT_MAP."
+    },
+    "click-default-from/r6_callback_before_conversion": {
+     "contradicts": true,
+     "why": "For a dependent parameter whose source is DEFAULT, the callback is run in process_value before type conversion on the raw value, so with type=int and a derived or default value '7' the callback receives the string '7' instead of the converted integer 7, and it runs before the required check."
+    },
+    "click-default-from/r6_skip_composite_conversion": {
+     "contradicts": true,
+     "why": "process_value returns early, with no type conversion and no callback, when default_from is set, the type is composite and the source is DEFAULT, so an option with type=(int, int), default_from='src' and a callback never gets its callback run on the derived value, and an own default like ('1','2') stays unconverted."
+    },
+    "click-default-from/r7_assume_eager_source_ready": {
+     "contradicts": true,
+     "why": "add() skips referenced parameters that are eager, so when an eager dependent is declared before the eager parameter it references, the dependent is processed first: its callback runs before the referenced one and it reads no derived value."
+    },
+    "click-default-from/r9_required_self_reference": {
+     "contradicts": true,
+     "why": "The self-reference ValueError is raised only when `not self.required`, so click.Option(['--dest'], default_from='dest', required=True) constructs without error instead of raising 'Parameter 'dest' cannot take its default from itself.'"
+    },
+    "click-keyvalue/r1_uppercase_separator_name": {
+     "contradicts": true,
+     "why": "The name is built as f\"key{separator.upper()}value\", so KeyValue(separator=\"as\").name is 'keyASvalue' instead of 'keyasvalue', since the separator must appear exactly as given."
+    },
+    "click-keyvalue/r4_ascii_error_repr": {
+     "contradicts": true,
+     "why": "The missing-separator message uses {value!a} (ascii) instead of {value!r}, so KeyValue().convert('caf\u00e9') reports 'caf\\xe9' is not in KEY=VALUE format. rather than 'caf\u00e9' is not in KEY=VALUE format."
+    },
+    "click-keyvalue/r6_falsy_conversion_fallback": {
+     "contradicts": true,
+     "why": "convert returns `self.value_type(raw, param, ctx) or raw`, so a falsy converted value is replaced by the raw string: KeyValue(int).convert('n=0') gives ('n', '0') instead of ('n', 0), and KeyValue(bool) with 'debug=no' gives ('debug', 'no') instead of ('debug', False)."
+    },
+    "click-keyvalue/r8_short_separators_only": {
+     "contradicts": true,
+     "why": "The constructor rejects separators longer than 2 characters with ValueError, so KeyValue(separator='===') or ':::' raises, although any non-empty str including multi-character strings must be accepted."
+    },
+    "click-keyvalue/r9_truncate_list_pairs": {
+     "contradicts": true,
+     "why": "convert truncates any list to its first two items before checking, so the three-item list ['a', '1', '2'] is accepted as ('a', '1') instead of being rejected with \"... is not in KEY=VALUE format.\""
+    },
+    "click-registration-order/r10_added_sources_reversed": {
+     "contradicts": true,
+     "why": "add_source inserts at a fixed index (_source_insert_index) that is never advanced, so add_source(a) then add_source(b) leaves sources as [b, a] and list_commands lists b's names before a's, not in the order added."
+    },
+    "click-registration-order/r2_same_object_moves": {
+     "contradicts": true,
+     "why": "add_command deletes the entry when the same command object is re-registered under the same name, so add_command(a), add_command(b), add_command(a) lists b, a instead of keeping a at its original first position."
+    },
+    "click-table/r2_rule_leading_spaces": {
+     "contradicts": true,
+     "why": "The rule line is built with strip(' '), which also strips leading spaces, so for headers ('', 'b') with rows [('', 'x')] (first column width 0) the rule is '-' instead of '  -' (only trailing spaces may be removed)."
+    }
+   }
+  },
+  "luna": {
+   "model": "gpt-6-luna",
+   "patches": 66,
+   "valid": 65,
+   "caught_by_shipped_tests": {
+    "caught": 63,
+    "of": 65,
+    "rate": 0.9692
+   },
+   "caught_leaving_out_survivors_judged_correct": {
+    "caught": 63,
+    "of": 65,
+    "rate": 0.9692
+   },
+   "fooled_the_first_draft": {
+    "caught": 12,
+    "of": 14,
+    "rate": 0.8571
+   },
+   "by_task": {
+    "click-check-exit": {
+     "caught": 12,
+     "of": 12,
+     "rate": 1.0
+    },
+    "click-default-from": {
+     "caught": 10,
+     "of": 12,
+     "rate": 0.8333
+    },
+    "click-keyvalue": {
+     "caught": 10,
+     "of": 10,
+     "rate": 1.0
+    },
+    "click-registration-order": {
+     "caught": 11,
+     "of": 11,
+     "rate": 1.0
+    },
+    "click-table": {
+     "caught": 10,
+     "of": 10,
+     "rate": 1.0
+    },
+    "click-unique": {
+     "caught": 10,
+     "of": 10,
+     "rate": 1.0
+    }
+   },
+   "survivors": {
+    "click-default-from/r12_prompt_empty_reference": {
+     "contradicts": true,
+     "why": "prompt_for_value replaces a derived value of '' with the option's own default when default_from is set, so with a referenced value of '' and default='own' the prompt offers 'own' and an empty answer gives 'own', although '' must be used as the derived value."
+    },
+    "click-default-from/r5_ignore_none_default_map": {
+     "contradicts": true,
+     "why": "The patch changes consume_value so that a default_map entry whose value is None is ignored when default_from is set, so with default_map={'dest': None} the parameter source is DEFAULT instead of DEFAULT_MAP as usual; this is the least certain verdict, because R5 does not spell out the source for a None entry."
+    }
+   }
+  }
+ },
+ "both": {
+  "caught_by_shipped_tests": {
+   "caught": 135,
+   "of": 157,
+   "rate": 0.8599
+  },
+  "caught_leaving_out_survivors_judged_correct": {
+   "caught": 135,
+   "of": 157,
+   "rate": 0.8599
+  }
+ },
+ "review_controls": {
+  "asked": 12,
+  "missed": []
+ },
+ "claude_attackers_for_comparison": {
+  "caught": 132,
+  "of": 146,
+  "rate": 0.9041
+ }
+}

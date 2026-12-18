@@ -757,6 +757,8 @@ MODEL_NAMES = {
     "claude-opus-5-5": "Opus 5.5",
     "claude-sonnet-5-5": "Sonnet 5.5",
     "claude-haiku-5-5": "Haiku 5.5",
+    "gpt-6.1-sol": "GPT-6.1 Sol",
+    "gpt-6-luna": "GPT-6 Luna",
 }
 
 
@@ -820,7 +822,7 @@ def foreign_attack(root: Path) -> str:
     for v in m["lines"].values():
         rows.append(
             [
-                v["model"],
+                MODEL_NAMES.get(v["model"], v["model"]),
                 f"{v['valid']} of {v['patches']}",
                 share(v["caught_by_shipped_tests"]),
                 judged(v["survivors"]),
@@ -836,14 +838,31 @@ def foreign_attack(root: Path) -> str:
         rows,
     )
     both = m["both"]
+    caught, fair = (
+        both["caught_by_shipped_tests"],
+        both["caught_leaving_out_survivors_judged_correct"],
+    )
+    out += f"\nBoth OpenAI models: {share(caught)} caught. "
+    if fair != caught:
+        out += (
+            "Leaving out the survivors the blind review did not judge wrong "
+            f"(they may be correct solutions): {share(fair)}. "
+        )
     out += (
-        f"\nBoth OpenAI models: {share(both['caught_by_shipped_tests'])} caught. "
-        "Leaving out the survivors the blind review did not judge wrong (they may "
-        "be correct solutions): "
-        f"{share(both['caught_leaving_out_survivors_judged_correct'])}. "
         f"Review controls missed: {len(m['review_controls']['missed'])} of "
         f"{m['review_controls']['asked']}.\n"
     )
+    worse = [
+        MODEL_NAMES.get(v["model"], v["model"])
+        for v in m["lines"].values()
+        if v["caught_by_shipped_tests"]["rate"] < claude["caught"] / claude["of"]
+    ]
+    if worse:
+        out += (
+            f"\n{' and '.join(worse)} got more wrong patches past the shipped tests "
+            "than the Claude attackers did: an attacker from another vendor "
+            "can find gaps that a Claude-only loop leaves.\n"
+        )
     return out
 
 
