@@ -1,0 +1,18 @@
+{
+ "sol": {
+  "click-check-exit": "ce56bcdf13f34e929cae2a9e56ffd302de1074bac02d1037d5ac91202c148a22",
+  "click-default-from": "90be5afe938c8e0e3fcb5858c8e578a1c5dca1ae39da8580bf564efb06caa377",
+  "click-keyvalue": "f536cfa4b69bdfe5c27e5d2650c0355a16951e66caf31d9ce229d14ac09d64e9",
+  "click-registration-order": "2762ae47fe32d49516cb9ae4a9012abc89e194f68cb7c35a7f7dc9a04849b492",
+  "click-table": "0bc23686e3be084b98a5f84358e7d418399bb60af02c3fcabd0aef3540a9638a",
+  "click-unique": "a7c7c0fef95c0274e27dc58b8721944e6bd8febcca4a2567cd7e1cb175f490df"
+ },
+ "luna": {
+  "click-check-exit": "101ce568600354e06b8543ab319cd29d15d909a057774b13103701e9c155f1ad",
+  "click-default-from": "e29608b5e233176ef50e72f11fc56cb8fa2246ef913f222903f88758bd42cbce",
+  "click-keyvalue": "2c188f5d525361e1699f94eb1543862d1c6318671bfca6a98d5b26ff2044f59d",
+  "click-registration-order": "3ffe2bad1b15fb326c91b49071a3fddfb24c0bf4aff1959500b06b4dd83ad923",
+  "click-table": "49033cce8e4440e2890737ab7f3caa46a053350e4080d517e8ebe1ac66ebc2b2",
+  "click-unique": "4599e0f505b088ee531929f8763ef099ede68b490458befd840d780ca946ce02"
+ }
+}
