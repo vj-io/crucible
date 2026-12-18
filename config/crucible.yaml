@@ -2,7 +2,7 @@
 # or from the verified baseline. Do not change them.
 
 repo: click                     # which adapter to use
-count: 5                        # tasks to ship
+count: 5                        # tasks to ship at least (the brief asks for 5)
 plan_count: 8                   # candidates to plan; expect rejections
 seed: 20261206                  # mutant sampling, canary nonces
 

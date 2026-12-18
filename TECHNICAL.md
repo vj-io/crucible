@@ -62,7 +62,7 @@ in their working copy (section 5).
 | Release | 8.5.1 |
 | Harbor | 0.25.* |
 | Harbor runs per agent | 3 |
-| Tasks to ship / candidates planned | 5 / 8 |
+| Tasks to ship at least (the brief asks for 5) / candidates planned | 5 / 8 |
 | Seed | 20261206 |
 | Determinism runs (G3) | 3 |
 | Mutation: max mutants / minimum score (G7) | 60 / 0.85 |
@@ -535,7 +535,7 @@ What this does and does not show:
   `docs/adapters/jsoncpp.md` and was not made during the run, so the run
   replays as it ran.
 - `portability/jsoncpp/tasks/jsoncpp-maxinlinewidth/instruction.md` line 90
-  shows `"é"` where `"é"` was meant: an editing tool decoded the escape
+  shows `"é"` where `"\u00e9"` was meant: an editing tool decoded the escape
   during a repair round. Every gate passed the task, the blind solver
   included. It is left as generated (CLAUDE.md rule 1).
 

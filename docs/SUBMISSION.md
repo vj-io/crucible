@@ -1,5 +1,9 @@
 # Submission form text
 
+> A record of the text filed on 6 December 2026, kept as filed. Later
+> results, such as the model comparisons of 17 and 18 December, are in the
+> [README](../README.md).
+
 The Hack2Skill form has two free-text fields, each limited to 1,024
 characters. The texts below were submitted in attempt 2 on 6 December 2026
 (1,015 characters each). Zod replay and verification were pending at submission;

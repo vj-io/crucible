@@ -109,6 +109,13 @@ def _shown(item) -> str | None:
     return None if disp in (None, "", "not measured") else disp
 
 
+def _held_out(root: Path) -> str | None:
+    """Attacks no repair saw, caught by the shipped tests (the last draft)."""
+    rounds = (_json(root / "evidence" / "model_swap.json") or {}).get("rounds") or {}
+    last = rounds[max(rounds)] if rounds else {}
+    return _of(last["unseen_attacks"]) if "unseen_attacks" in last else None
+
+
 def headline(root: Path) -> str:
     s = _headline(root)
     rows = [
@@ -116,6 +123,8 @@ def headline(root: Path) -> str:
         for key, label in HEADLINE_LABELS
         if _shown(s.get(key))
     ]
+    if held := _held_out(root):
+        rows.insert(0, ["Attacks no repair saw, caught by the shipped tests", held])
     out = _table(["Measure", "Value"], rows) if rows else f"Headline values: {NM}.\n"
     funnel = _json(root / "evidence" / "set" / "funnel.json")
     if isinstance(funnel, dict):
@@ -218,7 +227,7 @@ def config(root: Path) -> str:
         ["Harbor", (cfg.get("harbor") or {}).get("version")],
         ["Harbor runs per agent", (cfg.get("harbor") or {}).get("runs")],
         [
-            "Tasks to ship / candidates planned",
+            "Tasks to ship at least (the brief asks for 5) / candidates planned",
             f"{cfg.get('count')} / {cfg.get('plan_count')}",
         ],
         ["Seed", cfg.get("seed")],
@@ -695,10 +704,12 @@ def criteria(root: Path) -> str:
             "`make verify ARGS=--harbor`",
         ),
         "Accuracy & Validation": (
-            f"Wrong patches scoring 1.0: {v('wrong_patches_at_1_0')} (repairs saw"
+            f"Attacks no repair saw, caught: {_held_out(root) or NM}. Wrong patches"
+            f" scoring 1.0: {v('wrong_patches_at_1_0')} (repairs saw"
             f" them). Mutation score {v('mutation_score_range')}. Tamper probes"
             f" blocked in `make verify`: {v('tamper_probes_blocked_verify')}",
-            "`evidence/<task>/wrong_patches/`, `mutation.json`, `tamper_probes/`",
+            "`evidence/model_swap.json`, `evidence/<task>/wrong_patches/`,"
+            " `mutation.json`, `tamper_probes/`",
             "`make verify`",
         ),
         "Meaningful Variation": (

@@ -1,5 +1,8 @@
 # Architecture
 
+> Written before the build, as the plan. Where it differs from what was
+> built, [`TECHNICAL.md`](../TECHNICAL.md) describes the shipped pipeline.
+
 ## Pipeline
 
 ```mermaid

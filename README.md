@@ -1,8 +1,13 @@
 # Crucible
 
+Coding agents are trained and evaluated on tasks: an instruction, a
+repository, and hidden tests whose result is the reward. If a wrong solution
+can pass those tests, the agent is rewarded for wrong code and the score means
+nothing. Crucible is for the teams that build such tasks.
+
 Crucible is a task factory that attacks its own tasks before it ships them.
-It reads a repository at a pinned commit and writes Harbor 0.25
-feature-development tasks. For every task it then tries to break the tests:
+It reads a repository at a pinned commit and writes feature-development tasks
+in the format of Harbor 0.25, the task runner the hackathon uses. For every task it then tries to break the tests:
 wrong implementations, removed requirements, mutants, fake-pass tamper
 probes, and an independent solver that sees only the instruction. A task
 ships with a certificate that records every result. Hackathon: Innodata AI
@@ -34,7 +39,7 @@ Each name links to its longer section under
 | Criterion | Weight | Claim | Evidence | Re-check |
 | --- | --- | --- | --- | --- |
 | [Working Implementation](#working-implementation-25) | 25% | Tasks shipped: 6 of 8 planned, manual edits: 0. Tasks with nop 0.0 and oracle 1.0 in all Harbor runs: 6 of 6 tasks | `evidence/<task>/harbor/summary.json`, `evidence/verify.json` | `make verify ARGS=--harbor` |
-| [Accuracy & Validation](#accuracy--validation-25) | 25% | Wrong patches scoring 1.0: 0 of 350 (repairs saw them). Mutation score 1.00 (1 mutant the judge ruled equivalent left out). Tamper probes blocked in `make verify`: 54 of 54 (9 per task) | `evidence/<task>/wrong_patches/`, `mutation.json`, `tamper_probes/` | `make verify` |
+| [Accuracy & Validation](#accuracy--validation-25) | 25% | Attacks no repair saw, caught: 132 of 146 (90%). Wrong patches scoring 1.0: 0 of 350 (repairs saw them). Mutation score 1.00 (1 mutant the judge ruled equivalent left out). Tamper probes blocked in `make verify`: 54 of 54 (9 per task) | `evidence/model_swap.json`, `evidence/<task>/wrong_patches/`, `mutation.json`, `tamper_probes/` | `make verify` |
 | [Meaningful Variation](#meaningful-variation-20) | 20% | Subsystems: 6, change kinds: 3. Solutions passing another task's feature tests: 0 of 30 pairings | `evidence/set/variation.json`, `evidence/set/cross_task.json` | `make verify` (cross-task check) |
 | [Originality & Engineering](#originality--engineering-15) | 15% | The factory attacks its own tasks: requirement ablation, mutants, a breaker agent, tamper probes, a blind solver. Packages rebuilt byte-identical from the ledger: 6 of 6 packages | `evidence/replay.json`, `evidence/<task>/` | `make replay` |
 | [Practical Impact & Clarity](#practical-impact--clarity-15) | 15% | The same gates on other repositories, tasks shipped: jsoncpp 6 of 8 planned; zod 4 of 8 planned. Run numbers in this file are generated from `evidence/`, and CI checks that they match | `portability/<repo>/evidence/summary.json` | `python tools/sync_docs.py --check` |
@@ -49,6 +54,7 @@ named under [What the numbers do not show](#what-the-numbers-do-not-show).
 <!-- crucible:numbers:start headline -->
 | Measure | Value |
 | --- | --- |
+| Attacks no repair saw, caught by the shipped tests | 132 of 146 (90%) |
 | Tasks shipped | 6 of 8 planned |
 | Candidates rejected | 2 |
 | Tasks with nop 0.0 and oracle 1.0 in all Harbor runs | 6 of 6 tasks |
@@ -218,15 +224,15 @@ final tests of every set-up were scored on the same attacks no repair saw.
 List price, from the tokens of every recorded call, failed and repeated calls included; nothing was billed. The Opus set-up's figure covers these 6 tasks; over all eight drafts, rejected ones included, it is $29.41. By the rule committed before the run, neither cheaper set-up does the same job, so the Opus set-up stays. Prices: OpenAI https://developers.openai.com/api/docs/pricing, read 2026-12-17; Claude https://platform.claude.com/docs/en/about-claude/pricing, read 2026-12-17.
 <!-- crucible:numbers:end -->
 
-GPT-6.1 Sol cost a fifth as much, and its tests were weaker. They caught 124
-of the 146 unseen attacks, one fewer than the 125 the rule asks for. Part of
-that comes from `click-default-from`, where its repairs added requirements to
-the instruction: its tests there reject every unseen attack, and also all 7
-correct solutions, which miss one or two of its 57 tests. On the other five
-tasks Sol's tests caught 96 of 118 unseen attacks (81%), against 108 (92%) for
-Opus. On `click-default-from` the blind solver, writing for Sol's own
-instruction, scored 0.98 too; the pipeline recorded that as a failed optional
-gate and shipped the task, as it would have for Opus.
+GPT-6.1 Sol cost a fifth as much, its tests were weaker, and it did not pass
+the rule. On the five tasks where its repairs kept the instruction, its tests
+caught 96 of 118 unseen attacks (81%), against 108 (92%) for Opus. On the
+sixth, `click-default-from`, its repairs added requirements to the
+instruction: its tests there reject every unseen attack, and also all 7
+correct solutions, which miss one or two of its 57 tests. The blind solver,
+writing for Sol's own instruction, scored 0.98 there too; the pipeline
+recorded that as a failed optional gate and shipped the task, as it would have
+for Opus.
 
 GPT-6 Luna shipped all eight drafts, one that the Opus loop rejected among
 them, for $0.89 at list price. Its tests caught 62% of the unseen attacks. A
@@ -251,8 +257,9 @@ failed the rule, so cost is compared on the six common tasks.
 Each shipped click task meets five kinds of attack: wrong patches from the
 breaker agent, one ablation per requirement, code mutants, tamper probes that
 try to fake a pass, and a blind solver. Every wrong patch names the
-requirement it breaks. All 60 requirements of the six tasks are attacked by at
-least two wrong patches (`evidence/<task>/wrong_patches/manifest.json`), and
+requirement it breaks. Each of the 60 requirements of the six tasks is
+attacked by its own ablation and by at least one breaker patch
+(`evidence/<task>/wrong_patches/manifest.json`), and
 each later breaker round is told which patches were already tried.
 
 One breaker model still has blind spots: attacks from two other models found 14
@@ -332,8 +339,15 @@ clone.
 ```bash
 make setup                  # venv with pinned tools, full clone of click (REPO=zod or REPO=jsoncpp for the others)
 make verify ARGS=--harbor   # the full check: every executable gate, plus the official Harbor nop and oracle runs
-make verify                 # the same without the Harbor runs (about 35 minutes)
-make replay                 # rebuild tasks/ from the ledger with no model call, compare hashes (about 2 hours)
+make verify                 # the same without the Harbor runs (run time not recorded)
+make replay                 # rebuild tasks/ from the ledger with no model call, compare hashes (4 h 7 min in the recorded run, on a busy laptop)
+```
+
+The pipeline's own unit tests need all three repositories cloned, as CI does:
+
+```bash
+make setup REPO=zod && make setup REPO=jsoncpp
+.venv/bin/python -m pytest tests_crucible -m "not docker"   # drop -m to include the Docker tests
 ```
 
 `make setup` needs Python 3.12 or newer (Harbor requires it); pass
@@ -451,6 +465,8 @@ block is stale.
 | `tools/` | `bridge.py` (agent file queue), `sync_docs.py`, `canary_demo.py` (tamper probes against an old and the current verifier), the kit's `local_gate.py` and `make_test_lists.py` |
 | `docs/` | Specification and decisions: [`DECISIONS.md`](docs/DECISIONS.md), [`VALIDATION_AND_QUALITY.md`](docs/VALIDATION_AND_QUALITY.md), [`ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`TASK_TAXONOMY.md`](docs/TASK_TAXONOMY.md), [`CONTRACTS.md`](docs/CONTRACTS.md), [`RESEARCH_NOTES.md`](docs/RESEARCH_NOTES.md) |
 | `tests_crucible/` | Unit tests of the pipeline itself |
+| `experiments/` | The model comparisons, each with its rule committed before the run (`RULE.md`) |
+| `CLAUDE.md` | The rules the building agent was given: an input to the work, not an output |
 
 ## How each judging criterion is met
 
@@ -572,17 +588,17 @@ initialization only under C++11. The tests compile as C++17, where the
 structs stay aggregates, and the one remaining difference, the values of
 default-initialized members, cannot be read without undefined behaviour.
 
-Run status on 6 December. jsoncpp's run is complete: every candidate
+Run status. jsoncpp's run is complete: every candidate
 finished, `make replay` rebuilt its six packages byte-identical
 (`portability/jsoncpp/evidence/replay.json`), and `make verify` passed
 (`portability/jsoncpp/evidence/verify.json`), with the one declared G8
-survivor in jsoncpp-error-positions shown as declared. zod's forge was cut
-off at 11:26 IST on 5 December to leave time before the deadline (decisions
-19 and 20 in [`docs/adapters/zod.md`](docs/adapters/zod.md)): four tasks
+survivor in jsoncpp-error-positions shown as declared. zod's forge was stopped
+early to leave time before the submission deadline (decisions 19 and 20 in
+[`docs/adapters/zod.md`](docs/adapters/zod.md)): four tasks
 shipped, one was rejected at G13, and three were unfinished, each waiting on
 an unanswered model call. The four pass Harbor, but as a set they cover two
 change kinds, so G16 variation fails for zod's set. zod's `make verify`
-passed on 6 December (`portability/zod/evidence/verify.json`), including
+passed (`portability/zod/evidence/verify.json`), including
 all nine tamper probes per task and the cross-task check. Its `make replay`
 rebuilt all four shipped packages byte-identical. The three originally
 unfinished candidates stopped at missing ledger entries; two stopped at

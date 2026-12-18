@@ -1,5 +1,8 @@
 # Implementation plan
 
+> Written before the build, as the plan. Where it differs from what was
+> built, [`TECHNICAL.md`](../TECHNICAL.md) describes the shipped pipeline.
+
 Today is 1 December. The form closes on 6 December at 11:55 PM IST. Aim to
 submit by the evening of 5 December and keep the 6th as a buffer.
 

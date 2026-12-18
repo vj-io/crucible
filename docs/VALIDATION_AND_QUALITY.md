@@ -1,5 +1,8 @@
 # Validation and quality gates
 
+> Written before the build, as the plan. Where it differs from what was
+> built, [`TECHNICAL.md`](../TECHNICAL.md) describes the shipped pipeline.
+
 A task ships only if every Must gate passes. Each gate writes a `GateResult`
 into the task's certificate. A failed gate sends the candidate to the repair
 loop (two rounds at most); after that it is rejected and logged.

@@ -112,6 +112,7 @@ def test_fixture_summary_fills_blocks(tree: Path):
     readme = (tree / "README.md").read_text()
     assert "| Tasks shipped | 5 of 8 planned |" in readme
     assert "| Model calls | 77 |" in readme
+    assert "Attacks no repair saw" not in readme  # no model_swap.json: no row
     assert "G13 novelty (1)" in readme
     assert (
         "| `click-x` | X type | param-types | extension | paired | 3 | 2 | 0.90"
@@ -176,6 +177,11 @@ def test_model_comparison_blocks(tree: Path):
     assert "| Unseen attacks caught | 30 of 40 (75%) | 30 of 40 (75%) |" in text
     assert "Haiku 5.5 for repair and Opus 5.5 for breaker" in text
     assert "$12.50 per shipped click task" in text
+    head = sync.headline(tree)
+    assert head.splitlines()[2] == (
+        "| Attacks no repair saw, caught by the shipped tests | 1 of 4 (25%) |"
+    )
+    assert sync._held_out(tree) == "1 of 4 (25%)"
 
 
 def test_low_cost_block(tree: Path):
