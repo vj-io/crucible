@@ -114,6 +114,10 @@
       <span class="sub" id="wrongCount"></span>
       <select id="wrongSel" aria-label="Wrong patch"></select>
       <span class="sub" id="wrongDesc"></span></span></label>
+    <label class="choice" id="unseenChoice"><input type="radio" name="sol" value="unseen"><span style="flex:1"><b>An attack no repair saw</b>: another model attacked the first draft, and no repair agent was shown its patches<br>
+      <span class="sub" id="unseenCount"></span>
+      <select id="unseenSel" aria-label="Attack no repair saw"></select>
+      <span class="sub" id="unseenDesc"></span></span></label>
     <label class="choice"><input type="radio" name="sol" value="own"><span style="flex:1"><b>Your own patch</b> (a unified diff against click 8.5.1, paths like <code>src/click/termui.py</code>)<br>
       <textarea id="own" spellcheck="false" placeholder="diff --git a/src/click/termui.py b/src/click/termui.py&#10;--- a/src/click/termui.py&#10;+++ b/src/click/termui.py&#10;@@ ..."></textarea></span></label>
   </div>
@@ -129,6 +133,7 @@
   <ul class="how">
     <li><b>Same tests, same rule.</b> The hidden feature tests in the task's <code>tests/</code>, the tamper canary, and click's own suite at commit <code>cf19179e</code> run under pytest. The reward follows the task's <code>grade.py</code>: 0.0 if a regression test fails or the canary passes, otherwise the share of hidden feature tests that pass.</li>
     <li><b>Same patches.</b> The wrong patches are the ones Crucible's gates scored while building the task; each shows its recorded score so you can compare.</li>
+    <li><b>Held-out attacks.</b> The attacks no repair saw were scored in Docker on the shipped tests after the run. A blind review read each one still at 1.0 against the instruction; those it judged wrong are marked as known gaps, wrong patches the tests miss.</li>
     <li><b>One difference.</b> <span id="skipNote">A few regression tests need operating-system features WebAssembly lacks (terminals, threads, a pager).</span> The browser leaves them out and counts them below; the official grade runs every test in Docker under Harbor (<code>make verify</code> in the repository).</li>
     <li>Your own patch runs only in this tab, like any code on a page you open.</li>
   </ul>
@@ -160,7 +165,7 @@ async function loadIndex() {
   const box = $("tasks"); box.textContent = "";
   index.tasks.forEach((t, i) => {
     const b = el("button", { class: "task", type: "button", "aria-pressed": "false", "data-id": t.id });
-    b.append(el("b", {}, t.title), el("small", {}, `${t.id} · ${t.f2p} hidden tests · ${t.wrong} wrong patches`));
+    b.append(el("b", {}, t.title), el("small", {}, `${t.id} · ${t.f2p} hidden tests · ${t.wrong} wrong patches` + (t.unseen ? ` · ${t.unseen} attacks no repair saw` : "")));
     b.onclick = () => pick(t.id);
     box.append(b);
   });
@@ -182,6 +187,17 @@ async function pick(id) {
   task.wrong.forEach((w, i) => sel.append(el("option", { value: String(i) }, `${w.name} — violates ${w.violates || "?"} — recorded ${fmt(w.recorded_reward)}`)));
   $("wrongCount").textContent = `${task.wrong.length} of them for this task; every one scored below 1.0 when the task shipped.`;
   showWrong();
+  const us = $("unseenSel"); us.textContent = "";
+  const groups = {};
+  (task.unseen || []).forEach((w, i) => {
+    const g = groups[w.model] || (groups[w.model] = us.appendChild(el("optgroup", { label: w.model })));
+    const tag = w.recorded_reward !== 1 ? "" : w.review && w.review.contradicts ? " (known gap)" : " (still 1.0; review did not judge it wrong)";
+    g.append(el("option", { value: String(i) }, `${w.name} — violates ${w.violates || "?"} — shipped tests ${fmt(w.recorded_reward)}${tag}`));
+  });
+  const gaps = (task.unseen || []).filter((w) => w.recorded_reward === 1).length;
+  $("unseenChoice").style.display = (task.unseen || []).length ? "" : "none";
+  $("unseenCount").textContent = `${(task.unseen || []).length} for this task, from ${Object.keys(groups).join(", ")}. The shipped tests score ${(task.unseen || []).length - gaps} of them below 1.0; ${gaps} still score 1.0.`;
+  showUnseen();
   $("out").textContent = ""; $("log").textContent = "";
   $("run").disabled = false;
 }
@@ -190,6 +206,12 @@ function showWrong() {
   $("wrongDesc").textContent = w ? w.description || "" : "";
 }
 $("wrongSel").onchange = () => { showWrong(); document.querySelector('input[value="wrong"]').checked = true; };
+function showUnseen() {
+  const w = task && (task.unseen || [])[Number($("unseenSel").value || 0)];
+  const r = w && w.review;
+  $("unseenDesc").textContent = !w ? "" : (w.description || "") + (r ? ` Blind review of the shipped instruction: ${r.contradicts ? "contradicts it" : "does not contradict it"}. ${r.why}` : "");
+}
+$("unseenSel").onchange = () => { showUnseen(); document.querySelector('input[value="unseen"]').checked = true; };
 $("own").oninput = () => { document.querySelector('input[value="own"]').checked = true; };
 
 function getWorker() {
@@ -222,7 +244,9 @@ $("run").onclick = async () => {
   let patch = "", recorded = null, label = "";
   if (sol === "reference") { patch = task.reference; recorded = 1.0; label = "the reference solution"; }
   if (sol === "nop") { patch = ""; recorded = 0.0; label = "an empty patch"; }
+  let recordedWhat = "the score recorded when the task was built";
   if (sol === "wrong") { const w = task.wrong[Number($("wrongSel").value || 0)]; patch = w.patch; recorded = w.recorded_reward; label = `wrong patch ${w.name}`; }
+  if (sol === "unseen") { const w = task.unseen[Number($("unseenSel").value || 0)]; patch = w.patch; recorded = w.recorded_reward; label = `${w.model}'s patch ${w.name}`; recordedWhat = "the score the shipped tests gave it in Docker"; }
   if (sol === "own") { patch = $("own").value; label = "your patch"; if (!patch.trim()) { $("out").textContent = "Paste a unified diff first."; return; } }
   $("run").disabled = true; $("out").textContent = ""; $("log").textContent = "";
   const t0 = performance.now();
@@ -232,7 +256,7 @@ $("run").onclick = async () => {
     const targets = full ? ["tests", ...(skip.pytest_args || [])] : featureTargets;
     const p2pList = full ? (p2pCache[task.p2p] = p2pCache[task.p2p] || await fetch("try/" + task.p2p).then((r) => r.json())) : [];
     const res = await runInWorker({ files: task.test_files, patch, targets });
-    render(res, { full, recorded, label, p2pList, seconds: (performance.now() - t0) / 1000 });
+    render(res, { full, recorded, recordedWhat, label, p2pList, seconds: (performance.now() - t0) / 1000 });
     $("state").textContent = "Done. Pick another solution or task and run again.";
   } catch (e) {
     const box = el("div", { class: "result" });
@@ -278,7 +302,7 @@ function render(res, o) {
     const same = Math.abs(o.recorded - reward) < 1e-6;
     const note = el("div", { class: "match" + (same ? "" : " no") });
     note.textContent = same
-      ? `Matches the score recorded when the task was built: ${fmt(o.recorded)}.`
+      ? `Matches ${o.recordedWhat || "the score recorded when the task was built"}: ${fmt(o.recorded)}.`
       : `Recorded score: ${fmt(o.recorded)}. ` + (o.full ? "This differs; see the failing tests below." : "Turn on the regression suite to apply the full rule.");
     box.append(note);
   }

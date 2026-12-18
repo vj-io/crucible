@@ -103,8 +103,9 @@
   <h2>Results</h2>
   <div class="tablewrap"><table><thead><tr><th>Repository</th><th>Tasks shipped</th><th>Wrong patches scoring 1.0</th><th>Harbor: nop 0.0 and oracle 1.0, 3 runs</th><th>Rebuilt byte-identical from the ledger</th><th>make verify</th></tr></thead><tbody><tr><td><a href="dashboard.html">click</a> <span class="note">Python</span></td><td>6 of 8 planned</td><td>0 of 350</td><td>6 of 6 tasks</td><td>6 of 6 packages</td><td class="ok">PASS</td></tr><tr><td><a href="dashboard-zod.html">zod</a> <span class="note">TypeScript</span></td><td>4 of 8 planned</td><td>0 of 199</td><td>4 of 4 tasks</td><td>4 of 4 packages</td><td class="ok">PASS</td></tr><tr><td><a href="dashboard-jsoncpp.html">jsoncpp</a> <span class="note">C++</span></td><td>6 of 8 planned</td><td>1 of 290</td><td>6 of 6 tasks</td><td>6 of 6 packages</td><td class="ok">PASS</td></tr></tbody></table></div>
   <p class="note">Generated from each repository's <code>evidence/summary.json</code>, <code>replay.json</code> and
-    <code>verify.json</code> at commit <code>3f61ca4</code>. The submission ships the click tasks (the rules ask for one repository);
-    zod and jsoncpp show the same gates on TypeScript and C++. jsoncpp's one wrong patch at 1.0 is a declared survivor: it
+    <code>verify.json</code> at commit <code>7aec1dd</code>. The submission ships the click tasks (the rules ask for one repository);
+    zod and jsoncpp show the same gates on TypeScript and C++, and not every gate passes there. zod's tasks cover too
+    few change kinds, so its set fails the G16 variation gate. jsoncpp's one wrong patch at 1.0 is a declared survivor: it
     changes behaviour only under C++11, and the tests compile as C++17
     (<a href="https://github.com/vj-io/crucible#practical-impact--clarity-15">why</a>). Known limits are listed in the
     <a href="https://github.com/vj-io/crucible#what-the-numbers-do-not-show">README</a>.</p>
@@ -113,6 +114,11 @@
   <p>Two other models wrote a separate set of wrong patches, and no repair agent was ever shown them.
     We scored them on every draft of the hidden tests. <a href="dashboard.html#drafts">See it as a chart</a>.</p>
   <div class="tablewrap fit"><table><thead><tr><th>Draft of the hidden tests</th><th>Attacks no repair ever saw</th><th>Attacks the repairs were shown</th></tr></thead><tbody><tr><td>First draft</td><td>aimed at this draft</td><td>54 of 290 (19%)</td></tr><tr><td>After repair 1</td><td>116 of 146 (79%)</td><td>132 of 290 (46%)</td></tr><tr><td>After repair 2</td><td>125 of 146 (86%)</td><td>213 of 290 (73%)</td></tr><tr><td>Shipped</td><td>132 of 146 (90%)</td><td>290 of 290 (100%)</td></tr></tbody></table></div><p class="note">Wrong patches rejected. An attacker can read and run the draft it attacks, so that draft&#x27;s own share is low by construction. The last column ends at 100% by construction too: a task ships only when every patch shown to its repairs is rejected.</p><p class="note"><b>92 of the unseen patches fooled the first draft. 14 still fool the shipped tests.</b> Claude Sonnet 5.5, shown only the instruction and the patch, judged all 14 of those wrong, so they are gaps that remain in the shipped tests.</p>
+  <h3>Attackers from another company</h3>
+  <p>Our attacker and our repairers are Claude models. So two OpenAI models attacked the same first drafts,
+    and no repair saw their patches either. Scoring called no model; a blind review read every patch that still scored 1.0.
+    <a href="try.html">Grade them in your browser</a>.</p>
+  <div class="tablewrap fit"><table><thead><tr><th>Attacker, first round, no repair saw it</th><th>Valid patches</th><th>Caught by the shipped tests</th><th>Still 1.0 and judged wrong by blind review</th></tr></thead><tbody><tr><td>Claude Sonnet 5.5 and Haiku 5.5 (model swap)</td><td>146</td><td>132 of 146 (90%)</td><td>14 of 14</td></tr><tr><td>GPT-6.1 Sol</td><td>92 of 92</td><td>72 of 92 (78%)</td><td>20 of 20</td></tr><tr><td>GPT-6 Luna</td><td>65 of 66</td><td>63 of 65 (97%)</td><td>2 of 2</td></tr></tbody></table></div><p class="note">Both OpenAI models: 135 of 157 (86%) caught. Review controls missed: 0 of 12.</p><p class="note">GPT-6.1 Sol got more wrong patches past the shipped tests than the Claude attackers did: an attacker from another vendor can find gaps that a Claude-only loop leaves.</p>
 
   <h2 id="cost">What a task costs</h2>
   <p>Model cost at Claude's public API price, from the tokens of every recorded call. Rejected candidates are included.

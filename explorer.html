@@ -104,6 +104,8 @@ function h(tag, attrs, ...kids) {
 }
 const NR = () => h("span", { class: "nr" }, "not recorded");
 const val = (v, f) => (v == null || v === "" ? NR() : (f ? f(v) : String(v)));
+// Tasks whose calibration was not run carry "unknown": say why, never guess.
+const difficulty = (t) => (t.difficulty === "unknown" ? "not calibrated" : t.difficulty || "not recorded");
 const $ = (id) => document.getElementById(id);
 const fmt = (r) => (r == null ? NR() : Number(r).toFixed(3));
 const yn = (b, y, n) => (b == null ? NR() : h("span", { class: b ? "ok" : "bad" }, b ? y : n));
@@ -162,7 +164,7 @@ function renderList(index) {
         h("small", {}, t.id), " ",
         h("span", { class: "tag" }, "subsystem: " + (t.subsystem || "not recorded")),
         h("span", { class: "tag" }, "change: " + (t.change_kind || "not recorded")),
-        h("span", { class: "tag" }, "difficulty: " + (t.difficulty || "not recorded")));
+        h("span", { class: "tag" }, "difficulty: " + difficulty(t)));
       b.addEventListener("click", () => open(t.id, true));
       g.append(b);
     }
@@ -208,7 +210,7 @@ function renderTask(t) {
     h("p", {}, h("code", {}, t.id), " ",
       h("span", { class: "tag" }, "subsystem: " + (t.subsystem || "not recorded")),
       h("span", { class: "tag" }, "change: " + (t.change_kind || "not recorded")),
-      h("span", { class: "tag" }, "difficulty: " + (t.difficulty || "not recorded"))),
+      h("span", { class: "tag" }, "difficulty: " + difficulty(t))),
     h("p", {}, val(t.summary)));
 
   out.push(h("h3", {}, "Instruction"), markdown(t.instruction));
