@@ -1,0 +1,139 @@
+{
+ "what": "An estimate, not a run. Which cheaper Claude model could take each job of the click line, and what a shipped task would then cost at list price. Nothing was billed. Methods: see experiments/model_swap/roles.py.",
+ "basis": "click line: every forge call, rejected candidates included and calibration excluded, divided by the 6 shipped tasks",
+ "sources": [
+  "evidence/cost/usage.json",
+  "evidence/cost/prices.json",
+  "evidence/cost/cost.json",
+  "evidence/model_swap.json",
+  "evidence/calibration.json"
+ ],
+ "now_usd_per_shipped_task": 29.41,
+ "roles": {
+  "breaker": {
+   "now": {
+    "model": "claude-opus-5-5",
+    "usd_per_shipped_task": 11.7
+   },
+   "options": {
+    "claude-sonnet-5-5": {
+     "usd_per_shipped_task": 2.1,
+     "method": "measured_ratio",
+     "ratio": 0.1797,
+     "quality": "measured: fails the rule"
+    },
+    "claude-haiku-5-5": {
+     "usd_per_shipped_task": 0.66,
+     "method": "measured_ratio",
+     "ratio": 0.0566,
+     "quality": "measured: fails the rule"
+    }
+   }
+  },
+  "repair": {
+   "now": {
+    "model": "claude-opus-5-5",
+    "usd_per_shipped_task": 7.61
+   },
+   "options": {
+    "claude-sonnet-5-5": {
+     "usd_per_shipped_task": 1.61,
+     "method": "measured_ratio",
+     "ratio": 0.2119,
+     "quality": "measured: passes the rule"
+    },
+    "claude-haiku-5-5": {
+     "usd_per_shipped_task": 0.45,
+     "method": "measured_ratio",
+     "ratio": 0.0593,
+     "quality": "measured: fails the rule"
+    }
+   }
+  },
+  "judge": {
+   "now": {
+    "model": "claude-opus-5-5",
+    "usd_per_shipped_task": 3.69
+   },
+   "options": {
+    "claude-sonnet-5-5": {
+     "usd_per_shipped_task": 1.84,
+     "method": "list_price",
+     "quality": "not measured"
+    }
+   }
+  },
+  "setter": {
+   "now": {
+    "model": "claude-opus-5-5",
+    "usd_per_shipped_task": 3.02
+   },
+   "options": {
+    "claude-sonnet-5-5": {
+     "usd_per_shipped_task": 1.51,
+     "method": "list_price",
+     "quality": "not measured"
+    }
+   }
+  },
+  "ablator": {
+   "now": {
+    "model": "claude-sonnet-5-5",
+    "usd_per_shipped_task": 2.37
+   },
+   "options": {
+    "claude-haiku-5-5": {
+     "usd_per_shipped_task": 0.29,
+     "method": "list_price",
+     "quality": "not measured"
+    }
+   }
+  },
+  "solver": {
+   "now": {
+    "model": "claude-sonnet-5-5",
+    "usd_per_shipped_task": 1.02
+   },
+   "options": {
+    "claude-haiku-5-5": {
+     "usd_per_shipped_task": 0.09,
+     "method": "list_price",
+     "quality": "not measured; calibration: the shipped tasks solved 17/18 by Haiku, 17/18 by the current model"
+    }
+   }
+  }
+ },
+ "scenarios": [
+  {
+   "name": "Repair on Sonnet",
+   "swaps": {
+    "repair": "claude-sonnet-5-5"
+   },
+   "usd_per_shipped_task": 23.41
+  },
+  {
+   "name": "Also judge and setter on Sonnet, ablator and solver on Haiku",
+   "swaps": {
+    "repair": "claude-sonnet-5-5",
+    "judge": "claude-sonnet-5-5",
+    "setter": "claude-sonnet-5-5",
+    "ablator": "claude-haiku-5-5",
+    "solver": "claude-haiku-5-5"
+   },
+   "usd_per_shipped_task": 17.05
+  },
+  {
+   "name": "Also the attacker on Sonnet",
+   "swaps": {
+    "repair": "claude-sonnet-5-5",
+    "judge": "claude-sonnet-5-5",
+    "setter": "claude-sonnet-5-5",
+    "ablator": "claude-haiku-5-5",
+    "solver": "claude-haiku-5-5",
+    "breaker": "claude-sonnet-5-5"
+   },
+   "usd_per_shipped_task": 7.45
+  }
+ ],
+ "only_measured_equivalent": "repair on claude-sonnet-5-5"
+}
