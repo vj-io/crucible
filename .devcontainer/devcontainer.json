@@ -5,7 +5,7 @@
     "ghcr.io/devcontainers/features/docker-in-docker:2": {}
   },
   "hostRequirements": { "cpus": 4, "memory": "8gb", "storage": "32gb" },
-  "postCreateCommand": "make setup PYTHON3=python3",
+  "postCreateCommand": "for r in click zod jsoncpp; do make setup PYTHON3=python3 REPO=$r || exit 1; done",
   "containerEnv": { "CRUCIBLE_MAX_CONTAINERS": "2" },
   "customizations": {
     "codespaces": { "openFiles": ["README.md"] }

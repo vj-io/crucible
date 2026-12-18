@@ -385,7 +385,7 @@ Two ways to try it without installing anything:
   and click's regression suite running in WebAssembly.
 - **In a cloud machine:** [Open in GitHub Codespaces](https://codespaces.new/vj-io/crucible?quickstart=1)
   builds this repository with Docker and Harbor (`.devcontainer/`); setup runs
-  `make setup`. Then, for example, the official Harbor runs on one task (a few
+  `make setup` for click, zod and jsoncpp, as CI does. Then, for example, the official Harbor runs on one task (a few
   minutes each):
 
   ```bash
