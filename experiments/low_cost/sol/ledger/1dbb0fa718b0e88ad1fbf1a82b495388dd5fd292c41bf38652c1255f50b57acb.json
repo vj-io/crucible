@@ -1,0 +1,25 @@
+{
+ "agent": "solver",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "ef6b69092e4a24a13f74ed6d6f76fb4926094dfc45b79dcde72bdff199d61e93",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Implemented registration-order listings and `sort_commands`; 2,431 tests passed, with only the two specified old-order tests failing.",
+  "files": {
+   "solution.patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..1d96a53 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1738,8 +1738,14 @@ class Group(Command):\n         subcommand_metavar: str | None = None,\n         chain: bool = False,\n         result_callback: t.Callable[..., t.Any] | None = None,\n+        sort_commands: bool = False,\n         **kwargs: t.Any,\n     ) -> None:\n+        if not isinstance(sort_commands, bool):\n+            raise TypeError(\n+                f\"'sort_commands' must be a bool, not '{type(sort_commands).__name__}'.\"\n+            )\n+\n         super().__init__(name, **kwargs)\n \n         if commands is None:\n@@ -1749,6 +1755,7 @@ class Group(Command):\n \n         #: The registered subcommands by their exported names.\n         self.commands = commands\n+        self.sort_commands = sort_commands\n \n         if no_args_is_help is None:\n             no_args_is_help = not invoke_without_command\n@@ -1804,7 +1811,7 @@ class Group(Command):\n         \"\"\"Registers another :class:`Command` with this group.  If the name\n         is not provided, the name of the command is used.\n         \"\"\"\n-        name = name or cmd.name\n+        name = cmd.name if name is None else name\n         if name is None:\n             raise TypeError(\"Command has no name.\")\n         _check_nested_chain(self, name, cmd, register=True)\n@@ -1964,7 +1971,12 @@ class Group(Command):\n \n     def list_commands(self, ctx: Context) -> list[str]:\n         \"\"\"Returns a list of subcommand names in the order they should appear.\"\"\"\n-        return sorted(self.commands)\n+        names = list(self.commands)\n+\n+        if self.sort_commands:\n+            names.sort()\n+\n+        return names\n \n     def collect_usage_pieces(self, ctx: Context) -> list[str]:\n         rv = super().collect_usage_pieces(ctx)\n@@ -2188,12 +2200,19 @@ class CommandCollection(Group):\n         return None\n \n     def list_commands(self, ctx: Context) -> list[str]:\n-        rv: set[str] = set(super().list_commands(ctx))\n+        rv = list(super().list_commands(ctx))\n+        seen = set(rv)\n \n         for source in self.sources:\n-            rv.update(source.list_commands(ctx))\n+            for name in source.list_commands(ctx):\n+                if name not in seen:\n+                    seen.add(name)\n+                    rv.append(name)\n+\n+        if self.sort_commands:\n+            rv.sort()\n \n-        return sorted(rv)\n+        return rv\n \n \n def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:\n"
+  }
+ },
+ "usage": {
+  "input_tokens": 246393,
+  "cached_input_tokens": 219869,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 3885,
+  "reasoning_output_tokens": 2732
+ },
+ "cost_usd": null,
+ "seconds": 158.25,
+ "recorded_at": "2026-12-18T00:26:05+00:00",
+ "candidate": "click-registration-order"
+}

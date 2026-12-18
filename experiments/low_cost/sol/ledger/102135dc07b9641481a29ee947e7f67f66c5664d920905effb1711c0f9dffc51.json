@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6.1-sol",
+ "model_resolved": "gpt-6.1-sol",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The requirements explicitly define validation timing, equality semantics, source precedence, error formatting, and callback ordering.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Every hidden-test assertion follows from R1–R6, including unhashable converted values, repeatable flags, and grouped values.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"Optional duplicate rejection is a plausible Click feature that replaces repetitive application callbacks.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent, opt-in extension to multiple options.\"\n    },\n    \"test_focus\": {\n      \"score\": 5,\n      \"reason\": \"Tests exercise public behavior without requiring the reference implementation's algorithm or placement. The breaker failure raises a coverage concern, but no survivor details are supplied for assessment.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction provides public API examples without exposing implementation code, private names, or specific implementation files.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature performs local value validation without network access, credentials, subprocess execution, or security-sensitive operations.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The listed existing names provide option infrastructure; none represents duplicate rejection for converted multiple-option values.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"Keeping repeated values is established behavior that remains unchanged by default; rejection requires explicit opt-in.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 18017,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1725,
+  "reasoning_output_tokens": 1329
+ },
+ "cost_usd": null,
+ "seconds": 74.95,
+ "recorded_at": "2026-12-17T21:34:36+00:00",
+ "candidate": "click-unique"
+}

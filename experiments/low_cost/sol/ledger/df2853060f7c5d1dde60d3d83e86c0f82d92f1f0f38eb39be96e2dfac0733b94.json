@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6.1-sol",
+ "model_resolved": "gpt-6.1-sol",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The instruction precisely defines layout, width measurement, narrowing order, truncation, validation, and output behavior, including edge cases.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Every hidden assertion follows from R1–R6, including empty tables, whitespace preservation, exact error messages, and echo-compatible streams and color handling.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"A small public helper for aligned, styled table output fits Click's command-line output utilities and addresses a plausible user need.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This adds one coherent public API with layout and output behavior. It does not correct an existing API's behavior.\"\n    },\n    \"test_focus\": {\n      \"score\": 5,\n      \"reason\": \"Tests exercise the public function through returned values, output, exceptions, and stream behavior without requiring particular internals.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction supplies the public signature and behavioral examples without exposing solution code, private names, or implementation files.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature performs local formatting and writes to caller-selected output streams, with no network, credentials, subprocesses, or security-sensitive operations.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The closest existing names provide measurement, general output, or paging; none provides the specified table layout, validation, and width-fitting API.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"The task introduces a new capability rather than changing plainly incorrect existing behavior.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 18035,
+  "cached_input_tokens": 7808,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 849,
+  "reasoning_output_tokens": 420
+ },
+ "cost_usd": null,
+ "seconds": 26.55,
+ "recorded_at": "2026-12-17T22:17:21+00:00",
+ "candidate": "click-table"
+}

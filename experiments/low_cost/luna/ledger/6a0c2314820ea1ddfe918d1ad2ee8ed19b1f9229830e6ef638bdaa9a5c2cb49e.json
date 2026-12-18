@@ -1,17 +1,23 @@
 {
  "agent": "judge",
  "model": "gpt-6-luna",
- "model_resolved": null,
+ "model_resolved": "gpt-6-luna",
  "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
- "ok": false,
- "error": "exit 1: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:05 AM.",
+ "ok": true,
+ "error": null,
  "output": {
-  "text": "",
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The accepted inputs, success conditions, error messages, and formatting rules are specified precisely.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"The tests' asserted behavior is covered by R1–R12, including subclasses, exception handling, and output formatting.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"A chainable exit-code assertion with diagnostic output is a plausible addition to Click's test runner.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent public API feature with a focused implementation.\"\n    },\n    \"test_focus\": {\n      \"score\": 5,\n      \"reason\": \"The tests check observable behavior and do not depend on the reference implementation's structure.\"\n    },\n    \"leak_free\": {\n      \"score\": 4,\n      \"reason\": \"The instruction gives no solution code or private names, though it does identify the package source directory.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature uses local test results and the standard library, with no external or security-sensitive behavior.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The listed nearby names do not provide the specified chainable exit assertion with diagnostics.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"This adds a new assertion API; the described prior behavior is limited diagnostics, not plainly incorrect behavior.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
   "files": {}
  },
- "usage": {},
+ "usage": {
+  "input_tokens": 18190,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1413,
+  "reasoning_output_tokens": 1034
+ },
  "cost_usd": null,
- "seconds": 12.33,
- "recorded_at": "2026-12-17T18:35:42+00:00",
+ "seconds": 37.66,
+ "recorded_at": "2026-12-17T21:46:48+00:00",
  "candidate": "click-check-exit"
 }

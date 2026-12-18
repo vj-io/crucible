@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6.1-sol",
+ "model_resolved": "gpt-6.1-sol",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The constructor, accepted inputs, conversion rules, exact errors, and CLI integration are explicitly specified.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Every hidden-test assertion follows from the stated requirements, including subclass inputs, falsy converters, context forwarding, and mixed defaults.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"A reusable KEY=VALUE parameter type fits Click's existing type system and addresses a common CLI pattern.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent public API addition, with related parsing and integration behavior.\"\n    },\n    \"test_focus\": {\n      \"score\": 5,\n      \"reason\": \"Tests exercise public conversion results, exceptions, defaults, and CLI output without requiring the reference implementation's structure.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction specifies public behavior without supplying implementation code, private names, or solution-file locations.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature performs local parsing and value conversion without introducing network access, credentials, external process execution, or security-sensitive operations.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The listed existing names do not provide the specified delimited parameter type, and the novelty checks found no equivalent.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"The task adds previously unavailable functionality rather than correcting existing behavior.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 19465,
+  "cached_input_tokens": 7808,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1377,
+  "reasoning_output_tokens": 984
+ },
+ "cost_usd": null,
+ "seconds": 35.84,
+ "recorded_at": "2026-12-17T22:42:30+00:00",
+ "candidate": "click-keyvalue"
+}

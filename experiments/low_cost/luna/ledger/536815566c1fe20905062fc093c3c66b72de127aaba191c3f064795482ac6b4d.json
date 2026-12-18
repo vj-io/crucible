@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The instruction defines registration, sorting, constructor, help, completion, and collection ordering precisely, with examples for edge cases.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"All hidden test assertions are covered by explicit requirements, and there were no solver failures.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"Registration order with an opt-in alphabetical setting is a plausible behavior change for Click groups.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent listing-order feature, with related behavior for groups and command collections.\"\n    },\n    \"test_focus\": {\n      \"score\": 5,\n      \"reason\": \"The tests exercise public ordering behavior across registration, help, completion, and command collections.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction describes behavior and names public APIs without revealing implementation details or private paths.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature changes command listing behavior and requires no network access, credentials, external processes, or security-sensitive behavior.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The listed existing names do not provide registration-order listing with an opt-in sorting parameter; this adds that behavior to Group and CommandCollection.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"Alphabetical listing is existing behavior, and the instruction presents registration order as a new default with an option to retain sorting.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 16056,
+  "cached_input_tokens": 7040,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 691,
+  "reasoning_output_tokens": 293
+ },
+ "cost_usd": null,
+ "seconds": 24.02,
+ "recorded_at": "2026-12-17T22:26:57+00:00",
+ "candidate": "click-registration-order"
+}

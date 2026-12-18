@@ -209,7 +209,15 @@ def summary() -> None:
         f"click-{json.loads(r['output']['files']['meta.json'])['slug']}"
         for r in drafts().values()
     ]
-    opus_drafts = cost["by_agent"]["setter"]["usd"]
+    # Like for like: the six common tasks, each with its own recorded draft.
+    slot = {
+        t: json.loads((ROOT / "tasks" / t / "certificate.json").read_text())["slot"][
+            "id"
+        ]
+        for t in swap.TASKS
+    }
+    opus_drafts = sum(cost["by_candidate"][f"click-{s}"]["usd"] for s in slot.values())
+    opus_loop = sum(cost["by_candidate"][t]["usd"] for t in swap.TASKS)
     shipped_v3 = {t: swap.table(t) for t in swap.TASKS}
     n_unseen = {
         t: sum(len(swap.valid(v, k)) for k in swap.UNSEEN)
@@ -223,9 +231,14 @@ def summary() -> None:
         if not (HERE / line / "calls.jsonl").exists():
             continue
         calls = [json.loads(x) for x in open(HERE / line / "calls.jsonl")]
-        done = {cid: final(line, cid) for cid in ids}
-        drafts_left = [c for c, v in done.items() if v.status == "draft"]
-        assert not drafts_left, f"{line}: unfinished {drafts_left}"
+        done = {
+            cid: final(line, cid)
+            for cid in ids
+            if (WORK / line / "work" / cid / "candidate.json").exists()
+        }
+        common = {t: done[t] for t in swap.TASKS}
+        unfinished = [c for c, v in common.items() if v.status == "draft"]
+        assert not unfinished, f"{line}: unfinished {unfinished}"
         ok = [t for t in swap.TASKS if done[t].status == "shipped"]
         unseen, shown, right = {}, {}, {}
         for t in ok:
@@ -243,6 +256,9 @@ def summary() -> None:
             unseen[t], shown[t] = caught(swap.UNSEEN), caught(swap.SHOWN)
             right[t] = sum(r["reward"] == 1.0 for r in rows["correct"].values())
         loop = sum(call_usd(c, prices["models"]) for c in calls)
+        loop6 = sum(
+            call_usd(c, prices["models"]) for c in calls if c["candidate"] in swap.TASKS
+        )
         by_agent: dict[str, float] = {}
         for c in calls:
             by_agent[c["agent"]] = by_agent.get(c["agent"], 0) + call_usd(
@@ -255,9 +271,11 @@ def summary() -> None:
             "effort": config(line).agents.effort,
             "common_tasks_shipped": len(ok),
             "of": len(swap.TASKS),
-            "other_drafts_shipped": [
-                c for c in ids if c not in swap.TASKS and done[c].status == "shipped"
-            ],
+            "other_drafts": {
+                c: done[c].status if c in done else "not run"
+                for c in ids
+                if c not in swap.TASKS
+            },
             "rejected": {
                 c: f"{v.reject_gate}: {v.reject_reason}"
                 for c, v in done.items()
@@ -280,10 +298,10 @@ def summary() -> None:
             "failed_calls": sum(not c["ok"] and LIMIT not in c["error"] for c in calls),
             "refused_by_usage_limit": sum(LIMIT in (c["error"] or "") for c in calls),
             "model_minutes": round(sum(c["seconds"] for c in calls) / 60),
-            "loop_usd": round(loop, 2),
+            "loop_usd_all_calls": round(loop, 2),
+            "loop_usd_six_tasks": round(loop6, 2),
             "loop_usd_by_agent": {k: round(v, 2) for k, v in sorted(by_agent.items())},
-            "opus_drafts_usd": opus_drafts,
-            "usd_per_shipped_task": round((loop + opus_drafts) / len(ok), 2)
+            "usd_per_shipped_task": round((loop6 + opus_drafts) / len(ok), 2)
             if ok
             else None,
         }
@@ -301,12 +319,18 @@ def summary() -> None:
     out = {
         "rule": "experiments/low_cost/RULE.md",
         "prices": {k: prices[k] for k in ("source", "read_on", "unit")},
+        "cost_basis": "six common tasks: every call of the line on them, failed "
+        "and repeated ones included, plus each task's own recorded Opus draft "
+        f"(${opus_drafts:.2f} for six); list price, nothing billed",
         "opus_line": {
             "common_tasks_shipped": len(swap.TASKS),
             "unseen_attacks": ref,
             "correct_accepted": base["rounds"]["v3"]["correct_accepted"],
-            "loop_usd": round(cost["forge_usd"] - opus_drafts, 2),
-            "usd_per_shipped_task": cost["usd_per_shipped_task"],
+            "loop_usd_six_tasks": round(opus_loop, 2),
+            "usd_per_shipped_task": round(
+                (opus_loop + opus_drafts) / len(swap.TASKS), 2
+            ),
+            "usd_per_shipped_task_all_drafts": cost["usd_per_shipped_task"],
         },
         "lines": lines,
         "acceptable": good,

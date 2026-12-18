@@ -105,3 +105,16 @@ models, so every status of that attempt is void, the good ones too.
   repeats are in it.
 - To save quota, the six common tasks of the `sol` line run before its other
   two drafts. Nothing else in the rule changes.
+
+## Cost basis, 18 December 2026
+
+Written after both lines had been scored: the `luna` line failed rule 2 and the
+`sol` line failed rules 2 and 3. This changes no verdict.
+
+The `sol` line ran its six common tasks and not its other two drafts: it had
+failed the rule, and the two drafts would have cost another quota window to
+measure the price of a set-up that is not recommended. So cost per task is
+compared on the six common tasks for every line, the Opus line included: each
+line's calls on those six tasks, failed and repeated calls included, plus each
+task's own recorded Opus draft, divided by the tasks shipped. The Opus line's
+figure over all eight drafts, $29.41, is reported beside it.

@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The instruction defines the API, formatting, width calculation, truncation, validation, and output behavior precisely.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Each hidden test assertion is covered by an explicit requirement, and the independent solution passed.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"A small table-printing helper fits Click's command-line output utilities.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This adds one coherent public API and its behavior.\"\n    },\n    \"test_focus\": {\n      \"score\": 5,\n      \"reason\": \"The tests exercise observable formatting and output behavior without depending on implementation details.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction names no private implementation details or source paths and includes no solution code.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature formats and writes text locally, with no network, credential, or security-sensitive behavior.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The listed existing names provide output or measurement utilities, but none offers aligned, width-aware table formatting.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"This introduces a new public table-formatting capability rather than correcting plainly broken existing behavior.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 16502,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 850,
+  "reasoning_output_tokens": 485
+ },
+ "cost_usd": null,
+ "seconds": 25.86,
+ "recorded_at": "2026-12-17T21:47:39+00:00",
+ "candidate": "click-table"
+}

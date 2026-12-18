@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\"score\": 5, \"reason\": \"The instruction defines the shell name, registration, argument parsing, JSON format, and source script behavior precisely.\"},\n    \"completeness\": {\"score\": 5, \"reason\": \"Each hidden test assertion is supported by an explicit requirement, including edge cases and output formatting.\"},\n    \"realism\": {\"score\": 5, \"reason\": \"Adding support for another shell fits Click’s existing shell completion feature.\"},\n    \"scope\": {\"score\": 5, \"reason\": \"This is one focused feature: adding Nushell completion support.\"},\n    \"test_focus\": {\"score\": 5, \"reason\": \"The tests check public behavior and allow different implementations of the feature.\"},\n    \"leak_free\": {\"score\": 5, \"reason\": \"The instruction names the public API and behavior without revealing private implementation details or pointing to source files.\"},\n    \"safe\": {\"score\": 5, \"reason\": \"The feature uses local completion data and standard library JSON handling; it requires no network access or credentials.\"}\n  },\n  \"novelty\": {\"verdict\": \"new\", \"reason\": \"The listed existing names are general completion APIs or other shell implementations; none provides Nushell completion.\"},\n  \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"This adds support for a shell that Click did not previously support.\"},\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 15290,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 611,
+  "reasoning_output_tokens": 282
+ },
+ "cost_usd": null,
+ "seconds": 22.78,
+ "recorded_at": "2026-12-17T22:34:53+00:00",
+ "candidate": "click-nushell-complete"
+}

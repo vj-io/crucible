@@ -1,17 +1,25 @@
 {
  "agent": "solver",
  "model": "gpt-6-luna",
- "model_resolved": null,
+ "model_resolved": "gpt-6-luna",
  "inputs_digest": "85ff7923fd5f723691cf648bf40f969137e6246d2eb4bacf0215a1a7c10a3909",
- "ok": false,
- "error": "exit 1: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:05 AM.",
+ "ok": true,
+ "error": null,
  "output": {
-  "text": "",
-  "files": {}
+  "text": "Added registered `NushellComplete` with JSON completion support; `./crucible-test` passed (2,433 passed, 25 skipped, 1 xfailed).",
+  "files": {
+   "solution.patch": "diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py\nindex 9cf2314..dbb1628 100644\n--- a/src/click/shell_completion.py\n+++ b/src/click/shell_completion.py\n@@ -267,6 +267,20 @@ Register-ArgumentCompleter -Native -CommandName %(prog_name)s -ScriptBlock {\n }\n \"\"\"\n \n+_SOURCE_NUSHELL = \"\"\"\\\n+$env.config = ($env.config\n+    | upsert completions.external.enable true\n+    | upsert completions.external.completer {|spans|\n+        with-env {\n+            COMP_WORDS: ($spans | to json),\n+            %(complete_var)s: \"nu_complete\"\n+        } {\n+            ^%(prog_name)s | from json\n+        }\n+    }\n+)\n+\"\"\"\n+\n \n class _SourceVarsDict(t.TypedDict):\n     complete_func: str\n@@ -547,9 +561,46 @@ class PowerShellComplete(ShellComplete):\n         return f\"{item.type}\\n{item.value}\\n{help_}\"\n \n \n+class NushellComplete(ShellComplete):\n+    \"\"\"Shell completion for Nushell.\"\"\"\n+\n+    name: t.ClassVar[str] = \"nu\"\n+    source_template: t.ClassVar[str] = _SOURCE_NUSHELL\n+\n+    def get_completion_args(self) -> tuple[list[str], str]:\n+        import json\n+\n+        cwords = json.loads(os.environ[\"COMP_WORDS\"])\n+\n+        if len(cwords) < 2:\n+            return [], \"\"\n+\n+        return cwords[1:-1], cwords[-1]\n+\n+    def format_completion(self, item: CompletionItem[t.Any]) -> str:\n+        import json\n+\n+        completion = {\"value\": str(item.value), \"type\": item.type}\n+\n+        if isinstance(item.help, str) and item.help:\n+            completion[\"description\"] = item.help\n+\n+        return json.dumps(completion)\n+\n+    def complete(self) -> str:\n+        import json\n+\n+        args, incomplete = self.get_completion_args()\n+        completions = self.get_completions(args, incomplete)\n+        return json.dumps(\n+            [json.loads(self.format_completion(item)) for item in completions]\n+        )\n+\n+\n _available_shells: t.Final[dict[str, type[ShellComplete]]] = {\n     \"bash\": BashComplete,\n     \"fish\": FishComplete,\n+    \"nu\": NushellComplete,\n     \"powershell\": PowerShellComplete,\n     \"zsh\": ZshComplete,\n }\n@@ -582,6 +633,8 @@ def get_completion_class(shell: t.Literal[\"bash\"]) -> type[BashComplete]: ...\n @t.overload\n def get_completion_class(shell: t.Literal[\"fish\"]) -> type[FishComplete]: ...\n @t.overload\n+def get_completion_class(shell: t.Literal[\"nu\"]) -> type[NushellComplete]: ...\n+@t.overload\n def get_completion_class(shell: t.Literal[\"zsh\"]) -> type[ZshComplete]: ...\n @t.overload\n def get_completion_class(shell: str) -> type[ShellComplete] | None: ...\n"
+  }
  },
- "usage": {},
+ "usage": {
+  "input_tokens": 479619,
+  "cached_input_tokens": 452251,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 6920,
+  "reasoning_output_tokens": 4947
+ },
  "cost_usd": null,
- "seconds": 12.84,
- "recorded_at": "2026-12-17T19:29:12+00:00",
+ "seconds": 255.43,
+ "recorded_at": "2026-12-17T22:33:49+00:00",
  "candidate": "click-nushell-complete"
 }

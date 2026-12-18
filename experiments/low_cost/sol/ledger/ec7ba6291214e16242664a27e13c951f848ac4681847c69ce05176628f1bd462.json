@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6.1-sol",
+ "model_resolved": "gpt-6.1-sol",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The requirements precisely define registration order, sorting, runtime changes, validation, and collection merging.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Every hidden assertion follows from the stated requirements, including aliases, empty names, source overrides, and exact error messages.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"Registration-order listings are a plausible Click feature, and the sorting option provides an explicit compatibility mechanism.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent, intentional listing-order change spanning groups, collections, help, and completion.\"\n    },\n    \"test_focus\": {\n      \"score\": 5,\n      \"reason\": \"Tests exercise public APIs and observable behavior without requiring the reference implementation's data structures or algorithms.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction provides public API examples and repository context without exposing implementation code or private names.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature concerns in-memory command ordering and requires no network, credentials, external processes, or security-sensitive behavior.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"Existing listing APIs provide extension points, but the configurable default ordering and collection merge behavior are new capabilities.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"Alphabetical ordering was intentional existing behavior; this task deliberately changes the default and adds a compatibility option.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 18397,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 837,
+  "reasoning_output_tokens": 444
+ },
+ "cost_usd": null,
+ "seconds": 24.59,
+ "recorded_at": "2026-12-18T00:42:57+00:00",
+ "candidate": "click-registration-order"
+}

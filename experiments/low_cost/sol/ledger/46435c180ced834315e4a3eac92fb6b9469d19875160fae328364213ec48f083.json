@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6.1-sol",
+ "model_resolved": "gpt-6.1-sol",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The instruction explicitly defines accepted inputs, exception handling, validation errors, return identity, and message formatting.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Every hidden assertion follows from the stated requirements, including subclass acceptance, constructed results, output preservation, and exception chaining.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"A chainable assertion helper with useful failure diagnostics fits Click's test runner and addresses a plausible testing need.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This adds one coherent public API without changing existing runner behavior.\"\n    },\n    \"test_focus\": {\n      \"score\": 5,\n      \"reason\": \"Tests exercise public behavior through invocation results and directly constructed Result objects without requiring the reference implementation's structure.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction provides public API names and behavioral examples without exposing solution code, private names, or implementation files.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature only validates local result data and formats assertion errors; it requires no network, credentials, external processes, or security-sensitive operations.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The listed existing names do not provide an equivalent result assertion API combining exit validation, crash detection, and diagnostics.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"Existing exit-code assertions behave as intended; the task adds an optional convenience method with richer checks.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 19362,
+  "cached_input_tokens": 7808,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 918,
+  "reasoning_output_tokens": 516
+ },
+ "cost_usd": null,
+ "seconds": 27.36,
+ "recorded_at": "2026-12-17T22:28:01+00:00",
+ "candidate": "click-check-exit"
+}

@@ -189,11 +189,55 @@ Opus's 78, which is 79.5% where the rule asks for 80%, so Opus keeps that job.
 Sonnet's repairs catch 75% of unseen attacks against Opus's 79%, inside the
 5 points the rule allows. Haiku's repair broke one task's test set. The models
 ran at their own effort settings, so this compares set-ups, on six tasks, with
-one call per cell. No model from another vendor was run.
+one call per cell. The next section measures the whole loop instead.
 
 Sonnet and Haiku together found 92 holes for $5.05, against 78 for $21.37.
 The rule did not cover a pair, so it is a lead to test and not a result we
 build on.
+
+## The whole loop on cheaper models
+
+The model swap gives one job at a time to a cheaper model, so its $23.41 is an
+estimate. To measure, we ran the pipeline's whole loop again, with the same
+prompts, gates and rounds, on two OpenAI set-ups through the Codex CLI. Each
+started from the same recorded Opus drafts. Attack, judge and repair ran on
+GPT-6.1 Sol or on GPT-6 Luna; requirement removal and the blind solver ran on
+GPT-6 Luna in both. The rule that decides was committed before the run
+([`experiments/low_cost/RULE.md`](experiments/low_cost/RULE.md)), and the
+final tests of every set-up were scored on the same attacks no repair saw.
+
+<!-- crucible:numbers:start low_cost -->
+| The same 6 click drafts | Opus set-up (ships) | GPT-6.1 Sol set-up | GPT-6 Luna set-up |
+| --- | --- | --- | --- |
+| Tasks that pass every Must gate | 6 of 6 | 6 of 6 | 6 of 6 |
+| Attacks no repair ever saw, caught | 132 of 146 (90%) | 124 of 146 (85%) | 90 of 146 (62%) |
+| Independent correct solutions still accepted | 39 of 39 | 31 of 39 | 38 of 39 |
+| Model calls of the loop | $123.58 | $13.98 | $0.81 |
+| **Per shipped task, its Opus draft included** | $22.86 | $4.60 | $2.40 |
+
+List price, from the tokens of every recorded call, failed and repeated calls included; nothing was billed. The Opus set-up's figure covers these 6 tasks; over all eight drafts, rejected ones included, it is $29.41. By the rule committed before the run, neither cheaper set-up does the same job, so the Opus set-up stays. Prices: OpenAI https://developers.openai.com/api/docs/pricing, read 2026-12-17; Claude https://platform.claude.com/docs/en/about-claude/pricing, read 2026-12-17.
+<!-- crucible:numbers:end -->
+
+GPT-6.1 Sol came close for a fifth of the price. Its tests caught 124 of the
+146 unseen attacks, one fewer than the 125 the rule asks for. But on
+`click-default-from` its repairs added requirements to the instruction, so
+all 7 independent solutions written for the first instruction miss one or two
+of its 57 tests. The pipeline marked that task's optional second-solution
+gate as failed and shipped it, as it would have for Opus.
+
+GPT-6 Luna shipped all eight drafts, one that the Opus loop rejected among
+them, for $0.89 at list price. Its tests caught 62% of the unseen attacks. A
+weak attacker finds few holes, so a task ships with weak tests: the money goes
+on the attacker.
+
+Limits. Each draft ran once, on one repository. The login used does not offer
+OpenAI's newest models (GPT-6.2 Sol, GPT-6.3 Astra); GPT-6.1 Sol has the same
+list price as GPT-6.2 Sol. The set-ups also differ in the program that runs the
+model, so this compares set-ups. Codex does not report cache writes, so
+uncached input is priced at the cache-write price. The login's usage limit
+stopped the first attempt; the run resumed from its recorded calls, as the
+rule file says. The Sol set-up did not run its two other drafts after it had
+failed the rule, so cost is compared on the six common tasks.
 
 ## How attacks stay varied
 

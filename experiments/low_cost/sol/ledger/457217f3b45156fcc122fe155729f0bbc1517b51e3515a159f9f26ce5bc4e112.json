@@ -1,17 +1,25 @@
 {
  "agent": "solver",
  "model": "gpt-6-luna",
- "model_resolved": null,
+ "model_resolved": "gpt-6-luna",
  "inputs_digest": "9b366bad3ad45b941177565f5b97d3a9f22265b0787e04d9c3d2b02a4caca877",
- "ok": false,
- "error": "exit 1: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:05 AM.",
+ "ok": true,
+ "error": null,
  "output": {
-  "text": "",
-  "files": {}
+  "text": "Added and exported `click.KeyValue`; `./crucible-test` passed (2,433 passed, 25 skipped, 1 xfailed).",
+  "files": {
+   "solution.patch": "diff --git a/src/click/__init__.py b/src/click/__init__.py\nindex a34ab02..702da98 100644\n--- a/src/click/__init__.py\n+++ b/src/click/__init__.py\n@@ -61,6 +61,7 @@ from .types import FLOAT as FLOAT\n from .types import FloatRange as FloatRange\n from .types import INT as INT\n from .types import IntRange as IntRange\n+from .types import KeyValue as KeyValue\n from .types import ParamType as ParamType\n from .types import Path as Path\n from .types import STRING as STRING\ndiff --git a/src/click/types.py b/src/click/types.py\nindex b6e98a9..39fc5b1 100644\n--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -247,6 +247,77 @@ class CompositeParamType(ParamType[_ValueT_co]):\n     def arity(self) -> int: ...  # type: ignore[override]\n \n \n+class KeyValue(ParamType[tuple[str, t.Any]]):\n+    \"\"\"Convert a ``KEY=VALUE`` string into a key and converted value pair.\n+\n+    The value is converted using *value_type*, which follows the same rules\n+    as the ``type`` argument of a parameter. The separator defaults to ``=``.\n+    \"\"\"\n+\n+    separator: str\n+    value_type: ParamType[t.Any]\n+\n+    def __init__(self, value_type: t.Any = None, separator: str = \"=\") -> None:\n+        if not isinstance(separator, str):\n+            raise TypeError(\"'separator' must be a string.\")\n+\n+        if not separator:\n+            raise ValueError(\"'separator' must not be empty.\")\n+\n+        self.value_type = convert_type(value_type)\n+        self.separator = separator\n+\n+    @property\n+    def name(self) -> str:  # type: ignore[override]\n+        return f\"key{self.separator}value\"\n+\n+    def get_metavar(self, param: Parameter, ctx: Context) -> str:\n+        return self.name.upper()\n+\n+    def convert(\n+        self, value: t.Any, param: Parameter | None, ctx: Context | None\n+    ) -> tuple[str, t.Any]:\n+        original_value = value\n+\n+        if isinstance(value, str):\n+            if self.separator not in value:\n+                self.fail(\n+                    f\"{original_value!r} is not in {self.name.upper()} format.\",\n+                    param,\n+                    ctx,\n+                )\n+\n+            key, value = value.split(self.separator, 1)\n+        elif (\n+            isinstance(value, (tuple, list))\n+            and len(value) == 2\n+            and isinstance(value[0], str)\n+        ):\n+            key, value = value\n+        else:\n+            self.fail(\n+                f\"{original_value!r} is not in {self.name.upper()} format.\",\n+                param,\n+                ctx,\n+            )\n+\n+        key = key.strip()\n+\n+        if not key:\n+            self.fail(f\"{original_value!r} has an empty key.\", param, ctx)\n+\n+        try:\n+            converted_value = self.value_type(value, param=param, ctx=ctx)\n+        except BadParameter as exc:\n+            raise BadParameter(\n+                f\"Invalid value for key {key!r}: {exc.message}\",\n+                ctx=ctx,\n+                param=param,\n+            ) from None\n+\n+        return key, converted_value\n+\n+\n if t.TYPE_CHECKING:\n     # on Python 3.10 this will raise a TypeError\n \n"
+  }
  },
- "usage": {},
+ "usage": {
+  "input_tokens": 430017,
+  "cached_input_tokens": 397483,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 5527,
+  "reasoning_output_tokens": 3452
+ },
  "cost_usd": null,
- "seconds": 15.19,
- "recorded_at": "2026-12-17T18:49:16+00:00",
+ "seconds": 194.96,
+ "recorded_at": "2026-12-17T21:43:14+00:00",
  "candidate": "click-keyvalue"
 }

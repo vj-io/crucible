@@ -222,7 +222,10 @@ Why Claude: it was the agent access this team had, and one vendor keeps the
 comparison between roles clean. Nothing in the pipeline depends on it. A role
 is one line of configuration, every call goes through `invoke` in
 `crucible/agents/runner.py`, and the bridge accepts an answer from any agent
-that can edit files in a folder. No other vendor's model has been run here.
+that can edit files in a folder. The whole loop has also run on OpenAI models,
+from the same recorded drafts:
+[README, "The whole loop on cheaper models"](README.md#the-whole-loop-on-cheaper-models).
+No call of that run made or changed a shipped task.
 
 The breaker and repair jobs were also given to Claude Sonnet 5.5 and Claude
 Haiku 5.5, with the recorded inputs:
@@ -264,6 +267,17 @@ who has a login, and selected with `agents.runner: claude-cli` or
 `CRUCIBLE_RUNNER`. It is tested against a fake `claude` binary
 (`tests_crucible/test_runner.py`) but has not run live: no call in this run
 went through it.
+
+A third backend, `codex-cli`, runs a role on an OpenAI model through
+`codex exec`. It served every call of the low-cost run
+(`experiments/low_cost/`) and none of the shipped tasks. It needs a Codex
+login, starts without the user's Codex settings, and turns off web search,
+skills, hooks and sub-agents. The prompt is the role's own, after a short note
+that Codex has a shell and a patch tool where the prompt names file tools.
+Codex still reads the user's global `AGENTS.md`. Its sandbox stops an agent
+from writing outside its working copy, but not from reading: every command is
+logged, and `experiments/low_cost/run.py audit` lists the ones that name a path
+outside it.
 
 What this means, stated plainly:
 

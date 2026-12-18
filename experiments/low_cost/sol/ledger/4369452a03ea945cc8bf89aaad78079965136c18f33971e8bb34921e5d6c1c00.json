@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6.1-sol",
+ "model_resolved": "gpt-6.1-sol",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The requirements define precedence, conversion, ordering, validation, and prompts with concrete examples and exact error messages.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Every assertion in the supplied tests is supported by the instruction.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"Defaults derived from other parameters are a plausible extension of Click's parameter model.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent feature spanning parameter resolution and its existing integrations.\"\n    },\n    \"test_focus\": {\n      \"score\": 3,\n      \"reason\": \"R2 permits any referenced parameter, but tests never reference one with expose_value=False: the reference reads only ctx.params, which excludes such values, so it incorrectly falls back to the dependent's own default. G8 also reports 11 incorrect implementations receiving full credit.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction describes public APIs and behavior without exposing solution code, private names, or implementation files.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature requires only local parameter processing and introduces no external or security-sensitive actions.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The listed existing names provide parameter infrastructure, not declarative defaults derived from another parameter's final value.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"The existing behavior intentionally uses independent defaults; this adds a new dependency mechanism.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": false\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 22565,
+  "cached_input_tokens": 7808,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 3324,
+  "reasoning_output_tokens": 2923
+ },
+ "cost_usd": null,
+ "seconds": 74.14,
+ "recorded_at": "2026-12-18T00:49:29+00:00",
+ "candidate": "click-default-from"
+}

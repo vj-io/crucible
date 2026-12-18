@@ -1,0 +1,160 @@
+{
+ "rule": "experiments/low_cost/RULE.md",
+ "prices": {
+  "source": "https://developers.openai.com/api/docs/pricing",
+  "read_on": "2026-12-17",
+  "unit": "USD per million tokens, standard tier, requests up to 272,000 input tokens, 30-minute cache writes"
+ },
+ "cost_basis": "six common tasks: every call of the line on them, failed and repeated ones included, plus each task's own recorded Opus draft ($13.60 for six); list price, nothing billed",
+ "opus_line": {
+  "common_tasks_shipped": 6,
+  "unseen_attacks": {
+   "caught": 132,
+   "of": 146,
+   "rate": 0.9041
+  },
+  "correct_accepted": {
+   "accepted": 39,
+   "of": 39
+  },
+  "loop_usd_six_tasks": 123.58,
+  "usd_per_shipped_task": 22.86,
+  "usd_per_shipped_task_all_drafts": 29.41
+ },
+ "lines": {
+  "sol": {
+   "models": {
+    "attack_judge_repair": "gpt-6.1-sol",
+    "ablate_solve": "gpt-6-luna"
+   },
+   "effort": "xhigh",
+   "common_tasks_shipped": 6,
+   "of": 6,
+   "other_drafts": {
+    "click-argument-show-default": "not run",
+    "click-nushell-complete": "not run"
+   },
+   "rejected": {},
+   "unseen_attacks": {
+    "caught": 124,
+    "of": 146,
+    "by_task": {
+     "click-check-exit": [
+      24,
+      27
+     ],
+     "click-default-from": [
+      28,
+      28
+     ],
+     "click-keyvalue": [
+      13,
+      21
+     ],
+     "click-registration-order": [
+      19,
+      21
+     ],
+     "click-table": [
+      20,
+      25
+     ],
+     "click-unique": [
+      20,
+      24
+     ]
+    }
+   },
+   "opus_attacks": {
+    "caught": 195,
+    "of": 290
+   },
+   "correct_accepted": {
+    "accepted": 31,
+    "of": 39
+   },
+   "calls": 117,
+   "failed_calls": 0,
+   "refused_by_usage_limit": 31,
+   "model_minutes": 436,
+   "loop_usd_all_calls": 13.98,
+   "loop_usd_six_tasks": 13.98,
+   "loop_usd_by_agent": {
+    "ablator": 0.31,
+    "breaker": 7.79,
+    "judge": 1.36,
+    "repair": 4.39,
+    "solver": 0.14
+   },
+   "usd_per_shipped_task": 4.6
+  },
+  "luna": {
+   "models": {
+    "attack_judge_repair": "gpt-6-luna",
+    "ablate_solve": "gpt-6-luna"
+   },
+   "effort": "xhigh",
+   "common_tasks_shipped": 6,
+   "of": 6,
+   "other_drafts": {
+    "click-argument-show-default": "shipped",
+    "click-nushell-complete": "shipped"
+   },
+   "rejected": {},
+   "unseen_attacks": {
+    "caught": 90,
+    "of": 146,
+    "by_task": {
+     "click-check-exit": [
+      20,
+      27
+     ],
+     "click-default-from": [
+      23,
+      28
+     ],
+     "click-keyvalue": [
+      11,
+      21
+     ],
+     "click-registration-order": [
+      8,
+      21
+     ],
+     "click-table": [
+      18,
+      25
+     ],
+     "click-unique": [
+      10,
+      24
+     ]
+    }
+   },
+   "opus_attacks": {
+    "caught": 97,
+    "of": 290
+   },
+   "correct_accepted": {
+    "accepted": 38,
+    "of": 39
+   },
+   "calls": 142,
+   "failed_calls": 0,
+   "refused_by_usage_limit": 68,
+   "model_minutes": 306,
+   "loop_usd_all_calls": 0.89,
+   "loop_usd_six_tasks": 0.81,
+   "loop_usd_by_agent": {
+    "ablator": 0.27,
+    "breaker": 0.29,
+    "judge": 0.06,
+    "repair": 0.14,
+    "solver": 0.13
+   },
+   "usd_per_shipped_task": 2.4
+  }
+ },
+ "acceptable": [],
+ "recommended": "opus"
+}

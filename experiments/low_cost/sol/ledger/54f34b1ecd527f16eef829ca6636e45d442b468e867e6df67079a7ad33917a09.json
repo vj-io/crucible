@@ -1,0 +1,25 @@
+{
+ "agent": "solver",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "fd9e71d21ae77218762de54ae6917c1638ef16e083b81698db603135814c3e15",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "Implemented registration-order listings and `sort_commands`; `./crucible-test` had only the two specified legacy-order failures.",
+  "files": {
+   "solution.patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..72d287f 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1738,8 +1738,14 @@ class Group(Command):\n         subcommand_metavar: str | None = None,\n         chain: bool = False,\n         result_callback: t.Callable[..., t.Any] | None = None,\n+        sort_commands: bool = False,\n         **kwargs: t.Any,\n     ) -> None:\n+        if type(sort_commands) is not bool:\n+            raise TypeError(\n+                f\"'sort_commands' must be a bool, not '{type(sort_commands).__name__}'.\"\n+            )\n+\n         super().__init__(name, **kwargs)\n \n         if commands is None:\n@@ -1771,6 +1777,7 @@ class Group(Command):\n \n         self.subcommand_metavar = subcommand_metavar\n         self.chain = chain\n+        self.sort_commands = sort_commands\n         # The result callback that is stored. This can be set or\n         # overridden with the :func:`result_callback` decorator.\n         self._result_callback = result_callback\n@@ -1964,7 +1971,10 @@ class Group(Command):\n \n     def list_commands(self, ctx: Context) -> list[str]:\n         \"\"\"Returns a list of subcommand names in the order they should appear.\"\"\"\n-        return sorted(self.commands)\n+        if self.sort_commands:\n+            return sorted(self.commands)\n+\n+        return list(self.commands)\n \n     def collect_usage_pieces(self, ctx: Context) -> list[str]:\n         rv = super().collect_usage_pieces(ctx)\n@@ -2188,12 +2198,24 @@ class CommandCollection(Group):\n         return None\n \n     def list_commands(self, ctx: Context) -> list[str]:\n-        rv: set[str] = set(super().list_commands(ctx))\n+        rv: list[str] = []\n+        seen: set[str] = set()\n+\n+        for name in super().list_commands(ctx):\n+            if name not in seen:\n+                seen.add(name)\n+                rv.append(name)\n \n         for source in self.sources:\n-            rv.update(source.list_commands(ctx))\n+            for name in source.list_commands(ctx):\n+                if name not in seen:\n+                    seen.add(name)\n+                    rv.append(name)\n+\n+        if self.sort_commands:\n+            rv.sort()\n \n-        return sorted(rv)\n+        return rv\n \n \n def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:\n"
+  }
+ },
+ "usage": {
+  "input_tokens": 235537,
+  "cached_input_tokens": 212260,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 3719,
+  "reasoning_output_tokens": 2578
+ },
+ "cost_usd": null,
+ "seconds": 174.35,
+ "recorded_at": "2026-12-17T23:14:36+00:00",
+ "candidate": "click-registration-order"
+}

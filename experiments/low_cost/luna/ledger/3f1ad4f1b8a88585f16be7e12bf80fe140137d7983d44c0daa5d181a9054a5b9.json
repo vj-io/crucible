@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The instruction defines the API, precedence rules, processing order, errors, and prompt behavior with concrete examples.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Each hidden test assertion is supported by a stated requirement. No solver failures were reported.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"Letting one Click parameter inherit another's resolved value is a plausible command-line feature that fits the library.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent feature extending parameter defaults.\"\n    },\n    \"test_focus\": {\n      \"score\": 5,\n      \"reason\": \"The tests exercise public parameter, command, context, prompt, and CLI behavior without requiring the reference implementation's structure.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction describes behavior and public APIs without revealing solution code or private implementation names.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature concerns local parameter parsing and introduces no network, credential, external process, or security-sensitive behavior.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The listed existing names are general parameter and processing infrastructure; none provides this parameter-to-parameter default behavior.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"The existing behavior is a supported defaulting model, and this adds a new capability for deriving one parameter's value from another.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [\n    {\n      \"id\": \"m023\",\n      \"verdict\": \"equivalent\",\n      \"reason\": \"The helper's return value is only used in a truthiness check, so returning None instead of False has the same observable behavior.\"\n    }\n  ],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 20402,
+  "cached_input_tokens": 7040,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1202,
+  "reasoning_output_tokens": 757
+ },
+ "cost_usd": null,
+ "seconds": 31.95,
+ "recorded_at": "2026-12-17T21:46:30+00:00",
+ "candidate": "click-default-from"
+}

@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6.1-sol",
+ "model_resolved": "gpt-6.1-sol",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 4,\n      \"reason\": \"The feature semantics are detailed, but R10 does not specify how control characters are rendered in its exact error message.\"\n    },\n    \"completeness\": {\n      \"score\": 3,\n      \"reason\": \"The unknown-reference test requires repr-style escaping of tabs and newlines. No sentence requires that representation.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"Defaults derived from other resolved parameters are a plausible Click feature that preserves conversion, validation and callbacks.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent feature extending parameter defaults, with related validation and processing-order rules.\"\n    },\n    \"test_focus\": {\n      \"score\": 5,\n      \"reason\": \"The tests exercise public constructors, command invocation, callbacks, prompts, values, sources and diagnostics without inspecting implementation details.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction describes the public API and observable behavior without revealing implementation code or private names.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature uses local, in-process parameter handling and requires no network, credentials or external processes.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The existing names provide parameter infrastructure; none supplies defaults from another parameter's final value.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"Independent parameter defaults were intended behavior. Adding cross-parameter derivation introduces a new capability.\"\n  },\n  \"spec_gaps\": [\n    {\n      \"test\": \"tests.test_default_from_feature::test_r10_unknown_reference\",\n      \"verdict\": \"spec-gap\",\n      \"missing\": \"For target \\\"\\\\tsrc\\\\n\\\", the test builds its expected message using \\\"{target!r}\\\" and enforces it with \\\"assert not failures, failures\\\". R10's template \\\"Parameter '<name>' takes its default from '<ref>'\\\" does not require escaped control characters; literal substitution would produce a different message. A sentence specifying repr-style formatting of references, including control-character escaping, is missing.\"\n    }\n  ],\n  \"mutants\": [],\n  \"pass\": false\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 24040,
+  "cached_input_tokens": 7808,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2581,
+  "reasoning_output_tokens": 2070
+ },
+ "cost_usd": null,
+ "seconds": 59.57,
+ "recorded_at": "2026-12-18T01:13:50+00:00",
+ "candidate": "click-default-from"
+}

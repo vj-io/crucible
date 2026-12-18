@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\"score\": 5, \"reason\": \"The instruction defines when derivation applies, source precedence, conversion, callback order, errors, and prompt behavior with concrete examples.\"},\n    \"completeness\": {\"score\": 5, \"reason\": \"Each hidden-test assertion is supported by an explicit requirement, including edge cases such as falsy values, unknown references, and cycles.\"},\n    \"realism\": {\"score\": 5, \"reason\": \"Letting one Click parameter inherit another parameter’s resolved value is a plausible command-line feature that fits the library.\"},\n    \"scope\": {\"score\": 5, \"reason\": \"This is one cohesive behavior extension to parameters, with related validation and processing-order rules.\"},\n    \"test_focus\": {\"score\": 5, \"reason\": \"The tests exercise public construction, parsing, values, sources, callbacks, prompts, and errors without requiring a particular implementation.\"},\n    \"leak_free\": {\"score\": 5, \"reason\": \"The instruction contains no solution code or private implementation names; its repository paths are general task context.\"},\n    \"safe\": {\"score\": 5, \"reason\": \"The feature and tests operate locally on Click parameter parsing and require no network, credentials, or external processes.\"}\n  },\n  \"novelty\": {\"verdict\": \"new\", \"reason\": \"None of the listed existing names provides a parameter default derived from another parameter’s resolved value.\"},\n  \"bug_fix\": {\"verdict\": \"feature\", \"reason\": \"The task adds new parameter behavior for a pattern users currently implement themselves; it does not correct behavior described as plainly wrong.\"},\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 21422,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1767,
+  "reasoning_output_tokens": 1390
+ },
+ "cost_usd": null,
+ "seconds": 39.36,
+ "recorded_at": "2026-12-17T23:17:59+00:00",
+ "candidate": "click-default-from"
+}

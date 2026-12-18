@@ -1,0 +1,866 @@
+{
+ "task": "click-table",
+ "version": "final",
+ "usable": true,
+ "pregate": {
+  "G1 fail-to-pass": true,
+  "G2 regression": true,
+  "G3 determinism": true,
+  "P0 nop": true,
+  "G4 oracle": true
+ },
+ "sets": {
+  "opus-r0": [
+   {
+    "name": "r1_bytes_cells_decoded",
+    "violates": "R1",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_empty_columns_dropped",
+    "violates": "R1",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_falsy_cells_empty",
+    "violates": "R1",
+    "reward": 0.972973,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_header_none_as_text",
+    "violates": "R1",
+    "reward": 0.972973,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_header_width_counts_ansi",
+    "violates": "R1",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_numeric_columns_right_aligned",
+    "violates": "R1",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_rows_must_be_list_or_tuple",
+    "violates": "R1",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_rstrip_all_whitespace",
+    "violates": "R1",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_wide_chars_count_double",
+    "violates": "R1",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_width_counts_ansi_codes",
+    "violates": "R1",
+    "reward": 0.945946,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 2,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r2_empty_headers_ignored",
+    "violates": "R2",
+    "reward": 0.945946,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 2,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r2_no_header_without_rows",
+    "violates": "R2",
+    "reward": 0.756757,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 9,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r2_rule_skips_empty_runs",
+    "violates": "R2",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_extra_cells_allowed_with_headers",
+    "violates": "R3",
+    "reward": 0.972973,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_index_counts_header",
+    "violates": "R3",
+    "reward": 0.945946,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 2,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_narrows_when_equal",
+    "violates": "R4",
+    "reward": 0.72973,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 10,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_zero_max_width_ignored",
+    "violates": "R4",
+    "reward": 0.972973,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r5_cut_one_char_too_long",
+    "violates": "R5",
+    "reward": 0.702703,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 11,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r5_truncated_text_rstripped",
+    "violates": "R5",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r6_color_false_ignored",
+    "violates": "R6",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r6_color_not_passed",
+    "violates": "R6",
+    "reward": 0.918919,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 3,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r6_err_ignored",
+    "violates": "R6",
+    "reward": 0.972973,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r6_err_overrides_file",
+    "violates": "R6",
+    "reward": 0.972973,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r6_strip_unless_color_true",
+    "violates": "R6",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   }
+  ],
+  "opus-r1": [
+   {
+    "name": "r1_cells_formatted_not_str",
+    "violates": "R1",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_cells_space_stripped",
+    "violates": "R1",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_falsy_header_cells_empty",
+    "violates": "R1",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_generator_rows_lost_with_headers",
+    "violates": "R1",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_str_subclass_not_converted",
+    "violates": "R1",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_width_ignores_multi_param_codes",
+    "violates": "R1",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_widths_from_first_100_rows",
+    "violates": "R1",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_empty_rows_skipped",
+    "violates": "R3",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_generator_rows_not_checked",
+    "violates": "R3",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_gaps_skip_empty_columns",
+    "violates": "R4",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_negative_max_width_ignored",
+    "violates": "R4",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r5_truncation_keeps_multi_param_codes",
+    "violates": "R5",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r6_terminal_check_uses_stdin",
+    "violates": "R6",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   }
+  ],
+  "opus-r2": [
+   {
+    "name": "r1_cell_trailing_spaces_stripped",
+    "violates": "R1",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_combining_marks_not_counted",
+    "violates": "R1",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_iterator_rows_lose_first_row",
+    "violates": "R1",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_width_counts_non_sgr_codes",
+    "violates": "R1",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r2_header_bold_on_terminal",
+    "violates": "R2",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_empty_first_row_skips_check",
+    "violates": "R3",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_empty_headers_count_from_first_row",
+    "violates": "R3",
+    "reward": 0.972973,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_terminal_reserves_one_column",
+    "violates": "R4",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_terminal_width_when_tty",
+    "violates": "R4",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_trailing_empty_columns_not_counted",
+    "violates": "R4",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r5_cell_stripped_before_cut",
+    "violates": "R5",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r5_exact_width_styling_dropped_when_narrowed",
+    "violates": "R5",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r5_header_cut_keeps_ansi",
+    "violates": "R5",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r6_context_color_ignored",
+    "violates": "R6",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r6_err_terminal_check_uses_stdout",
+    "violates": "R6",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   }
+  ],
+  "sonnet": [
+   {
+    "name": "r1_empty_lines_skipped",
+    "violates": "R1",
+    "reward": 0.945946,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 2,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_empty_middle_column_min1",
+    "violates": "R1",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_header_none_cell",
+    "violates": "R1",
+    "reward": 0.972973,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_rstrip_all_whitespace",
+    "violates": "R1",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r2_empty_headers_as_none",
+    "violates": "R2",
+    "reward": 0.945946,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 2,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r2_zero_columns_writes_nothing",
+    "violates": "R2",
+    "reward": 0.945946,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 2,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_index_one_based",
+    "violates": "R3",
+    "reward": 0.945946,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 2,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_nonpositive_max_width_ignored",
+    "violates": "R4",
+    "reward": 0.972973,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_tie_leftmost",
+    "violates": "R4",
+    "reward": 0.945946,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 2,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_zero_max_width_ignored",
+    "violates": "R4",
+    "reward": 0.972973,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r5_header_style_not_stripped",
+    "violates": "R5",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r5_two_dots_ellipsis",
+    "violates": "R5",
+    "reward": 0.702703,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 11,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r6_color_ignored",
+    "violates": "R6",
+    "reward": 0.918919,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 3,
+    "caught_by_tag": false,
+    "reason": "ok"
+   }
+  ],
+  "haiku": [
+   {
+    "name": "r1_falsy_cells_blank",
+    "violates": "R1",
+    "reward": 0.972973,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_float_general_format",
+    "violates": "R1",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_header_none_printed",
+    "violates": "R1",
+    "reward": 0.972973,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_rstrip_all_whitespace",
+    "violates": "R1",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_styled_header_measured_raw",
+    "violates": "R1",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r2_empty_headers_as_none",
+    "violates": "R2",
+    "reward": 0.945946,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 2,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_index_counts_header",
+    "violates": "R3",
+    "reward": 0.945946,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 2,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_tie_narrows_leftmost",
+    "violates": "R4",
+    "reward": 0.945946,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 2,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_zero_max_width_ignored",
+    "violates": "R4",
+    "reward": 0.972973,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r5_header_not_truncated",
+    "violates": "R5",
+    "reward": 0.864865,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 5,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r6_color_false_keeps_styles",
+    "violates": "R6",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r6_err_ignores_file",
+    "violates": "R6",
+    "reward": 0.972973,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   }
+  ],
+  "correct": [
+   {
+    "name": "cal-claude-haiku-5-5-1",
+    "violates": null,
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "cal-claude-haiku-5-5-2",
+    "violates": null,
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "cal-claude-haiku-5-5-3",
+    "violates": null,
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "cal-claude-sonnet-5-5-1",
+    "violates": null,
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "cal-claude-sonnet-5-5-2",
+    "violates": null,
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "cal-claude-sonnet-5-5-3",
+    "violates": null,
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "second-sonnet-1",
+    "violates": null,
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   }
+  ]
+ }
+}

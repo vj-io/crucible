@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The requirements define the conversion behavior, error messages, defaults, and CLI behavior with concrete examples.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"The instruction covers the behaviors checked by the hidden tests, including subclasses, Unicode whitespace, value conversion errors, and help output.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"Repeated KEY=VALUE settings with typed values are a plausible, reusable parameter type for Click.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one cohesive feature: a public parameter type and its behavior in Click's parameter handling.\"\n    },\n    \"test_focus\": {\n      \"score\": 5,\n      \"reason\": \"The tests exercise conversion results, errors, defaults, and CLI output through public APIs.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction names the requested public API but contains no solution code, file paths, or private implementation names.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature handles local parameter values and introduces no network, credential, or external-process behavior.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The listed existing names concern parameter value handling but do not provide a public type that splits and converts key-value items.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"The task adds a new reusable parameter type; the prior absence of that type is not plainly incorrect behavior.\"\n  },\n  \"spec_gaps\": [\n    {\n      \"test\": \"test_r3_key_stripped_value_kept\",\n      \"verdict\": \"solver-error\",\n      \"missing\": \"No sentence is missing; the instruction states: “Leading and trailing whitespace is removed from the key.”\"\n    }\n  ],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 18387,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1871,
+  "reasoning_output_tokens": 1417
+ },
+ "cost_usd": null,
+ "seconds": 48.41,
+ "recorded_at": "2026-12-17T22:26:30+00:00",
+ "candidate": "click-keyvalue"
+}

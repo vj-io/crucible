@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6.1-sol",
+ "model_resolved": "gpt-6.1-sol",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The requirements precisely define precedence, conversion, ordering, validation, error messages, and prompt behavior.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Every hidden-test assertion is supported by an explicit requirement, including exact exception messages and cycle-member selection.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"Defaults derived from other parameters are a plausible Click extension that integrates with its existing parameter lifecycle.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent feature adding parameter-dependent defaults, rather than correcting previously unintended behavior.\"\n    },\n    \"test_focus\": {\n      \"score\": 4,\n      \"reason\": \"Tests exercise public behavior without prescribing an implementation, and an independent solution passed. The failed ablation and breaker gates leave coverage concerns, although the supplied mutation survivor is equivalent.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction provides public API examples and requirements without exposing solution code, implementation files, or private helpers.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature concerns local argument processing and requires no network access, credentials, subprocesses, or security-sensitive operations.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The listed existing names provide parameter infrastructure; none implements defaults derived from another parameter's resolved value.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"Independent parameter defaults were intended behavior; this adds an optional relationship between parameters.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [\n    {\n      \"id\": \"m023\",\n      \"verdict\": \"equivalent\",\n      \"reason\": \"The nested reaches helper is used only as a Boolean condition. Returning None instead of False for an unreachable target cannot change that condition or any observable result.\"\n    }\n  ],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 21093,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 4056,
+  "reasoning_output_tokens": 3597
+ },
+ "cost_usd": null,
+ "seconds": 90.02,
+ "recorded_at": "2026-12-17T23:24:49+00:00",
+ "candidate": "click-default-from"
+}

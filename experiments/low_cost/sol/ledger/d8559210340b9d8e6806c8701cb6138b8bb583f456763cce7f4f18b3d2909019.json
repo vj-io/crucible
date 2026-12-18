@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6.1-sol",
+ "model_resolved": "gpt-6.1-sol",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The instruction precisely defines precedence, conversion, processing order, validation timing, error messages, and prompt behavior.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Every hidden assertion is supported by the requirements, including exact name matching and repr formatting for control characters.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"Cross-parameter defaults are a plausible Click extension that integrates with its existing parameter processing.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent feature: deriving a parameter's default from another parameter's resolved value.\"\n    },\n    \"test_focus\": {\n      \"score\": 5,\n      \"reason\": \"Tests exercise public constructors, invocation results, callbacks, sources, prompts, and errors without prescribing an implementation.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction contains public API examples and a general package location, without solution code, private identifiers, or implementation-file pointers.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature concerns local parameter resolution and requires no network access, credentials, external process execution, or security-sensitive operations.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The listed existing names provide parameter infrastructure but do not offer defaults derived from another parameter's final value.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"Independent parameter defaults are intended existing behavior; this introduces an additional default source.\"\n  },\n  \"spec_gaps\": [\n    {\n      \"test\": \"tests.test_default_from_feature::test_r10_unknown_reference\",\n      \"verdict\": \"solver-error\",\n      \"missing\": \"No sentence is missing. R10 states that names are 'matched exactly' and 'surrounding whitespace is not stripped'; it also explicitly requires 'Python repr formatting, including the surrounding quotes and escaping control characters such as tabs as \\\\t and newlines as \\\\n.'\"\n    }\n  ],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 24121,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1739,
+  "reasoning_output_tokens": 1250
+ },
+ "cost_usd": null,
+ "seconds": 41.71,
+ "recorded_at": "2026-12-18T01:46:30+00:00",
+ "candidate": "click-default-from"
+}

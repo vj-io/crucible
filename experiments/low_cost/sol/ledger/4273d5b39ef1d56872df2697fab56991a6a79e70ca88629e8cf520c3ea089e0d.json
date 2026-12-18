@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6.1-sol",
+ "model_resolved": "gpt-6.1-sol",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The requirements precisely define registration order, replacement, sorting, runtime changes, validation, and collection merging.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Every hidden-test assertion is supported by an explicit requirement, including exact error messages and source listing overrides.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"Configurable subcommand ordering fits Click's public API and provides a useful alternative to subclassing.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent listing-order feature with an intentional default behavior change.\"\n    },\n    \"test_focus\": {\n      \"score\": 4,\n      \"reason\": \"Tests exercise public behavior and permit alternative implementations. The breaker gate reports surviving incorrect patches, indicating coverage risk, but their contents are not supplied for assessment.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction provides public API examples and repository context without exposing solution code or private implementation names.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature concerns in-memory command ordering and requires no network, credentials, external processes, or security-sensitive behavior.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"Existing listing hooks support subclass customization, but configurable built-in ordering and the changed default add new behavior.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"Alphabetical listing was deliberate existing behavior; replacing it with configurable registration ordering is an intended behavior change.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 17180,
+  "cached_input_tokens": 7808,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1275,
+  "reasoning_output_tokens": 875
+ },
+ "cost_usd": null,
+ "seconds": 37.97,
+ "recorded_at": "2026-12-17T23:41:29+00:00",
+ "candidate": "click-registration-order"
+}

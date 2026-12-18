@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6.1-sol",
+ "model_resolved": "gpt-6.1-sol",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The instruction precisely defines precedence, conversion, processing order, validation timing, error messages, and prompt behavior.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Every supplied test assertion is justified by R1–R12, including callback ordering, source tracking, and cycle-member selection.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"Defaults derived from other parameters address a plausible Click use case and integrate naturally with its existing parameter model.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent API extension. Validation, ordering, and prompt integration support the same feature.\"\n    },\n    \"test_focus\": {\n      \"score\": 4,\n      \"reason\": \"Tests exercise public behavior without prescribing implementation structure, and an independent implementation passes. G8 reports residual coverage weaknesses, but the surviving breaker changes are not supplied for assessment.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction provides public API requirements and usage examples without exposing implementation code or private helpers.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature concerns local parameter resolution and requires no network access, credentials, external processes, or security-sensitive behavior.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The listed existing names provide parameter infrastructure and error handling, not declarative defaults derived from another parameter's final value.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"The existing behavior intentionally lacks this API; the task adds a capability rather than correcting an established behavior.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 21708,
+  "cached_input_tokens": 7808,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1870,
+  "reasoning_output_tokens": 1453
+ },
+ "cost_usd": null,
+ "seconds": 48.91,
+ "recorded_at": "2026-12-18T00:24:39+00:00",
+ "candidate": "click-default-from"
+}

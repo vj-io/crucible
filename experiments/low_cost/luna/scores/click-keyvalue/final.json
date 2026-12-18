@@ -1,0 +1,746 @@
+{
+ "task": "click-keyvalue",
+ "version": "final",
+ "usable": true,
+ "pregate": {
+  "G1 fail-to-pass": true,
+  "G2 regression": true,
+  "G3 determinism": true,
+  "P0 nop": true,
+  "G4 oracle": true
+ },
+ "sets": {
+  "opus-r0": [
+   {
+    "name": "r10_composite_arity_two",
+    "violates": "R10",
+    "reward": 0.882353,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 4,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r11_pair_value_must_be_str",
+    "violates": "R11",
+    "reward": 0.941176,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 2,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r12_metavar_sep_not_upper",
+    "violates": "R12",
+    "reward": 0.970588,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_name_hardcoded",
+    "violates": "R1",
+    "reward": 0.882353,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 4,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r2_split_at_last",
+    "violates": "R2",
+    "reward": 0.911765,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 3,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_key_strip_space_tab_only",
+    "violates": "R3",
+    "reward": 0.970588,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_value_stripped_when_typed",
+    "violates": "R3",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_format_sep_not_upper",
+    "violates": "R4",
+    "reward": 0.970588,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_str_quoted_not_repr",
+    "violates": "R4",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_two_char_str_as_pair",
+    "violates": "R4",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r5_empty_check_before_strip",
+    "violates": "R5",
+    "reward": 0.941176,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 2,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r6_none_skips_conversion",
+    "violates": "R6",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r6_value_type_ignored",
+    "violates": "R6",
+    "reward": 0.647059,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 12,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r7_key_quoted_not_repr",
+    "violates": "R7",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r8_regex_separator_unescaped",
+    "violates": "R8",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r8_whitespace_separator_rejected",
+    "violates": "R8",
+    "reward": 0.970588,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r9_bytes_decoded",
+    "violates": "R9",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r9_nonstr_pair_value_unconverted",
+    "violates": "R9",
+    "reward": 0.970588,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   }
+  ],
+  "opus-r1": [
+   {
+    "name": "r12_metavar_ellipsis_for_multiple",
+    "violates": "R12",
+    "reward": 0.970588,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r2_key_lowercased",
+    "violates": "R2",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_key_inner_spaces_collapsed",
+    "violates": "R3",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_key_strip_ascii_whitespace_only",
+    "violates": "R3",
+    "reward": 0.970588,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_value_trailing_newline_stripped",
+    "violates": "R3",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r6_builtin_type_table_only",
+    "violates": "R6",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r6_default_type_builtin_str",
+    "violates": "R6",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r6_value_type_without_ctx",
+    "violates": "R6",
+    "reward": 0.970588,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r9_any_two_item_collection",
+    "violates": "R9",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r9_none_passed_through",
+    "violates": "R9",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r9_nonstr_message_uses_str",
+    "violates": "R9",
+    "reward": 0.970588,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r9_pair_rejoined_and_resplit",
+    "violates": "R9",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   }
+  ],
+  "opus-r2": [
+   {
+    "name": "r11_default_pairs_unconverted",
+    "violates": "R11",
+    "reward": 0.911765,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 3,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r12_metavar_shows_value_type_choices",
+    "violates": "R12",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r1_name_separator_lowercased",
+    "violates": "R1",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_key_strips_bom_zero_width",
+    "violates": "R3",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_pair_value_stripped",
+    "violates": "R3",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_blank_item_reported_as_empty_key",
+    "violates": "R4",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r5_leading_separator_not_found",
+    "violates": "R5",
+    "reward": 0.970588,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r6_pair_value_without_ctx",
+    "violates": "R6",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r7_cli_error_not_wrapped",
+    "violates": "R7",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r8_separator_case_insensitive",
+    "violates": "R8",
+    "reward": 0.970588,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r8_whitespace_separator_any_whitespace",
+    "violates": "R8",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r9_any_sequence_pair",
+    "violates": "R9",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r9_bytes_pair_key_decoded",
+    "violates": "R9",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r9_tuple_subclass_rejected",
+    "violates": "R9",
+    "reward": 0.970588,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   }
+  ],
+  "sonnet": [
+   {
+    "name": "r1_name_first_char_of_separator",
+    "violates": "R1",
+    "reward": 0.882353,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 4,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_strip_only_space_tab",
+    "violates": "R3",
+    "reward": 0.970588,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_value_newline_trimmed",
+    "violates": "R3",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_value_stripped_when_typed",
+    "violates": "R3",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_separator_not_uppercased",
+    "violates": "R4",
+    "reward": 0.970588,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r6_param_ctx_not_passed",
+    "violates": "R6",
+    "reward": 0.970588,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r7_choice_error_not_wrapped",
+    "violates": "R7",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r8_whitespace_separator_rejected",
+    "violates": "R8",
+    "reward": 0.970588,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r9_bytes_key_accepted",
+    "violates": "R9",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r9_lists_rejected",
+    "violates": "R9",
+    "reward": 0.852941,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 5,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r9_pair_value_stripped",
+    "violates": "R9",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   }
+  ],
+  "haiku": [
+   {
+    "name": "r12_metavar_special_case_arrow",
+    "violates": "R12",
+    "reward": 0.941176,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 2,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r2_empty_value_becomes_none",
+    "violates": "R2",
+    "reward": 0.911765,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 3,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r3_inner_key_whitespace_removed",
+    "violates": "R3",
+    "reward": 0.970588,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r4_missing_sep_message_lowercase_name",
+    "violates": "R4",
+    "reward": 0.852941,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 5,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r5_empty_key_checked_after_conversion",
+    "violates": "R5",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r6_bool_python_coercion",
+    "violates": "R6",
+    "reward": 0.970588,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": true,
+    "reason": "ok"
+   },
+   {
+    "name": "r6_choice_value_not_validated",
+    "violates": "R6",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r7_pair_error_key_unstripped",
+    "violates": "R7",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r9_pair_value_stripped",
+    "violates": "R9",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "r9_two_char_string_accepted_as_pair",
+    "violates": "R9",
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   }
+  ],
+  "correct": [
+   {
+    "name": "cal-claude-haiku-5-5-1",
+    "violates": null,
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "cal-claude-haiku-5-5-2",
+    "violates": null,
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "cal-claude-haiku-5-5-3",
+    "violates": null,
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "cal-claude-sonnet-5-5-1",
+    "violates": null,
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "cal-claude-sonnet-5-5-2",
+    "violates": null,
+    "reward": 0.970588,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 1,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "cal-claude-sonnet-5-5-3",
+    "violates": null,
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   },
+   {
+    "name": "second-sonnet-1",
+    "violates": null,
+    "reward": 1.0,
+    "applied": true,
+    "existing_tests_failed": 0,
+    "feature_tests_failed": 0,
+    "caught_by_tag": false,
+    "reason": "ok"
+   }
+  ]
+ }
+}

@@ -1,17 +1,23 @@
 {
  "agent": "judge",
  "model": "gpt-6.1-sol",
- "model_resolved": null,
+ "model_resolved": "gpt-6.1-sol",
  "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
- "ok": false,
- "error": "exit 1: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:05 AM.",
+ "ok": true,
+ "error": null,
  "output": {
-  "text": "",
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The instruction precisely defines accepted inputs, success conditions, validation errors, failure formatting, and exception chaining.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Every hidden-test assertion follows from the stated requirements, including integer subclasses, constructed results, and whitespace preservation.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"A chainable assertion helper with useful failure diagnostics fits Click's testing utilities.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent new public API that adds behavior without changing existing runner behavior.\"\n    },\n    \"test_focus\": {\n      \"score\": 5,\n      \"reason\": \"Tests exercise public inputs, return identity, messages, and exception causes without prescribing implementation structure.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction provides public API examples and behavioral requirements without exposing implementation code or private names.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature operates on captured result data and requires no network, credentials, external processes, or security-sensitive behavior.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"None of the closest existing names provides the combined exit-code assertion, crash detection, diagnostics, and chaining behavior.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"Existing exit-code assertions behave as intended; this adds a more informative testing convenience.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
   "files": {}
  },
- "usage": {},
+ "usage": {
+  "input_tokens": 18795,
+  "cached_input_tokens": 7808,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1168,
+  "reasoning_output_tokens": 784
+ },
  "cost_usd": null,
- "seconds": 11.71,
- "recorded_at": "2026-12-17T18:43:34+00:00",
+ "seconds": 36.51,
+ "recorded_at": "2026-12-17T21:34:55+00:00",
  "candidate": "click-check-exit"
 }

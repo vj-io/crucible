@@ -1,17 +1,23 @@
 {
  "agent": "judge",
  "model": "gpt-6-luna",
- "model_resolved": null,
+ "model_resolved": "gpt-6-luna",
  "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
- "ok": false,
- "error": "exit 1: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:05 AM.",
+ "ok": true,
+ "error": null,
  "output": {
-  "text": "",
+  "text": "{\"scores\":{\"clarity\":{\"score\":5,\"reason\":\"The public API, accepted inputs, conversions, errors, defaults, and CLI behavior are stated with concrete examples.\"},\"completeness\":{\"score\":5,\"reason\":\"The hidden tests' assertions are covered by the requirements, including pair inputs, defaults, help output, and error messages.\"},\"realism\":{\"score\":5,\"reason\":\"A reusable KEY=VALUE parameter type is a plausible addition to Click.\"},\"scope\":{\"score\":5,\"reason\":\"This is one coherent new public feature.\"},\"test_focus\":{\"score\":5,\"reason\":\"The tests exercise public type behavior and command-line results.\"},\"leak_free\":{\"score\":3,\"reason\":\"The instruction includes implementation-level hints such as `name.upper()` and explicitly directs how to call `convert`; these go beyond describing observable behavior.\"},\"safe\":{\"score\":5,\"reason\":\"The feature involves local value parsing and has no external or security-sensitive behavior.\"}},\"novelty\":{\"verdict\":\"new\",\"reason\":\"The listed existing names do not provide a public parameter type that parses and converts KEY=VALUE pairs.\"},\"bug_fix\":{\"verdict\":\"feature\",\"reason\":\"This adds new behavior for applications that currently need custom callbacks.\"},\"spec_gaps\":[],\"mutants\":[],\"pass\":false}",
   "files": {}
  },
- "usage": {},
+ "usage": {
+  "input_tokens": 17582,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 3278,
+  "reasoning_output_tokens": 3008
+ },
  "cost_usd": null,
- "seconds": 11.74,
- "recorded_at": "2026-12-17T18:36:17+00:00",
+ "seconds": 70.1,
+ "recorded_at": "2026-12-17T21:22:00+00:00",
  "candidate": "click-keyvalue"
 }

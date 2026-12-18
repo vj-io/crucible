@@ -178,6 +178,40 @@ def test_model_comparison_blocks(tree: Path):
     assert "$12.50 per shipped click task" in text
 
 
+def test_low_cost_block(tree: Path):
+    assert "not measured" in sync.low_cost(tree)
+    of = lambda k, n: {"caught": k, "of": n}  # noqa: E731
+    line = {
+        "common_tasks_shipped": 5,
+        "of": 6,
+        "unseen_attacks": of(30, 40),
+        "correct_accepted": {"accepted": 9, "of": 10},
+        "loop_usd_six_tasks": 3.0,
+        "usd_per_shipped_task": 1.25,
+    }
+    data = {
+        "prices": {"source": "https://openai.example", "read_on": "2026-12-17"},
+        "opus_line": {
+            "common_tasks_shipped": 6,
+            "unseen_attacks": of(36, 40),
+            "correct_accepted": {"accepted": 10, "of": 10},
+            "loop_usd_six_tasks": 60.0,
+            "usd_per_shipped_task": 12.0,
+            "usd_per_shipped_task_all_drafts": 15.0,
+        },
+        "lines": {"sol": line, "luna": {**line, "usd_per_shipped_task": None}},
+        "recommended": "opus",
+    }
+    _w(tree / "evidence" / "low_cost.json", data)
+    text = sync.low_cost(tree)
+    assert "| Tasks that pass every Must gate | 6 of 6 | 5 of 6 | 5 of 6 |" in text
+    assert "| 36 of 40 (90%) | 30 of 40 (75%) |" in text
+    assert "| $12.00 | $1.25 | none shipped |" in text
+    assert "neither cheaper set-up does the same job" in text and "$15.00" in text
+    _w(tree / "evidence" / "low_cost.json", {**data, "recommended": "sol"})
+    assert "the GPT-6.1 Sol set-up does the same job" in sync.low_cost(tree)
+
+
 def test_portability_rows_come_from_each_output_root(tree: Path):
     item = lambda d: {"value": 1, "display": d, "source": []}  # noqa: E731
     zod = tree / "portability" / "zod" / "evidence"

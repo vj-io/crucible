@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6.1-sol",
+ "model_resolved": "gpt-6.1-sol",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The constructor, accepted inputs, conversion rules, error messages, defaults, and CLI behavior are specified precisely.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Every supplied test assertion is supported by the instruction, including subclass acceptance, composite values, context forwarding, and exact error preservation.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"A reusable KEY=VALUE parameter type fits Click's existing type system and addresses a common CLI pattern.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent public API addition covering conversion and its normal integration with options.\"\n    },\n    \"test_focus\": {\n      \"score\": 4,\n      \"reason\": \"Tests exercise public behavior without prescribing implementation, and an independent solution passes. The breaker gate reports 11 surviving incorrect patches, indicating coverage weakness whose specifics are not supplied.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction specifies the public contract without exposing implementation code, private names, or solution file locations.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature performs local parsing and type conversion without requiring network access, credentials, external processes, or security-sensitive operations.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The listed existing names do not provide configurable KEY=VALUE parsing with key validation and value conversion.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"The task adds a previously unavailable parameter type rather than correcting existing behavior.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 19015,
+  "cached_input_tokens": 7808,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1959,
+  "reasoning_output_tokens": 1552
+ },
+ "cost_usd": null,
+ "seconds": 52.5,
+ "recorded_at": "2026-12-17T21:46:03+00:00",
+ "candidate": "click-keyvalue"
+}

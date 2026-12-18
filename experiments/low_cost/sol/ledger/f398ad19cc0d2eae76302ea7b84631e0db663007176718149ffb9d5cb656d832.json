@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6.1-sol",
+ "model_resolved": "gpt-6.1-sol",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"Registration, replacement, sorting, runtime changes, and collection merging have precise ordering rules. Boolean validation and error messages are explicit.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Every supplied hidden-test assertion is supported by R1–R12, including return type, hidden-command filtering, decorator forwarding, and constructor validation.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"Registration-order listings are a plausible CLI feature, and the sorting option preserves access to the previous behavior.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent, intentional behavior change spanning listing and its help and completion consumers.\"\n    },\n    \"test_focus\": {\n      \"score\": 4,\n      \"reason\": \"Tests exercise public APIs and observable output, and an independent implementation passes. G8 reports a coverage concern, but no breaker patch details are supplied to diagnose it.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction specifies public interfaces and behavior without revealing reference implementation logic or private names. Package context and compatibility-test references do not disclose solution code.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature concerns in-memory command ordering and local help and completion behavior, without network access, credentials, or external processes.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"It adds configurable ordering semantics to existing public classes; it is neither a rename nor a thin wrapper.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"Alphabetical ordering was intended existing behavior. The task deliberately changes the default and adds an option to restore it.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 16747,
+  "cached_input_tokens": 7808,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1892,
+  "reasoning_output_tokens": 1458
+ },
+ "cost_usd": null,
+ "seconds": 52.46,
+ "recorded_at": "2026-12-17T23:16:12+00:00",
+ "candidate": "click-registration-order"
+}

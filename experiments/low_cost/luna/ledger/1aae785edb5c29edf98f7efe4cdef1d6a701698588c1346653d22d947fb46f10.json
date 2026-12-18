@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The requirements define precedence, processing order, errors, and prompt behavior with concrete examples.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Each hidden test assertion is covered by an explicit requirement, and the solver failures list is empty.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"Parameters inheriting resolved values from other parameters is a plausible Click feature that avoids callback patchups.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"The task adds one coherent parameter feature and its related validation and processing behavior.\"\n    },\n    \"test_focus\": {\n      \"score\": 5,\n      \"reason\": \"The tests exercise public parameter behavior, values, sources, prompts, and errors without depending on the implementation.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction provides no solution code or private implementation names.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature concerns local command-line parameter processing and involves no external actions or sensitive behavior.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The listed existing names provide parameter handling and processing order, but none offers a parameter default derived from another parameter.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"The task introduces a new way to configure parameter defaults; it does not correct behavior stated to be plainly wrong.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 20178,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1768,
+  "reasoning_output_tokens": 1388
+ },
+ "cost_usd": null,
+ "seconds": 44.73,
+ "recorded_at": "2026-12-17T22:27:41+00:00",
+ "candidate": "click-default-from"
+}

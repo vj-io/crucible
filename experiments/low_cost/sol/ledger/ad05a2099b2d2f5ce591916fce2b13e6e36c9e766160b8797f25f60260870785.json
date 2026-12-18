@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6.1-sol",
+ "model_resolved": "gpt-6.1-sol",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"Registration order, sorting, replacement, aliases, constructor inputs, and collection precedence are defined explicitly, including runtime changes and exact validation errors.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"Every hidden-test assertion is supported by the instruction, including custom source listing order, empty names, case-sensitive completion, and strict boolean validation.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"Registration-order listing with optional alphabetical sorting is a plausible Click enhancement that fits its existing group and collection APIs.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"This is one coherent, intentional change to subcommand listing policy and its presentation through help and completion.\"\n    },\n    \"test_focus\": {\n      \"score\": 4,\n      \"reason\": \"Tests exercise public APIs and observable behavior, and an independent implementation passes. G8 reports incorrect implementations surviving, which leaves a coverage concern, although their patches are not supplied for assessment.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction provides public API examples and repository context without exposing implementation code, private identifiers, or solution locations.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature only changes in-process command listing and validation; it requires no network access, credentials, external processes, or security-sensitive behavior.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The existing APIs provide the extension points, but the task adds a new default ordering policy and configurable sorting rather than renaming or wrapping an existing feature.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"Alphabetical ordering was deliberate existing behavior. Replacing that default while retaining it as an option is an intended behavior change.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 17880,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1875,
+  "reasoning_output_tokens": 1424
+ },
+ "cost_usd": null,
+ "seconds": 46.28,
+ "recorded_at": "2026-12-18T00:27:21+00:00",
+ "candidate": "click-registration-order"
+}

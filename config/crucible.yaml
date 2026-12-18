@@ -59,7 +59,7 @@ repos:
     expected_baseline_passed: 129           # 127 jsoncpp_test unit tests + 2 reader/writer runs
 
 agents:
-  runner: bridge                # claude-cli | bridge; env CRUCIBLE_RUNNER overrides
+  runner: bridge                # claude-cli | codex-cli | bridge; env CRUCIBLE_RUNNER overrides
   models:                       # CLI aliases; the ledger records the resolved id
     setter: opus
     ablator: sonnet

@@ -504,8 +504,9 @@ def low_cost(root: Path) -> str:
     m = _json(root / "evidence" / "low_cost.json")
     if not isinstance(m, dict):
         return f"Low-cost run: {NM}.\n"
-    names = {"sol": "GPT-6.1 Sol line", "luna": "GPT-6 Luna line"}
+    names = {"sol": "GPT-6.1 Sol set-up", "luna": "GPT-6 Luna set-up"}
     o, lines = m["opus_line"], m["lines"]
+    n = o["common_tasks_shipped"]
 
     def share(v: dict) -> str:
         return f"{v['caught']} of {v['of']} ({v['caught'] / v['of']:.0%})"
@@ -515,11 +516,15 @@ def low_cost(root: Path) -> str:
 
     right = o["correct_accepted"]
     out = _table(
-        ["", "Opus line (what ships)", *(names[k] for k in lines)],
+        [
+            f"The same {n} click drafts",
+            "Opus set-up (ships)",
+            *(names[k] for k in lines),
+        ],
         [
             row(
-                "The same six drafts: tasks that pass every Must gate",
-                f"{o['common_tasks_shipped']} of {o['common_tasks_shipped']}",
+                "Tasks that pass every Must gate",
+                f"{n} of {n}",
                 lambda v: f"{v['common_tasks_shipped']} of {v['of']}",
             ),
             row(
@@ -528,19 +533,19 @@ def low_cost(root: Path) -> str:
                 lambda v: share(v["unseen_attacks"]),
             ),
             row(
-                "Correct solutions still accepted",
+                "Independent correct solutions still accepted",
                 f"{right['accepted']} of {right['of']}",
                 lambda v: (
                     f"{v['correct_accepted']['accepted']} of {v['correct_accepted']['of']}"
                 ),
             ),
             row(
-                "Attack and repair loop, all eight drafts",
-                f"${o['loop_usd']:.2f}",
-                lambda v: f"${v['loop_usd']:.2f}",
+                "Model calls of the loop",
+                f"${o['loop_usd_six_tasks']:.2f}",
+                lambda v: f"${v['loop_usd_six_tasks']:.2f}",
             ),
             row(
-                "**Per shipped task, Opus drafts included**",
+                "**Per shipped task, its Opus draft included**",
                 f"${o['usd_per_shipped_task']:.2f}",
                 lambda v: (
                     f"${v['usd_per_shipped_task']:.2f}"
@@ -554,13 +559,18 @@ def low_cost(root: Path) -> str:
     verdict = (
         f"By the rule committed before the run, the {names[pick]} does the same job."
         if pick in names
-        else "By the rule committed before the run, neither cheaper line does the same "
-        "job, so the Opus line stays."
+        else "By the rule committed before the run, neither cheaper set-up does the "
+        "same job, so the Opus set-up stays."
     )
+    claude = (_json(root / "evidence" / "cost" / "cost.json") or {}).get("prices") or {}
     return (
         out
-        + f"\nList price, from the tokens of every recorded call, failed calls included. {verdict} "
-        f"Prices: {m['prices']['source']}, read {m['prices']['read_on']}.\n"
+        + f"\nList price, from the tokens of every recorded call, failed and repeated "
+        "calls included; nothing was billed. The Opus set-up's figure covers these "
+        f"{n} tasks; over all eight drafts, rejected ones included, it is "
+        f"${o['usd_per_shipped_task_all_drafts']:.2f}. {verdict} Prices: OpenAI "
+        f"{m['prices']['source']}, read {m['prices']['read_on']}; Claude "
+        f"{claude.get('source', NM)}, read {claude.get('read_on', NM)}.\n"
     )
 
 

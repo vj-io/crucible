@@ -1,17 +1,25 @@
 {
  "agent": "solver",
  "model": "gpt-6-luna",
- "model_resolved": null,
+ "model_resolved": "gpt-6-luna",
  "inputs_digest": "fd9e71d21ae77218762de54ae6917c1638ef16e083b81698db603135814c3e15",
- "ok": false,
- "error": "exit 1: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:05 AM.",
+ "ok": true,
+ "error": null,
  "output": {
-  "text": "",
-  "files": {}
+  "text": "Implemented registration-ordered listings and `sort_commands`; `./crucible-test` reported 2 expected old-order failures, 2,431 passed, and 25 skipped.",
+  "files": {
+   "solution.patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..4f9c858 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1683,6 +1683,8 @@ class Group(Command):\n     :param chain: Allow passing more than one subcommand argument. After parsing\n         a command's arguments, if any arguments remain another command will be\n         matched, and so on.\n+    :param sort_commands: Sort subcommands by name instead of registration\n+        order.\n     :param result_callback: A function to call after the group's and\n         subcommand's callbacks. The value returned by the subcommand is passed.\n         If ``chain`` is enabled, the value will be a list of values returned by\n@@ -1738,8 +1740,14 @@ class Group(Command):\n         subcommand_metavar: str | None = None,\n         chain: bool = False,\n         result_callback: t.Callable[..., t.Any] | None = None,\n+        sort_commands: bool = False,\n         **kwargs: t.Any,\n     ) -> None:\n+        if type(sort_commands) is not bool:\n+            raise TypeError(\n+                f\"'sort_commands' must be a bool, not '{type(sort_commands).__name__}'.\"\n+            )\n+\n         super().__init__(name, **kwargs)\n \n         if commands is None:\n@@ -1749,6 +1757,8 @@ class Group(Command):\n \n         #: The registered subcommands by their exported names.\n         self.commands = commands\n+        self._command_order = list(commands)\n+        self.sort_commands = sort_commands\n \n         if no_args_is_help is None:\n             no_args_is_help = not invoke_without_command\n@@ -1808,6 +1818,8 @@ class Group(Command):\n         if name is None:\n             raise TypeError(\"Command has no name.\")\n         _check_nested_chain(self, name, cmd, register=True)\n+        if name not in self._command_order:\n+            self._command_order.append(name)\n         self.commands[name] = cmd\n \n     @t.overload\n@@ -1964,7 +1976,15 @@ class Group(Command):\n \n     def list_commands(self, ctx: Context) -> list[str]:\n         \"\"\"Returns a list of subcommand names in the order they should appear.\"\"\"\n-        return sorted(self.commands)\n+        # Keep commands added directly to the public mapping visible too, while\n+        # using the recorded order for names registered through add_command.\n+        names = [name for name in self._command_order if name in self.commands]\n+        names.extend(name for name in self.commands if name not in self._command_order)\n+\n+        if self.sort_commands:\n+            names.sort()\n+\n+        return names\n \n     def collect_usage_pieces(self, ctx: Context) -> list[str]:\n         rv = super().collect_usage_pieces(ctx)\n@@ -2147,6 +2167,8 @@ class CommandCollection(Group):\n \n     :param name: The name of the group command.\n     :param sources: A list of :class:`Group` objects to look up commands from.\n+    :param sort_commands: Sort subcommands by name instead of registration\n+        order.\n     :param kwargs: Other arguments passed to :class:`Group`.\n \n     .. versionchanged:: 8.2\n@@ -2160,9 +2182,10 @@ class CommandCollection(Group):\n         self,\n         name: str | None = None,\n         sources: list[Group] | None = None,\n+        sort_commands: bool = False,\n         **kwargs: t.Any,\n     ) -> None:\n-        super().__init__(name, **kwargs)\n+        super().__init__(name, sort_commands=sort_commands, **kwargs)\n         #: The list of registered groups.\n         self.sources = sources or []\n \n@@ -2188,12 +2211,19 @@ class CommandCollection(Group):\n         return None\n \n     def list_commands(self, ctx: Context) -> list[str]:\n-        rv: set[str] = set(super().list_commands(ctx))\n+        rv = super().list_commands(ctx)\n+        seen = set(rv)\n \n         for source in self.sources:\n-            rv.update(source.list_commands(ctx))\n+            for name in source.list_commands(ctx):\n+                if name not in seen:\n+                    seen.add(name)\n+                    rv.append(name)\n \n-        return sorted(rv)\n+        if self.sort_commands:\n+            rv.sort()\n+\n+        return rv\n \n \n def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:\n"
+  }
  },
- "usage": {},
+ "usage": {
+  "input_tokens": 305744,
+  "cached_input_tokens": 287275,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 5036,
+  "reasoning_output_tokens": 3385
+ },
  "cost_usd": null,
- "seconds": 15.08,
- "recorded_at": "2026-12-17T19:15:35+00:00",
+ "seconds": 172.07,
+ "recorded_at": "2026-12-17T22:14:51+00:00",
  "candidate": "click-registration-order"
 }

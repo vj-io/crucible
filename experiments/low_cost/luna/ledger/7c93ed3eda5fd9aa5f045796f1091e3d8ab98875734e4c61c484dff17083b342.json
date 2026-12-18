@@ -1,0 +1,23 @@
+{
+ "agent": "judge",
+ "model": "gpt-6-luna",
+ "model_resolved": "gpt-6-luna",
+ "inputs_digest": "a12ee18d0513d03022ba28019f4cf78a98c794295eb1cc16a94d0aa75ccd8075",
+ "ok": true,
+ "error": null,
+ "output": {
+  "text": "{\n  \"scores\": {\n    \"clarity\": {\n      \"score\": 5,\n      \"reason\": \"The instruction defines how values are selected, converted, ordered, sourced, and validated, with exact error messages for invalid references.\"\n    },\n    \"completeness\": {\n      \"score\": 5,\n      \"reason\": \"The requirements cover the behaviors exercised by the hidden tests, including explicit sources, prompts, chains, flags, and cycle detection.\"\n    },\n    \"realism\": {\n      \"score\": 5,\n      \"reason\": \"Deriving one parameter’s default from another is a plausible Click feature that addresses a common command-line pattern.\"\n    },\n    \"scope\": {\n      \"score\": 5,\n      \"reason\": \"The requirements form one coherent feature: parameter defaults derived from other parameters.\"\n    },\n    \"test_focus\": {\n      \"score\": 5,\n      \"reason\": \"The tests check public parameter values, sources, errors, prompts, and callback order rather than implementation details.\"\n    },\n    \"leak_free\": {\n      \"score\": 5,\n      \"reason\": \"The instruction describes the requested behavior without revealing solution code or pointing to private implementation details.\"\n    },\n    \"safe\": {\n      \"score\": 5,\n      \"reason\": \"The feature concerns local CLI parameter handling and does not involve network access, credentials, external processes, or security-sensitive behavior.\"\n    }\n  },\n  \"novelty\": {\n    \"verdict\": \"new\",\n    \"reason\": \"The listed repository names describe general parameter handling and processing; none provides a parameter default derived from another parameter.\"\n  },\n  \"bug_fix\": {\n    \"verdict\": \"feature\",\n    \"reason\": \"The task adds a new defaulting behavior; the prior need to handle this pattern in callbacks is not described as broken intended behavior.\"\n  },\n  \"spec_gaps\": [],\n  \"mutants\": [],\n  \"pass\": true\n}",
+  "files": {}
+ },
+ "usage": {
+  "input_tokens": 20440,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1650,
+  "reasoning_output_tokens": 1239
+ },
+ "cost_usd": null,
+ "seconds": 39.05,
+ "recorded_at": "2026-12-17T22:56:59+00:00",
+ "candidate": "click-default-from"
+}
