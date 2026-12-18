@@ -118,3 +118,12 @@ compared on the six common tasks for every line, the Opus line included: each
 line's calls on those six tasks, failed and repeated calls included, plus each
 task's own recorded Opus draft, divided by the tasks shipped. The Opus line's
 figure over all eight drafts, $29.41, is reported beside it.
+
+## Note on the correct solutions, 18 December 2026
+
+Found after scoring, and not foreseen when the rule was written. The 39
+correct solutions are the model swap's: calibration and blind-solver patches
+written for the instruction the Opus line shipped, kept because they score
+1.0 on its tests. So the Opus line accepts all 39 by construction, and a line
+whose repairs change the instruction can lose some for that reason alone. The
+`sol` line also fails rule 2, which does not depend on them.

@@ -218,19 +218,26 @@ final tests of every set-up were scored on the same attacks no repair saw.
 List price, from the tokens of every recorded call, failed and repeated calls included; nothing was billed. The Opus set-up's figure covers these 6 tasks; over all eight drafts, rejected ones included, it is $29.41. By the rule committed before the run, neither cheaper set-up does the same job, so the Opus set-up stays. Prices: OpenAI https://developers.openai.com/api/docs/pricing, read 2026-12-17; Claude https://platform.claude.com/docs/en/about-claude/pricing, read 2026-12-17.
 <!-- crucible:numbers:end -->
 
-GPT-6.1 Sol came close for a fifth of the price. Its tests caught 124 of the
-146 unseen attacks, one fewer than the 125 the rule asks for. But on
-`click-default-from` its repairs added requirements to the instruction, so
-all 7 independent solutions written for the first instruction miss one or two
-of its 57 tests. The pipeline marked that task's optional second-solution
-gate as failed and shipped it, as it would have for Opus.
+GPT-6.1 Sol cost a fifth as much, and its tests were weaker. They caught 124
+of the 146 unseen attacks, one fewer than the 125 the rule asks for. Part of
+that comes from `click-default-from`, where its repairs added requirements to
+the instruction: its tests there reject every unseen attack, and also all 7
+correct solutions, which miss one or two of its 57 tests. On the other five
+tasks Sol's tests caught 96 of 118 unseen attacks (81%), against 108 (92%) for
+Opus. On `click-default-from` the blind solver, writing for Sol's own
+instruction, scored 0.98 too; the pipeline recorded that as a failed optional
+gate and shipped the task, as it would have for Opus.
 
 GPT-6 Luna shipped all eight drafts, one that the Opus loop rejected among
 them, for $0.89 at list price. Its tests caught 62% of the unseen attacks. A
 weak attacker finds few holes, so a task ships with weak tests: the money goes
 on the attacker.
 
-Limits. Each draft ran once, on one repository. The login used does not offer
+Limits. The 39 correct solutions were written for the instruction Opus
+shipped, and kept because they score 1.0 on its tests, so the Opus set-up
+accepts all of them by construction. A set-up whose repairs change the
+instruction can lose some for that reason alone. Each draft ran once, on one
+repository. The login used does not offer
 OpenAI's newest models (GPT-6.2 Sol, GPT-6.3 Astra); GPT-6.1 Sol has the same
 list price as GPT-6.2 Sol. The set-ups also differ in the program that runs the
 model, so this compares set-ups. Codex does not report cache writes, so
