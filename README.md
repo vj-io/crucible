@@ -42,7 +42,7 @@ Each name links to its longer section under
 | [Accuracy & Validation](#accuracy--validation-25) | 25% | Attacks no repair saw, caught: 132 of 146 (90%). Wrong patches scoring 1.0: 0 of 350 (repairs saw them). Mutation score 1.00 (1 mutant the judge ruled equivalent left out). Tamper probes blocked in `make verify`: 54 of 54 (9 per task) | `evidence/model_swap.json`, `evidence/<task>/wrong_patches/`, `mutation.json`, `tamper_probes/` | `make verify` |
 | [Meaningful Variation](#meaningful-variation-20) | 20% | Subsystems: 6, change kinds: 3. Solutions passing another task's feature tests: 0 of 30 pairings | `evidence/set/variation.json`, `evidence/set/cross_task.json` | `make verify` (cross-task check) |
 | [Originality & Engineering](#originality--engineering-15) | 15% | The factory attacks its own tasks: requirement ablation, mutants, a breaker agent, tamper probes, a blind solver. Packages rebuilt byte-identical from the ledger: 6 of 6 packages | `evidence/replay.json`, `evidence/<task>/` | `make replay` |
-| [Practical Impact & Clarity](#practical-impact--clarity-15) | 15% | The same gates on other repositories, tasks shipped: jsoncpp 6 of 8 planned; zod 4 of 8 planned. Run numbers in this file are generated from `evidence/`, and CI checks that they match | `portability/<repo>/evidence/summary.json` | `python tools/sync_docs.py --check` |
+| [Practical Impact & Clarity](#practical-impact--clarity-15) | 15% | The same gates on other repositories, tasks shipped: jsoncpp 6 of 8 planned; zod 4 of 8 planned; not every gate passes there (see below). Run numbers in this file are generated from `evidence/`, and CI checks that they match | `portability/<repo>/evidence/summary.json` | `python tools/sync_docs.py --check` |
 <!-- crucible:numbers:end -->
 
 ## Headline numbers
@@ -251,6 +251,40 @@ uncached input is priced at the cache-write price. The login's usage limit
 stopped the first attempt; the run resumed from its recorded calls, as the
 rule file says. The Sol set-up did not run its two other drafts after it had
 failed the rule, so cost is compared on the six common tasks.
+
+## Which cheaper model could take each job
+
+The two experiments above measured the attacker and the repair. For the other
+jobs we reprice the recorded tokens at a cheaper model's list price, and for
+attack and repair we scale by the measured cost ratio
+([`experiments/model_swap/roles.py`](experiments/model_swap/roles.py); `--check`
+fails if the file is stale). It is arithmetic on recorded calls: no model ran.
+
+<!-- crucible:numbers:start roles -->
+| Job | Now, per shipped task | Cheaper model, estimate | Quality |
+| --- | --- | --- | --- |
+| breaker | Opus 5.5, $11.70 | Sonnet 5.5, $2.10 | measured: fails the rule |
+| breaker | Opus 5.5, $11.70 | Haiku 5.5, $0.66 | measured: fails the rule |
+| repair | Opus 5.5, $7.61 | Sonnet 5.5, $1.61 | measured: passes the rule |
+| repair | Opus 5.5, $7.61 | Haiku 5.5, $0.45 | measured: fails the rule |
+| judge | Opus 5.5, $3.69 | Sonnet 5.5, $1.84 | not measured |
+| setter | Opus 5.5, $3.02 | Sonnet 5.5, $1.51 | not measured |
+| ablator | Sonnet 5.5, $2.37 | Haiku 5.5, $0.29 | not measured |
+| solver | Sonnet 5.5, $1.02 | Haiku 5.5, $0.09 | not measured; calibration: the shipped tasks solved 17/18 by Haiku, 17/18 by the current model |
+
+| Set-up | Estimate per shipped click task |
+| --- | --- |
+| As run | $29.41 |
+| Repair on Sonnet | $23.41 |
+| Also judge and setter on Sonnet, ablator and solver on Haiku | $17.05 |
+| Also the attacker on Sonnet | $7.45 |
+
+Basis: click line: every forge call, rejected candidates included and calibration excluded, divided by the 6 shipped tasks. These are estimates at list price from the recorded tokens, not runs. Only the repair swap was measured and passed the rule; the other set-ups are what the price would be if their quality held, which is not measured, and the last one uses an attacker that failed the rule.
+<!-- crucible:numbers:end -->
+
+The attacker is where the money goes and where a cheaper model fails: Sonnet's
+attack found fewer holes than the rule allows, and weaker attacks ship weaker
+tests (see "The whole loop on cheaper models").
 
 ## How attacks stay varied
 

@@ -3,8 +3,10 @@
 
 Not a run: arithmetic on recorded calls, no model is called.
 
-    python experiments/model_swap/roles.py          # evidence/role_swap_estimate.json
-    python experiments/model_swap/roles.py --check  # exit 1 if stale
+    PYTHONPATH=. python experiments/model_swap/roles.py          # writes the file
+    PYTHONPATH=. python experiments/model_swap/roles.py --check  # exit 1 if stale
+
+Writes evidence/role_swap_estimate.json.
 
 Two methods, named per option in the output:
 

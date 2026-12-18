@@ -728,7 +728,8 @@ def criteria(root: Path) -> str:
             "`make replay`",
         ),
         "Practical Impact & Clarity": (
-            f"The same gates on other repositories, tasks shipped: {others or NM}."
+            f"The same gates on other repositories, tasks shipped: {others or NM};"
+            " not every gate passes there (see below)."
             " Run numbers in this file are generated from `evidence/`, and CI"
             " checks that they match",
             "`portability/<repo>/evidence/summary.json`",
@@ -752,6 +753,100 @@ def criteria(root: Path) -> str:
     return _table(["Criterion", "Weight", "Claim", "Evidence", "Re-check"], rows)
 
 
+MODEL_NAMES = {
+    "claude-opus-5-5": "Opus 5.5",
+    "claude-sonnet-5-5": "Sonnet 5.5",
+    "claude-haiku-5-5": "Haiku 5.5",
+}
+
+
+def roles(root: Path) -> str:
+    """Which cheaper Claude model could take each job: an estimate, not a run
+    (experiments/model_swap/roles.py)."""
+    m = _json(root / "evidence" / "role_swap_estimate.json")
+    if not isinstance(m, dict):
+        return f"Role-by-role estimate: {NM}.\n"
+    rows = [
+        [
+            role,
+            f"{MODEL_NAMES[v['now']['model']]}, ${v['now']['usd_per_shipped_task']:.2f}",
+            f"{MODEL_NAMES[model]}, ${o['usd_per_shipped_task']:.2f}",
+            o["quality"],
+        ]
+        for role, v in m["roles"].items()
+        for model, o in v["options"].items()
+    ]
+    out = _table(
+        ["Job", "Now, per shipped task", "Cheaper model, estimate", "Quality"], rows
+    )
+    out += "\n" + _table(
+        ["Set-up", "Estimate per shipped click task"],
+        [["As run", f"${m['now_usd_per_shipped_task']:.2f}"]]
+        + [[s["name"], f"${s['usd_per_shipped_task']:.2f}"] for s in m["scenarios"]],
+    )
+    return out + (
+        f"\nBasis: {m['basis']}. These are estimates at list price from the recorded "
+        "tokens, not runs. Only the repair swap was measured and passed the rule; the "
+        "other set-ups are what the price would be if their quality held, which is not "
+        "measured, and the last one uses an attacker that failed the rule.\n"
+    )
+
+
+def foreign_attack(root: Path) -> str:
+    """OpenAI attackers no repair saw, scored on the shipped tests
+    (experiments/foreign_attack)."""
+    m = _json(root / "evidence" / "foreign_attack.json")
+    swap = _json(root / "evidence" / "model_swap.json")
+    if not isinstance(m, dict) or not isinstance(swap, dict):
+        return f"Attackers from another company: {NM}.\n"
+
+    def share(v: dict) -> str:
+        return f"{v['caught']} of {v['of']} ({v['caught'] / v['of']:.0%})"
+
+    def judged(survivors: dict) -> str:
+        wrong = sum(s["contradicts"] for s in survivors.values())
+        return f"{wrong} of {len(survivors)}"
+
+    claude = swap["rounds"]["v3"]["unseen_attacks"]
+    review = swap["still_accepted_by_shipped"]
+    rows = [
+        [
+            "Claude Sonnet 5.5 and Haiku 5.5 (model swap)",
+            str(claude["of"]),
+            share(claude),
+            f"{review['contradict_the_instruction']} of {review['unseen_patches']}",
+        ]
+    ]
+    for v in m["lines"].values():
+        rows.append(
+            [
+                v["model"],
+                f"{v['valid']} of {v['patches']}",
+                share(v["caught_by_shipped_tests"]),
+                judged(v["survivors"]),
+            ]
+        )
+    out = _table(
+        [
+            "Attacker, first round, no repair saw it",
+            "Valid patches",
+            "Caught by the shipped tests",
+            "Still 1.0 and judged wrong by blind review",
+        ],
+        rows,
+    )
+    both = m["both"]
+    out += (
+        f"\nBoth OpenAI models: {share(both['caught_by_shipped_tests'])} caught. "
+        "Leaving out the survivors the blind review did not judge wrong (they may "
+        "be correct solutions): "
+        f"{share(both['caught_leaving_out_survivors_judged_correct'])}. "
+        f"Review controls missed: {len(m['review_controls']['missed'])} of "
+        f"{m['review_controls']['asked']}.\n"
+    )
+    return out
+
+
 BLOCKS = {
     "criteria": criteria,
     "unmeasured": unmeasured,
@@ -768,6 +863,8 @@ BLOCKS = {
     "drafts": drafts,
     "models": models,
     "low_cost": low_cost,
+    "roles": roles,
+    "foreign_attack": foreign_attack,
 }
 
 
