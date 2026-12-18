@@ -36,6 +36,10 @@
   ol.steps b { display: block; }
   ol.steps span { color: var(--muted); font-size: 15px; }
   .tablewrap { overflow-x: auto; }
+  .proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 4px 0 18px; padding: 0; list-style: none; }
+  .proof li { border-left: 4px solid var(--red); padding: 2px 0 2px 12px; color: var(--muted); font-size: 15px; line-height: 1.35; }
+  .proof li:nth-child(2) { border-color: var(--blue); } .proof li:nth-child(3) { border-color: var(--green); } .proof li:nth-child(4) { border-color: var(--yellow); }
+  .proof b { display: block; color: var(--ink); font-size: 26px; line-height: 1.15; }
   table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 15px; }
   .fit table { min-width: 0; }
   @media (max-width: 600px) { .fit table { font-size: 13px; } .fit th, .fit td { padding: 8px 5px; } .fit th { font-size: 11px; } }
@@ -58,14 +62,17 @@
 .cnav .cnav-cta:hover,.cnav .cnav-cta:focus-visible{background:#ffd300;color:#1c1c1c}
 .cnav .cnav-ext{opacity:.85;font-weight:400}
 @media (max-width:560px){.cnav-in{gap:6px 12px;font-size:14px}}
+[id]{scroll-margin-top:96px}
+.tw{overflow-x:auto;max-width:100%}
 </style></head>
 <body><nav class="cnav" aria-label="Site"><div class="cnav-in"><a href="index.html" class="cnav-brand" aria-current="page">Crucible</a><a href="try.html" class="cnav-cta">▶ Interactive demo</a><a href="explorer.html">Task explorer</a><a href="dashboard.html">Dashboard: click</a><a href="dashboard-zod.html">zod</a><a href="dashboard-jsoncpp.html">jsoncpp</a><a href="index.html#film">Film</a><a class="cnav-ext" href="https://github.com/vj-io/crucible">GitHub ↗</a></div></nav>
 <main>
   <h1>Crucible</h1>
   <p class="lede">A coding-task factory for AI agents that <b>attacks its own tasks before it ships them</b>. From a real
     repository it plans features, has an agent write each one as a Harbor task (instruction, reference patch, hidden tests),
-    then tries to break the tests with wrong-but-plausible code until only a correct implementation earns reward 1.0.
-    Built for the Innodata AI Hackathon 2026, Track 1: Coding Task Factory.</p>
+    then tries to break the tests with wrong-but-plausible code and repairs them until none of the wrong code it tried
+    earns reward 1.0. Built for the Innodata AI Hackathon 2026, Track 1: Coding Task Factory.</p>
+  <ul class="proof"><li><b>132 of 146 (90%)</b>attacks no repair ever saw, caught by the shipped tests</li><li><b>0 of 350</b>wrong patches the repairs saw that still score 1.0</li><li><b>6 of 6</b>tasks rebuilt byte for byte from the recorded calls, no model</li><li><b>$29.41</b>model cost per shipped task, list price, rejects included</li></ul>
   <div class="cta">
     <a class="btn primary" href="try.html">▶ Try the interactive demo</a>
     <a class="btn" href="#film">Watch the 2:55 film</a>
@@ -96,8 +103,10 @@
   <h2>Results</h2>
   <div class="tablewrap"><table><thead><tr><th>Repository</th><th>Tasks shipped</th><th>Wrong patches scoring 1.0</th><th>Harbor: nop 0.0 and oracle 1.0, 3 runs</th><th>Rebuilt byte-identical from the ledger</th><th>make verify</th></tr></thead><tbody><tr><td><a href="dashboard.html">click</a> <span class="note">Python</span></td><td>6 of 8 planned</td><td>0 of 350</td><td>6 of 6 tasks</td><td>6 of 6 packages</td><td class="ok">PASS</td></tr><tr><td><a href="dashboard-zod.html">zod</a> <span class="note">TypeScript</span></td><td>4 of 8 planned</td><td>0 of 199</td><td>4 of 4 tasks</td><td>4 of 4 packages</td><td class="ok">PASS</td></tr><tr><td><a href="dashboard-jsoncpp.html">jsoncpp</a> <span class="note">C++</span></td><td>6 of 8 planned</td><td>1 of 290</td><td>6 of 6 tasks</td><td>6 of 6 packages</td><td class="ok">PASS</td></tr></tbody></table></div>
   <p class="note">Generated from each repository's <code>evidence/summary.json</code>, <code>replay.json</code> and
-    <code>verify.json</code> at commit <code>e026b40</code>. The submission ships the click tasks (the rules ask for one repository);
-    zod and jsoncpp show the same gates on TypeScript and C++. Known limits are listed in the
+    <code>verify.json</code> at commit <code>3f61ca4</code>. The submission ships the click tasks (the rules ask for one repository);
+    zod and jsoncpp show the same gates on TypeScript and C++. jsoncpp's one wrong patch at 1.0 is a declared survivor: it
+    changes behaviour only under C++11, and the tests compile as C++17
+    (<a href="https://github.com/vj-io/crucible#practical-impact--clarity-15">why</a>). Known limits are listed in the
     <a href="https://github.com/vj-io/crucible#what-the-numbers-do-not-show">README</a>.</p>
 
   <h2 id="improve">Repairs help against attacks they never saw</h2>
@@ -110,6 +119,8 @@
     <a href="https://github.com/vj-io/crucible/blob/master/docs/COMPARISON.md">How this compares with other ways to get tasks</a>.</p>
   <div class="tablewrap fit"><table><thead><tr><th>Role</th><th>click</th><th>jsoncpp</th><th>zod</th></tr></thead><tbody><tr><td>breaker</td><td>$70.23</td><td>$90.31</td><td>$77.70</td></tr><tr><td>repair</td><td>$45.64</td><td>$43.14</td><td>$52.93</td></tr><tr><td>judge</td><td>$22.13</td><td>$29.04</td><td>$21.32</td></tr><tr><td>setter</td><td>$18.11</td><td>$24.70</td><td>$31.13</td></tr><tr><td>ablator</td><td>$14.23</td><td>$15.80</td><td>$14.26</td></tr><tr><td>solver</td><td>$6.11</td><td>$7.05</td><td>$10.02</td></tr><tr><td><b>All model calls</b></td><td>$176.44</td><td>$210.04</td><td>$207.36</td></tr><tr><td>Tasks shipped</td><td>6</td><td>6</td><td>4</td></tr><tr><td><b>Per shipped task</b></td><td>$29.41</td><td>$35.01</td><td>$51.84</td></tr><tr><td>Difficulty calibration (optional, not included above)</td><td>$8.76</td><td>not run</td><td>not run</td></tr></tbody></table></div><p class="note">All three: $593.84 for 16 tasks, $37.12 each. List-price equivalent of the recorded model calls. Nothing was billed per token: the calls ran inside Claude Code, whose own system prompt and tool overhead is included. Retried runs are included. Docker time is not. Prices: <a href="https://platform.claude.com/docs/en/about-claude/pricing">https://platform.claude.com/docs/en/about-claude/pricing</a>, read 2026-12-17.</p>
   <h3>The same jobs on cheaper models</h3>
+  <p class="note">Each job here repairs the first draft once. The shipped tests had two repair rounds and a closing round,
+    which is why they catch 90% of the unseen attacks and these rows catch less.</p>
   <div class="tablewrap fit"><table><thead><tr><th>Attack job, 6 tasks</th><th>Opus 5.5</th><th>Sonnet 5.5</th><th>Haiku 5.5</th></tr></thead><tbody><tr><td>Wrong patches written</td><td>125</td><td>78</td><td>68</td></tr><tr><td>Confirmed holes found</td><td>78</td><td>62</td><td>30</td></tr><tr><td>Effort setting</td><td>xhigh</td><td>medium</td><td>medium</td></tr><tr><td>List price</td><td>$21.37</td><td>$3.84</td><td>$1.21</td></tr></tbody></table></div><div class="tablewrap fit"><table><thead><tr><th>Repair job, 6 tasks</th><th>Opus 5.5</th><th>Sonnet 5.5</th><th>Haiku 5.5</th></tr></thead><tbody><tr><td>Tasks whose repaired tests pass the basic checks</td><td>6 of 6</td><td>6 of 6</td><td>5 of 6</td></tr><tr><td>Known holes closed</td><td>78 of 78 (100%)</td><td>78 of 78 (100%)</td><td>62 of 78 (79%)</td></tr><tr><td>Unseen attacks caught</td><td>116 of 146 (79%)</td><td>110 of 146 (75%)</td><td>93 of 146 (64%)</td></tr><tr><td>Effort setting</td><td>xhigh</td><td>medium</td><td>medium</td></tr><tr><td>Correct solutions still accepted</td><td>39 of 39</td><td>39 of 39</td><td>32 of 39</td></tr><tr><td>List price</td><td>$9.44</td><td>$2.00</td><td>$0.56</td></tr></tbody></table></div><p class="note">A repaired test set that fails the basic checks (the correct solution must score 1.0) is credited with nothing. By the rule committed before the calls ran, the cheapest acceptable model is Opus 5.5 for breaker and Sonnet 5.5 for repair.</p><p class="note"><b>Estimated model cost with that set-up: $23.41 per shipped click task.</b> This is not a run: it scales each swapped role&#x27;s recorded spend by the price ratio above.</p>
   <h3>The whole loop on cheaper models, measured</h3>
   <p>The same recorded drafts, run through the whole loop again on two OpenAI set-ups, with the pass mark committed first.

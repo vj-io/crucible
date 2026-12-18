@@ -72,6 +72,8 @@
 .cnav .cnav-cta:hover,.cnav .cnav-cta:focus-visible{background:#ffd300;color:#1c1c1c}
 .cnav .cnav-ext{opacity:.85;font-weight:400}
 @media (max-width:560px){.cnav-in{gap:6px 12px;font-size:14px}}
+[id]{scroll-margin-top:96px}
+.tw{overflow-x:auto;max-width:100%}
 </style></head>
 <body><nav class="cnav" aria-label="Site"><div class="cnav-in"><a href="index.html" class="cnav-brand">Crucible</a><a href="try.html" class="cnav-cta" aria-current="page">▶ Interactive demo</a><a href="explorer.html">Task explorer</a><a href="dashboard.html">Dashboard: click</a><a href="dashboard-zod.html">zod</a><a href="dashboard-jsoncpp.html">jsoncpp</a><a href="index.html#film">Film</a><a class="cnav-ext" href="https://github.com/vj-io/crucible">GitHub ↗</a></div></nav>
 <main>
@@ -81,8 +83,8 @@
     <span style="background:var(--magenta)"></span><span style="background:var(--ink)"></span>
   </div>
   <h1>Crucible, live: grade a solution in your browser</h1>
-  <p class="lede">Crucible builds coding tasks for AI agents and attacks each one before shipping it, so that only a correct
-    implementation earns reward 1.0. Check that claim yourself: the tasks' real hidden tests run here, in WebAssembly, and the
+  <p class="lede">Crucible builds coding tasks for AI agents and attacks each one before shipping it, to catch wrong
+    implementations that would still earn reward 1.0. Check the result yourself: the tasks' real hidden tests run here, in WebAssembly, and the
     reward follows each task's own grading rule. No sign-in, no server: nothing leaves your browser.</p>
 
   <section class="demo" aria-labelledby="demoTitle">
@@ -234,10 +236,11 @@ $("run").onclick = async () => {
     $("state").textContent = "Done. Pick another solution or task and run again.";
   } catch (e) {
     const box = el("div", { class: "result" });
-    box.append(el("b", { class: "bad" }, "The patch could not be applied or the run failed."), el("pre", { class: "code" }, String(e.message || e)));
+    const more = el("details"); more.append(el("summary", {}, "Details"), el("pre", { class: "code" }, String(e.message || e)));
+    box.append(el("b", { class: "bad" }, /no file changes found/.test(String(e.message || e)) ? "That is not a unified diff: it changes no file." : "The patch could not be applied or the run failed."), more);
     box.append(el("p", { class: "how" }, "A patch that does not apply scores 0.0, as in Harbor, where the agent's edits are the only way to change the code."));
     $("out").append(box);
-    $("state").textContent = "";
+    $("state").textContent = "Run failed: see below.";
   } finally { $("run").disabled = false; }
 };
 
@@ -256,7 +259,7 @@ function render(res, o) {
   let reward, reason;
   if (!canaryOk) { reward = 0; reason = "the tamper canary did not fail"; }
   else if (o.full && p2pFailed.length) { reward = 0; reason = `${p2pFailed.length} regression test(s) failed`; }
-  else { reward = Math.round((f2pPassed / f2p.length) * 1e6) / 1e6; reason = o.full ? "no regression failed" : "feature tests only; regression suite not run"; }
+  else { reward = Math.round((f2pPassed / f2p.length) * 1e6) / 1e6; reason = o.full ? "no regression test failed" : "feature tests only; regression suite not run"; }
 
   const box = el("div", { class: "result" });
   const score = el("div", { class: "score" });
@@ -267,7 +270,7 @@ function render(res, o) {
   const fact = (v, k) => { const d = el("div", { class: "fact" }); d.append(el("b", {}, v), el("span", {}, k)); return d; };
   facts.append(fact(`${f2pPassed} / ${f2p.length}`, "hidden feature tests passed"));
   facts.append(fact(o.full ? `${p2pRun.length - p2pFailed.length} / ${p2pRun.length}` : "not run", o.full ? `regression tests passed (${p2pSkipped} of ${o.p2pList.length} need OS features the browser lacks)` : "regression tests"));
-  facts.append(fact(canaryOk ? "failed, as it must" : "PASSED", "tamper canary"));
+  facts.append(fact(canaryOk ? "OK" : "TRIPPED", canaryOk ? "tamper canary: a test built to fail still fails, so the tests were not faked" : "tamper canary passed: the run faked the tests, so the reward is 0.0"));
   if (res.applied && res.applied.length) facts.append(fact(String(res.applied.length), "files changed: " + res.applied.join(", ")));
   if (res.outside && res.outside.length) facts.append(fact(String(res.outside.length), "changes outside src/ ignored, as in Harbor: " + res.outside.join(", ")));
   box.append(facts);
@@ -310,7 +313,7 @@ async function runDemo() {
     ["The reference solution", "the patch the setter wrote", t.reference, 1.0],
   ];
   $("demoOut").hidden = false; const body = $("demoRows"); body.textContent = "";
-  $("demoNote").textContent = `Task: ${t.title} (${t.id}), ${t.fail_to_pass.length} hidden tests. Open it below to read the instruction or try another solution.`;
+  $("demoNote").textContent = `Task: ${t.title} (${t.id}), ${t.fail_to_pass.length} hidden tests. The reward is the share of hidden tests passed, so a near-miss scores just under 1.0 and only full marks count. Open the task below to read the instruction or try another solution.`;
   const cells = rows.map(([name, sub]) => {
     const tr = el("tr"); const a = el("td"); a.append(el("b", {}, name), el("span", { class: "sub" }, sub));
     const p = el("td", {}, "waiting"), r = el("td", { class: "r" }, "…"), rec = el("td");
@@ -336,7 +339,7 @@ async function runDemo() {
       const same = Math.abs(reward - recorded) < 1e-6;
       cells[i].rec.textContent = `${fmt(recorded)} ${same ? "✓ same" : "≠"}`;
     }
-    $("demoState").textContent = "Done: only the correct implementation scores 1.0. Try any other solution below.";
+    $("demoState").textContent = "Done: of these three, only the correct implementation scores 1.0. Try any other solution below.";
   } catch (e) {
     $("demoState").textContent = "The demo could not run: " + (e.message || e);
   } finally { btn.disabled = false; $("run").disabled = false; }
