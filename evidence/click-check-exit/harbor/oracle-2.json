@@ -25,21 +25,21 @@
     "tests/test_context_meta_feature.py:5: AssertionError",
     "=========================== short test summary info ============================",
     "FAILED tests/test_context_meta_feature.py::test_r1_columns_flags - AssertionE...",
-    "1 failed, 2480 passed, 24 skipped, 31000 deselected, 1 xfailed in 28.42s",
+    "1 failed, 2480 passed, 24 skipped, 31000 deselected, 1 xfailed in 42.64s",
     "pytest exit code: 1"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 74.7,
-  "environment_setup": 7.77,
+  "total": 92.24,
+  "environment_setup": 6.24,
   "agent_setup": 0.0,
-  "agent_execution": 1.66,
-  "verifier": 57.88
+  "agent_execution": 1.46,
+  "verifier": 77.43
  },
- "trial": "jobs/click-check-exit/oracle-2/2026-12-04__13-52-51/click-check-exit__RFgowZF",
+ "trial": "jobs/click-check-exit/oracle-2/2026-12-18__19-45-44/click-check-exit__k9JmiV2",
  "agent": "oracle",
  "exit": 0,
- "wall_seconds": 89.4
+ "wall_seconds": 116.05
 }

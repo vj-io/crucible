@@ -25,21 +25,21 @@
     "tests/test_help_layout_feature.py:5: AssertionError",
     "=========================== short test summary info ============================",
     "FAILED tests/test_help_layout_feature.py::test_r2_names_values - AssertionErr...",
-    "1 failed, 2499 passed, 24 skipped, 31000 deselected, 1 xfailed in 25.35s",
+    "1 failed, 2499 passed, 24 skipped, 31000 deselected, 1 xfailed in 32.24s",
     "pytest exit code: 1"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 72.15,
-  "environment_setup": 8.63,
+  "total": 75.47,
+  "environment_setup": 8.32,
   "agent_setup": 0.0,
-  "agent_execution": 2.19,
-  "verifier": 54.1
+  "agent_execution": 1.64,
+  "verifier": 57.94
  },
- "trial": "jobs/click-default-from/oracle-2/2026-12-04__13-53-15/click-default-from__BGCjcur",
+ "trial": "jobs/click-default-from/oracle-2/2026-12-18__19-46-15/click-default-from__NrjEn5i",
  "agent": "oracle",
  "exit": 0,
- "wall_seconds": 89.11
+ "wall_seconds": 97.11
 }

@@ -69,21 +69,21 @@
     "FAILED tests/test_unique_feature.py::test_r6_callback_list_result_becomes_value",
     "FAILED tests/test_unique_feature.py::test_r6_callback_none_result_becomes_value",
     "FAILED tests/test_value_hints_feature.py::test_r5_source_limit - AssertionErr...",
-    "44 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 25.56s",
+    "44 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 14.07s",
     "pytest exit code: 1"
    ]
   }
  },
  "exception": null,
  "seconds": {
-  "total": 72.84,
-  "environment_setup": 10.51,
+  "total": 48.04,
+  "environment_setup": 6.46,
   "agent_setup": 0.0,
   "agent_execution": 0.0,
-  "verifier": 54.89
+  "verifier": 35.29
  },
- "trial": "jobs/click-unique/nop-1/2026-12-04__14-06-13/click-unique__fWkmZWW",
+ "trial": "jobs/click-unique/nop-1/2026-12-18__19-56-21/click-unique__APnF6aL",
  "agent": "nop",
  "exit": 0,
- "wall_seconds": 93.12
+ "wall_seconds": 59.14
 }

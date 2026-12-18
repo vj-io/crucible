@@ -472,7 +472,7 @@ The last run, from `evidence/verify.json` (a `!` marks a failed cell):
 | `click-table` | match | ok | 0.0 | 1.0 x3 | 1.00 | 58/58 | 9/9 | 1/1 | nop 0 / oracle 1 |
 | `click-unique` | match | ok | 0.0 | 1.0 x3 | 1.00 | 45/45 | 9/9 | 0/1 (declared) | nop 0 / oracle 1 |
 
-Set: cross-task ok. Result: PASS (2026-12-04T11:14:55+00:00).
+Set: cross-task ok. Result: PASS (2026-12-18T15:23:03+00:00).
 Official Harbor runs re-run in this run (`ARGS=--harbor`): yes.
 <!-- crucible:numbers:end -->
 
